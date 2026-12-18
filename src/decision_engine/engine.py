@@ -44,9 +44,13 @@ def apply_event(case: Case, event: CaseEvent, context: TransitionContext | None 
     if event.event_type == EventType.RESUME:
         if not context.blocking_condition_resolved:
             raise GuardRejected("The blocking condition must be resolved before resumption.")
-        destination = case.blocked_from_state or CaseState.INTAKE
+        destination = case.blocked_from_state
+        if destination is None:
+            raise GuardRejected("Blocked case is missing its prior lifecycle state.")
     else:
         destination = rule.destination
+        if destination is None:
+            raise InvalidTransition("Transition rule has no static destination.")
 
     if event.event_type == EventType.BLOCK:
         updated = replace(case, state=destination, blocked_from_state=case.state, version=case.version + 1)
