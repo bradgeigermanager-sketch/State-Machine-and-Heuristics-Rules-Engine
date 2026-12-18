@@ -8,7 +8,7 @@ class TransitionRule:
     rule_id: str
     source: CaseState
     event: EventType
-    destination: CaseState
+    destination: CaseState | None
     outcome: DecisionOutcome = DecisionOutcome.PENDING
     required_roles: frozenset[str] = frozenset()
 
@@ -22,7 +22,7 @@ TRANSITIONS: tuple[TransitionRule, ...] = (
     TransitionRule("SM-INTAKE-BLOCK-001", CaseState.INTAKE, EventType.BLOCK, CaseState.BLOCKED),
     TransitionRule("SM-ANALYSIS-BLOCK-001", CaseState.ANALYSIS, EventType.BLOCK, CaseState.BLOCKED),
     TransitionRule("SM-REVIEW-BLOCK-001", CaseState.REVIEW, EventType.BLOCK, CaseState.BLOCKED),
-    TransitionRule("SM-BLOCKED-RESUME-001", CaseState.BLOCKED, EventType.RESUME, CaseState.INTAKE),
+    TransitionRule("SM-BLOCKED-RESUME-001", CaseState.BLOCKED, EventType.RESUME, None),
     TransitionRule("SM-COMPLETED-ARCHIVE-001", CaseState.COMPLETED, EventType.ARCHIVE, CaseState.ARCHIVED),
 )
 
@@ -31,6 +31,11 @@ def validate_registry() -> None:
     pairs = [(rule.source, rule.event) for rule in TRANSITIONS]
     if len(pairs) != len(set(pairs)):
         raise ValueError("Transition registry contains duplicate source/event pairs.")
+    rule_ids = [rule.rule_id for rule in TRANSITIONS]
+    if len(rule_ids) != len(set(rule_ids)):
+        raise ValueError("Transition registry contains duplicate rule identifiers.")
+    if any(rule.event == EventType.RESUME and rule.destination is not None for rule in TRANSITIONS):
+        raise ValueError("RESUME must use a dynamic destination from blocked_from_state.")
     if any(rule.event in (EventType.CASE_CREATED, EventType.CORRECT) for rule in TRANSITIONS):
         raise ValueError("Creation and correction are handled outside ordinary transitions.")
 
