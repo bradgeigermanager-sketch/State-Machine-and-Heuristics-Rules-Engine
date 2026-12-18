@@ -12,9 +12,14 @@ from decision_engine.models import Case, utc_now
 
 def command(case, event_type, *, actor="system", payload=None, key=None, reason=None, correction_of=None):
     return CaseEvent(
-        case_id=case.case_id, event_type=event_type, actor_id=actor,
-        expected_version=case.version, payload=payload or {},
-        idempotency_key=key, reason=reason, correction_of=correction_of,
+        case_id=case.case_id,
+        event_type=event_type,
+        actor_id=actor,
+        expected_version=case.version,
+        payload=payload or {},
+        idempotency_key=key,
+        reason=reason,
+        correction_of=correction_of,
         occurred_at=utc_now(),
     )
 
@@ -22,7 +27,8 @@ def command(case, event_type, *, actor="system", payload=None, key=None, reason=
 def progress_to_review(store):
     case, _ = store.create_case("intake-bot")
     for event_type in (EventType.START_INTAKE, EventType.SUBMIT_INTAKE, EventType.REQUEST_REVIEW):
-        case = store.append(command(case, event_type)).case
+        result = store.append(command(case, event_type))
+        case = result.case
     return case
 
 
@@ -142,3 +148,24 @@ def test_archive_and_replay_preserve_aggregate():
     case = store.append(command(case, EventType.ARCHIVE)).case
     assert case.state == CaseState.ARCHIVED
     assert store.replay(case.case_id) == case
+
+
+def test_approval_idempotency_uses_original_command_not_enriched_audit_payload():
+    store = InMemoryEventStore()
+    case = progress_to_review(store)
+    event = command(case, EventType.APPROVE, actor="reviewer-a", key="approve-1")
+    context = TransitionContext(actor_roles=frozenset({"reviewer"}), required_checks_complete=True,
+                                reviewer_ids=("reviewer-a", "reviewer-b"))
+    first = store.append(event, context)
+    second = store.append(event, context)
+    assert first.case == second.case
+    assert len(store.get_events(case.case_id)) == 5
+    assert second.event.payload["reviewer_ids"] == ("reviewer-a", "reviewer-b")
+
+
+def test_correction_must_reference_an_existing_event_in_same_case():
+    store = InMemoryEventStore()
+    case, _ = store.create_case("user")
+    invalid = command(case, EventType.CORRECT, correction_of=uuid4())
+    with pytest.raises(IdempotencyConflict):
+        store.append(invalid)
