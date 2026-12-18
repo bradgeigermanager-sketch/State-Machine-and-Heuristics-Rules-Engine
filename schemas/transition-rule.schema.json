@@ -10,7 +10,10 @@
     "version": {"type": "string", "minLength": 1},
     "source": {"enum": ["CREATED", "INTAKE", "ANALYSIS", "REVIEW", "COMPLETED", "BLOCKED", "ARCHIVED"]},
     "event": {"enum": ["START_INTAKE", "SUBMIT_INTAKE", "REQUEST_REVIEW", "APPROVE", "REJECT", "BLOCK", "RESUME", "ARCHIVE"]},
-    "destination": {"enum": ["INTAKE", "ANALYSIS", "REVIEW", "COMPLETED", "BLOCKED", "ARCHIVED"]},
+    "destination": {"anyOf": [
+      {"enum": ["INTAKE", "ANALYSIS", "REVIEW", "COMPLETED", "BLOCKED", "ARCHIVED"]},
+      {"type": "null"}
+    ]},
     "authority": {"type": "string", "minLength": 1},
     "effective_from": {"type": "string", "format": "date-time"},
     "effective_until": {"type": ["string", "null"], "format": "date-time"},
