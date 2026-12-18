@@ -1,15 +1,28 @@
 """Typed domain contracts for the decision workflow state machine."""
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import StrEnum
+from types import MappingProxyType
 from typing import Any, Mapping
 from uuid import UUID, uuid4
 
 
 def utc_now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def _freeze(value: Any) -> Any:
+    """Recursively freeze event payload containers to protect stored history."""
+    if isinstance(value, Mapping):
+        return MappingProxyType({key: _freeze(item) for key, item in value.items()})
+    if isinstance(value, (list, tuple)):
+        return tuple(_freeze(item) for item in value)
+    if isinstance(value, set):
+        return frozenset(_freeze(item) for item in value)
+    return deepcopy(value)
 
 
 class CaseState(StrEnum):
@@ -55,6 +68,8 @@ class Case:
     def __post_init__(self) -> None:
         if self.version < 0:
             raise ValueError("Case version cannot be negative.")
+        if self.created_at.tzinfo is None or self.created_at.utcoffset() is None:
+            raise ValueError("created_at must include a timezone.")
         if self.state == CaseState.BLOCKED and self.blocked_from_state is None:
             raise ValueError("A blocked case must retain its prior state.")
         if self.state != CaseState.BLOCKED and self.blocked_from_state is not None:
@@ -86,6 +101,7 @@ class CaseEvent:
     def __post_init__(self) -> None:
         if not self.actor_id.strip():
             raise ValueError("actor_id must be non-empty.")
+        object.__setattr__(self, "payload", _freeze(self.payload))
         if self.expected_version < 0:
             raise ValueError("expected_version cannot be negative.")
         if self.sequence_number < 0:
@@ -108,6 +124,10 @@ class TransitionContext:
     required_checks_complete: bool = False
     reviewer_ids: tuple[str, ...] = ()
     blocking_condition_resolved: bool = False
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "actor_roles", frozenset(self.actor_roles))
+        object.__setattr__(self, "reviewer_ids", tuple(self.reviewer_ids))
 
 
 @dataclass(frozen=True, slots=True)
