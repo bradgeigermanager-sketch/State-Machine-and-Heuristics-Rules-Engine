@@ -14,3 +14,15 @@ def test_event_requires_timezone_aware_timestamp():
         CaseEvent(case_id=uuid4(), event_type=EventType.START_INTAKE,
                   actor_id="actor", expected_version=0,
                   occurred_at=datetime(2026, 1, 1))
+
+
+def test_event_payload_is_deeply_immutable():
+    event = CaseEvent(case_id=uuid4(), event_type=EventType.START_INTAKE,
+                      actor_id="actor", expected_version=0,
+                      payload={"nested": {"items": ["a", "b"]}})
+    with pytest.raises(TypeError):
+        event.payload["new"] = "value"
+    with pytest.raises(TypeError):
+        event.payload["nested"]["new"] = "value"
+    with pytest.raises(AttributeError):
+        event.payload["nested"]["items"].append("c")
