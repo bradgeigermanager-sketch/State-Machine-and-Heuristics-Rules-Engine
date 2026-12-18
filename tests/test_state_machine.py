@@ -169,3 +169,14 @@ def test_correction_must_reference_an_existing_event_in_same_case():
     invalid = command(case, EventType.CORRECT, correction_of=uuid4())
     with pytest.raises(IdempotencyConflict):
         store.append(invalid)
+
+
+def test_resume_restores_analysis_state_not_a_hardcoded_intake_state():
+    store = InMemoryEventStore()
+    case, _ = store.create_case("user")
+    case = store.append(command(case, EventType.START_INTAKE)).case
+    case = store.append(command(case, EventType.SUBMIT_INTAKE)).case
+    case = store.append(command(case, EventType.BLOCK, reason="review source gap")).case
+    case = store.append(command(case, EventType.RESUME),
+                        TransitionContext(blocking_condition_resolved=True)).case
+    assert case.state == CaseState.ANALYSIS
