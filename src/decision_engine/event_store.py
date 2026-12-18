@@ -20,7 +20,7 @@ class InMemoryEventStore:
         self._lock = RLock()
         self._cases: dict[UUID, Case] = {}
         self._events: dict[UUID, list[CaseEvent]] = {}
-        self._idempotency: dict[tuple[UUID, str], tuple[CaseEvent, Case]] = {}
+        self._idempotency: dict[tuple[UUID, str], tuple[tuple, CaseEvent, Case]] = {}
 
     def create_case(self, actor_id: str, case_id: UUID | None = None) -> tuple[Case, CaseEvent]:
         with self._lock:
@@ -42,7 +42,8 @@ class InMemoryEventStore:
             created = replace(initial, version=1)
             self._cases[case_id] = created
             self._events[case_id] = [event]
-            self._idempotency[(case_id, event.idempotency_key)] = (event, created)
+            signature = (event.event_type, event.actor_id, dict(event.payload), event.expected_version)
+            self._idempotency[(case_id, event.idempotency_key)] = (signature, event, created)
             return created, event
 
     def append(self, event: CaseEvent, context: TransitionContext | None = None) -> TransitionResult:
@@ -51,18 +52,22 @@ class InMemoryEventStore:
             if case is None:
                 raise CaseNotFound(str(event.case_id))
 
+            command_signature = (event.event_type, event.actor_id, dict(event.payload), event.expected_version)
             if event.idempotency_key:
                 prior = self._idempotency.get((event.case_id, event.idempotency_key))
                 if prior is not None:
-                    prior_event, prior_case = prior
-                    if (prior_event.event_type, prior_event.actor_id, dict(prior_event.payload), prior_event.expected_version) != (
-                        event.event_type, event.actor_id, dict(event.payload), event.expected_version
-                    ):
+                    prior_signature, prior_event, prior_case = prior
+                    if prior_signature != command_signature:
                         raise IdempotencyConflict("Idempotency key was reused for a different command.")
                     return TransitionResult(prior_case, True, "Duplicate command safely replayed; no new event appended.", prior_event)
 
             if any(existing.event_id == event.event_id for existing in self._events[event.case_id]):
                 raise IdempotencyConflict("event_id has already been appended to this case.")
+
+            if event.event_type == EventType.CORRECT and not any(
+                existing.event_id == event.correction_of for existing in self._events[event.case_id]
+            ):
+                raise IdempotencyConflict("Correction target must be an existing event in this case.")
 
             result = apply_event(case, event, context)
             persisted_payload = dict(event.payload)
@@ -88,7 +93,9 @@ class InMemoryEventStore:
             self._events[event.case_id].append(persisted_event)
             self._cases[event.case_id] = result.case
             if persisted_event.idempotency_key:
-                self._idempotency[(event.case_id, persisted_event.idempotency_key)] = (persisted_event, result.case)
+                self._idempotency[(event.case_id, persisted_event.idempotency_key)] = (
+                    command_signature, persisted_event, result.case
+                )
             return TransitionResult(result.case, True, result.reason, persisted_event)
 
     def get_case(self, case_id: UUID) -> Case:
