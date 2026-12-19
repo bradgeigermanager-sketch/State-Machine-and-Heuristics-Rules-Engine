@@ -41,11 +41,11 @@ If one event or completion evaluation enables transitions in multiple orthogonal
 - Atomic simultaneous transition sets across orthogonal regions.
 - Exiting parallel states through cross-region synchronization.
 - History states.
-- Durable deduplication across process restarts.
-- Transactional database persistence or atomic state-plus-history commit.
 - External effects, retry orchestration, saga compensation, and reconciliation.
-- Distributed concurrency control, version compare-and-swap, and durable recovery.
-- State migration execution.
+- Automated crash-recovery workers, outbox replay, and action-effect reconciliation.
+- Multi-region/distributed deployment guarantees and state migration execution.
+
+The in-memory MachineEngine alone provides only process-local deduplication and journaling. The optional PostgreSQL adapter adds durable event deduplication, deferred-event retry, per-instance row locking, and transactional persistence of the instance snapshot plus execution evidence. It does not provide an external-effect dispatcher or an automated recovery worker.
 
 ## Action and failure boundary
 
@@ -64,7 +64,7 @@ From this directory:
     python -m pip install -e ".[test]"
     pytest
 
-The runtime uses only the Python standard library. Pytest is needed only for the test suite.
+The in-memory runtime core uses only the Python standard library. Pytest is needed for tests; the optional PostgreSQL adapter additionally requires psycopg 3 (install with the postgres extra).
 
 
 ## PostgreSQL persistence adapter
