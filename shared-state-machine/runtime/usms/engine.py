@@ -170,7 +170,21 @@ class MachineEngine:
             if fallback not in set(transition_ids):
                 raise DefinitionError("fallback policy requires a registered fallback transition")
 
-    def _validate_acyclic_hierarchy(self) -> None:
+    def _region_for_child(self, parallel_state_id: str, child_state_id: str) -> str:
+        for region in self.states[parallel_state_id].get("regions", []):
+            if child_state_id in region.get("state_ids", []):
+                return region["region_id"]
+        raise DefinitionError(f"State {child_state_id} is not assigned to a region of {parallel_state_id}")
+
+    def _active_region(self, state_id: str) -> tuple[str, str] | None:
+        path = self._path_to_root(state_id)
+        for index in range(len(path) - 2, -1, -1):
+            parallel_id = path[index]
+            if self.states[parallel_id]["state_type"] == "parallel":
+                return parallel_id, self._region_for_child(parallel_id, path[index + 1])
+        return None
+
+    def _validate_acyclic_hierarchy(self) -> None
         for sid in self.states:
             seen: set[str] = set()
             current = sid
@@ -194,12 +208,15 @@ class MachineEngine:
         return list(reversed(path))
 
     def _expand_initial(self, state_id: str) -> list[str]:
-        path = [state_id]
-        current = state_id
-        while self.states[current]["state_type"] == "compound":
-            current = self.states[current]["initial_child_state_id"]
-            path.append(current)
-        return path
+        kind = self.states[state_id]["state_type"]
+        if kind == "compound":
+            return [state_id] + self._expand_initial(self.states[state_id]["initial_child_state_id"])
+        if kind == "parallel":
+            active = [state_id]
+            for region in self.states[state_id]["regions"]:
+                active.extend(self._expand_initial(region["initial_state_id"]))
+            return active
+        return [state_id]
 
     def _initial_configuration(self) -> set[str]:
         return set(self._expand_initial(self.root_state_id))
@@ -217,15 +234,21 @@ class MachineEngine:
             parent = self.states[sid].get("parent_state_id")
             if parent and parent not in configuration:
                 raise DefinitionError(f"Active child {sid} has inactive parent {parent}")
-            if self.states[sid]["state_type"] == "compound":
+            kind = self.states[sid]["state_type"]
+            if kind == "compound":
                 active_children = [child for child in self.children[sid] if child in configuration]
                 if len(active_children) != 1:
                     raise DefinitionError(f"Active compound state {sid} must have exactly one active direct child")
+            elif kind == "parallel":
+                for region in self.states[sid]["regions"]:
+                    active_children = [child for child in region["state_ids"] if child in configuration]
+                    if len(active_children) != 1:
+                        raise DefinitionError(f"Active parallel state {sid} must have exactly one active child in region {region['region_id']}")
             elif any(child in configuration for child in self.children[sid]):
                 raise DefinitionError(f"Leaf state {sid} cannot have active descendants")
         leaves = [sid for sid in configuration if self.states[sid]["state_type"] in {"atomic", "final"}]
-        if len(leaves) != 1:
-            raise DefinitionError("Runtime 0.2a requires exactly one active atomic/final leaf")
+        if not leaves:
+            raise DefinitionError("Configuration must contain at least one active atomic/final leaf")
 
     def _target(self, transition: dict[str, Any], source: set[str]) -> set[str]:
         source_id = transition["source_state_ids"][0]
@@ -234,9 +257,31 @@ class MachineEngine:
             raise DefinitionError(f"Transition source {source_id} is not active")
         if self.states[source_id]["state_type"] not in {"atomic"}:
             raise DefinitionError("Only an active atomic leaf may be a transition source")
+        source_path = self._path_to_root(source_id)
         target_path = self._path_to_root(target_id)
-        expanded_target = target_path[:-1] + self._expand_initial(target_id)
-        target = set(expanded_target)
+        source_parallel = [
+            (index, sid) for index, sid in enumerate(source_path)
+            if self.states[sid]["state_type"] == "parallel"
+        ]
+        if source_parallel:
+            parallel_index, parallel_id = source_parallel[-1]
+            if parallel_id not in target_path:
+                raise DefinitionError("Runtime 0.2b does not yet support transitions that exit an active parallel state")
+            target_parallel_index = target_path.index(parallel_id)
+            if target_parallel_index + 1 >= len(target_path):
+                raise DefinitionError("A regional transition must target a state within its active region")
+            source_direct_child = source_path[parallel_index + 1]
+            target_direct_child = target_path[target_parallel_index + 1]
+            source_region = self._region_for_child(parallel_id, source_direct_child)
+            target_region = self._region_for_child(parallel_id, target_direct_child)
+            if source_region != target_region:
+                raise DefinitionError("Runtime 0.2b regional transitions must remain within the same orthogonal region")
+            target_branch = target_path[target_parallel_index + 1:-1] + self._expand_initial(target_id)
+            target = (source - set(source_path[parallel_index + 1:])) | set(target_branch)
+        else:
+            if any(self.states[sid]["state_type"] == "parallel" for sid in target_path[:-1]):
+                raise DefinitionError("Enter a parallel state by targeting its parent state so every region can initialize")
+            target = set(target_path[:-1] + self._expand_initial(target_id))
         self._validate_configuration(target)
         return target
 
@@ -366,6 +411,9 @@ class MachineEngine:
                 result.outcome = "deferred" if self.unknown_policy == "defer" and unknown else "rejected"
                 result.detail = "No transition eligible for this event."
                 return self._record(result)
+            active_regions = {self._active_region(t["source_state_ids"][0]) for t in eligible}
+            if len(active_regions) > 1:
+                raise ExecutionConflict("Transitions enabled in different orthogonal regions cannot yet be combined atomically by runtime 0.2b.")
             selected = self._select(eligible)
             if len(selected) != 1:
                 raise ExecutionConflict("One transition must be selected for an atomic compound-state macrostep.")
