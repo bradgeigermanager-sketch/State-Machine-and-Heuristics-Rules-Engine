@@ -548,3 +548,12 @@ def test_parallel_completion_transitions_in_separate_regions_conflict():
     assert result.outcome == "rejected"
     assert result.failure_category == "conflict"
     assert engine.configuration == {"root", "parallel", "a1", "b1"}
+
+
+def test_completion_workflow_example_executes_end_to_end():
+    definition = json.loads((EXAMPLES / "completion-workflow.machine.json").read_text())
+    engine = MachineEngine(definition)
+    result = engine.dispatch(Event("c7", "begin"))
+    assert result.outcome == "committed"
+    assert result.selected_transition_ids == ["begin-processing", "complete-processing"]
+    assert engine.configuration == {"done"}
