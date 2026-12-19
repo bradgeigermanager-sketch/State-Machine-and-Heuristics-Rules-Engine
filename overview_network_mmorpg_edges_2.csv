@@ -1,0 +1,102 @@
+from_id,to_id,relation,strength,evidence_url,notes
+n149,n163,COUNTERS,5,https://www.overpowered.gg/en/glossary/crowd-control,Interrupt counters Cast
+n149,n164,DOES_NOT_COUNTER,5,https://www.overpowered.gg/en/glossary/crowd-control,Interrupt does NOT counter Instant
+n149,n020,TRIGGERS,4,https://www.overpowered.gg/en/glossary/crowd-control,Interrupt triggers lockout cooldown on that school
+n012,n163,COUNTERS,5,https://www.overpowered.gg/en/glossary/crowd-control,Stun counters Cast by stopping caster
+n015,n163,COUNTERS,4,https://www.overpowered.gg/en/glossary/crowd-control,Silence counters Cast by blocking spells
+n013,n156,COUNTERS,4,https://www.overpowered.gg/en/glossary/crowd-control,Root counters Kite by stopping movement
+n014,n156,COUNTERS,3,https://www.overpowered.gg/en/glossary/crowd-control,Snare counters Kite by slowing
+n156,n061,COUNTERS,4,https://www.overpowered.gg/en/glossary/crowd-control,Kite counters melee Mob
+n150,n016,COUNTERS,5,https://www.overpowered.gg/en/glossary/crowd-control,Cleanse counters DoT
+n150,n019,COUNTERS,4,https://www.overpowered.gg/en/glossary/crowd-control,Cleanse counters Debuff
+n151,n018,COUNTERS,5,https://www.overpowered.gg/en/glossary/crowd-control,Dispel counters Buff
+n151,n019,COUNTERS,4,https://www.overpowered.gg/en/glossary/crowd-control,Dispel counters Debuff on ally
+n152,n018,COUNTERS,5,https://www.overpowered.gg/en/glossary/crowd-control,Purge strips enemy Buffs
+n153,n011,IMMUNE_TO,5,https://www.overpowered.gg/en/glossary/crowd-control,Immunity makes target immune to CC
+n153,n062,PREVENTS,4,https://www.overpowered.gg/en/glossary/crowd-control,Immunity prevents boss damage for window
+n154,n062,MITIGATES,5,https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon,Shield mitigates boss damage
+n154,n017,COMBINED_WITH,4,https://referently.com/gaming-glossary-terms-every-player-should-know/,Shield + HoT is sustain healing pattern
+n155,n062,MITIGATES,5,https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon,Damage Reduction mitigates boss damage
+n155,n002,REQUIRES,4,https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon,Tank uses DR cooldown for tankbuster
+n157,n023,PREVENTS,5,https://draftborn.com/blog/what-is-a-raid/,Good Positioning prevents AoE damage
+n157,n068,PREVENTS,4,https://draftborn.com/blog/what-is-a-raid/,Bad Positioning causes Wipe
+n158,n159,TRIGGERS,5,https://draftborn.com/blog/what-is-a-raid/,Stack debuff triggers Tank Swap
+n159,n010,USES,5,https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon,Tank Swap uses Taunt
+n159,n006,REQUIRES,5,https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon,Tank Swap requires Off-Tank
+n160,n002,REQUIRES,4,https://draftborn.com/blog/what-is-a-raid/,Adds require Tank pickup
+n160,n011,COUNTERS,4,https://www.overpowered.gg/en/glossary/crowd-control,Adds can be CC'd
+n160,n023,COUNTERS,4,https://referently.com/gaming-glossary-terms-every-player-should-know/,Adds can be AoE'd down
+n161,n026,TESTS,5,https://draftborn.com/blog/what-is-a-raid/,Enrage tests Sustain DPS
+n161,n068,CAUSES,5,https://draftborn.com/blog/what-is-a-raid/,Enrage causes Wipe if DPS too low
+n162,n025,REWARDS,5,https://wowforeverplaybook.com/wow-forever-builds,Execute Phase rewards Burst
+n162,n024,SHIFTS,4,https://wowforeverplaybook.com/wow-forever-builds,Execute Phase shifts Rotation to Execute spam
+n165,n024,CONSTRAINS,5,https://wowforeverplaybook.com/wow-forever-builds,Resource constrains Rotation
+n166,n003,CONSTRAINS,5,https://wowforeverplaybook.com/wow-forever-builds,Mana constrains Healer
+n166,n016,CONSTRAINS,3,https://wowforeverplaybook.com/wow-forever-builds,Mana constrains DoT uptime for casters
+n167,n002,DRIVES,5,https://wowforeverplaybook.com/wow-forever-builds,Rage drives Tank ability use
+n168,n004,DRIVES,4,https://wowforeverplaybook.com/wow-forever-builds,Energy drives Rogue DPS rotation
+n169,n024,DEFINES,5,https://wowforeverplaybook.com/wow-forever-builds,Combo Points define builder/spender rotation
+n170,n011,WEAKENS,5,https://www.overpowered.gg/en/glossary/crowd-control,Diminishing Returns weakens repeated CC
+n170,n012,WEAKENS,4,https://www.overpowered.gg/en/glossary/crowd-control,DR weakens repeated Stun
+n171,n011,COUNTERS,5,https://www.overpowered.gg/en/glossary/crowd-control,CC Break counters CC
+n171,n012,COUNTERS,5,https://www.overpowered.gg/en/glossary/crowd-control,Trinket counters Stun
+n171,n170,IGNORES,3,https://www.overpowered.gg/en/glossary/crowd-control,CC Break ignores Diminishing Returns
+n149,n170,IGNORES,3,https://www.overpowered.gg/en/glossary/crowd-control,Interrupt is not subject to CC DR in most systems
+n154,n155,COMBINED_WITH,4,https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon,Shield + DR stacking is tankbuster survival
+n157,n160,MITIGATES,4,https://draftborn.com/blog/what-is-a-raid/,Positioning mitigates Add damage
+n150,n017,COMBINED_WITH,3,https://referently.com/gaming-glossary-terms-every-player-should-know/,Cleanse + HoT is debuff-heavy fight pattern
+n151,n154,COUNTERS,4,https://www.overpowered.gg/en/glossary/crowd-control,Purge counters Shield buffs in PvP
+n153,n149,COUNTERS,3,https://www.overpowered.gg/en/glossary/crowd-control,Immunity prevents Interrupt
+n172,n174,FEEDS_INTO,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Faucet Rate feeds Net Gold Flow
+n173,n174,FEEDS_INTO,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Sink Rate feeds Net Gold Flow
+n174,n076,CAUSES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Positive Net Flow causes Inflation
+n174,n076,PREVENTS,4,https://zarhold.com/en/blog/aukcion-v-mmorpg,Negative Net Flow prevents Inflation, causes Deflation
+n075,n172,DEFINES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Gold Faucet defines Faucet Rate
+n074,n173,DEFINES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Gold Sink defines Sink Rate
+n053,n172,INCREASES,4,https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Quest&oldid=669956&mobileaction=toggle_view_mobile,Dailies increase Faucet Rate
+n050,n172,INCREASES,4,https://en.m.wikipedia.org/wiki/Quest_(video_gaming),Quests increase Faucet Rate
+n179,n172,INCREASES,4,https://zarhold.com/en/blog/aukcion-v-mmorpg,Vendor Trash increases Faucet Rate
+n073,n173,INCREASES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Sale Fee increases Sink Rate
+n072,n173,INCREASES,3,https://zarhold.com/en/blog/aukcion-v-mmorpg,Listing Fee increases Sink Rate
+n178,n173,INCREASES,4,https://zarhold.com/en/blog/aukcion-v-mmorpg,Repair Cost increases Sink Rate
+n068,n178,INCREASES,4,https://draftborn.com/blog/what-is-a-raid/,Wipes increase Repair Cost
+n175,n177,DECREASES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,High Supply decreases AH Price
+n176,n177,INCREASES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,High Demand increases AH Price
+n076,n177,INCREASES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Inflation increases AH Price even with same Supply/Demand
+n177,n180,MEASURES,3,https://zarhold.com/en/blog/aukcion-v-mmorpg,AH Price measures Elasticity
+n034,n176,INCREASES,5,https://thebigmmorpglist.com/mmo-glossary/,BiS increases Demand
+n034,n180,DECREASES,4,https://thebigmmorpglist.com/mmo-glossary/,BiS is inelastic — players pay any price
+n096,n180,INCREASES,3,https://en.wikipedia.org/wiki/Microtransactions,Cosmetics are elastic — price sensitive
+n182,n177,DECREASES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Undercutting decreases AH Price fast
+n181,n175,DECREASES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Market Manipulation decreases Supply by buying out
+n181,n177,INCREASES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Market Manipulation increases AH Price by relisting higher
+n182,n181,COUNTERS,4,https://zarhold.com/en/blog/aukcion-v-mmorpg,Undercutting counters Market Manipulation
+n077,n172,INCREASES,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Botting increases Faucet Rate
+n183,n172,INCREASES,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Gold Farmer increases Faucet Rate
+n183,n077,IS_A,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Gold Farmer is Botting actor
+n077,n185,USES,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Botting uses Gold Funneling
+n185,n078,FEEDS_INTO,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Gold Funneling feeds RMT
+n078,n183,INCENTIVIZES,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,RMT incentivizes Gold Farmer
+n184,n077,DETECTS,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Bot Detection detects Botting
+n184,n185,DETECTS,4,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Bot Detection detects Gold Funneling
+n138,n184,USES,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Anti-Cheat uses Bot Detection
+n076,n186,DECREASES,5,https://tweakpanel.com/guides/game-kpis,Inflation decreases Player Perception of fairness
+n186,n107,CAUSES,5,https://tweakpanel.com/guides/game-kpis,Bad Perception causes Churn
+n186,n137,INCREASES,3,https://tweakpanel.com/guides/game-kpis,Bad Perception increases Toxicity
+n107,n104,DECREASES,5,https://manalens.dev/glossary,Churn decreases DAU
+n104,n187,INCREASES,4,https://tweakpanel.com/guides/game-kpis,Lower DAU increases Queue Time
+n187,n188,CAUSES,4,https://tweakpanel.com/guides/game-kpis,Long Queue Time causes Burnout
+n188,n107,CAUSES,5,https://www.archagestudios.com/glossary/,Burnout causes Churn
+n107,n187,CAUSES,5,https://tweakpanel.com/guides/game-kpis,Churn causes longer Queue Time — loop
+n107,n189,FEEDS_INTO,5,https://tweakpanel.com/guides/game-kpis,Churn + Queue Time feeds Death Spiral
+n189,n107,CAUSES,5,https://tweakpanel.com/guides/game-kpis,Death Spiral causes more Churn
+n066,n190,FEEDS_INTO,5,https://plarium.com/en/blog/what-is-a-clan-in-games-clans-guilds-and-alliances-explained/,Guild feeds Positive Loop
+n190,n106,INCREASES,5,https://plarium.com/en/blog/what-is-a-clan-in-games-clans-guilds-and-alliances-explained/,Positive Loop increases Retention
+n106,n064,INCREASES,4,https://www.wowforever.games/2180.html,Retention increases Raid participation
+n064,n035,PRODUCES,4,https://draftborn.com/blog/what-is-a-raid/,Raid produces Loot
+n035,n190,FEEDS_INTO,3,https://plarium.com/en/blog/what-is-a-clan-in-games-clans-guilds-and-alliances-explained/,Loot feeds Positive Loop
+n072,n173,INCREASES,3,https://zarhold.com/en/blog/aukcion-v-mmorpg,Listing Fee is small Sink vs Sale Fee
+n073,n182,INCENTIVIZES,3,https://zarhold.com/en/blog/aukcion-v-mmorpg,High Sale Fee incentivizes Undercutting to sell fast
+n182,n072,INCREASES,3,https://zarhold.com/en/blog/aukcion-v-mmorpg,Frequent Undercutting / relisting increases Listing Fee paid
+n076,n183,INCENTIVIZES,4,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Inflation incentivizes Gold Farmer — gold worth more real money
+n183,n076,CAUSES,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Gold Farmer causes Inflation — loop
