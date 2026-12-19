@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "machine_id": "example.compound-workflow",
+  "machine_version": "0.2.0",
+  "name": "Nested compound workflow",
+  "description": "Runnable example for Runtime 0.2a: a root workflow enters a nested work state, then transitions to a root-level final state.",
+  "execution_policy": {
+    "processing_mode": "run_to_completion",
+    "selection_mode": "deterministic",
+    "unknown_guard_policy": "block",
+    "event_ordering": "instance_fifo"
+  },
+  "initial_state_ids": [
+    "workflow"
+  ],
+  "states": [
+    {
+      "state_id": "workflow",
+      "state_type": "compound",
+      "initial_child_state_id": "work"
+    },
+    {
+      "state_id": "work",
+      "state_type": "compound",
+      "parent_state_id": "workflow",
+      "initial_child_state_id": "queued"
+    },
+    {
+      "state_id": "queued",
+      "state_type": "atomic",
+      "parent_state_id": "work"
+    },
+    {
+      "state_id": "completed",
+      "state_type": "final",
+      "parent_state_id": "workflow"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": "complete-work",
+      "source_state_ids": [
+        "queued"
+      ],
+      "target_state_ids": [
+        "completed"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "work_completed"
+      },
+      "action_ids": []
+    }
+  ],
+  "guard_ids": [],
+  "action_ids": [],
+  "invariant_ids": []
+}
