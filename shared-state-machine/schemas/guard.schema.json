@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/guard.schema.json",
+  "title": "USMS Guard Definition",
+  "description": "A registered, side-effect-free predicate with an explicit evaluator and unknown-value policy.",
+  "type": "object",
+  "required": [
+    "guard_id",
+    "evaluator_id",
+    "evaluator_version",
+    "result_type"
+  ],
+  "properties": {
+    "guard_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "evaluator_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "evaluator_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "result_type": {
+      "const": "boolean_3vl"
+    },
+    "input_schema_ref": {
+      "$ref": "common.schema.json#/$defs/reference"
+    },
+    "unknown_policy": {
+      "enum": [
+        "block",
+        "defer",
+        "branch",
+        "fallback"
+      ]
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "metadata": {
+      "$ref": "common.schema.json#/$defs/metadata"
+    }
+  },
+  "additionalProperties": false
+}
