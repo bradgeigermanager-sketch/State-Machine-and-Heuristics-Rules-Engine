@@ -143,7 +143,7 @@ def test_postgres_rejects_event_id_reuse_with_different_payload():
     store.create_instance(engine, created_by="github-actions")
     event_id = str(uuid.uuid4())
     original = Event(event_id, "finish", payload={"version": 1}, producer="ci")
-    changed = Event(event_id, "finish", payload={"version": 2}, producer="ci")
+    changed = Event(event_id, "finish", payload={"version": 2}, producer="ci", occurred_at=original.occurred_at)
 
     assert store.dispatch(engine, original).outcome == "committed"
     with pytest.raises(IdempotencyConflict):
