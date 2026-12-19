@@ -202,3 +202,18 @@ def test_branching_with_no_eligible_transition_is_rejected():
     result = engine.dispatch(Event("e12", "go"))
     assert result.outcome == "rejected"
     assert result.branches == []
+
+
+def test_guard_result_rejects_non_boolean_values():
+    engine = MachineEngine(simple_machine(), guards={"go": lambda c, e: GuardResult(1)})
+    result = engine.dispatch(Event("e13", "go"))
+    assert result.outcome == "failed"
+    assert result.failure_category == "guard"
+
+
+def test_invariant_must_return_boolean():
+    machine = simple_machine()
+    machine["invariant_ids"] = ["strict_invariant"]
+    with pytest.raises(DefinitionError):
+        MachineEngine(machine, guards={"go": lambda c, e: True},
+                      invariants={"strict_invariant": lambda states, context: 1})
