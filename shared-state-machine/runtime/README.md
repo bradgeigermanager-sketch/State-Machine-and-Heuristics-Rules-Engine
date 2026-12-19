@@ -19,6 +19,8 @@ This is an executable reference implementation of a deliberately bounded subset 
 - In-memory event-ID deduplication and append-only in-memory/JSON Lines journals.
 - Explicit rejection of unsupported features.
 
+See [compound-state profile](compound-state-profile.md) and [parallel-region profile](parallel-region-profile.md) for detailed semantics and conformance boundaries.
+
 ## Parallel-region execution boundary
 
 A parallel state initializes every declared region. Each active region has exactly one active direct child, which may itself be a nested compound state. A region-local transition must remain inside the same region and preserves the active configurations of all other regions.
