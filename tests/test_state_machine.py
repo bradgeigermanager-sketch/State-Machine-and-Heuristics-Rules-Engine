@@ -180,3 +180,48 @@ def test_resume_restores_analysis_state_not_a_hardcoded_intake_state():
     case = store.append(command(case, EventType.RESUME),
                         TransitionContext(blocking_condition_resolved=True)).case
     assert case.state == CaseState.ANALYSIS
+
+
+
+def test_idempotency_key_reuse_with_different_correction_target_fails():
+    store = InMemoryEventStore()
+    case, _ = store.create_case("user")
+    first_event = store.append(command(case, EventType.START_INTAKE)).event
+    current = store.get_case(case.case_id)
+    second_event = store.append(command(current, EventType.SUBMIT_INTAKE)).event
+    current = store.get_case(case.case_id)
+
+    correction = command(current, EventType.CORRECT, actor="reviewer",
+                         payload={"note": "correction"}, key="correction-key",
+                         reason="Corrected reference", correction_of=first_event.event_id)
+    store.append(correction)
+    altered = CaseEvent(
+        case_id=case.case_id,
+        event_type=EventType.CORRECT,
+        actor_id="reviewer",
+        expected_version=correction.expected_version,
+        payload={"note": "correction"},
+        idempotency_key="correction-key",
+        reason="Corrected reference",
+        correction_of=second_event.event_id,
+    )
+    with pytest.raises(IdempotencyConflict):
+        store.append(altered)
+
+
+def test_idempotency_key_reuse_with_different_reason_fails():
+    store = InMemoryEventStore()
+    case, _ = store.create_case("user")
+    original = command(case, EventType.START_INTAKE, key="start-key", reason="initial request")
+    store.append(original)
+    altered = CaseEvent(
+        case_id=case.case_id,
+        event_type=EventType.START_INTAKE,
+        actor_id=original.actor_id,
+        expected_version=original.expected_version,
+        payload=dict(original.payload),
+        idempotency_key=original.idempotency_key,
+        reason="different justification",
+    )
+    with pytest.raises(IdempotencyConflict):
+        store.append(altered)
