@@ -254,13 +254,10 @@ def compound_machine():
         "states": [
             {"state_id": "root", "state_type": "compound", "initial_child_state_id": "work"},
             {"state_id": "work", "state_type": "compound", "parent_state_id": "root",
-             "initial_child_state_id": "ready", "exit_actions": ["leave_work"]},
-            {"state_id": "ready", "state_type": "atomic", "parent_state_id": "work",
-             "exit_actions": ["leave_ready"]},
-            {"state_id": "done", "state_type": "atomic", "parent_state_id": "work",
-             "entry_actions": ["enter_done"]},
-            {"state_id": "archived", "state_type": "final", "parent_state_id": "root",
-             "entry_actions": ["enter_archived"]},
+             "initial_child_state_id": "ready"},
+            {"state_id": "ready", "state_type": "atomic", "parent_state_id": "work"},
+            {"state_id": "done", "state_type": "atomic", "parent_state_id": "work"},
+            {"state_id": "archived", "state_type": "final", "parent_state_id": "root"},
         ],
         "execution_policy": {"selection_mode": "deterministic", "unknown_guard_policy": "block",
                              "event_ordering": "instance_fifo"},
@@ -290,6 +287,9 @@ def test_compound_transition_preserves_ancestors_and_changes_leaf():
 
 def test_nested_exit_and_entry_actions_have_deterministic_order():
     machine = compound_machine()
+    machine["states"][1]["exit_actions"] = ["leave_work"]
+    machine["states"][2]["exit_actions"] = ["leave_ready"]
+    machine["states"][4]["entry_actions"] = ["enter_archived"]
     machine["action_ids"] = ["leave_ready", "leave_work", "enter_archived"]
     machine["actions"] = [
         {"action_id": aid, "handler_id": aid + ".handler", "handler_version": "1.0.0",
