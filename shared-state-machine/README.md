@@ -12,6 +12,8 @@ This directory establishes reusable state-machine contracts for the Fact-Checked
 - [Execution and Consistency Profile](specification/execution-and-consistency.md)
 - [Transition Selection and Conflict Resolution](specification/transition-selection.md)
 - [Semantic Validation Checklist](specification/semantic-validation.md)
+- [Hierarchical and Parallel State Semantics](specification/hierarchical-and-parallel-state-semantics.md)
+- [Hierarchy Capability and Migration Rules](specification/hierarchy-migration-and-capability-negotiation.md)
 
 ## Domain profiles
 
@@ -22,7 +24,7 @@ The profiles share the generic execution contract but retain separate domain obj
 
 ## Contracts and validation
 
-- [JSON Schemas](schemas/)
+- [JSON Schemas](schemas/), including explicit orthogonal-region definitions
 - [Example machines](examples/)
 - [Conformance vectors](conformance/test-vectors.json)
 - [Schema and semantic validator](validation/README.md)
@@ -30,7 +32,7 @@ The profiles share the generic execution contract but retain separate domain obj
 
 ## Reference runtime
 
-See [runtime/README.md](runtime/README.md). Runtime 0.1 is intentionally limited to one active atomic/final state per instance. It rejects hierarchical/parallel states and external effects rather than silently approximating them.
+See [runtime/README.md](runtime/README.md). Runtime 0.1 is intentionally limited to one active atomic/final state per instance. The hierarchical/parallel model and region schema are now specified and semantically validated, but the reference runtime still rejects those features until a later implementation passes the new conformance vectors. External effects are also rejected rather than silently approximated.
 
 ## Conformance levels
 
@@ -46,4 +48,4 @@ Definitions pin machine and schema versions. Runtime implementations MUST reject
 
 ## Current scope and limitations
 
-This initial delivery establishes the normative model, interoperable JSON contracts, examples, conformance vectors, and an early reference runtime. It is not a production-ready workflow engine. The PostgreSQL DDL baseline is now included and is exercised by CI smoke tests; a transactional runtime adapter, distributed event deduplication, hierarchical/parallel execution, and saga recovery remain future milestones.
+This initial delivery establishes the normative model, interoperable JSON contracts, examples, conformance vectors, and an early reference runtime. It is not a production-ready workflow engine. The PostgreSQL DDL baseline is now included and is exercised by CI smoke tests; a transactional runtime adapter, distributed event deduplication, hierarchical/parallel execution, and saga recovery remain future milestones. The hierarchy extension is specification/schema/validation work only; it is not yet executable.
