@@ -1,8 +1,8 @@
 """Reference event dispatcher for the bounded USMS execution profile.
 
-Runtime 0.2a supports nested compound states and atomic/final leaves.
-Parallel regions, history states, eventless transitions, durable persistence,
-and external effects remain unsupported and are rejected explicitly.
+Runtime 0.2b supports nested compound states and region-local transitions in parallel states.
+Cross-region simultaneous transition commits, history, eventless transitions, durable
+persistence, and external effects remain unsupported and are rejected explicitly.
 """
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ class MachineEngine:
         roots = [sid for sid, state in self.states.items() if not state.get("parent_state_id")]
         initial_ids = d["initial_state_ids"]
         if len(initial_ids) != 1 or initial_ids[0] not in roots:
-            raise DefinitionError("Runtime 0.2a requires exactly one root initial_state_id")
+            raise DefinitionError("Runtime 0.2b requires exactly one root initial_state_id")
         self.root_state_id = initial_ids[0]
         if self.states[self.root_state_id]["state_type"] == "final":
             raise DefinitionError("The root initial state cannot be final")
@@ -182,7 +182,7 @@ class MachineEngine:
                 return parallel_id, self._region_for_child(parallel_id, path[index + 1])
         return None
 
-    def _validate_acyclic_hierarchy(self) -> None
+    def _validate_acyclic_hierarchy(self) -> None:
         for sid in self.states:
             seen: set[str] = set()
             current = sid
