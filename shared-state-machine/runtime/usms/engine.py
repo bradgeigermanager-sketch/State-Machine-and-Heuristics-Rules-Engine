@@ -221,19 +221,20 @@ class MachineEngine:
             if len(selected) > 1:
                 raise ExecutionConflict("Runtime 0.1 does not combine multiple transition actions in one atomic configuration.")
             result.target_configuration = sorted(target)
-            invariant_results = self._check_invariants(target, self.context, "pre_commit")
+            invariant_results = self._check_invariants(target, self.context, "pre_action")
             result.invariant_results.extend(invariant_results)
             staged_context = deepcopy(self.context)
             for action_id in selected[0].get("action_ids", []):
                 try:
                     patch = self.actions[action_id](deepcopy(staged_context), event) or {}
                 except Exception as exc:
+                    result.action_results.append({"action_id": action_id, "outcome": "failed", "error": str(exc)})
                     raise ActionExecutionError(f"Context action {action_id!r} raised: {exc}") from exc
                 if not isinstance(patch, Mapping):
                     raise ActionExecutionError(f"Context action {action_id!r} must return a mapping patch")
                 staged_context.update(deepcopy(dict(patch)))
                 result.action_results.append({"action_id": action_id, "outcome": "succeeded"})
-            self._check_invariants(target, staged_context, "pre_commit")
+            result.invariant_results.extend(self._check_invariants(target, staged_context, "pre_commit"))
             self.configuration = target
             self.context = staged_context
             self.context_version += 1
