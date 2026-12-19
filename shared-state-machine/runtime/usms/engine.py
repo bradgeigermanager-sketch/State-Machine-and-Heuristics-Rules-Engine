@@ -202,7 +202,12 @@ class MachineEngine:
                 elif guard.value is None:
                     unknown.append(transition)
             if self.mode == "branching":
-                return self._dispatch_branches(event, source, eligible, unknown if self.unknown_policy == "branch" else [], result)
+                branch_unknown = unknown if self.unknown_policy == "branch" else []
+                if not eligible and not branch_unknown:
+                    result.outcome = "deferred" if self.unknown_policy == "defer" and unknown else "rejected"
+                    result.detail = "No transition eligible for this event."
+                    return self._record(result)
+                return self._dispatch_branches(event, source, eligible, branch_unknown, result)
             if self.unknown_policy == "fallback" and unknown:
                 fallback_id = self.policy["unknown_guard_fallback_transition_id"]
                 eligible = [t for t in self.transitions if t["transition_id"] == fallback_id and set(t["source_state_ids"]).issubset(source)]
@@ -220,7 +225,10 @@ class MachineEngine:
             result.invariant_results.extend(invariant_results)
             staged_context = deepcopy(self.context)
             for action_id in selected[0].get("action_ids", []):
-                patch = self.actions[action_id](deepcopy(staged_context), event) or {}
+                try:
+                    patch = self.actions[action_id](deepcopy(staged_context), event) or {}
+                except Exception as exc:
+                    raise ActionExecutionError(f"Context action {action_id!r} raised: {exc}") from exc
                 if not isinstance(patch, Mapping):
                     raise ActionExecutionError(f"Context action {action_id!r} must return a mapping patch")
                 staged_context.update(deepcopy(dict(patch)))
