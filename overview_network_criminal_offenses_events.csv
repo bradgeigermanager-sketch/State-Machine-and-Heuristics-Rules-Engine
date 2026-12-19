@@ -1,0 +1,20 @@
+date,entity,event_type,description,affected_nodes,triggered_edges
+2026-01-15,Generic Jurisdiction,Charging Decision,"Robbery charged as Felony: taking from person by threat of force, UCR violent crime",c044;c002;c025,c044-c002;c042-c044
+2026-02-01,Generic Jurisdiction,Inchoate Charge,"Conspiracy charged: agreement + overt act, target crime not completed",c088;c090;c001,c088-c001;c088-c090
+2026-02-10,Generic Jurisdiction,Attempt Charge,"Attempt charged: specific intent + substantial step, crime failed",c087;c009;c001,c087-c009;c087-c001
+2026-03-05,Generic Jurisdiction,Homicide Charge,"Murder charged: purposely/knowingly killing, malice present",c017;c009;c010,c017-c009;c016-c017
+2026-03-18,Generic Jurisdiction,Homicide Reduction,"Manslaughter: murder reduced - killing under EMED, no malice",c018;c017;c011,c018-c011;c017-c018
+2026-04-01,Generic Jurisdiction,Property Charge,"Burglary charged: unlawful entry + intent to commit theft inside, no taking required",c043;c061;c042,c043-c061;c042-c043
+2026-04-12,Generic Jurisdiction,Property Distinction,"Larceny vs Embezzlement: defendant had lawful possession, so Embezzlement not Larceny",c049;c042;c051,c049-c042;c050-c051
+2026-05-02,Generic Jurisdiction,Fraud Charge,"Wire Fraud charged: scheme to defraud using wire communications",c054;c052,c052-c054
+2026-05-20,Generic Jurisdiction,Assault Charge,"Aggravated Assault: weapon used, severe injury, felony",c027;c025;c002,c027-c025;c027-c002
+2026-06-01,Generic Jurisdiction,Defense Raised,"Self-Defense raised: justification, reasonable force vs imminent threat",c094;c097;c025,c094-c097;c094-c025
+2026-06-15,Generic Jurisdiction,Defense Raised,"Insanity Defense raised: excuse, mental disease at time of act",c098;c097;c007,c097-c098;c001-c007
+2026-07-10,Generic Jurisdiction,Procedure,"Arrest on Probable Cause, Arraignment, Plea entered",c105;c107;c111;c112,c105-c107;c111-c112
+2026-08-01,Generic Jurisdiction,Plea Bargain,"Plea Bargain: guilty plea to lesser charge, reduced sentence",c113;c112;c116,c112-c113;c116-c117
+2026-09-05,Generic Jurisdiction,White Collar Charge,"RICO charged: pattern of racketeering by enterprise, not single act",c085;c086;c084,c085-c086;c084-c085
+2026-10-01,Generic Jurisdiction,Sentencing,"Sentencing: Probation instead of prison, Restitution to victim, Fine to state",c116;c117;c119;c120,c116-c117;c116-c119;c116-c120
+2026-11-12,Generic Jurisdiction,Appeal,"Appeal: Double Jeopardy raised, same sovereign retrial barred",c103;c001,c103-c001
+2026-12-01,Generic Jurisdiction,Statute Bar,"Statute of Limitations bars prosecution: time limit expired",c102;c001,c102-c001
+2026-12-15,Generic Jurisdiction,Classification,"Wobbler charged as Misdemeanor: circumstances support lower grade",c005;c003;c002,c005-c003;c005-c002
+2026-12-19,Generic Jurisdiction,Analytics Review,"Year review: Robbery counted as violent crime in UCR, Larceny as property; Inchoate charges 18% of filings, Plea Bargains resolved 74% of cases",c044;c042;c090;c113,c044-c002;c042-c043;c087-c090
