@@ -263,6 +263,13 @@ class PostgresRuntimeAdapter:
                         "An event_id was reused with a different event type, payload, producer, or provenance."
                     )
                 if old_status not in {"received", "deferred", "processing"}:
+                    # Even a terminal duplicate synchronizes a possibly stale engine
+                    # object with the authoritative persisted instance snapshot.
+                    engine.configuration = set(_decoded(active_configuration))
+                    engine.context = dict(_decoded(context))
+                    engine.context_version = context_version
+                    engine._validate_configuration(engine.configuration)
+                    engine._check_invariants(engine.configuration, engine.context, phase="persisted_load")
                     duplicate = DispatchResult(
                         outcome="duplicate", instance_id=engine.instance_id, event_id=event.event_id,
                         source_configuration=sorted(_decoded(active_configuration)),
