@@ -591,7 +591,7 @@ class MachineEngine:
                 working_configuration, working_context = self._stage_transitions(
                     selected, working_configuration, working_context, event, result
                 )
-                transition_count += len(selected)
+                transition_count += 1
 
             # Completion transitions run to stability before the next external event.
             while True:
@@ -630,7 +630,7 @@ class MachineEngine:
 
                 ensure_region_compatibility(completion_eligible + completion_unknown)
                 selected = self._select_for_regions(completion_eligible)
-                if transition_count + len(selected) > self.max_microsteps:
+                if transition_count + 1 > self.max_microsteps:
                     raise MicrostepLimitExceeded(
                         f"Run-to-completion exceeded max_microsteps={self.max_microsteps}; macrostep rolled back."
                     )
