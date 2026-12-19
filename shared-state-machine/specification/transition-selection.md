@@ -42,7 +42,13 @@ Preserve each eligible successor configuration allowed by the branch policy. Eac
 
 ## 5. Parallel regions
 
-Parallel-region selection is computed per active region. A region may independently select a transition for the same event. The combined transition set MUST be checked for incompatible exits, writes, and invariants before execution. If two region transitions conflict over shared context, apply the declared synchronization policy or return conflict.
+Parallel-region selection is computed independently for each active region. For one event/completion evaluation, the runtime may select at most one transition per region. A joint set is eligible only when all selected transitions belong to distinct regions of the same active parallel parent; global transitions cannot be combined with regional transitions.
+
+All guards MUST be evaluated against the same pre-macrostep configuration and immutable context snapshot. The runtime computes every selected transition's exit/entry delta against that same source configuration, combines the deltas, and validates the complete target configuration. Overlapping exits/entries, enter/exit intersections, unrelated parallel parents, or attempts to exit an active parallel parent MUST produce a conflict/rejection rather than partial execution.
+
+The joint set executes as one microstep. All exit actions precede all transition actions, which precede all entry actions; region order follows the parent's declared region order. Effects are staged. Context keys written by different selected transitions MUST be disjoint unless a profile supplies an explicit deterministic merge operator. This runtime profile has no merge operator and therefore rejects duplicate cross-transition writes. Multiple sequential actions within one transition retain their declared order.
+
+A block/defer unknown guard in a region without a selected eligible transition prevents the joint commit. Invariants are checked against the combined target configuration and final staged context. The complete joint set is committed or rolled back as a unit.
 
 Parallel regions represent concurrent logical activities. Branches represent alternative possible configurations. They MUST NOT be conflated.
 
