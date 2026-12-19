@@ -150,3 +150,53 @@ def test_linguistic_profile_preserves_unresolved_branch():
     assert engine.configuration == {"input_received"}
     # The linguistic profile's branching mode emits hypotheses, not a silent winner.
     assert len(engine.journal.records()[-1]["branches"]) == 1
+
+
+def test_branching_mode_retains_multiple_true_successors():
+    machine = simple_machine(mode="branching", unknown="block")
+    machine["transitions"][1]["guard_id"] = "go"
+    engine = MachineEngine(machine, guards={"go": lambda c, e: True})
+    result = engine.dispatch(Event("e9", "go"))
+    assert result.outcome == "branched"
+    assert {tuple(branch["target_configuration"]) for branch in result.branches} == {
+        ("done",), ("other",)
+    }
+    assert engine.configuration == {"start"}
+
+
+def test_branch_limit_rejects_without_silent_pruning():
+    machine = simple_machine(mode="branching", unknown="branch")
+    machine["execution_policy"]["max_branches"] = 2
+    engine = MachineEngine(machine, guards={"go": lambda c, e: GuardResult.unknown()})
+    result = engine.dispatch(Event("e10", "go"))
+    assert result.outcome == "rejected"
+    assert result.failure_category == "conflict"
+    assert result.branches == []
+    assert engine.configuration == {"start"}
+
+
+def test_branch_proposals_do_not_execute_actions():
+    machine = simple_machine(mode="branching", unknown="block")
+    machine["action_ids"] = ["must_not_run"]
+    machine["transitions"][0]["action_ids"] = ["must_not_run"]
+    machine["actions"] = [{
+        "action_id": "must_not_run", "handler_id": "test.handler",
+        "handler_version": "1.0.0", "category": "internal",
+        "effect_class": "context_write", "failure_policy": "abort"
+    }]
+    def forbidden_action(context, event):
+        raise AssertionError("branch proposal executed an action")
+    engine = MachineEngine(machine, guards={"go": lambda c, e: True},
+                           actions={"must_not_run": forbidden_action})
+    result = engine.dispatch(Event("e11", "go"))
+    assert result.outcome == "branched"
+    assert result.action_results == []
+    assert result.branches[0]["actions_deferred"] is True
+    assert engine.configuration == {"start"}
+
+
+def test_branching_with_no_eligible_transition_is_rejected():
+    engine = MachineEngine(simple_machine(mode="branching"), guards={"go": lambda c, e: False})
+    result = engine.dispatch(Event("e12", "go"))
+    assert result.outcome == "rejected"
+    assert result.branches == []
