@@ -1,8 +1,7 @@
 """Reference event dispatcher for the bounded USMS execution profile.
 
-Runtime 0.2c supports nested compound states, region-local parallel transitions, and bounded eventless completion.
-Cross-region simultaneous transition commits, history, durable persistence, and external
-effects remain unsupported and are rejected explicitly.
+Runtime 0.3 supports nested compound states, atomic disjoint-region macrosteps, and bounded eventless completion.
+History, durable persistence, and external effects remain outside this in-memory engine profile.
 """
 from __future__ import annotations
 
@@ -376,17 +375,140 @@ class MachineEngine:
                 plan.append((f"entry:{sid}", list(actions)))
         return plan
 
+    def _select_for_regions(self, eligible: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Select one transition per independent active region, or one global transition."""
+        grouped: dict[tuple[str, str] | None, list[dict[str, Any]]] = {}
+        for transition in eligible:
+            region = self._active_region(transition["source_state_ids"][0])
+            grouped.setdefault(region, []).append(transition)
+        if len(grouped) <= 1:
+            return self._select(eligible)
+        if None in grouped:
+            raise ExecutionConflict("A global transition cannot be combined with region-local transitions.")
+        parents = {region[0] for region in grouped if region is not None}
+        if len(parents) != 1:
+            raise ExecutionConflict("Enabled transitions belong to different active parallel parents.")
+        parent_id = next(iter(parents))
+        declared_order = {
+            region["region_id"]: index
+            for index, region in enumerate(self.states[parent_id]["regions"])
+        }
+        selected: list[dict[str, Any]] = []
+        for region, candidates in sorted(
+            grouped.items(), key=lambda item: declared_order[item[0][1]]
+        ):
+            selected.extend(self._select(candidates))
+        if len({self._active_region(t["source_state_ids"][0]) for t in selected}) != len(selected):
+            raise ExecutionConflict("At most one transition may be selected per active region.")
+        return selected
+
+    def _stage_transitions(
+        self, transitions: list[dict[str, Any]], source: set[str], context: Mapping[str, Any],
+        event: Event, result: DispatchResult,
+    ) -> tuple[set[str], dict[str, Any]]:
+        """Stage a compatible transition set and commit its effects as one macrostep."""
+        if not transitions:
+            return set(source), deepcopy(dict(context))
+        regions = [self._active_region(t["source_state_ids"][0]) for t in transitions]
+        if len(transitions) > 1:
+            if any(region is None for region in regions):
+                raise ExecutionConflict("Global and region-local transitions cannot form one joint macrostep.")
+            if len({region[0] for region in regions}) != 1:
+                raise ExecutionConflict("Joint transitions must belong to regions of the same active parallel parent.")
+            if len(set(regions)) != len(regions):
+                raise ExecutionConflict("More than one transition was selected for the same active region.")
+            parent_id = regions[0][0]
+            region_order = {
+                item["region_id"]: index
+                for index, item in enumerate(self.states[parent_id]["regions"])
+            }
+            transitions = [
+                item for _, item in sorted(
+                    zip(regions, transitions), key=lambda pair: region_order[pair[0][1]]
+                )
+            ]
+
+        individual_targets = [self._target(transition, source) for transition in transitions]
+        exits: set[str] = set()
+        entries: set[str] = set()
+        for target in individual_targets:
+            local_exits, local_entries = source - target, target - source
+            if exits.intersection(local_exits) or entries.intersection(local_entries):
+                raise ExecutionConflict("Joint transitions have overlapping exit or entry sets.")
+            if exits.intersection(local_entries) or entries.intersection(local_exits):
+                raise ExecutionConflict("A joint transition enters a state another transition exits.")
+            exits.update(local_exits)
+            entries.update(local_entries)
+        combined_target = (set(source) - exits) | entries
+        self._validate_configuration(combined_target)
+        result.invariant_results.extend(
+            self._check_invariants(combined_target, context, "pre_action")
+        )
+
+        plans = [
+            self._transition_action_plan(source, target, transition)
+            for transition, target in zip(transitions, individual_targets)
+        ]
+        staged_context = deepcopy(dict(context))
+        write_owners: dict[str, int] = {}
+        for phase_name in ("exit", "transition", "entry"):
+            for transition_index, plan in enumerate(plans):
+                for phase, action_ids in plan:
+                    if not (
+                        (phase_name == "exit" and phase.startswith("exit:")) or
+                        (phase_name == "transition" and phase == "transition") or
+                        (phase_name == "entry" and phase.startswith("entry:"))
+                    ):
+                        continue
+                    for action_id in action_ids:
+                        try:
+                            patch = self.actions[action_id](
+                                deepcopy(staged_context), deepcopy(event)
+                            )
+                        except Exception as exc:
+                            result.action_results.append({
+                                "action_id": action_id, "phase": phase,
+                                "outcome": "failed", "error": str(exc)
+                            })
+                            raise ActionExecutionError(
+                                f"Action {action_id!r} failed during {phase}: {exc}"
+                            ) from exc
+                        effect_class = self._action_specs()[action_id]["effect_class"]
+                        if effect_class == "pure":
+                            if patch not in (None, {}):
+                                raise ActionExecutionError(
+                                    f"Pure action {action_id!r} returned a context patch"
+                                )
+                        elif not isinstance(patch, Mapping):
+                            raise ActionExecutionError(
+                                f"Context-write action {action_id!r} must return a mapping patch"
+                            )
+                        else:
+                            patch_dict = deepcopy(dict(patch))
+                            for key in patch_dict:
+                                owner = write_owners.get(key)
+                                if owner is not None and owner != transition_index:
+                                    raise ExecutionConflict(
+                                        f"Joint transitions both write context key {key!r}; "
+                                        "declare a single coordinating transition or use distinct keys."
+                                    )
+                            staged_context.update(patch_dict)
+                            for key in patch_dict:
+                                write_owners[key] = transition_index
+                        result.action_results.append({
+                            "action_id": action_id, "phase": phase, "outcome": "succeeded"
+                        })
+
+        result.invariant_results.extend(
+            self._check_invariants(combined_target, staged_context, "pre_commit")
+        )
+        return combined_target, staged_context
+
     def _stage_transition(
         self, transition: dict[str, Any], source: set[str], context: Mapping[str, Any],
         event: Event, result: DispatchResult,
     ) -> tuple[set[str], dict[str, Any]]:
-        target = self._target(transition, source)
-        result.invariant_results.extend(self._check_invariants(target, context, "pre_action"))
-        staged_context = deepcopy(dict(context))
-        for phase, action_ids in self._transition_action_plan(source, target, transition):
-            self._run_actions(action_ids, event, staged_context, result, phase)
-        result.invariant_results.extend(self._check_invariants(target, staged_context, "pre_commit"))
-        return target, staged_context
+        return self._stage_transitions([transition], source, context, event, result)
 
     def dispatch(self, event: Event) -> DispatchResult:
         before = sorted(self.configuration)
@@ -428,9 +550,10 @@ class MachineEngine:
         def ensure_region_compatibility(candidates: list[dict[str, Any]]) -> None:
             regions = {self._active_region(item["source_state_ids"][0]) for item in candidates}
             if len(regions) > 1:
-                raise ExecutionConflict(
-                    "Transitions enabled in different orthogonal regions cannot yet be combined atomically by runtime 0.2c."
-                )
+                if None in regions or len({region[0] for region in regions if region is not None}) != 1:
+                    raise ExecutionConflict(
+                        "Enabled transitions cannot be jointly evaluated across unrelated transition domains."
+                    )
 
         try:
             event_candidates = [
@@ -463,15 +586,12 @@ class MachineEngine:
 
             if eligible:
                 ensure_region_compatibility(eligible + unknown)
-                selected = self._select(eligible)
-                if len(selected) != 1:
-                    raise ExecutionConflict("One event transition must be selected for this atomic macrostep.")
-                transition = selected[0]
-                result.selected_transition_ids.append(transition["transition_id"])
-                working_configuration, working_context = self._stage_transition(
-                    transition, working_configuration, working_context, event, result
+                selected = self._select_for_regions(eligible)
+                result.selected_transition_ids.extend(t["transition_id"] for t in selected)
+                working_configuration, working_context = self._stage_transitions(
+                    selected, working_configuration, working_context, event, result
                 )
-                transition_count += 1
+                transition_count += len(selected)
 
             # Completion transitions run to stability before the next external event.
             while True:
@@ -509,20 +629,17 @@ class MachineEngine:
                     break
 
                 ensure_region_compatibility(completion_eligible + completion_unknown)
-                selected = self._select(completion_eligible)
-                if len(selected) != 1:
-                    raise ExecutionConflict("One completion transition must be selected per microstep.")
-                if transition_count >= self.max_microsteps:
+                selected = self._select_for_regions(completion_eligible)
+                if transition_count + len(selected) > self.max_microsteps:
                     raise MicrostepLimitExceeded(
                         f"Run-to-completion exceeded max_microsteps={self.max_microsteps}; macrostep rolled back."
                     )
-                transition = selected[0]
-                result.selected_transition_ids.append(transition["transition_id"])
-                result.completion_transition_ids.append(transition["transition_id"])
-                working_configuration, working_context = self._stage_transition(
-                    transition, working_configuration, working_context, completion_event, result
+                result.selected_transition_ids.extend(t["transition_id"] for t in selected)
+                result.completion_transition_ids.extend(t["transition_id"] for t in selected)
+                working_configuration, working_context = self._stage_transitions(
+                    selected, working_configuration, working_context, completion_event, result
                 )
-                transition_count += 1
+                transition_count += len(selected)
 
             result.microstep_count = transition_count
             result.target_configuration = sorted(working_configuration)
