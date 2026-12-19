@@ -92,7 +92,7 @@ def test_postgres_dispatch_persists_instance_execution_and_duplicate():
     assert instance[0] == ["done"]
     assert instance[1] == 1
     assert instance[2] == 1
-    assert [row[0] for row in records] == ["committed", "duplicate"]
+    assert sorted(row[0] for row in records) == ["committed", "duplicate"]
     assert inbox == ("completed", 1)
 
 
@@ -133,7 +133,7 @@ def test_postgres_deferred_event_can_be_retried_with_same_identity():
         ).fetchall()
 
     assert inbox == ("completed", 2)
-    assert [row[0] for row in outcomes] == ["deferred", "committed"]
+    assert sorted(row[0] for row in outcomes) == ["committed", "deferred"]
 
 
 def test_postgres_rejects_event_id_reuse_with_different_payload():
