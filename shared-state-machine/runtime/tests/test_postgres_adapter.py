@@ -81,7 +81,7 @@ def test_postgres_dispatch_persists_instance_execution_and_duplicate():
             (engine.instance_id,),
         ).fetchone()
         records = connection.execute(
-            "SELECT outcome FROM usms.execution_records WHERE instance_id = %s ORDER BY recorded_at",
+            "SELECT outcome FROM usms.execution_records WHERE instance_id = %s ORDER BY started_at, execution_id",
             (engine.instance_id,),
         ).fetchall()
         inbox = connection.execute(
@@ -149,3 +149,38 @@ def test_postgres_rejects_event_id_reuse_with_different_payload():
     with pytest.raises(IdempotencyConflict):
         store.dispatch(engine, changed)
     assert engine.configuration == {"done"}
+
+
+def test_postgres_failed_action_does_not_persist_new_configuration():
+    import psycopg
+
+    definition = basic_machine("integration.rollback." + uuid.uuid4().hex)
+    definition["action_ids"] = ["fail"]
+    definition["actions"] = [{
+        "action_id": "fail", "handler_id": "fail.handler", "handler_version": "1.0.0",
+        "category": "internal", "effect_class": "context_write", "failure_policy": "abort"
+    }]
+    definition["transitions"][0]["action_ids"] = ["fail"]
+    engine = MachineEngine(
+        definition,
+        actions={"fail": lambda context, event: (_ for _ in ()).throw(RuntimeError("expected test failure"))},
+    )
+    store = adapter()
+    store.create_instance(engine, created_by="github-actions")
+    event = Event(str(uuid.uuid4()), "finish", payload={"test": "rollback"}, producer="ci")
+
+    result = store.dispatch(engine, event)
+    assert result.outcome == "failed"
+    assert engine.configuration == {"start"}
+
+    with psycopg.connect(DSN) as connection:
+        instance = connection.execute(
+            "SELECT active_configuration, context_version, lock_version FROM usms.machine_instances WHERE instance_id = %s",
+            (engine.instance_id,),
+        ).fetchone()
+        inbox = connection.execute(
+            "SELECT processing_status FROM usms.event_inbox WHERE instance_id = %s AND event_id = %s",
+            (engine.instance_id, event.event_id),
+        ).fetchone()
+    assert instance == (["start"], 0, 0)
+    assert inbox == ("dead_letter",)
