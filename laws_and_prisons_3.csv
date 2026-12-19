@@ -1,0 +1,116 @@
+country_iso,language_iso,country_name,language_name,code_url,procedure_url,prison_sentencing_url,statistics_url
+AD,ca,Andorra,Catalan,https://www.consellgeneral.ad/,https://www.consellgeneral.ad/,https://www.consellgeneral.ad/,https://www.estadistica.ad/
+SM,it,San Marino,Italian,https://www.consigliograndeegenerale.sm/,https://www.consigliograndeegenerale.sm/,https://www.consigliograndeegenerale.sm/,https://www.statistica.sm/
+MC,fr,Monaco,French,https://www.legimonaco.mc/,https://www.legimonaco.mc/,https://www.legimonaco.mc/,https://www.monacostatistics.mc/
+VA,it,Vatican City,Italian,https://www.vatican.va/,https://www.vatican.va/,https://www.vatican.va/,https://www.vatican.va/
+GL,kl,Greenland,Greenlandic,https://www.lovgivning.gl/,https://www.lovgivning.gl/,https://www.lovgivning.gl/,https://stat.gl/
+GL,da,Greenland,Danish,https://www.lovgivning.gl/,https://www.lovgivning.gl/,https://www.lovgivning.gl/,https://stat.gl/
+FO,fo,Faroe Islands,Faroese,https://www.logir.fo/,https://www.logir.fo/,https://www.logir.fo/,https://www.hagstova.fo/
+FO,da,Faroe Islands,Danish,https://www.logir.fo/,https://www.logir.fo/,https://www.logir.fo/,https://www.hagstova.fo/
+TO,en,Tonga,English,https://www.crownlaw.gov.to/,https://www.crownlaw.gov.to/,https://www.crownlaw.gov.to/,https://tongastats.gov.to/
+TO,to,Tonga,Tongan,https://www.crownlaw.gov.to/,https://www.crownlaw.gov.to/,https://www.crownlaw.gov.to/,https://tongastats.gov.to/
+WS,en,Samoa,English,https://www.samoalawreform.gov.ws/,https://www.samoalawreform.gov.ws/,https://www.samoalawreform.gov.ws/,https://www.sbs.gov.ws/
+WS,sm,Samoa,Samoan,https://www.samoalawreform.gov.ws/,https://www.samoalawreform.gov.ws/,https://www.samoalawreform.gov.ws/,https://www.sbs.gov.ws/
+VU,en,Vanuatu,English,https://www.paclii.org/vu/legis/consol_act/,https://www.paclii.org/vu/legis/consol_act/,https://www.paclii.org/vu/legis/consol_act/,https://vnso.gov.vu/
+VU,fr,Vanuatu,French,https://www.paclii.org/vu/legis/consol_act/,https://www.paclii.org/vu/legis/consol_act/,https://www.paclii.org/vu/legis/consol_act/,https://vnso.gov.vu/
+VU,bi,Vanuatu,Bislama,https://www.paclii.org/vu/legis/consol_act/,https://www.paclii.org/vu/legis/consol_act/,https://www.paclii.org/vu/legis/consol_act/,https://vnso.gov.vu/
+SB,en,Solomon Islands,English,https://www.paclii.org/sb/legis/consol_act/,https://www.paclii.org/sb/legis/consol_act/,https://www.paclii.org/sb/legis/consol_act/,https://www.statistics.gov.sb/
+KI,en,Kiribati,English,https://www.paclii.org/ki/legis/consol_act/,https://www.paclii.org/ki/legis/consol_act/,https://www.paclii.org/ki/legis/consol_act/,https://www.nso.gov.ki/
+TV,en,Tuvalu,English,https://www.paclii.org/tv/legis/consol_act/,https://www.paclii.org/tv/legis/consol_act/,https://www.paclii.org/tv/legis/consol_act/,https://stats.gov.tv/
+NR,en,Nauru,English,https://www.naurugov.nr/,https://www.naurugov.nr/,https://www.naurugov.nr/,https://www.nso.gov.nr/
+NR,na,Nauru,Nauruan,https://www.naurugov.nr/,https://www.naurugov.nr/,https://www.naurugov.nr/,https://www.nso.gov.nr/
+PW,en,Palau,English,https://www.paclii.org/pw/legis/consol_act/,https://www.paclii.org/pw/legis/consol_act/,https://www.paclii.org/pw/legis/consol_act/,https://www.palaustatistics.pw/
+MH,en,Marshall Islands,English,https://www.rmiparliament.org/,https://www.rmiparliament.org/,https://www.rmiparliament.org/,https://www.rmi-stats.org/
+MH,mh,Marshall Islands,Marshallese,https://www.rmiparliament.org/,https://www.rmiparliament.org/,https://www.rmiparliament.org/,https://www.rmi-stats.org/
+FM,en,Micronesia,English,https://www.fsmlaw.org/,https://www.fsmlaw.org/,https://www.fsmlaw.org/,https://stats.fsm.fm/
+CK,en,Cook Islands,English,https://www.cookislands.gov.ck/,https://www.cookislands.gov.ck/,https://www.cookislands.gov.ck/,https://www.mfem.gov.ck/
+NU,en,Niue,English,https://www.gov.nu/,https://www.gov.nu/,https://www.gov.nu/,https://nso.gov.nu/
+TK,en,Tokelau,English,https://www.tokelau.org.nz/,https://www.tokelau.org.nz/,https://www.tokelau.org.nz/,https://www.tokelau.org.nz/
+AG,en,Antigua and Barbuda,English,https://laws.gov.ag/,https://laws.gov.ag/,https://laws.gov.ag/,https://statistics.gov.ag/
+DM,en,Dominica,English,https://www.dominica.gov.dm/,https://www.dominica.gov.dm/,https://www.dominica.gov.dm/,https://www.cso.gov.dm/
+GD,en,Grenada,English,https://www.gov.gd/,https://www.gov.gd/,https://www.gov.gd/,https://www.gov.gd/
+KN,en,Saint Kitts and Nevis,English,https://www.sknis.gov.kn/,https://www.sknis.gov.kn/,https://www.sknis.gov.kn/,https://www.stats.gov.kn/
+LC,en,Saint Lucia,English,https://www.govt.lc/,https://www.govt.lc/,https://www.govt.lc/,https://www.stats.gov.lc/
+VC,en,Saint Vincent and the Grenadines,English,https://www.gov.vc/,https://www.gov.vc/,https://www.gov.vc/,https://www.stats.gov.vc/
+AW,nl,Aruba,Dutch,https://www.overheid.aw/,https://www.overheid.aw/,https://www.overheid.aw/,https://cbs.aw/
+AW,pap,Aruba,Papiamento,https://www.overheid.aw/,https://www.overheid.aw/,https://www.overheid.aw/,https://cbs.aw/
+CW,nl,Curaçao,Dutch,https://www.gobiernu.cw/,https://www.gobiernu.cw/,https://www.gobiernu.cw/,https://www.cbs.cw/
+CW,pap,Curaçao,Papiamento,https://www.gobiernu.cw/,https://www.gobiernu.cw/,https://www.gobiernu.cw/,https://www.cbs.cw/
+SX,nl,Sint Maarten,Dutch,https://www.sintmaartengov.org/,https://www.sintmaartengov.org/,https://www.sintmaartengov.org/,https://www.stats.sx/
+SX,en,Sint Maarten,English,https://www.sintmaartengov.org/,https://www.sintmaartengov.org/,https://www.sintmaartengov.org/,https://www.stats.sx/
+BQ,nl,Bonaire,Dutch,https://www.bonairegov.com/,https://www.bonairegov.com/,https://www.bonairegov.com/,https://www.cbs.nl/
+BQ,pap,Bonaire,Papiamento,https://www.bonairegov.com/,https://www.bonairegov.com/,https://www.bonairegov.com/,https://www.cbs.nl/
+KY,en,Cayman Islands,English,https://www.caymanlaws.gov.ky/,https://www.caymanlaws.gov.ky/,https://www.caymanlaws.gov.ky/,https://www.eso.ky/
+TC,en,Turks and Caicos Islands,English,https://www.gov.tc/,https://www.gov.tc/,https://www.gov.tc/,https://www.gov.tc/
+VG,en,British Virgin Islands,English,https://www.bvi.gov.vg/,https://www.bvi.gov.vg/,https://www.bvi.gov.vg/,https://www.bvi.gov.vg/
+AI,en,Anguilla,English,https://www.gov.ai/,https://www.gov.ai/,https://www.gov.ai/,https://www.gov.ai/
+MS,en,Montserrat,English,https://www.gov.ms/,https://www.gov.ms/,https://www.gov.ms/,https://www.gov.ms/
+BM,en,Bermuda,English,https://www.bermudalaws.bm/,https://www.bermudalaws.bm/,https://www.bermudalaws.bm/,https://www.gov.bm/
+GI,en,Gibraltar,English,https://www.gibraltarlaws.gov.gi/,https://www.gibraltarlaws.gov.gi/,https://www.gibraltarlaws.gov.gi/,https://www.gibraltar.gov.gi/
+GG,en,Guernsey,English,https://www.guernseylegalresources.gg/,https://www.guernseylegalresources.gg/,https://www.guernseylegalresources.gg/,https://www.gov.gg/
+JE,en,Jersey,English,https://www.jerseylaw.je/,https://www.jerseylaw.je/,https://www.jerseylaw.je/,https://www.gov.je/
+IM,en,Isle of Man,English,https://www.legislation.gov.im/,https://www.legislation.gov.im/,https://www.legislation.gov.im/,https://www.gov.im/
+AX,sv,Åland,Swedish,https://www.regeringen.ax/,https://www.regeringen.ax/,https://www.regeringen.ax/,https://www.asub.ax/
+SJ,nb,Svalbard,Norwegian,https://lovdata.no/,https://lovdata.no/,https://lovdata.no/,https://www.ssb.no/
+BV,nb,Bouvet Island,Norwegian,https://lovdata.no/,https://lovdata.no/,https://lovdata.no/,https://www.ssb.no/
+HM,en,Heard Island and McDonald Islands,English,https://www.legislation.gov.au/,https://www.legislation.gov.au/,https://www.legislation.gov.au/,https://www.abs.gov.au/
+CC,en,Cocos Islands,English,https://www.legislation.gov.au/,https://www.legislation.gov.au/,https://www.legislation.gov.au/,https://www.abs.gov.au/
+CX,en,Christmas Island,English,https://www.legislation.gov.au/,https://www.legislation.gov.au/,https://www.legislation.gov.au/,https://www.abs.gov.au/
+NF,en,Norfolk Island,English,https://www.legislation.gov.au/,https://www.legislation.gov.au/,https://www.legislation.gov.au/,https://www.abs.gov.au/
+PF,fr,French Polynesia,French,https://www.lexpol.pf/,https://www.lexpol.pf/,https://www.lexpol.pf/,https://www.ispf.pf/
+NC,fr,New Caledonia,French,https://www.juridoc.gouv.nc/,https://www.juridoc.gouv.nc/,https://www.juridoc.gouv.nc/,https://www.isee.nc/
+WF,fr,Wallis and Futuna,French,https://www.wallis-et-futuna.pref.gouv.fr/,https://www.wallis-et-futuna.pref.gouv.fr/,https://www.wallis-et-futuna.pref.gouv.fr/,https://www.wallis-et-futuna.pref.gouv.fr/
+YT,fr,Mayotte,French,https://www.mayotte.pref.gouv.fr/,https://www.mayotte.pref.gouv.fr/,https://www.mayotte.pref.gouv.fr/,https://www.mayotte.pref.gouv.fr/
+RE,fr,Réunion,French,https://www.reunion.pref.gouv.fr/,https://www.reunion.pref.gouv.fr/,https://www.reunion.pref.gouv.fr/,https://www.insee.fr/
+GF,fr,French Guiana,French,https://www.guyane.pref.gouv.fr/,https://www.guyane.pref.gouv.fr/,https://www.guyane.pref.gouv.fr/,https://www.insee.fr/
+GP,fr,Guadeloupe,French,https://www.guadeloupe.pref.gouv.fr/,https://www.guadeloupe.pref.gouv.fr/,https://www.guadeloupe.pref.gouv.fr/,https://www.insee.fr/
+MQ,fr,Martinique,French,https://www.martinique.pref.gouv.fr/,https://www.martinique.pref.gouv.fr/,https://www.martinique.pref.gouv.fr/,https://www.insee.fr/
+BL,fr,Saint Barthélemy,French,https://www.comstbarth.fr/,https://www.comstbarth.fr/,https://www.comstbarth.fr/,https://www.insee.fr/
+MF,fr,Saint Martin,French,https://www.com-saint-martin.fr/,https://www.com-saint-martin.fr/,https://www.com-saint-martin.fr/,https://www.insee.fr/
+PM,fr,Saint Pierre and Miquelon,French,https://www.saint-pierre-et-miquelon.pref.gouv.fr/,https://www.saint-pierre-et-miquelon.pref.gouv.fr/,https://www.saint-pierre-et-miquelon.pref.gouv.fr/,https://www.insee.fr/
+SH,en,Saint Helena,English,https://www.sainthelena.gov.sh/,https://www.sainthelena.gov.sh/,https://www.sainthelena.gov.sh/,https://www.sainthelena.gov.sh/
+AC,en,Ascension Island,English,https://www.ascension.gov.ac/,https://www.ascension.gov.ac/,https://www.ascension.gov.ac/,https://www.ascension.gov.ac/
+TA,en,Tristan da Cunha,English,https://www.tristandacunha.org/,https://www.tristandacunha.org/,https://www.tristandacunha.org/,https://www.tristandacunha.org/
+FK,en,Falkland Islands,English,https://www.legislation.gov.fk/,https://www.legislation.gov.fk/,https://www.legislation.gov.fk/,https://www.falklands.gov.fk/
+GS,en,South Georgia,English,https://www.gov.gs/,https://www.gov.gs/,https://www.gov.gs/,https://www.gov.gs/
+AQ,en,Antarctica,English,https://www.ats.aq/,https://www.ats.aq/,https://www.ats.aq/,https://www.ats.aq/
+EH,ar,Western Sahara,Arabic,https://www.cndh.org.ma/,https://www.cndh.org.ma/,https://www.cndh.org.ma/,https://www.hcp.ma/
+EH,es,Western Sahara,Spanish,https://www.cndh.org.ma/,https://www.cndh.org.ma/,https://www.cndh.org.ma/,https://www.hcp.ma/
+ER,ti,Eritrea,Tigrinya,https://www.shabait.com/,https://www.shabait.com/,https://www.shabait.com/,https://www.nsoeritrea.org/
+ER,en,Eritrea,English,https://www.shabait.com/,https://www.shabait.com/,https://www.shabait.com/,https://www.nsoeritrea.org/
+ER,ar,Eritrea,Arabic,https://www.shabait.com/,https://www.shabait.com/,https://www.shabait.com/,https://www.nsoeritrea.org/
+DJ,fr,Djibouti,French,https://www.presidence.dj/,https://www.presidence.dj/,https://www.presidence.dj/,https://www.instad.dj/
+DJ,ar,Djibouti,Arabic,https://www.presidence.dj/,https://www.presidence.dj/,https://www.presidence.dj/,https://www.instad.dj/
+DJ,so,Djibouti,Somali,https://www.presidence.dj/,https://www.presidence.dj/,https://www.presidence.dj/,https://www.instad.dj/
+CF,fr,Central African Republic,French,https://www.presidence-rca.cg/,https://www.presidence-rca.cg/,https://www.presidence-rca.cg/,https://www.ins-rca.cf/
+CF,sg,Central African Republic,Sango,https://www.presidence-rca.cg/,https://www.presidence-rca.cg/,https://www.presidence-rca.cg/,https://www.ins-rca.cf/
+TD,fr,Chad,French,https://www.presidence.td/,https://www.presidence.td/,https://www.presidence.td/,https://www.inseed.td/
+TD,ar,Chad,Arabic,https://www.presidence.td/,https://www.presidence.td/,https://www.presidence.td/,https://www.inseed.td/
+NE,fr,Niger,French,https://www.presidence.ne/,https://www.presidence.ne/,https://www.presidence.ne/,https://www.stat-niger.org/
+ML,fr,Mali,French,https://www.justice.gov.ml/,https://www.justice.gov.ml/,https://www.justice.gov.ml/,https://www.instat-mali.org/
+BF,fr,Burkina Faso,French,https://www.justice.gov.bf/,https://www.justice.gov.bf/,https://www.justice.gov.bf/,https://www.insd.bf/
+GN,fr,Guinea,French,https://www.guinee.gov.gn/,https://www.guinee.gov.gn/,https://www.guinee.gov.gn/,https://www.stat-guinee.org/
+SL,en,Sierra Leone,English,https://www.lawrevision.gov.sl/,https://www.lawrevision.gov.sl/,https://www.lawrevision.gov.sl/,https://www.statistics.sl/
+LR,en,Liberia,English,https://www.moj.gov.lr/,https://www.moj.gov.lr/,https://www.moj.gov.lr/,https://www.lisgis.net/
+TG,fr,Togo,French,https://www.republiquetogolaise.com/,https://www.republiquetogolaise.com/,https://www.republiquetogolaise.com/,https://www.inseed.tg/
+BJ,fr,Benin,French,https://www.gouv.bj/,https://www.gouv.bj/,https://www.gouv.bj/,https://www.instad.bj/
+MR,ar,Mauritania,Arabic,https://www.primature.gov.mr/,https://www.primature.gov.mr/,https://www.primature.gov.mr/,https://ansade.mr/
+MR,fr,Mauritania,French,https://www.primature.gov.mr/,https://www.primature.gov.mr/,https://www.primature.gov.mr/,https://ansade.mr/
+GA,fr,Gabon,French,https://www.gouvernement.ga/,https://www.gouvernement.ga/,https://www.gouvernement.ga/,https://www.stat-gabon.org/
+CG,fr,Republic of the Congo,French,https://www.gouvernement.cg/,https://www.gouvernement.cg/,https://www.gouvernement.cg/,https://www.ins-congo.cg/
+BI,fr,Burundi,French,https://www.presidence.bi/,https://www.presidence.bi/,https://www.presidence.bi/,https://www.isteebu.bi/
+BI,rn,Burundi,Kirundi,https://www.presidence.bi/,https://www.presidence.bi/,https://www.presidence.bi/,https://www.isteebu.bi/
+LS,en,Lesotho,English,https://www.lesotho.gov.ls/,https://www.lesotho.gov.ls/,https://www.lesotho.gov.ls/,https://www.bos.gov.ls/
+LS,st,Lesotho,Sotho,https://www.lesotho.gov.ls/,https://www.lesotho.gov.ls/,https://www.lesotho.gov.ls/,https://www.bos.gov.ls/
+SZ,en,Eswatini,English,https://www.gov.sz/,https://www.gov.sz/,https://www.gov.sz/,https://www.centralstatistics.org.sz/
+SZ,ss,Eswatini,Swati,https://www.gov.sz/,https://www.gov.sz/,https://www.gov.sz/,https://www.centralstatistics.org.sz/
+KM,fr,Comoros,French,https://www.presidence.gov.km/,https://www.presidence.gov.km/,https://www.presidence.gov.km/,https://www.instat-comores.org/
+KM,ar,Comoros,Arabic,https://www.presidence.gov.km/,https://www.presidence.gov.km/,https://www.presidence.gov.km/,https://www.instat-comores.org/
+SC,en,Seychelles,English,https://www.seychelles.gov.sc/,https://www.seychelles.gov.sc/,https://www.seychelles.gov.sc/,https://www.nbs.gov.sc/
+SC,fr,Seychelles,French,https://www.seychelles.gov.sc/,https://www.seychelles.gov.sc/,https://www.seychelles.gov.sc/,https://www.nbs.gov.sc/
+SC,crs,Seychelles,Seychellois Creole,https://www.seychelles.gov.sc/,https://www.seychelles.gov.sc/,https://www.seychelles.gov.sc/,https://www.nbs.gov.sc/
+MZ,en,Mozambique,English,https://www.mozlaw.com/legislacao/,https://www.mozlaw.com/legislacao/,https://www.mozlaw.com/legislacao/,https://www.ine.gov.mz/
+AF,fa,Afghanistan,Persian,https://www.moj.gov.af/,https://www.moj.gov.af/,https://www.moj.gov.af/,https://www.nsa.gov.af/
+AF,ps,Afghanistan,Pashto,https://www.moj.gov.af/,https://www.moj.gov.af/,https://www.moj.gov.af/,https://www.nsa.gov.af/
+AF,uz,Afghanistan,Uzbek,https://www.moj.gov.af/,https://www.moj.gov.af/,https://www.moj.gov.af/,https://www.nsa.gov.af/
+KP,ko,North Korea,Korean,https://www.korea-dpr.com/,https://www.korea-dpr.com/,https://www.korea-dpr.com/,https://www.korea-dpr.com/
