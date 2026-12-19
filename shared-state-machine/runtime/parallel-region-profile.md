@@ -1,7 +1,7 @@
 # Runtime 0.2c Parallel-Region Profile
 
 **Capability identifier:** `usms.runtime.parallel-regions.v1`  
-**Implementation:** Python reference runtime 0.2b  
+**Implementation:** Python reference runtime 0.2c  
 **Status:** Bounded region execution; atomic multi-region macrosteps are not implemented.
 
 ## Configuration
@@ -24,7 +24,9 @@ A transition source must be one active atomic leaf. If that leaf is inside a par
 
 ## Simultaneous transitions
 
-Runtime 0.2b does not yet implement an atomic set of simultaneous transitions across orthogonal regions. If one event enables eligible transitions in multiple regions, the runtime reports a conflict. Priority values and input list order must not silently choose one region and discard another.
+Runtime 0.2c does not yet implement an atomic set of simultaneous transitions across orthogonal regions. If one external event or one eventless-completion evaluation enables eligible transitions in multiple regions, the runtime reports a conflict. Priority values and input list order must not silently choose one region and discard another.
+
+A single region-local eventless completion transition may execute within a run-to-completion macrostep while all other regions remain unchanged. If multiple regions have enabled completion transitions at the same evaluation point, the macrostep is rejected rather than partially completing one region.
 
 In branching mode, alternative regional transitions may be represented as separate hypotheses; these are alternatives, not a simultaneous multi-region commit. Actions remain deferred for branch proposals.
 
@@ -37,7 +39,7 @@ Exit, transition, and entry actions retain the common ordering: deepest-first ex
 - Atomic simultaneous transitions across multiple regions.
 - Cross-region synchronization/barriers.
 - Transitions that exit an active parallel parent.
-- History states and eventless completion transitions.
-- Durable multi-region transactions or distributed concurrency control.
+- History states.
+- Automated multi-region synchronization/barrier orchestration and distributed concurrency guarantees.
 
 These limits are deliberate capability boundaries, not inferred fallbacks.
