@@ -1,0 +1,149 @@
+id,name,type,system,definition,source_url
+n001,MMORPG,System,Meta,"Massively multiplayer online role-playing game. A persistent world where many players are online at once.",http://benisworld.com/blog/mmorpg-terms-explained/
+n002,Tank,Role,Combat,"High-survivability role that deliberately pulls aggro and absorbs boss hits.",https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon
+n003,Healer,Role,Combat,"Restores health, cleanses debuffs, and applies shields.",https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon
+n004,DPS,Role,Combat,"Damage Per Second. Both a measurement of damage output and the role whose job is to deal it.",https://referently.com/gaming-glossary-terms-every-player-should-know/
+n005,Support,Role,Combat,"Role focused on buffing allies, debuffing enemies, and controlling fights.",https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon
+n006,Off-Tank,Role,Combat,"Second tank. Picks up adds, taunts when main tank is debuffed, or tanks a second boss.",https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon
+n007,Glass Cannon,Role,Combat,"Maximum damage, minimum survival. Hits like a truck, dies if anything looks at it.",https://coingate.com/gift-cards/articles/article/mmo-roles-explained-tank-dps-healer-aggro-glass-cannon
+n008,Aggro,Mechanic,Combat,"Who an enemy is attacking. Hidden threat score per player.",https://www.new2gaming.com/b/what-is-aggro-in-video-games-threat-tanks-and-taunts-explained
+n009,Threat,Mechanic,Combat,"Numeric score that determines Aggro. Damage and healing raise it.",https://www.new2gaming.com/b/what-is-aggro-in-video-games-threat-tanks-and-taunts-explained
+n010,Taunt,Mechanic,Combat,"Ability that forces an enemy to attack you and sets your Threat to top.",https://www.new2gaming.com/b/what-is-aggro-in-video-games-threat-tanks-and-taunts-explained
+n011,Crowd Control,Mechanic,Combat,"Any effect that limits what an enemy can do: stun, root, slow, silence, fear, knockback.",https://www.overpowered.gg/en/glossary/crowd-control
+n012,Stun,Mechanic,Combat,"Hard CC. Target cannot move, attack, or cast until it ends.",https://www.overpowered.gg/en/glossary/crowd-control
+n013,Root,Mechanic,Combat,"Stops movement but lets target still attack/cast.",https://www.overpowered.gg/en/glossary/crowd-control
+n014,Snare,Mechanic,Combat,"Slows movement speed.",https://www.overpowered.gg/en/glossary/crowd-control
+n015,Silence,Mechanic,Combat,"Blocks spellcasting, but target can still move and use basic attacks.",https://www.overpowered.gg/en/glossary/crowd-control
+n016,DoT,Mechanic,Combat,"Damage over Time. Poison, burn, or bleed that ticks damage.",https://referently.com/gaming-glossary-terms-every-player-should-know/
+n017,HoT,Mechanic,Combat,"Heal over Time. Restores health in ticks.",https://referently.com/gaming-glossary-terms-every-player-should-know/
+n018,Buff,Mechanic,Combat,"Temporary positive effect: +damage, +speed, +defense.",https://referently.com/gaming-glossary-terms-every-player-should-know/
+n019,Debuff,Mechanic,Combat,"Temporary negative effect: -defense, slow, reduced healing.",https://referently.com/gaming-glossary-terms-every-player-should-know/
+n020,Cooldown,Mechanic,Combat,"Wait time after using an ability before you can use it again.",https://referently.com/gaming-glossary-terms-every-player-should-know/
+n021,GCD,Mechanic,Combat,"Global Cooldown. Short shared cooldown triggered by most abilities.",https://referently.com/gaming-glossary-terms-every-player-should-know/
+n022,Proc,Mechanic,Combat,"Bonus effect that triggers by chance or condition.",https://referently.com/gaming-glossary-terms-every-player-should-know/
+n023,AoE,Mechanic,Combat,"Area of Effect. Ability that hits everything in a radius or zone.",https://referently.com/gaming-glossary-terms-every-player-should-know/
+n024,Rotation,Mechanic,Combat,"Optimal order to press abilities in combat to maximize output.",https://wowforeverplaybook.com/wow-forever-builds
+n025,Burst,Mechanic,Combat,"Huge damage/healing in a very short window using cooldowns.",https://wowforeverplaybook.com/wow-forever-builds
+n026,Sustain,Mechanic,Combat,"Steady long-term output without cooldowns.",https://wowforeverplaybook.com/wow-forever-builds
+n027,Class,System,Progression,"Character archetype — Warrior, Mage, Priest, Rogue. Defines weapons and abilities.",https://wowforeverplaybook.com/wow-forever-builds
+n028,Spec,System,Progression,"Sub-path within a class. e.g. Priest Holy vs Shadow. Same class, different job.",https://eathealthy365.com/a-breakdown-of-the-classic-wow-talent-trees/
+n029,Talent Tree,System,Progression,"Branching tree of passive bonuses and new abilities. Spend points as you level.",https://eathealthy365.com/a-breakdown-of-the-classic-wow-talent-trees/
+n030,Build,System,Progression,"Complete setup: spec + talents + gear + rotation + stats.",https://wowforeverplaybook.com/wow-forever-builds
+n031,XP,Resource,Progression,"Points earned for killing, questing, exploring. Fill bar, level up.",https://www.archagestudios.com/guides/xp-curves/
+n032,XP Curve,System,Progression,"Formula for how much XP each level costs. Usually polynomial or exponential.",https://www.archagestudios.com/guides/xp-curves/
+n033,Item Level,Metric,Progression,"Single number summarizing a piece of gear's overall power.",https://thebigmmorpglist.com/mmo-glossary/
+n034,BiS,Item,Progression,"Best in Slot. Single best item for a specific gear slot for your class/build in that patch.",https://thebigmmorpglist.com/mmo-glossary/
+n035,Gear,Item,Progression,"Equippable items that provide stats. Armor, weapons, trinkets.",https://thebigmmorpglist.com/mmo-glossary/
+n036,Consumable,Item,Progression,"One-use item: potion, food buff, flask, scroll.",https://www.icy-veins.com/wow-forever/professions-overview
+n037,RNG,Mechanic,Progression,"Random Number Generation. Luck system behind crits, loot drops, procs.",https://www.digicalcs.com/en/blog/loot-drop-probability-guide
+n038,Loot Table,System,Progression,"Full list of possible drops from an enemy/chest and their weights.",https://www.digicalcs.com/en/blog/loot-drop-probability-guide
+n039,Drop Rate,Metric,Progression,"Probability an enemy/chest gives a specific item.",https://www.digicalcs.com/en/blog/loot-drop-probability-guide
+n040,Lockout,Mechanic,Progression,"Timer preventing loot from same boss/instance again until reset.",https://www.wowforever.games/2180.html
+n041,Attunement,Mechanic,Progression,"Permanent unlock — quest chain or key — required to enter a raid/dungeon.",https://www.wowforever.games/2103.html
+n042,Endgame,Content,Progression,"Content at max level: raids, Mythic+ dungeons, rated PvP, high-tier crafting.",https://www.wowforever.games/2180.html
+n043,Main,Actor,Progression,"Primary character — raid on, gear first, invest most time in.",https://www.archagestudios.com/glossary/
+n044,Alt,Actor,Progression,"Alternate character. For other classes, farming extra lockouts.",https://www.archagestudios.com/glossary/
+n045,Meta,System,Progression,"Metagame. Strategies, classes, builds community considers strongest right now.",https://www.archagestudios.com/glossary/
+n046,Nerf,Event,Progression,"Developer change that makes something weaker.",https://www.archagestudios.com/glossary/
+n047,Buff_Patch,Event,Progression,"Developer change that makes something stronger. Distinct from Buff mechanic.",https://www.archagestudios.com/glossary/
+n048,Grind,Mechanic,Progression,"Repetitive play mainly to earn progress — XP, rep, currency.",https://www.archagestudios.com/glossary/
+n049,Farm,Mechanic,Progression,"Killing same boss / running same dungeon over and over for specific drop.",http://benisworld.com/blog/mmorpg-terms-explained/
+n050,Quest,Content,Story,"Task given by NPC or game — kill X, collect Y, talk to Z — rewards XP, gold, items.",https://en.m.wikipedia.org/wiki/Quest_(video_gaming)
+n051,MSQ,Content,Story,"Main Scenario Quest. Mandatory main-story chain.",https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Quest&oldid=669956&mobileaction=toggle_view_mobile
+n052,Side Quest,Content,Story,"Optional quest off main path. Extra XP, lore, gold.",https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Quest&oldid=669956&mobileaction=toggle_view_mobile
+n053,Daily Quest,Content,Story,"Repeatable quest that resets every day.",https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Quest&oldid=669956&mobileaction=toggle_view_mobile
+n054,Weekly Quest,Content,Story,"Repeatable quest that resets once per week. Bigger rewards.",https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Quest&oldid=669956&mobileaction=toggle_view_mobile
+n055,Fetch Quest,Content,Story,"Bring me 10 wolf pelts. Collect items and return them.",https://en.m.wikipedia.org/wiki/Quest_(video_gaming)
+n056,Escort Quest,Content,Story,"Protect an NPC while they walk to a destination.",https://en.m.wikipedia.org/wiki/Quest_(video_gaming)
+n057,Faction,System,Story,"Allied group — race, kingdom, guild — with own NPCs, vendors, quests.",https://Wowwiki.com/wiki/Faction
+n058,Reputation,Metric,Story,"How much a faction likes you. Earned by quests and killing enemies.",https://origin.ludo.guide/guide/everquest-ii/characters-builds/faction-reputation
+n059,Lore,Content,Story,"World backstory — history, gods, wars, characters.",https://origin.ludo.guide/guide/everquest-ii/characters-builds/faction-reputation
+n060,NPC,Actor,World,"Non-Player Character. Quest givers, vendors, townsfolk.",https://en.wikipedia.org/wiki/Mob_(computer_gaming)
+n061,Mob,Actor,World,"Hostile computer-controlled enemy you can attack.",https://en.wikipedia.org/wiki/Mob_(computer_gaming)
+n062,Boss,Actor,World,"Powerful unique enemy at end of dungeon or raid with mechanics and best loot.",https://draftborn.com/blog/what-is-a-raid/
+n063,Dungeon,Content,World,"Small-group instanced area (usually 3-5 players) with mobs and final boss.",https://draftborn.com/blog/what-is-a-raid/
+n064,Raid,Content,World,"Large-group endgame content (10-30+ players) with harder bosses and weekly lockout.",https://draftborn.com/blog/what-is-a-raid/
+n065,Party,Actor,Social,"Temporary small group for dungeon, quest, or PvP.",https://plarium.com/en/blog/what-is-a-clan-in-games-clans-guilds-and-alliances-explained/
+n066,Guild,Actor,Social,"Persistent named player organization with ranks, shared bank, chat, long-term goals.",https://plarium.com/en/blog/what-is-a-clan-in-games-clans-guilds-and-alliances-explained/
+n067,PUG,Actor,Social,"Pick-Up Group. Group of strangers assembled on the spot.",https://abbreviationlist.com/gaming-slang-abbreviations/
+n068,Wipe,Event,Social,"Entire group dies in encounter. Boss resets to full health.",https://draftborn.com/blog/what-is-a-raid/
+n069,Rez,Mechanic,Social,"Resurrect. Bringing dead player back to life in place.",https://draftborn.com/blog/what-is-a-raid/
+n070,Gold,Currency,Economy,"Primary in-game currency. Earned from quests, vendoring, AH sales.",https://zarhold.com/en/blog/aukcion-v-mmorpg
+n071,Auction House,System,Economy,"Player-to-player marketplace. Sellers list, buyers buy instantly.",https://zarhold.com/en/blog/aukcion-v-mmorpg
+n072,Listing Fee,Mechanic,Economy,"Paid up front when you list an item. Refunded if sells, lost if expires.",https://zarhold.com/en/blog/aukcion-v-mmorpg
+n073,Sale Fee,Mechanic,Economy,"% cut taken from sale price when item sells. Major gold sink.",https://zarhold.com/en/blog/aukcion-v-mmorpg
+n074,Gold Sink,System,Economy,"Mechanic that permanently deletes gold from economy: AH tax, repairs, mounts.",https://zarhold.com/en/blog/aukcion-v-mmorpg
+n075,Gold Faucet,System,Economy,"Mechanic that creates new gold: quest rewards, vendor trash, daily quests.",https://zarhold.com/en/blog/aukcion-v-mmorpg
+n076,Inflation,Metric,Economy,"General rise in prices when gold faucets exceed gold sinks.",https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies
+n077,Botting,Actor,Economy,"Automated programs playing 24/7 to farm gold, XP, items.",https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies
+n078,RMT,System,Economy,"Real-Money Trading. Selling in-game gold/items for real cash outside official systems.",https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies
+n079,Profession,System,Economy,"Trade skill — Blacksmithing, Alchemy — leveled by doing it.",https://www.icy-veins.com/wow-forever/professions-overview
+n080,Gathering Profession,System,Economy,"Collects raw materials: Mining, Herbalism, Skinning.",https://www.icy-veins.com/wow-forever/professions-overview
+n081,Crafting Profession,System,Economy,"Turns raw materials into gear, potions, enchants, gadgets.",https://www.icy-veins.com/wow-forever/professions-overview
+n082,Mats,Resource,Economy,"Raw ingredients for crafting — ore, herbs, cloth, gems.",https://www.icy-veins.com/wow-forever/professions-overview
+n083,BoP,Mechanic,Economy,"Bind on Pickup. Soulbound on loot, cannot be traded.",https://wowpedia.fandom.com/wiki/Bind
+n084,BoE,Mechanic,Economy,"Bind on Equip. Tradeable until equipped, then binds.",https://wowpedia.fandom.com/wiki/Bind
+n085,Soulbound,Mechanic,Economy,"Locked to one specific character forever.",https://wiki.guildwars2.com/wiki/Soulbound
+n086,Account-Bound,Mechanic,Economy,"Locked to account, movable between own characters, not tradeable to others.",https://www.digidang.com/en/blog/apa-itu-account-bound-vs-character-bound-dalam-game
+n087,Battleground,Content,PvP,"Instanced team PvP with objectives — capture flag, hold bases.",https://xarmo.com/wow/guides/pvp-guide/
+n088,Arena,Content,PvP,"Small ranked team fights (2v2, 3v3) in tiny instanced arena.",https://xarmo.com/wow/guides/pvp-guide/
+n089,PvP Rating,Metric,PvP,"Number that goes up on win, down on loss in rated modes.",https://www.overpowered.gg/en/glossary/pvp-rating
+n090,MMR,Metric,PvP,"Matchmaking Rating. Hidden rating used to find fair opponents.",https://www.overpowered.gg/en/glossary/pvp-rating
+n091,Honor,Currency,PvP,"Currency earned from PvP kills and battlegrounds, spent on PvP gear.",https://eq2.fanbyte.com/wiki/PvP_%28WoW%29
+n092,Flagging,Mechanic,PvP,"Marking yourself as attackable by enemy players.",https://eq2.fanbyte.com/wiki/PvP_%28WoW%29
+n093,Ganking,Mechanic,PvP,"Ambushing a player busy questing, low health, or alone.",https://eq2.fanbyte.com/wiki/PvP_%28WoW%29
+n094,Battle Pass,System,Business,"Seasonal reward track (usually ~$10) with 50-100 tiers unlocked by playing.",https://www.wedlockcross.com/what-is-a-battle-pass-and-is-it-worth-it/
+n095,Season,Content,Business,"Limited-time period (2-4 months) with theme, new content, battle pass, balance changes.",https://www.pcgamer.com/games/mmo/the-elder-scrolls-online-devs-promise-that-its-new-seasonal-model-is-the-beginning-of-a-major-shift-for-the-decade-old-mmo-frankly-we-think-we-could-make-the-game-more-rewarding-and-exciting/
+n096,Cosmetic,Item,Business,"Visual-only items: skins, mounts, emotes. No power advantage.",https://en.wikipedia.org/wiki/Microtransactions
+n097,Microtransaction,System,Business,"Small optional purchase inside game — cosmetics, convenience, currency.",https://en.wikipedia.org/wiki/Microtransactions
+n098,Free-to-Play,System,Business,"Game free to download. Revenue from optional in-game purchases.",https://en.wikipedia.org/wiki/Microtransactions
+n099,Subscription,System,Business,"Pay monthly for access. Classic MMO model.",https://en.wikipedia.org/wiki/Microtransactions
+n100,Pay-to-Win,System,Business,"Real-money purchases give direct power advantage free players cannot match.",https://en.wikipedia.org/wiki/Microtransactions
+n101,Gacha,System,Business,"Pay currency -> get random reward from rarity tiers.",https://gamedev-canon.alekseiprikhodko.com/m06-gacha-battlepass.html
+n102,Loot Box,System,Business,"Paid box with random item inside.",https://gamedev-canon.alekseiprikhodko.com/m06-gacha-battlepass.html
+n103,Whale,Actor,Business,"Tiny % of players who spend huge amounts — often $1000+.",https://gamedev-canon.alekseiprikhodko.com/m06-gacha-battlepass.html
+n104,DAU,Metric,Business,"Daily Active Users. Unique players played today.",https://tweakpanel.com/guides/game-kpis
+n105,MAU,Metric,Business,"Monthly Active Users. Unique players played this month.",https://tweakpanel.com/guides/game-kpis
+n106,Retention,Metric,Business,"% of players who return after N days. D1, D7, D30 checkpoints.",https://manalens.dev/glossary
+n107,Churn,Metric,Business,"% of players who stop playing in a period. Opposite of retention.",https://manalens.dev/glossary
+n108,ARPU,Metric,Business,"Average Revenue Per User. Total revenue / all active players.",https://manalens.dev/glossary
+n109,ARPPU,Metric,Business,"Average Revenue Per Paying User. Total revenue / only players who paid.",https://manalens.dev/glossary
+n110,Conversion Rate,Metric,Business,"% of players who complete desired action — tutorial, first purchase.",https://manalens.dev/glossary
+n111,LTV,Metric,Business,"Lifetime Value. Revenue average player generates over entire time playing.",https://tweakpanel.com/guides/game-kpis
+n112,Funnel,System,Business,"Step-by-step journey: Install -> Tutorial -> Level 10 -> First Purchase -> Whale.",https://docs.gameanalytics.com/products-and-features/analytics-iq/funnels/
+n113,Microservices,Infrastructure,Technical,"Backend split into many small independent services — auth, inventory, guilds, chat.",https://sourcegame.net/forum/article/microservices-architecture-for-game-development-how-to-design-a-scalable-game-backend
+n114,Database Sharding,Infrastructure,Technical,"Splitting database across machines by key (e.g. player ID). Scales writes/storage.",https://dev.to/aguywhobuilds/caching-vs-replication-vs-sharding-a-visual-guide-5gda
+n115,Replication,Infrastructure,Technical,"Full copies of database on multiple machines. Writes to primary, reads spread.",https://dev.to/aguywhobuilds/caching-vs-replication-vs-sharding-a-visual-guide-5gda
+n116,Cache,Infrastructure,Technical,"Fast temporary storage in RAM (e.g. Redis) for hot data.",https://dev.to/aguywhobuilds/caching-vs-replication-vs-sharding-a-visual-guide-5gda
+n117,Message Queue,Infrastructure,Technical,"Buffer between services. Producer drops message, consumer processes when ready.",https://jiocoder.com/articles/message-queues-kafka-vs-rabbitmq
+n118,Kafka,Infrastructure,Technical,"Durable replayable event log for high-volume streams.",https://jiocoder.com/articles/message-queues-kafka-vs-rabbitmq
+n119,RabbitMQ,Infrastructure,Technical,"Broker that routes jobs to workers and deletes them once done.",https://jiocoder.com/articles/message-queues-kafka-vs-rabbitmq
+n120,Rollback Netcode,Infrastructure,Technical,"Predict remote players, simulate forward, rewind/replay if real inputs differ.",https://edgegap.com/glossary/rollback-netcode
+n121,Lag Compensation,Infrastructure,Technical,"Server rewinds to where target was when shooter fired for hit check.",https://edgegap.com/glossary/rollback-netcode
+n122,Desync,Event,Technical,"Client view diverges from server truth.",https://edgegap.com/glossary/rollback-netcode
+n123,Rubber-Banding,Event,Technical,"Visible desync: character snaps backward/forward as server corrects position.",https://edgegap.com/glossary/rollback-netcode
+n124,Patch,Event,Technical,"Planned update adding content, fixing bugs, rebalancing classes.",https://www.fjfishery.com/artikel/public-test-servers-explained-ptr-pbe-and-how-balance-changes-get.html
+n125,Hotfix,Event,Technical,"Small urgent server-side fix without downtime or download.",https://www.fjfishery.com/artikel/public-test-servers-explained-ptr-pbe-and-how-balance-changes-get.html
+n126,PTR,System,Technical,"Public Test Realm. Test server for upcoming patches before live.",https://wowpedia.fandom.com/wiki/Public_Test_Realm
+n127,CI/CD,System,Technical,"Continuous Integration / Delivery. Automation builds/tests/deploys every change.",https://infrazen.io/glossary
+n128,DevOps,System,Technical,"Culture + tooling merging development and operations.",https://infrazen.io/glossary
+n129,SRE,System,Technical,"Site Reliability Engineering. Reliability targets, SLOs, error budgets.",https://infrazen.io/glossary
+n130,GM,Actor,Moderation,"Game Master. Staff who handle tickets, investigate reports, enforce rules.",https://wiki.albiononline.com/wiki/Moderation_Rules
+n131,Report,Mechanic,Moderation,"Flagging player/message to moderators for review.",https://support.pokemmo.com/knowledgebase/article/penalty-policy
+n132,Ticket,System,Moderation,"Support request: stuck character, lost item, hacked account, harassment.",https://support.pokemmo.com/knowledgebase/article/penalty-policy
+n133,Mute,Event,Moderation,"Can play, cannot talk in chat for set time.",https://support.pokemmo.com/knowledgebase/article/penalty-policy
+n134,Suspension,Event,Moderation,"Cannot log in at all for set period.",https://wiki.albiononline.com/wiki/Moderation_Rules
+n135,Permaban,Event,Moderation,"Permanent account closure.",https://wiki.albiononline.com/wiki/Moderation_Rules
+n136,Appeal,Mechanic,Moderation,"Asking for penalty to be reviewed by someone other than issuer.",https://support.pokemmo.com/knowledgebase/article/penalty-policy
+n137,Toxicity,Metric,Social,"Behavior that poisons group: flaming, griefing, trolling, rage-quitting.",https://deathdose.com/blogs/news/gaming-slang-glossary-uk
+n138,Anti-Cheat,System,Technical,"Client scanners + server behavior detection to catch bots, hacks.",https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies
+n139,HUD,System,UI,"Heads-Up Display. Health bars, minimap, hotbars, quest tracker, buff icons.",https://eu.finalfantasyxiv.com/uiguide/know/know-hud/hud-name.html
+n140,Minimap,System,UI,"Small map showing position, nearby NPCs, quest markers.",https://eu.finalfantasyxiv.com/uiguide/know/know-hud/hud-name.html
+n141,Hotbar,System,UI,"Row of slots for abilities, items, macros triggered by key press.",https://eu.finalfantasyxiv.com/uiguide/know/know-hud/hud-name.html
+n142,Macro,System,UI,"Small script combining multiple actions into one button.",https://eu.finalfantasyxiv.com/uiguide/know/know-hud/hud-name.html
+n143,QoL,System,UI,"Quality of Life. Small changes making game easier without changing core gameplay.",https://www.gamedeveloper.com/design/pursuing-playability-part-1----quality-of-life
+n144,Crossplay,System,Platform,"Players on different platforms can play together in same match/world.",https://www.lynxbytegames.com/glossary/crossplay-for-a-cross-platform-release
+n145,Cross-Progression,System,Platform,"Progress, unlocks, purchases follow you between platforms via shared account.",https://www.lynxbytegames.com/glossary/crossplay-for-a-cross-platform-release
+n146,Mount,Item,Collections,"Rideable creature/vehicle that makes you move faster and looks cool.",https://mythic-store.com/blog/how-to-prepare-for-wow-housing
+n147,Transmog,System,Collections,"Change appearance of gear to look like different item collected, keep stats.",https://mythic-store.com/blog/how-to-prepare-for-wow-housing
+n148,Achievement,System,Collections,"Permanent account-wide badge for doing something specific.",https://mythic-store.com/blog/how-to-prepare-for-wow-housing
