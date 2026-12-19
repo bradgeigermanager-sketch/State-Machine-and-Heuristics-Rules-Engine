@@ -1,0 +1,173 @@
+from_id,to_id,relation,strength,evidence_url,notes
+n002,n008,GENERATES,5,https://coingate.[STRIPPED 86 bytes],Tank abilities generate high threat
+n002,n009,GENERATES,5,https://coingate.[STRIPPED 86 bytes],Tank is designed to top threat
+n004,n009,GENERATES,4,https://referently.com/gaming-glossary-terms-every-player-should-know/,DPS damage raises threat, can pull aggro
+n003,n009,GENERATES,4,https://coingate.[STRIPPED 86 bytes],Healing raises threat
+n009,n008,DETERMINES,5,https://www.new2gaming.[STRIPPED 68 bytes],Highest threat gets aggro
+n010,n008,FORCES,5,https://www.new2gaming.[STRIPPED 68 bytes],Taunt forces aggro and tops threat
+n010,n002,REQUIRES,5,https://coingate.[STRIPPED 86 bytes],Taunt is core tank tool
+n008,n062,CAUSES,5,https://draftborn.com/blog/what-is-a-raid/,Boss attacks whoever holds aggro
+n008,n003,THREATENS,4,https://coingate.[STRIPPED 86 bytes],If tank loses aggro healer is vulnerable
+n003,n002,SUSTAINS,5,https://coingate.[STRIPPED 86 bytes],Healer keeps tank alive
+n003,n004,SUSTAINS,4,https://coingate.[STRIPPED 86 bytes],Healer keeps DPS alive through AoE
+n004,n062,DAMAGES,5,https://referently.com/gaming-glossary-terms-every-player-should-know/,DPS kills boss
+n005,n004,BUFFS,4,https://coingate.[STRIPPED 86 bytes],Support buffs DPS output
+n006,n002,BACKS_UP,5,https://coingate.[STRIPPED 86 bytes],Off-tank picks up adds or second boss
+n007,n004,MAXIMIZES,5,https://coingate.[STRIPPED 86 bytes],Glass cannon trades survival for damage
+n007,n002,REQUIRES,5,https://coingate.[STRIPPED 86 bytes],Glass cannon needs tank protection
+n012,n061,PREVENTS,5,https://www.overpowered.gg/en/glossary/crowd-control,Stun prevents mob action
+n013,n061,PREVENTS,4,https://www.overpowered.gg/en/glossary/crowd-control,Root prevents movement
+n014,n061,SLOWS,4,https://www.overpowered.gg/en/glossary/crowd-control,Snare slows movement
+n015,n060,PREVENTS,4,https://www.overpowered.gg/en/glossary/crowd-control,Silence prevents spellcasting
+n016,n061,DAMAGES,4,https://referently.com/gaming-glossary-terms-every-player-should-know/,DoT ticks damage
+n017,n002,HEALS,5,https://referently.com/gaming-glossary-terms-every-player-should-know/,HoT heals over time
+n018,n004,BUFFS,4,https://referently.com/gaming-glossary-terms-every-player-should-know/,Buff increases DPS
+n019,n062,DEBUFFS,4,https://referently.com/gaming-glossary-terms-every-player-should-know/,Debuff weakens boss
+n020,n024,CONSTRAINS,5,https://referently.com/gaming-glossary-terms-every-player-should-know/,Cooldowns shape rotation
+n021,n024,CONSTRAINS,4,https://referently.com/gaming-glossary-terms-every-player-should-know/,GCD paces rotation
+n022,n018,TRIGGERS,3,https://referently.com/gaming-glossary-terms-every-player-should-know/,Proc can trigger buff
+n023,n061,DAMAGES,4,https://referently.com/gaming-glossary-terms-every-player-should-know/,AoE hits multiple mobs
+n024,n025,INCLUDES,4,https://wowforeverplaybook.com/wow-forever-builds,Rotation includes burst windows
+n025,n020,CONSUMES,5,https://wowforeverplaybook.com/wow-forever-builds,Burst consumes cooldowns
+n026,n004,MEASURES,4,https://wowforeverplaybook.com/wow-forever-builds,Sustain is long-term DPS
+n027,n028,CONTAINS,5,https://eathealthy365.com/a-breakdown-of-the-classic-wow-talent-trees/,Class contains specs
+n028,n029,USES,5,https://eathealthy365.com/a-breakdown-of-the-classic-wow-talent-trees/,Spec uses talent tree
+n029,n030,DEFINES,5,https://wowforeverplaybook.com/wow-forever-builds,Talents define build
+n030,n024,DEFINES,5,https://wowforeverplaybook.com/wow-forever-builds,Build defines rotation
+n031,n032,SCALES_WITH,5,https://www.archagestudios.com/guides/xp-curves/,XP needed scales with curve
+n032,n043,CONSTRAINS,4,https://www.archagestudios.com/guides/xp-curves/,Steep curve slows main leveling and alt leveling
+n033,n035,MEASURES,5,https://thebigmmorpglist.com/mmo-glossary/,Item level measures gear power
+n034,n035,IS_A,5,https://thebigmmorpglist.com/mmo-glossary/,BiS is best gear for slot
+n034,n045,DETERMINED_BY,5,https://thebigmmorpglist.com/mmo-glossary/,Meta determines BiS
+n045,n034,SHIFTS,5,https://www.archagestudios.com/glossary/,Meta shift changes BiS list
+n046,n045,SHIFTS,5,https://www.archagestudios.com/glossary/,Nerf shifts meta
+n047,n045,SHIFTS,5,https://www.archagestudios.com/glossary/,Buff shifts meta
+n046,n027,WEAKENS,5,https://www.archagestudios.com/glossary/,Nerf weakens class/spec
+n047,n027,STRENGTHENS,5,https://www.archagestudios.com/glossary/,Buff strengthens class/spec
+n037,n039,DETERMINES,5,https://www.digicalcs.com/en/blog/loot-drop-probability-guide,RNG determines drop
+n038,n039,CONTAINS,5,https://www.digicalcs.com/en/blog/loot-drop-probability-guide,Loot table contains drop rates
+n038,n035,PRODUCES,4,https://www.digicalcs.com/en/blog/loot-drop-probability-guide,Loot table produces gear
+n040,n062,PREVENTS,5,https://www.wowforever.games/2180.html,Lockout prevents infinite boss farming
+n040,n049,PREVENTS,4,https://www.wowforever.games/2180.html,Lockout prevents infinite farming
+n041,n064,UNLOCKS,5,https://www.wowforever.games/2103.html,Attunement unlocks raid
+n041,n063,UNLOCKS,4,https://www.wowforever.games/2103.html,Attunement unlocks dungeon
+n048,n031,PRODUCES,4,https://www.archagestudios.com/glossary/,Grind produces XP
+n048,n107,CAUSES,4,https://www.archagestudios.com/glossary/,Excessive grind causes burnout -> churn
+n049,n035,PRODUCES,4,http://benisworld.com/blog/mmorpg-terms-explained/,Farming produces gear/mats
+n049,n070,PRODUCES,3,http://benisworld.com/blog/mmorpg-terms-explained/,Farming produces gold
+n044,n040,USES,4,https://www.wowforever.games/2180.html,Alts use separate lockouts
+n051,n063,UNLOCKS,5,https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Quest&oldid=669956&mobileaction=toggle_view_mobile,MSQ unlocks dungeons
+n051,n064,UNLOCKS,4,https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Quest&oldid=669956&mobileaction=toggle_view_mobile,MSQ unlocks raids
+n050,n031,PRODUCES,5,https://en.m.wikipedia.org/wiki/Quest_(video_gaming),Quests produce XP
+n050,n070,PRODUCES,4,https://en.m.wikipedia.org/wiki/Quest_(video_gaming),Quests produce gold
+n050,n058,PRODUCES,4,https://origin.ludo.guide/guide/everquest-ii/characters-builds/faction-reputation,Quests produce reputation
+n053,n058,PRODUCES,4,https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Quest&oldid=669956&mobileaction=toggle_view_mobile,Dailies produce reputation/currency
+n054,n058,PRODUCES,4,https://ffxiv.consolegameswiki.com/mediawiki/index.php?title=Quest&oldid=669956&mobileaction=toggle_view_mobile,Weeklies produce reputation/currency
+n055,n082,REQUIRES,4,https://en.m.wikipedia.org/wiki/Quest_(video_gaming),Fetch quest requires collecting mats
+n056,n060,REQUIRES,4,https://en.m.wikipedia.org/wiki/Quest_(video_gaming),Escort quest requires protecting NPC
+n057,n058,TRACKED_BY,5,https://Wowwiki.com/wiki/Faction,Faction standing tracked by reputation
+n058,n057,UNLOCKS,4,https://origin.ludo.guide/guide/everquest-ii/characters-builds/faction-reputation,High rep unlocks faction vendors/gear
+n060,n050,GIVES,5,https://en.wikipedia.org/wiki/Mob_(computer_gaming),NPCs give quests
+n061,n035,DROPS,4,https://en.wikipedia.org/wiki/Mob_(computer_gaming),Mobs drop loot
+n062,n035,DROPS,5,https://draftborn.com/blog/what-is-a-raid/,Boss drops best loot
+n062,n063,ENDS,5,https://draftborn.com/blog/what-is-a-raid/,Boss ends dungeon
+n062,n064,ENDS,5,https://draftborn.com/blog/what-is-a-raid/,Boss ends raid
+n063,n065,REQUIRES,5,https://draftborn.com/blog/what-is-a-raid/,Dungeon requires party
+n064,n066,REQUIRES,5,https://draftborn.com/blog/what-is-a-raid/,Raid requires guild or organized group
+n065,n066,FEEDS_INTO,3,https://plarium.[STRIPPED 73 bytes],Party play feeds into guild recruitment
+n066,n106,INCREASES,4,https://plarium.[STRIPPED 73 bytes],Guild social bonds increase retention
+n067,n068,INCREASES,3,https://abbreviationlist.com/gaming-slang-abbreviations/,PUGs increase wipe risk
+n068,n062,RESETS,5,https://draftborn.com/blog/what-is-a-raid/,Wipe resets boss
+n068,n107,CAUSES,3,https://draftborn.com/blog/what-is-a-raid/,Repeated wipes cause churn in prog groups
+n069,n068,MITIGATES,4,https://draftborn.com/blog/what-is-a-raid/,Rez mitigates wipe cost
+n071,n070,PRODUCES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,AH produces gold for sellers
+n071,n082,TRADES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,AH trades mats
+n072,n074,FEEDS_INTO,4,https://zarhold.com/en/blog/aukcion-v-mmorpg,Listing fee feeds gold sink
+n073,n074,FEEDS_INTO,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Sale fee feeds gold sink
+n074,n076,PREVENTS,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Gold sink prevents inflation
+n075,n076,CAUSES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Gold faucet causes inflation if unchecked
+n075,n070,PRODUCES,5,https://zarhold.com/en/blog/aukcion-v-mmorpg,Faucet produces new gold
+n076,n107,CAUSES,4,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Inflation causes churn
+n076,n071,INCREASES,4,https://zarhold.com/en/blog/aukcion-v-mmorpg,Inflation increases AH prices
+n077,n070,PRODUCES,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Botting produces farmed gold 24/7
+n077,n076,CAUSES,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Botting causes inflation
+n078,n077,INCENTIVIZES,5,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,RMT incentivizes botting
+n078,n138,TRIGGERS,4,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,RMT triggers anti-cheat
+n138,n077,MITIGATES,4,https://irdeto.com/blog/bot-driven-cheating-impact-mmo-economies,Anti-cheat mitigates botting
+n079,n082,CONSUMES,5,https://www.icy-veins.com/wow-forever/professions-overview,Crafting consumes mats
+n080,n082,PRODUCES,5,https://www.icy-veins.com/wow-forever/professions-overview,Gathering produces mats
+n081,n035,PRODUCES,5,https://www.icy-veins.com/wow-forever/professions-overview,Crafting produces gear
+n081,n036,PRODUCES,5,https://www.icy-veins.com/wow-forever/professions-overview,Crafting produces consumables
+n083,n071,PREVENTS,5,https://wowpedia.fandom.com/wiki/Bind,BoP prevents AH trading
+n084,n071,ALLOWS,5,https://wowpedia.fandom.com/wiki/Bind,BoE allows AH trading until equipped
+n085,n044,PREVENTS,4,https://wiki.guildwars2.com/wiki/Soulbound,Soulbound prevents alt transfer
+n086,n044,ALLOWS,4,https://www.digidang.com/en/blog/apa-itu-account-bound-vs-character-bound-dalam-game,Account-bound allows alt transfer
+n034,n071,DRIVES,5,https://thebigmmorpglist.com/mmo-glossary/,BiS drives AH demand
+n034,n077,INCENTIVIZES,3,https://thebigmmorpglist.com/mmo-glossary/,BiS demand incentivizes farming/botting
+n087,n091,PRODUCES,4,https://xarmo.com/wow/guides/pvp-guide/,Battleground produces Honor
+n088,n089,PRODUCES,4,https://www.overpowered.gg/en/glossary/pvp-rating,Arena produces PvP rating
+n089,n090,MEASURES,4,https://www.overpowered.gg/en/glossary/pvp-rating,Rating correlates with MMR
+n092,n093,ENABLES,4,https://eq2.fanbyte.com/wiki/PvP_%28WoW%29,Flagging enables ganking
+n093,n137,CAUSES,3,https://eq2.fanbyte.com/wiki/PvP_%28WoW%29,Ganking causes toxicity
+n094,n095,BELONGS_TO,5,https://www.wedlockcross.com/what-is-a-battle-pass-and-is-it-worth-it/,Battle Pass belongs to Season
+n094,n096,PRODUCES,4,https://www.wedlockcross.com/what-is-a-battle-pass-and-is-it-worth-it/,Battle Pass produces cosmetics
+n094,n110,INCREASES,4,https://www.wedlockcross.com/what-is-a-battle-pass-and-is-it-worth-it/,Battle Pass increases conversion
+n095,n106,INCREASES,4,https://www.pcgamer.[STRIPPED 205 bytes],Season increases retention
+n095,n045,RESETS,4,https://www.pcgamer.[STRIPPED 205 bytes],Season resets meta
+n096,n100,PREVENTS,4,https://en.wikipedia.org/wiki/Microtransactions,Cosmetic-only prevents P2W perception
+n097,n103,INCENTIVIZES,4,https://en.wikipedia.org/wiki/Microtransactions,Microtransactions incentivize whale spending
+n101,n103,INCENTIVIZES,4,https://gamedev-canon.alekseiprikhodko.com/m06-gacha-battlepass.html,Gacha incentivizes whale spending
+n102,n103,INCENTIVIZES,4,https://gamedev-canon.alekseiprikhodko.com/m06-gacha-battlepass.html,Loot box incentivizes whale spending
+n100,n107,CAUSES,5,https://en.wikipedia.org/wiki/Microtransactions,P2W causes churn among free players
+n100,n137,CAUSES,4,https://en.wikipedia.org/wiki/Microtransactions,P2W causes toxicity
+n103,n109,INCREASES,5,https://gamedev-canon.alekseiprikhodko.com/m06-gacha-battlepass.html,Whales increase ARPPU
+n103,n111,INCREASES,5,https://gamedev-canon.alekseiprikhodko.com/m06-gacha-battlepass.html,Whales increase LTV
+n104,n105,FEEDS_INTO,4,https://tweakpanel.com/guides/game-kpis,DAU feeds MAU
+n104,n108,FEEDS_INTO,4,https://manalens.dev/glossary,DAU feeds ARPU calculation
+n106,n107,PREVENTS,5,https://manalens.dev/glossary,Retention prevents churn
+n107,n104,DECREASES,5,https://manalens.dev/glossary,Churn decreases DAU
+n108,n111,FEEDS_INTO,4,https://manalens.dev/glossary,ARPU feeds LTV
+n110,n108,INCREASES,4,https://manalens.dev/glossary,Conversion increases ARPU
+n112,n110,MEASURES,4,https://docs.gameanalytics.com/products-and-features/analytics-iq/funnels/,Funnel measures conversion drop-off
+n112,n103,ENDS_WITH,3,https://docs.gameanalytics.com/products-and-features/analytics-iq/funnels/,Funnel ends with whale
+n113,n114,USES,4,https://sourcegame.[STRIPPED 103 bytes],Microservices use sharding for scale
+n113,n116,USES,4,https://dev.[STRIPPED 71 bytes],Microservices use cache
+n113,n117,USES,4,https://jiocoder.com/articles/message-queues-kafka-vs-rabbitmq,Microservices use message queue
+n114,n115,CONFLICTS_WITH,3,https://dev.[STRIPPED 71 bytes],Sharding complicates replication / cross-shard queries
+n115,n116,COMBINED_WITH,3,https://dev.[STRIPPED 71 bytes],Replication combined with cache for reads
+n116,n122,CAUSES,3,https://dev.[STRIPPED 71 bytes],Stale cache causes desync
+n117,n118,USES,4,https://jiocoder.com/articles/message-queues-kafka-vs-rabbitmq,Message queue can use Kafka
+n117,n119,USES,4,https://jiocoder.com/articles/message-queues-kafka-vs-rabbitmq,Message queue can use RabbitMQ
+n117,n071,ENABLES,4,https://jiocoder.com/articles/message-queues-kafka-vs-rabbitmq,Queue enables async AH transactions
+n120,n122,MITIGATES,4,https://edgegap.com/glossary/rollback-netcode,Rollback mitigates perceived lag but can cause desync snaps
+n121,n122,MITIGATES,4,https://edgegap.com/glossary/rollback-netcode,Lag compensation mitigates hit-reg desync
+n122,n123,CAUSES,5,https://edgegap.com/glossary/rollback-netcode,Desync causes rubber-banding
+n124,n046,CONTAINS,4,https://www.fjfishery.com/artikel/public-test-servers-explained-ptr-pbe-and-how-balance-changes-get.html,Patch contains nerfs
+n124,n047,CONTAINS,4,https://www.fjfishery.com/artikel/public-test-servers-explained-ptr-pbe-and-how-balance-changes-get.html,Patch contains buffs
+n125,n046,CONTAINS,3,https://www.fjfishery.com/artikel/public-test-servers-explained-ptr-pbe-and-how-balance-changes-get.html,Hotfix contains emergency nerf
+n126,n124,TESTS,5,https://wowpedia.fandom.com/wiki/Public_Test_Realm,PTR tests patch
+n127,n124,ENABLES,5,https://infrazen.io/glossary,CI/CD enables fast patch delivery
+n128,n127,OWNS,4,https://infrazen.io/glossary,DevOps owns CI/CD
+n129,n127,MEASURES,4,https://infrazen.io/glossary,SRE measures reliability via SLOs
+n130,n131,REVIEWS,5,https://wiki.albiononline.com/wiki/Moderation_Rules,GM reviews reports
+n131,n133,TRIGGERS,4,https://support.pokemmo.com/knowledgebase/article/penalty-policy,Report can trigger mute
+n131,n134,TRIGGERS,3,https://support.pokemmo.com/knowledgebase/article/penalty-policy,Report can trigger suspension
+n132,n130,ASSIGNED_TO,5,https://support.pokemmo.com/knowledgebase/article/penalty-policy,Ticket assigned to GM
+n133,n107,PREVENTS,3,https://support.pokemmo.com/knowledgebase/article/penalty-policy,Mute prevents toxicity escalation
+n134,n107,CAUSES,3,https://wiki.albiononline.com/wiki/Moderation_Rules,Suspension can cause churn if perceived unfair
+n135,n107,CAUSES,4,https://wiki.albiononline.com/wiki/Moderation_Rules,Permaban causes churn for that player
+n136,n134,REVIEWS,4,https://support.pokemmo.com/knowledgebase/article/penalty-policy,Appeal reviews suspension
+n137,n107,CAUSES,5,https://deathdose.com/blogs/news/gaming-slang-glossary-uk,Toxicity causes churn
+n137,n106,DECREASES,4,https://deathdose.com/blogs/news/gaming-slang-glossary-uk,Toxicity decreases retention
+n139,n140,CONTAINS,4,https://eu.finalfantasyxiv.com/uiguide/know/know-hud/hud-name.html,HUD contains minimap
+n139,n141,CONTAINS,4,https://eu.finalfantasyxiv.com/uiguide/know/know-hud/hud-name.html,HUD contains hotbar
+n141,n142,CONTAINS,3,https://eu.finalfantasyxiv.com/uiguide/know/know-hud/hud-name.html,Hotbar contains macros
+n143,n106,INCREASES,4,https://www.gamedeveloper.com/design/pursuing-playability-part-1----quality-of-life,QoL increases retention
+n144,n106,INCREASES,3,https://www.lynxbytegames.com/glossary/crossplay-for-a-cross-platform-release,Crossplay increases DAU pool
+n145,n106,INCREASES,4,https://www.lynxbytegames.com/glossary/crossplay-for-a-cross-platform-release,Cross-progression increases retention
+n146,n148,REWARDS,3,https://mythic-store.com/blog/how-to-prepare-for-wow-housing,Achievement rewards mount
+n147,n096,IS_A,5,https://mythic-store.com/blog/how-to-prepare-for-wow-housing,Transmog is cosmetic system
+n148,n147,UNLOCKS,3,https://mythic-store.com/blog/how-to-prepare-for-wow-housing,Achievement unlocks transmog
+n002,n006,COUNTERS,3,https://coingate.[STRIPPED 86 bytes],Main tank vs off-tank swap counters debuff
+n018,n019,COUNTERS,3,https://referently.com/gaming-glossary-terms-every-player-should-know/,Buff counters debuff
+n011,n062,COUNTERS,4,https://www.overpowered.gg/en/glossary/crowd-control,CC counters boss adds
