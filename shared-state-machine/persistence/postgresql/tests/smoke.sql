@@ -9,6 +9,22 @@ INSERT INTO usms.machine_definitions (
     repeat('a', 64), 'published', 'ci-smoke'
 );
 
+-- Definition content is immutable, but lifecycle status may change.
+UPDATE usms.machine_definitions SET status = 'deprecated'
+WHERE machine_id = 'smoke.machine' AND machine_version = '1.0.0';
+DO $
+BEGIN
+    BEGIN
+        UPDATE usms.machine_definitions
+        SET definition = '{"tampered":true}'::jsonb
+        WHERE machine_id = 'smoke.machine' AND machine_version = '1.0.0';
+        RAISE EXCEPTION 'machine definition mutation unexpectedly succeeded';
+    EXCEPTION WHEN raise_exception THEN
+        IF SQLERRM = 'machine definition mutation unexpectedly succeeded' THEN RAISE; END IF;
+    END;
+END;
+$;
+
 INSERT INTO usms.machine_instances (
     instance_id, machine_id, machine_version, schema_version,
     active_configuration, context
