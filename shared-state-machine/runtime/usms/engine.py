@@ -462,7 +462,7 @@ class MachineEngine:
                 return self._record(result)
 
             if eligible:
-                ensure_region_compatibility(eligible)
+                ensure_region_compatibility(eligible + unknown)
                 selected = self._select(eligible)
                 if len(selected) != 1:
                     raise ExecutionConflict("One event transition must be selected for this atomic macrostep.")
@@ -508,7 +508,7 @@ class MachineEngine:
                         return self._record(result)
                     break
 
-                ensure_region_compatibility(completion_eligible)
+                ensure_region_compatibility(completion_eligible + completion_unknown)
                 selected = self._select(completion_eligible)
                 if len(selected) != 1:
                     raise ExecutionConflict("One completion transition must be selected per microstep.")
