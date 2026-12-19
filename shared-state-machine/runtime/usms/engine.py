@@ -245,9 +245,11 @@ class MachineEngine:
                 effect_class = action_specs[action_id]["effect_class"]
                 if effect_class == "pure":
                     if patch not in (None, {}):
+                        result.action_results.append({"action_id": action_id, "outcome": "failed", "error": "pure action returned a context patch"})
                         raise ActionExecutionError(f"Pure action {action_id!r} must not return a context patch")
                 else:
                     if not isinstance(patch, Mapping):
+                        result.action_results.append({"action_id": action_id, "outcome": "failed", "error": "context-write action returned a non-mapping result"})
                         raise ActionExecutionError(f"Context-write action {action_id!r} must return a mapping patch")
                     staged_context.update(deepcopy(dict(patch)))
                 result.action_results.append({"action_id": action_id, "outcome": "succeeded"})
