@@ -586,6 +586,15 @@ class MachineEngine:
 
             if eligible:
                 ensure_region_compatibility(eligible + unknown)
+                if unknown and self.unknown_policy in {"block", "defer"}:
+                    eligible_regions = {self._active_region(t["source_state_ids"][0]) for t in eligible}
+                    unknown_regions = {self._active_region(t["source_state_ids"][0]) for t in unknown}
+                    if unknown_regions - eligible_regions:
+                        result.outcome = "deferred" if self.unknown_policy == "defer" else "rejected"
+                        result.failure_category = "guard_unknown"
+                        result.detail = "An unresolved guard in another active region prevents a partial multi-region commit."
+                        result.target_configuration = before
+                        return self._record(result)
                 selected = self._select_for_regions(eligible)
                 result.selected_transition_ids.extend(t["transition_id"] for t in selected)
                 working_configuration, working_context = self._stage_transitions(
@@ -629,6 +638,16 @@ class MachineEngine:
                     break
 
                 ensure_region_compatibility(completion_eligible + completion_unknown)
+                if completion_unknown and self.unknown_policy in {"block", "defer"}:
+                    eligible_regions = {self._active_region(t["source_state_ids"][0]) for t in completion_eligible}
+                    unknown_regions = {self._active_region(t["source_state_ids"][0]) for t in completion_unknown}
+                    if unknown_regions - eligible_regions:
+                        result.outcome = "deferred" if self.unknown_policy == "defer" else "rejected"
+                        result.failure_category = "guard_unknown"
+                        result.detail = "An unresolved completion guard in another active region prevents a partial multi-region commit."
+                        result.target_configuration = before
+                        result.microstep_count = transition_count
+                        return self._record(result)
                 selected = self._select_for_regions(completion_eligible)
                 if transition_count + 1 > self.max_microsteps:
                     raise MicrostepLimitExceeded(
