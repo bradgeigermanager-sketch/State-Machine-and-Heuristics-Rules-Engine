@@ -672,7 +672,7 @@ class MachineEngine:
                 working_configuration, working_context = self._stage_transitions(
                     selected, working_configuration, working_context, completion_event, result
                 )
-                transition_count += len(selected)
+                transition_count += 1
 
             result.microstep_count = transition_count
             result.target_configuration = sorted(working_configuration)
