@@ -12,7 +12,7 @@ INSERT INTO usms.machine_definitions (
 -- Definition content is immutable, but lifecycle status may change.
 UPDATE usms.machine_definitions SET status = 'deprecated'
 WHERE machine_id = 'smoke.machine' AND machine_version = '1.0.0';
-DO $
+DO $$
 BEGIN
     BEGIN
         UPDATE usms.machine_definitions
@@ -23,7 +23,7 @@ BEGIN
         IF SQLERRM = 'machine definition mutation unexpectedly succeeded' THEN RAISE; END IF;
     END;
 END;
-$;
+$$;
 
 INSERT INTO usms.machine_instances (
     instance_id, machine_id, machine_version, schema_version,
