@@ -141,6 +141,27 @@
     },
     "metadata": {
       "$ref": "common.schema.json#/$defs/metadata"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "action.schema.json"
+      },
+      "description": "Optional inline action definitions; implementations still register trusted handlers by action_id."
+    },
+    "guards": {
+      "type": "array",
+      "items": {
+        "$ref": "guard.schema.json"
+      },
+      "description": "Optional inline guard definitions; executable evaluator code remains outside the machine document."
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "$ref": "invariant.schema.json"
+      },
+      "description": "Optional inline invariant definitions; executable evaluator code remains outside the machine document."
     }
   },
   "additionalProperties": false
