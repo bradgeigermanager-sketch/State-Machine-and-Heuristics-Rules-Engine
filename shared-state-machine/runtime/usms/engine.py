@@ -1,6 +1,6 @@
 """Reference event dispatcher for the bounded USMS execution profile.
 
-Runtime 0.2b supports nested compound states and region-local transitions in parallel states.
+Runtime 0.2c supports nested compound states, region-local parallel transitions, and bounded eventless completion.
 Cross-region simultaneous transition commits, history, durable persistence, and external
 effects remain unsupported and are rejected explicitly.
 """
@@ -148,13 +148,13 @@ class MachineEngine:
         for transition in self.transitions:
             sources, targets = transition["source_state_ids"], transition["target_state_ids"]
             if len(sources) != 1 or len(targets) != 1:
-                raise DefinitionError("Runtime 0.2b requires exactly one source and one target per transition")
+                raise DefinitionError("Runtime 0.2c requires exactly one source and one target per transition")
             for sid in sources + targets:
                 if sid not in self.states:
                     raise DefinitionError(f"Transition {transition['transition_id']} references unknown state {sid}")
             source_id, target_id = sources[0], targets[0]
             if self.states[source_id]["state_type"] != "atomic":
-                raise DefinitionError("Runtime 0.2b transitions must originate at an active atomic leaf")
+                raise DefinitionError("Runtime 0.2c transitions must originate at an active atomic leaf")
             if self.states[target_id]["state_type"] == "final" and self.children[target_id]:
                 raise DefinitionError(f"Final target {target_id} cannot have children")
             gid = transition.get("guard_id")
