@@ -1,0 +1,115 @@
+from_id,to_id,relation,strength,evidence_url,notes
+g002,g009,ISSUES,5,https://www.fasb.org,FASB issues ASUs
+g009,g005,AMENDS,5,https://www.fasb.org,ASU amends ASC
+g005,g001,DEFINES,5,https://www.fasb.org,ASC is authoritative GAAP
+g003,g001,REQUIRES,5,https://www.sec.gov,SEC requires GAAP for public companies
+g008,g002,GUIDES,4,https://www.fasb.org,Framework guides standard-setting; does not override ASC
+g020,g065,CONSTRAINS,5,https://www.fasb.org,Only business assets/liabilities on Balance Sheet
+g021,g035,JUSTIFIES,4,https://www.fasb.org,Going concern justifies Historical Cost basis
+g021,g101,CONFLICTS_WITH,4,https://www.aicpa.org,Going Concern Warning fires when assumption fails
+g022,g065,CONSTRAINS,4,https://www.fasb.org,Only dollar-measurable items recorded
+g023,g076,REQUIRES,5,https://www.fasb.org,Periodicity requires adjusting entries
+g023,g066,REQUIRES,5,https://www.fasb.org,Periodicity requires Income Statement per period
+g024,g030,REQUIRES,4,https://www.fasb.org,Relevance requires predictive value
+g024,g031,REQUIRES,4,https://www.fasb.org,Relevance requires confirmatory value
+g024,g018,REQUIRES,5,https://www.fasb.org,Materiality is entity-specific aspect of relevance
+g025,g032,REQUIRES,5,https://www.fasb.org,Faithful Representation requires completeness
+g025,g033,REQUIRES,5,https://www.fasb.org,Faithful Representation requires neutrality
+g025,g034,REQUIRES,5,https://www.fasb.org,Faithful Representation requires free from error
+g024,g025,ARE_REQUIRED_FOR,5,https://www.fasb.org,Without relevance + faithful representation info is not useful
+g026,g024,ENHANCES,4,https://www.fasb.org,Comparability enhances usefulness
+g027,g025,ENHANCES,4,https://www.fasb.org,Verifiability enhances usefulness
+g028,g024,ENHANCES,4,https://www.fasb.org,Timeliness enhances usefulness
+g029,g024,ENHANCES,4,https://www.fasb.org,Understandability enhances usefulness
+g011,g078,CONSTRAINS,5,https://www.fasb.org,Consistency constrains inventory method choice
+g011,g079,CONSTRAINS,5,https://www.fasb.org,Consistency constrains LIFO choice; disclose change
+g011,g080,CONSTRAINS,5,https://www.fasb.org,Consistency constrains weighted-average choice
+g010,g001,REQUIRES,5,https://www.fasb.org,Regularity requires adhering to GAAP
+g012,g025,REQUIRES,5,https://www.fasb.org,Sincerity requires faithful representation
+g013,g011,REINFORCES,4,https://www.fasb.org,Permanence reinforces Consistency
+g014,g038,REINFORCES,4,https://www.fasb.org,Non-Compensation reinforces Full Disclosure
+g015,g049,CONSTRAINS,4,https://www.fasb.org,Prudence constrains asset valuation
+g040,g049,CONSTRAINS,4,https://www.fasb.org,Conservatism constrains asset valuation
+g016,g021,RESTATES,4,https://www.fasb.org,Continuity restates Going Concern as principle
+g017,g023,RESTATES,4,https://www.fasb.org,Periodicity principle restates Periodicity assumption
+g035,g049,MEASURES,5,https://www.fasb.org,Historical Cost measures Asset
+g035,g085,CONFLICTS_WITH,3,https://www.fasb.org,Historical Cost vs Fair Value - two measurement bases
+g036,g092,REQUIRES,5,https://asc.fasb.org,Revenue Recognition requires Performance Obligation
+g036,g052,PRODUCES,5,https://asc.fasb.org,Revenue Recognition produces Revenue
+g037,g053,REQUIRES,5,https://www.fasb.org,Matching requires Expense in same period as Revenue
+g038,g069,REQUIRES,5,https://www.fasb.org,Full Disclosure requires Notes
+g039,g024,CONSTRAINS,3,https://www.fasb.org,Cost-Benefit constrains how much relevance to provide
+g041,g065,CONSTRAINS,5,https://www.fasb.org,Accounting Equation constrains Balance Sheet
+g042,g043,REQUIRES,5,https://www.fasb.org,Double-Entry requires Debit
+g042,g044,REQUIRES,5,https://www.fasb.org,Double-Entry requires Credit
+g043,g049,INCREASES,5,https://www.fasb.org,Debit increases Asset
+g043,g053,INCREASES,5,https://www.fasb.org,Debit increases Expense
+g043,g050,DECREASES,5,https://www.fasb.org,Debit decreases Liability
+g044,g050,INCREASES,5,https://www.fasb.org,Credit increases Liability
+g044,g052,INCREASES,5,https://www.fasb.org,Credit increases Revenue
+g044,g049,DECREASES,5,https://www.fasb.org,Credit decreases Asset
+g045,g046,POSTS_TO,5,https://www.fasb.org,Journal Entry posts to General Ledger
+g046,g047,PRODUCES,5,https://www.fasb.org,General Ledger produces Trial Balance
+g047,g065,FEEDS_INTO,5,https://www.fasb.org,Trial Balance feeds Balance Sheet
+g047,g066,FEEDS_INTO,5,https://www.fasb.org,Trial Balance feeds Income Statement
+g048,g046,DEFINES,5,https://www.fasb.org,Chart of Accounts defines Ledger structure
+g066,g070,PRODUCES,5,https://www.fasb.org,Income Statement produces Net Income
+g070,g071,FEEDS_INTO,5,https://www.fasb.org,Net Income feeds Retained Earnings
+g071,g065,APPEARS_ON,5,https://www.fasb.org,Retained Earnings appears on Balance Sheet
+g071,g068,APPEARS_ON,5,https://www.fasb.org,Retained Earnings appears on Statement of Equity
+g067,g056,RECONCILES,4,https://www.fasb.org,Cash Flow Statement reconciles Cash
+g072,g074,REQUIRES,5,https://www.fasb.org,Accrual Basis requires Accruals
+g072,g075,REQUIRES,5,https://www.fasb.org,Accrual Basis requires Deferrals
+g073,g036,VIOLATES,5,https://www.fasb.org,Cash Basis violates Revenue Recognition
+g073,g037,VIOLATES,5,https://www.fasb.org,Cash Basis violates Matching
+g076,g047,UPDATES,5,https://www.fasb.org,Adjusting Entry updates Trial Balance
+g077,g071,TRANSFERS_TO,5,https://www.fasb.org,Closing Entry transfers to Retained Earnings
+g077,g052,ZEROES,5,https://www.fasb.org,Closing Entry zeroes Revenue
+g077,g053,ZEROES,5,https://www.fasb.org,Closing Entry zeroes Expense
+g078,g058,MEASURES,5,https://asc.fasb.org,FIFO measures Inventory
+g079,g058,MEASURES,5,https://asc.fasb.org,LIFO measures Inventory
+g080,g058,MEASURES,5,https://asc.fasb.org,Weighted Average measures Inventory
+g081,g058,WRITES_DOWN,4,https://asc.fasb.org,LCNRV writes Inventory down
+g082,g059,ALLOCATES,5,https://asc.fasb.org,Depreciation allocates PPE cost
+g082,g064,PRODUCES,5,https://asc.fasb.org,Depreciation produces Accumulated Depreciation
+g083,g090,ALLOCATES,4,https://asc.fasb.org,Amortization allocates intangibles
+g084,g049,WRITES_DOWN,5,https://www.fasb.org,Impairment writes Asset down
+g084,g081,TRIGGERS,4,https://www.fasb.org,Impairment can trigger inventory write-down logic
+g086,g092,CONTAINS,5,https://asc.fasb.org,ASC 606 contains Performance Obligation
+g086,g036,IMPLEMENTS,5,https://asc.fasb.org,ASC 606 implements Revenue Recognition
+g087,g093,CREATES,5,https://asc.fasb.org,ASC 842 creates ROU Asset
+g087,g094,CREATES,5,https://asc.fasb.org,ASC 842 creates Lease Liability
+g088,g058,GOVERNS,5,https://asc.fasb.org,ASC 330 governs Inventory
+g089,g059,GOVERNS,5,https://asc.fasb.org,ASC 360 governs PPE
+g090,g084,GOVERNS,4,https://asc.fasb.org,ASC 350 governs Goodwill impairment
+g091,g051,GOVERNS,4,https://asc.fasb.org,ASC 718 governs Stock Compensation / Equity
+g062,g050,IS_A,5,https://www.fasb.org,Deferred Revenue is a Liability
+g063,g049,IS_A,5,https://www.fasb.org,Prepaid Expense is an Asset
+g061,g050,IS_A,4,https://www.fasb.org,Accrued Liability is a Liability
+g057,g049,IS_A,5,https://www.fasb.org,Accounts Receivable is an Asset
+g060,g050,IS_A,5,https://www.fasb.org,Accounts Payable is a Liability
+g097,g099,PREVENTS,4,https://www.aicpa.org,Internal Controls prevent Material Misstatement
+g099,g100,CAUSES,5,https://www.aicpa.org,Material Misstatement causes Restatement
+g100,g095,TRIGGERS,4,https://www.aicpa.org,Restatement triggers Audit scrutiny
+g096,g102,ISSUES,5,https://www.aicpa.org,Auditor issues Unqualified Opinion if GAAP-conforming
+g096,g103,ISSUES,4,https://www.aicpa.org,Auditor issues Qualified/Adverse/Disclaimer otherwise
+g098,g097,REQUIRES,5,https://www.sec.gov,SOX requires Internal Controls attestation
+g101,g021,VIOLATES,5,https://www.aicpa.org,Going Concern Warning means Going Concern assumption in doubt
+g001,g079,ALLOWS,5,https://www.fasb.org,GAAP allows LIFO
+g006,g079,PROHIBITS,5,https://www.ifrs.org,IFRS prohibits LIFO
+g108,g079,PROHIBITS,5,https://www.ifrs.org,IAS 2 prohibits LIFO
+g108,g081,ALLOWS_REVERSAL,4,https://www.ifrs.org,IFRS allows inventory write-down reversal
+g001,g081,PROHIBITS_REVERSAL,4,https://www.fasb.org,GAAP prohibits inventory write-down reversal
+g086,g106,CONVERGES_WITH,4,https://asc.fasb.org,ASC 606 converges with IFRS 15 - same five-step model
+g087,g107,CONFLICTS_WITH,4,https://asc.fasb.org,ASC 842 conflicts with IFRS 16 on lessee model
+g104,g001,DESCRIBES,5,https://www.fasb.org,Rules-Based describes GAAP
+g105,g006,DESCRIBES,5,https://www.ifrs.org,Principles-Based describes IFRS
+g104,g105,CONTRASTS_WITH,5,https://www.fasb.org,Rules-Based contrasts with Principles-Based
+g015,g040,IS_SAME_AS,5,https://www.fasb.org,Prudence is same idea as Conservatism - do not double-count
+g036,g037,PAIRS_WITH,4,https://www.fasb.org,Revenue Recognition pairs with Matching
+g049,g050,CONTRASTS_WITH,4,https://www.fasb.org,Asset contrasts with Liability in equation
+g054,g052,IS_A_VARIANT_OF,3,https://www.fasb.org,Gain is variant of Revenue - peripheral
+g055,g053,IS_A_VARIANT_OF,3,https://www.fasb.org,Loss is variant of Expense - peripheral
+g069,g038,SATISFIES,5,https://www.fasb.org,Notes satisfy Full Disclosure
+g028,g024,ENHANCES,3,https://www.fasb.org,Timeliness enhances Relevance - late info is less useful
+g026,g011,REINFORCES,4,https://www.fasb.org,Comparability reinforces Consistency
