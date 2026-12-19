@@ -1,0 +1,123 @@
+from_id,to_id,relation,strength,evidence_url,notes
+c001,c002,CLASSIFIES_AS,5,https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/01%3A_Introduction_to_Criminal_Law/1.04%3A_Classification_of_Crimes,Offense classifies as Felony
+c001,c003,CLASSIFIES_AS,5,https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/01%3A_Introduction_to_Criminal_Law/1.04%3A_Classification_of_Crimes,Offense classifies as Misdemeanor
+c001,c004,CLASSIFIES_AS,5,https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/01%3A_Introduction_to_Criminal_Law/1.04%3A_Classification_of_Crimes,Offense classifies as Infraction
+c005,c002,CAN_BE,4,https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/01%3A_Introduction_to_Criminal_Law/1.04%3A_Classification_of_Crimes,Wobbler can be Felony
+c005,c003,CAN_BE,4,https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/01%3A_Introduction_to_Criminal_Law/1.04%3A_Classification_of_Crimes,Wobbler can be Misdemeanor
+c001,c006,REQUIRES,5,https://www.britannica.com/topic/criminal-law,Offense requires Actus Reus
+c001,c007,REQUIRES,5,https://www.britannica.com/topic/criminal-law,Offense requires Mens Rea - except Strict Liability
+c013,c007,EXEMPTS,5,https://digest.law,Strict Liability exempts Mens Rea
+c006,c008,INCLUDES,4,https://www.britannica.com/topic/criminal-law,Actus Reus includes Omission if duty exists
+c006,c007,REQUIRES_CONCURRENCE_WITH,5,https://www.britannica.com/topic/criminal-law,Concurrence: act + mind coincide
+c006,c014,REQUIRES,5,https://www.britannica.com/topic/criminal-law,Actus Reus requires Causation
+c007,c009,CONTAINS,5,https://digest.law,Mens Rea contains Purpose - highest
+c007,c010,CONTAINS,5,https://digest.law,Mens Rea contains Knowledge
+c007,c011,CONTAINS,5,https://digest.law,Mens Rea contains Recklessness
+c007,c012,CONTAINS,4,https://digest.law,Mens Rea contains Negligence - lowest
+c009,c010,RANKS_ABOVE,5,https://digest.law,Purpose ranks above Knowledge
+c010,c011,RANKS_ABOVE,5,https://digest.law,Knowledge ranks above Recklessness
+c011,c012,RANKS_ABOVE,5,https://digest.law,Recklessness ranks above Negligence
+c016,c017,INCLUDES,5,https://digest.law,Homicide includes Murder
+c016,c018,INCLUDES,5,https://digest.law,Homicide includes Manslaughter
+c016,c024,INCLUDES,4,https://digest.law,Homicide includes Negligent Homicide
+c017,c009,REQUIRES,5,https://digest.law,Murder requires Purpose/Knowledge or extreme indifference
+c017,c019,CLASSIFIES_AS,5,https://digest.law,Murder classifies as First-Degree if premeditated
+c017,c020,CLASSIFIES_AS,5,https://digest.law,Murder classifies as Second-Degree otherwise
+c019,c021,INCLUDES,4,https://digest.law,First-Degree includes Felony Murder in many jurisdictions
+c018,c011,REQUIRES,5,https://digest.law,Manslaughter requires Recklessness or EMED
+c018,c022,CLASSIFIES_AS,4,https://digest.law,Manslaughter classifies as Voluntary if provoked
+c018,c023,CLASSIFIES_AS,4,https://digest.law,Manslaughter classifies as Involuntary if unintentional
+c024,c012,REQUIRES,5,https://digest.law,Negligent Homicide requires Negligence only
+c025,c026,ATTEMPTS_OR_THREATENS,5,https://digest.law,Assault attempts/threatens Battery
+c026,c025,IS_THREATENED_BY,5,https://digest.law,Battery is threatened by Assault
+c027,c025,AGGRAVATES,5,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Aggravated Assault aggravates Assault
+c027,c026,AGGRAVATES,5,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Aggravated Assault aggravates Battery
+c028,c025,IS_VARIANT_OF,4,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Simple Assault is variant of Assault
+c029,c026,AGGRAVATES,4,https://digest.law,Mayhem aggravates Battery - permanent harm
+c030,c031,INCLUDES,5,https://digest.law,Kidnapping includes False Imprisonment + carrying away
+c032,c033,AGGRAVATES,4,https://digest.law,Stalking aggravates Harassment - pattern + fear
+c034,c025,MANIFESTS_AS,4,https://digest.law,Domestic Violence manifests as Assault
+c034,c026,MANIFESTS_AS,4,https://digest.law,Domestic Violence manifests as Battery
+c034,c032,MANIFESTS_AS,3,https://digest.law,Domestic Violence manifests as Stalking
+c035,c036,IS_LESSER_THAN,4,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Sexual Assault is lesser than Rape in some jurisdictions
+c036,c037,CONTRASTS_WITH,4,https://digest.law,Rape contrasts with Statutory Rape - consent vs age
+c038,c039,OVERLAPS_WITH,4,https://digest.law,Child Abuse overlaps Child Endangerment
+c041,c042,INCLUDES,5,https://bjs.ojp.gov/glossary,Theft includes Larceny
+c041,c049,INCLUDES,5,https://bjs.ojp.gov/glossary,Theft includes Embezzlement
+c041,c050,INCLUDES,4,https://digest.law,Theft includes False Pretenses
+c041,c052,INCLUDES,4,https://bjs.ojp.gov/glossary,Theft includes Fraud variants
+c042,c043,CONTRASTS_WITH,5,https://bjs.ojp.gov/glossary,Larceny contrasts Burglary - taking vs entry+intent
+c042,c044,TRANSFORMS_INTO,5,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Larceny + force/threat = Robbery
+c042,c047,MANIFESTS_AS,4,https://bjs.ojp.gov/glossary,Larceny manifests as Shoplifting in retail
+c042,c048,MANIFESTS_AS,4,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Larceny manifests as Motor Vehicle Theft
+c043,c061,REQUIRES,5,https://bjs.ojp.gov/glossary,Burglary requires Trespass/entry + intent
+c044,c045,AGGRAVATES,5,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Robbery aggravates to Armed Robbery with weapon
+c044,c046,MANIFESTS_AS,4,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Robbery manifests as Carjacking if target is vehicle
+c048,c046,CONTRASTS_WITH,5,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Motor Vehicle Theft contrasts Carjacking - no person vs person+force
+c049,c042,CONTRASTS_WITH,5,https://bjs.ojp.gov/glossary,Embezzlement contrasts Larceny - lawful possession vs unlawful taking
+c050,c051,CONTRASTS_WITH,5,https://digest.law,False Pretenses contrasts Larceny by Trick - title vs possession
+c052,c053,MANIFESTS_AS,4,https://digest.law,Fraud manifests as Mail Fraud if mail used
+c052,c054,MANIFESTS_AS,4,https://digest.law,Fraud manifests as Wire Fraud if wire used
+c052,c055,MANIFESTS_AS,4,https://digest.law,Fraud manifests as Securities Fraud in securities
+c055,c056,INCLUDES,4,https://digest.law,Securities Fraud includes Insider Trading
+c057,c058,CONTRASTS_WITH,4,https://bjs.ojp.gov/glossary,Forgery contrasts Counterfeiting - writing vs currency
+c059,c060,CONTRASTS_WITH,4,https://digest.law,Arson contrasts Criminal Mischief - fire vs damage
+c061,c043,IS_REQUIRED_FOR,5,https://digest.law,Trespass is required for Burglary
+c062,c042,FOLLOWS,4,https://bjs.ojp.gov/glossary,Receiving Stolen Property follows Larceny
+c063,c044,CONTRASTS_WITH,5,https://digest.law,Extortion contrasts Robbery - future threat vs immediate threat
+c063,c064,MANIFESTS_AS,4,https://digest.law,Extortion manifests as Blackmail if threat is exposure
+c065,c066,CONTRASTS_WITH,4,https://digest.law,Bribery contrasts Kickback - influence vs referral
+c067,c068,CONTRASTS_WITH,5,https://digest.law,Perjury contrasts False Statement - under oath vs to government
+c069,c070,CONTRASTS_WITH,4,https://digest.law,Obstruction contrasts Contempt - justice vs court
+c071,c072,OVERLAPS_WITH,3,https://digest.law,Disorderly Conduct overlaps Public Intoxication
+c072,c073,CONTRASTS_WITH,4,https://digest.law,Public Intoxication contrasts DUI - public vs driving
+c074,c075,ESCALATES_TO,4,https://digest.law,Possession escalates to Distribution
+c075,c076,ESCALATES_TO,4,https://digest.law,Distribution escalates to Trafficking - scale
+c077,c076,FEEDS_INTO,4,https://digest.law,Manufacturing feeds into Trafficking
+c078,c079,CONTRASTS_WITH,5,https://digest.law,Prostitution contrasts Human Trafficking - consensual vs coercion
+c080,c081,CONTRASTS_WITH,4,https://digest.law,Gambling contrasts Bookmaking - participating vs taking bets
+c082,c083,CONTRASTS_WITH,5,https://digest.law,Tax Evasion contrasts Tax Avoidance - unlawful vs lawful
+c084,c085,FEEDS_INTO,4,https://digest.law,Money Laundering feeds into RICO pattern
+c085,c086,REQUIRES,5,https://digest.law,RICO requires Racketeering pattern + enterprise
+c087,c090,IS_A,5,https://en.wikipedia.org/wiki/Inchoate_offense,Attempt is an Inchoate Offense
+c088,c090,IS_A,5,https://en.wikipedia.org/wiki/Inchoate_offense,Conspiracy is an Inchoate Offense
+c089,c090,IS_A,5,https://en.wikipedia.org/wiki/Inchoate_offense,Solicitation is an Inchoate Offense
+c087,c009,REQUIRES,5,https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/06%3A_Inchoate_Offenses/6.04%3A_End-of-Chapter_Material,Attempt requires Specific Intent
+c087,c001,REQUIRES_SUBSTANTIAL_STEP,5,https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/06%3A_Inchoate_Offenses/6.04%3A_End-of-Chapter_Material,Attempt requires substantial step toward target crime
+c088,c001,REQUIRES_AGREEMENT,5,https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/06%3A_Inchoate_Offenses/6.04%3A_End-of-Chapter_Material,Conspiracy requires agreement + overt act
+c089,c001,REQUIRES_REQUEST,5,https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/06%3A_Inchoate_Offenses/6.04%3A_End-of-Chapter_Material,Solicitation requires requesting another
+c091,c092,ASSISTS,5,https://digest.law,Accomplice assists Principal
+c091,c093,CONTRASTS_WITH,4,https://digest.law,Accomplice contrasts Accessory After - before/during vs after
+c094,c097,CONTRASTS_WITH,5,https://digest.law,Self-Defense contrasts Excuse - justification vs excuse
+c094,c095,PARALLELS,4,https://digest.law,Self-Defense parallels Defense of Others
+c094,c096,PARALLELS,3,https://digest.law,Self-Defense parallels Defense of Property - person vs property
+c097,c098,INCLUDES,4,https://digest.law,Excuse includes Insanity Defense
+c097,c099,INCLUDES,4,https://digest.law,Excuse includes Duress
+c097,c100,INCLUDES,4,https://digest.law,Excuse includes Necessity
+c099,c100,CONTRASTS_WITH,4,https://digest.law,Duress contrasts Necessity - threat vs lesser evil
+c101,c097,IS_A,3,https://digest.law,Entrapment is an Excuse-type defense
+c102,c001,LIMITS,4,https://digest.law,Statute of Limitations limits prosecution of Offense
+c103,c001,PREVENTS_RETRIAL,5,https://digest.law,Double Jeopardy prevents retrial for same offense by same sovereign
+c104,c001,GOVERNS,5,https://www.britannica.com/topic/criminal-law,Burden of Proof governs Offense - beyond reasonable doubt
+c105,c107,REQUIRED_FOR,5,https://digest.law,Probable Cause required for Arrest
+c106,c105,RANKS_BELOW,5,https://digest.law,Reasonable Suspicion ranks below Probable Cause
+c106,c107,INSUFFICIENT_FOR,5,https://digest.law,Reasonable Suspicion insufficient for Arrest - stop/frisk only
+c107,c108,CONTRASTS_WITH,4,https://digest.law,Arrest contrasts Citation - custody vs notice
+c109,c110,CONTRASTS_WITH,4,https://digest.law,Indictment contrasts Information - grand jury vs prosecutor
+c111,c112,LEADS_TO,5,https://digest.law,Arraignment leads to Plea
+c112,c113,CAN_LEAD_TO,4,https://digest.law,Plea can lead to Plea Bargain
+c114,c115,SECURED_BY,5,https://digest.law,Bail secured by Bond
+c116,c117,CAN_BE,4,https://digest.law,Sentencing can be Probation instead of prison
+c116,c118,CAN_BE,4,https://digest.law,Sentencing can be Parole after prison
+c116,c119,INCLUDES,4,https://digest.law,Sentencing includes Restitution to victim
+c116,c120,INCLUDES,4,https://digest.law,Sentencing includes Fine to state
+c117,c118,CONTRASTS_WITH,5,https://digest.law,Probation contrasts Parole - instead of prison vs after prison
+c119,c120,CONTRASTS_WITH,5,https://digest.law,Restitution contrasts Fine - to victim vs to state
+c044,c002,CLASSIFIES_AS,4,https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Robbery typically classifies as Felony - UCR violent crime
+c017,c002,CLASSIFIES_AS,5,https://digest.law,Murder classifies as Felony
+c036,c002,CLASSIFIES_AS,4,https://digest.law,Rape typically classifies as Felony
+c059,c002,CLASSIFIES_AS,4,https://digest.law,Arson typically classifies as Felony
+c027,c002,CLASSIFIES_AS,3,https://digest.law,Aggravated Assault often classifies as Felony
+c028,c003,CLASSIFIES_AS,4,https://digest.law,Simple Assault typically classifies as Misdemeanor
+c047,c003,CLASSIFIES_AS,3,https://bjs.ojp.gov/glossary,Shoplifting often classifies as Misdemeanor - amount dependent
+c072,c004,CLASSIFIES_AS,3,https://digest.law,Public Intoxication often classifies as Infraction/Misdemeanor - jurisdiction dependent
