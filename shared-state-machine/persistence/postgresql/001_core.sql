@@ -182,7 +182,7 @@ END;
 $$;
 
 CREATE OR REPLACE FUNCTION usms.protect_machine_definition_identity()
-RETURNS trigger LANGUAGE plpgsql AS $
+RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
     IF ROW(NEW.machine_id, NEW.machine_version, NEW.schema_version, NEW.definition,
            NEW.definition_sha256, NEW.created_at, NEW.created_by)
@@ -193,7 +193,7 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$;
+$$;
 
 DROP TRIGGER IF EXISTS machine_definitions_immutable ON usms.machine_definitions;
 DROP TRIGGER IF EXISTS machine_definitions_identity_immutable ON usms.machine_definitions;
