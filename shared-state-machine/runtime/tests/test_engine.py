@@ -217,3 +217,30 @@ def test_invariant_must_return_boolean():
     with pytest.raises(DefinitionError):
         MachineEngine(machine, guards={"go": lambda c, e: True},
                       invariants={"strict_invariant": lambda states, context: 1})
+
+
+def test_referenced_action_requires_effect_contract():
+    machine = simple_machine()
+    machine["action_ids"] = ["untyped_action"]
+    machine["transitions"][0]["action_ids"] = ["untyped_action"]
+    with pytest.raises(DefinitionError):
+        MachineEngine(machine, guards={"go": lambda c, e: True},
+                      actions={"untyped_action": lambda c, e: None})
+
+
+def test_pure_action_cannot_write_context():
+    machine = simple_machine()
+    machine["action_ids"] = ["pure_action"]
+    machine["transitions"][0]["action_ids"] = ["pure_action"]
+    machine["actions"] = [{
+        "action_id": "pure_action", "handler_id": "pure.handler",
+        "handler_version": "1.0.0", "category": "internal",
+        "effect_class": "pure", "failure_policy": "abort"
+    }]
+    engine = MachineEngine(machine, guards={"go": lambda c, e: True},
+                           actions={"pure_action": lambda c, e: {"unauthorized_write": True}})
+    result = engine.dispatch(Event("e14", "go"))
+    assert result.outcome == "failed"
+    assert result.failure_category == "action"
+    assert engine.configuration == {"start"}
+    assert "unauthorized_write" not in engine.context
