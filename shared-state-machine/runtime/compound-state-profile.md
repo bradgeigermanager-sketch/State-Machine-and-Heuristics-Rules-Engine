@@ -25,7 +25,7 @@ Other root-level states may exist as alternative destinations. This preserves th
 
 Runtime 0.2a accepts one source and one target per transition. The source must be the active atomic leaf. The target may be an atomic, final, or compound state in the machine's state tree; targeting a compound state recursively enters its designated initial descendant.
 
-A transition may move between top-level root states. The target configuration is the full ancestor path of the target plus its recursively initialized initial descendants. The implementation does not yet implement multi-source/multi-target transitions, compound-source transitions, parallel-region synchronization, or history restoration.
+A transition may move between top-level root states. The target configuration is the full ancestor path of the target plus its recursively initialized initial descendants. The implementation does not yet implement multi-source/multi-target transitions, compound-source transitions, cross-region barrier/synchronization protocols, or history restoration.
 
 ## Entry and exit order
 
