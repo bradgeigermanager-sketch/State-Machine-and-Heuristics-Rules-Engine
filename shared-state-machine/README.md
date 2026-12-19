@@ -32,7 +32,7 @@ The profiles share the generic execution contract but retain separate domain obj
 
 ## Reference runtime
 
-See [runtime/README.md](runtime/README.md). Runtime 0.1 is intentionally limited to one active atomic/final state per instance. The hierarchical/parallel model and region schema are now specified and semantically validated, but the reference runtime still rejects those features until a later implementation passes the new conformance vectors. External effects are also rejected rather than silently approximated.
+See [runtime/README.md](runtime/README.md). Runtime 0.2a executes nested compound states with one active root-to-leaf path and deterministic entry/exit actions. Parallel regions and history remain specification/schema/validation work only; the reference runtime rejects them until a later implementation passes the relevant conformance vectors. External effects are also rejected rather than silently approximated.
 
 ## Conformance levels
 
