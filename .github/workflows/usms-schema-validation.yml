@@ -1,0 +1,68 @@
+name: USMS Schema, Runtime, and Persistence Validation
+
+on:
+  push:
+    branches:
+      - main
+      - feature/universal-state-machine-foundation-v1
+    paths:
+      - "shared-state-machine/**"
+      - ".github/workflows/usms-schema-validation.yml"
+  pull_request:
+    paths:
+      - "shared-state-machine/**"
+      - ".github/workflows/usms-schema-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-usms:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: usms_ci_password
+          POSTGRES_DB: usms_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d usms_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validators
+        run: |
+          python -m pip install --disable-pip-version-check "jsonschema[format]>=4.23,<5" "pytest>=8,<9" "psycopg[binary]>=3.2,<4"
+      - name: Validate schemas, examples, and semantic references
+        run: python shared-state-machine/validation/validate_usms.py
+      - name: Run reference runtime tests
+        working-directory: shared-state-machine/runtime
+        run: |
+          python -m pip install --no-deps -e .
+          python -m pytest -q
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply PostgreSQL schema and run smoke tests
+        env:
+          PGPASSWORD: usms_ci_password
+        run: |
+          psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --single-transaction --file=shared-state-machine/persistence/postgresql/001_core.sql
+          psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --file=shared-state-machine/persistence/postgresql/tests/smoke.sql
+
+      - name: Run PostgreSQL runtime adapter integration tests
+        working-directory: shared-state-machine/runtime
+        env:
+          USMS_TEST_DATABASE_URL: postgresql://postgres:usms_ci_password@127.0.0.1:5432/usms_ci
+        run: python -m pytest -q tests/test_postgres_adapter.py

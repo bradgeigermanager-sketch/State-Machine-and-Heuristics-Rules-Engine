@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/command.schema.json",
+  "title": "USMS Command",
+  "description": "A request for an operation; not evidence that the operation succeeded.",
+  "type": "object",
+  "required": [
+    "command_id",
+    "operation",
+    "schema_version",
+    "requested_at",
+    "requester",
+    "arguments"
+  ],
+  "properties": {
+    "command_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "operation": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "requested_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "requester": {
+      "$ref": "common.schema.json#/$defs/actor"
+    },
+    "arguments": {
+      "type": "object"
+    },
+    "idempotency_key": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "correlation_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "expires_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    }
+  },
+  "additionalProperties": false
+}

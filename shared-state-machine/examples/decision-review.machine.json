@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "machine_id": "example.decision-review",
+  "machine_version": "1.0.0",
+  "name": "Decision Review Demonstrator",
+  "description": "Illustrates evidence review and governed decision progression; not a replacement for the repository's six-layer architecture.",
+  "profile_ids": [
+    "decision-processing"
+  ],
+  "execution_policy": {
+    "processing_mode": "run_to_completion",
+    "selection_mode": "priority",
+    "unknown_guard_policy": "block",
+    "event_ordering": "instance_fifo",
+    "max_microsteps": 100
+  },
+  "initial_state_ids": [
+    "intake"
+  ],
+  "states": [
+    {
+      "state_id": "intake",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "evidence_review",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "analysis",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "human_review",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "approved",
+      "state_type": "final"
+    },
+    {
+      "state_id": "returned_for_evidence",
+      "state_type": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": "begin_evidence_review",
+      "source_state_ids": [
+        "intake"
+      ],
+      "target_state_ids": [
+        "evidence_review"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "review_requested"
+      },
+      "action_ids": [],
+      "priority": 100
+    },
+    {
+      "transition_id": "evidence_complete",
+      "source_state_ids": [
+        "evidence_review"
+      ],
+      "target_state_ids": [
+        "analysis"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "evidence_review_completed"
+      },
+      "guard_id": "evidence_sufficient",
+      "action_ids": [],
+      "priority": 100
+    },
+    {
+      "transition_id": "evidence_missing",
+      "source_state_ids": [
+        "evidence_review"
+      ],
+      "target_state_ids": [
+        "returned_for_evidence"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "evidence_review_completed"
+      },
+      "guard_id": "evidence_insufficient",
+      "action_ids": [],
+      "priority": 90
+    },
+    {
+      "transition_id": "analysis_to_human",
+      "source_state_ids": [
+        "analysis"
+      ],
+      "target_state_ids": [
+        "human_review"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "analysis_completed"
+      },
+      "action_ids": [],
+      "priority": 100
+    },
+    {
+      "transition_id": "human_approval",
+      "source_state_ids": [
+        "human_review"
+      ],
+      "target_state_ids": [
+        "approved"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "human_approval_recorded"
+      },
+      "guard_id": "authorized_reviewer",
+      "action_ids": [],
+      "priority": 100
+    }
+  ],
+  "guard_ids": [
+    "evidence_sufficient",
+    "evidence_insufficient",
+    "authorized_reviewer"
+  ],
+  "action_ids": []
+}

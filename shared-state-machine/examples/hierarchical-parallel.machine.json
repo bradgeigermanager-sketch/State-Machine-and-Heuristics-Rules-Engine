@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "machine_id": "example.hierarchical-parallel",
+  "machine_version": "0.1.0",
+  "name": "Hierarchical parallel example",
+  "description": "A compound workflow with two orthogonal regions, each initialized independently.",
+  "execution_policy": {
+    "processing_mode": "run_to_completion",
+    "selection_mode": "deterministic",
+    "unknown_guard_policy": "block",
+    "event_ordering": "instance_fifo",
+    "max_microsteps": 100
+  },
+  "initial_state_ids": [
+    "workflow"
+  ],
+  "states": [
+    {
+      "state_id": "workflow",
+      "state_type": "compound",
+      "initial_child_state_id": "parallel"
+    },
+    {
+      "state_id": "parallel",
+      "state_type": "parallel",
+      "parent_state_id": "workflow",
+      "regions": [
+        {
+          "region_id": "left-region",
+          "initial_state_id": "left-ready",
+          "state_ids": [
+            "left-ready",
+            "left-done"
+          ]
+        },
+        {
+          "region_id": "right-region",
+          "initial_state_id": "right-ready",
+          "state_ids": [
+            "right-ready",
+            "right-done"
+          ]
+        }
+      ]
+    },
+    {
+      "state_id": "left-ready",
+      "state_type": "atomic",
+      "parent_state_id": "parallel"
+    },
+    {
+      "state_id": "left-done",
+      "state_type": "final",
+      "parent_state_id": "parallel"
+    },
+    {
+      "state_id": "right-ready",
+      "state_type": "atomic",
+      "parent_state_id": "parallel"
+    },
+    {
+      "state_id": "right-done",
+      "state_type": "final",
+      "parent_state_id": "parallel"
+    }
+  ],
+  "transitions": [],
+  "guard_ids": [],
+  "action_ids": [],
+  "invariant_ids": []
+}

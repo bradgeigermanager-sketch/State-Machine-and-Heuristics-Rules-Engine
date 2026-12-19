@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/transition.schema.json",
+  "title": "USMS Transition Definition",
+  "description": "A guarded, event-triggered or explicitly eventless transition.",
+  "type": "object",
+  "required": [
+    "transition_id",
+    "source_state_ids",
+    "target_state_ids",
+    "trigger",
+    "action_ids",
+    "priority"
+  ],
+  "properties": {
+    "transition_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "source_state_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "target_state_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "trigger": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "event_type"
+          ],
+          "properties": {
+            "kind": {
+              "const": "event"
+            },
+            "event_type": {
+              "$ref": "common.schema.json#/$defs/identifier"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "eventless"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "guard_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "action_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      }
+    },
+    "priority": {
+      "type": "integer"
+    },
+    "selection_group": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "transition_kind": {
+      "enum": [
+        "external",
+        "internal",
+        "local"
+      ],
+      "default": "external"
+    },
+    "metadata": {
+      "$ref": "common.schema.json#/$defs/metadata"
+    }
+  },
+  "additionalProperties": false
+}

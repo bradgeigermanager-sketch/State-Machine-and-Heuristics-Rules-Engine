@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/machine.schema.json",
+  "title": "USMS Machine Definition",
+  "description": "Versioned machine definition referencing state, transition, guard, action, and invariant identifiers.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "machine_id",
+    "machine_version",
+    "name",
+    "execution_policy",
+    "initial_state_ids",
+    "states",
+    "transitions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "machine_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "machine_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "profile_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "execution_policy": {
+      "type": "object",
+      "required": [
+        "processing_mode",
+        "selection_mode",
+        "unknown_guard_policy",
+        "event_ordering"
+      ],
+      "properties": {
+        "processing_mode": {
+          "enum": [
+            "run_to_completion",
+            "queued_async",
+            "controlled_concurrent"
+          ]
+        },
+        "selection_mode": {
+          "enum": [
+            "deterministic",
+            "priority",
+            "branching"
+          ]
+        },
+        "unknown_guard_policy": {
+          "enum": [
+            "block",
+            "defer",
+            "branch",
+            "fallback"
+          ]
+        },
+        "unknown_guard_fallback_transition_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        },
+        "event_ordering": {
+          "enum": [
+            "instance_fifo",
+            "sequence_number",
+            "timestamp_then_sequence",
+            "profile_defined"
+          ]
+        },
+        "max_microsteps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_branches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "concurrency_policy_id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        }
+      },
+      "additionalProperties": false
+    },
+    "initial_state_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "state.schema.json"
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "$ref": "transition.schema.json"
+      }
+    },
+    "guard_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "action_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "invariant_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "definition_provenance": {
+      "$ref": "common.schema.json#/$defs/reference"
+    },
+    "metadata": {
+      "$ref": "common.schema.json#/$defs/metadata"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "action.schema.json"
+      },
+      "description": "Optional inline action definitions; implementations still register trusted handlers by action_id."
+    },
+    "guards": {
+      "type": "array",
+      "items": {
+        "$ref": "guard.schema.json"
+      },
+      "description": "Optional inline guard definitions; executable evaluator code remains outside the machine document."
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "$ref": "invariant.schema.json"
+      },
+      "description": "Optional inline invariant definitions; executable evaluator code remains outside the machine document."
+    }
+  },
+  "additionalProperties": false
+}
