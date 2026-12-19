@@ -151,10 +151,8 @@ class MachineEngine:
                 if sid not in self.states:
                     raise DefinitionError(f"Transition {transition['transition_id']} references unknown state {sid}")
             source_id, target_id = sources[0], targets[0]
-            if self.states[source_id]["state_type"] == "compound":
-                raise DefinitionError("Runtime 0.2b transitions must originate at an active atomic/final leaf")
-            if self.states[source_id]["state_type"] == "final":
-                raise DefinitionError(f"Final state {source_id} cannot be a transition source")
+            if self.states[source_id]["state_type"] != "atomic":
+                raise DefinitionError("Runtime 0.2b transitions must originate at an active atomic leaf")
             if self.states[target_id]["state_type"] == "final" and self.children[target_id]:
                 raise DefinitionError(f"Final target {target_id} cannot have children")
             gid = transition.get("guard_id")
