@@ -26,6 +26,7 @@ The profiles share the generic execution contract but retain separate domain obj
 - [Example machines](examples/)
 - [Conformance vectors](conformance/test-vectors.json)
 - [Schema and semantic validator](validation/README.md)
+- [PostgreSQL persistence profile](persistence/postgresql/README.md)
 
 ## Reference runtime
 
@@ -45,4 +46,4 @@ Definitions pin machine and schema versions. Runtime implementations MUST reject
 
 ## Current scope and limitations
 
-This initial delivery establishes the normative model, interoperable JSON contracts, examples, conformance vectors, and an early reference runtime. It is not a production-ready workflow engine. Durable database transactions, distributed event deduplication, hierarchical/parallel execution, and saga recovery remain future milestones.
+This initial delivery establishes the normative model, interoperable JSON contracts, examples, conformance vectors, and an early reference runtime. It is not a production-ready workflow engine. The PostgreSQL DDL baseline is now included and is exercised by CI smoke tests; a transactional runtime adapter, distributed event deduplication, hierarchical/parallel execution, and saga recovery remain future milestones.
