@@ -85,6 +85,8 @@ class MachineEngine:
         self.unknown_policy = self.policy.get("unknown_guard_policy", "block")
         if self.unknown_policy not in {"block", "defer", "branch", "fallback"}:
             raise DefinitionError(f"Unsupported unknown_guard_policy: {self.unknown_policy}")
+        if self.unknown_policy == "branch" and self.mode != "branching":
+            raise DefinitionError("unknown_guard_policy=branch requires selection_mode=branching")
         for state_id in d["initial_state_ids"]:
             if state_id not in self.states:
                 raise DefinitionError(f"Unknown initial state: {state_id}")
@@ -199,8 +201,8 @@ class MachineEngine:
                     eligible.append(transition)
                 elif guard.value is None:
                     unknown.append(transition)
-            if self.unknown_policy == "branch" and unknown:
-                return self._dispatch_branches(event, source, eligible, unknown, result)
+            if self.mode == "branching":
+                return self._dispatch_branches(event, source, eligible, unknown if self.unknown_policy == "branch" else [], result)
             if self.unknown_policy == "fallback" and unknown:
                 fallback_id = self.policy["unknown_guard_fallback_transition_id"]
                 eligible = [t for t in self.transitions if t["transition_id"] == fallback_id and set(t["source_state_ids"]).issubset(source)]
@@ -257,7 +259,9 @@ class MachineEngine:
         alternatives = list(eligible)
         for transition in unknown:
             alternatives.append(transition)
-        if len(alternatives) > self.policy.get("max_branches", 64):
+        include_no_transition = bool(unknown)
+        branch_count = len(alternatives) + (1 if include_no_transition else 0)
+        if branch_count > self.policy.get("max_branches", 64):
             result.outcome, result.failure_category = "rejected", "conflict"
             result.detail = "max_branches exceeded; no alternatives were discarded silently."
             return self._record(result)
@@ -270,12 +274,25 @@ class MachineEngine:
                 result.outcome, result.failure_category, result.detail = "failed", "invariant", str(exc)
                 return self._record(result)
             assumption = "guard_true" if transition not in unknown else "guard_unknown_assumed_true"
+            transition_id = transition["transition_id"]
+            branch_id = hashlib.sha256((self.instance_id + ":" + event.event_id + ":" + transition_id).encode()).hexdigest()[:24]
             result.branches.append({
-                "branch_id": hashlib.sha256(f"{self.instance_id}:{event.event_id}:{transition['transition_id']}".encode()).hexdigest()[:24],
+                "branch_id": branch_id,
                 "parent_branch_id": None,
-                "transition_id": transition["transition_id"],
+                "transition_id": transition_id,
                 "assumption": assumption,
                 "target_configuration": sorted(target),
+                "context_version": self.context_version,
+                "actions_deferred": True,
+            })
+        if include_no_transition:
+            branch_id = hashlib.sha256((self.instance_id + ":" + event.event_id + ":no-transition").encode()).hexdigest()[:24]
+            result.branches.append({
+                "branch_id": branch_id,
+                "parent_branch_id": None,
+                "transition_id": None,
+                "assumption": "all_unknown_guards_false",
+                "target_configuration": sorted(source),
                 "context_version": self.context_version,
                 "actions_deferred": True,
             })
