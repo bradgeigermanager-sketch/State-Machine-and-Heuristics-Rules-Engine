@@ -406,6 +406,39 @@ def test_parallel_joint_transitions_reject_conflicting_context_writes_atomically
     assert engine.context_version == 0
 
 
+
+def test_unknown_guard_in_one_region_prevents_partial_joint_commit():
+    machine = parallel_machine()
+    machine["guard_ids"] = ["identity_ready"]
+    machine["transitions"][3]["guard_id"] = "identity_ready"
+    engine = MachineEngine(machine, guards={"identity_ready": lambda c, e: None})
+    result = engine.dispatch(Event("p2-unknown", "tick"))
+    assert result.outcome == "rejected"
+    assert result.failure_category == "guard_unknown"
+    assert "prevents a partial multi-region commit" in result.detail
+    assert engine.configuration == {"root", "parallel", "a1", "b1"}
+    assert engine.context_version == 0
+
+
+def test_joint_invariants_are_evaluated_against_combined_configuration():
+    machine = parallel_machine()
+    machine["invariant_ids"] = ["both_regions_advanced"]
+    engine = MachineEngine(
+        machine,
+        invariants={
+            "both_regions_advanced": lambda config, context:
+                ({"a1", "b1"}.issubset(config) or {"a2", "b2"}.issubset(config))
+        }
+    )
+    result = engine.dispatch(Event("p2-invariant", "tick"))
+    assert result.outcome == "committed"
+    assert engine.configuration == {"root", "parallel", "a2", "b2"}
+    assert any(
+        item["invariant_id"] == "both_regions_advanced" and item["phase"] == "pre_commit"
+        for item in result.invariant_results
+    )
+
+
 def test_parallel_transition_cannot_cross_region_boundary():
     machine = parallel_machine()
     machine["transitions"].append({
