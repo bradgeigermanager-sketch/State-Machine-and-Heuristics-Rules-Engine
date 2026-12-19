@@ -184,3 +184,47 @@ def test_postgres_failed_action_does_not_persist_new_configuration():
         ).fetchone()
     assert instance == (["start"], 0, 0)
     assert inbox == ("dead_letter",)
+
+
+def test_postgres_persists_eventless_completion_trace():
+    import psycopg
+
+    definition = basic_machine("integration.completion." + uuid.uuid4().hex)
+    definition["states"].insert(1, {"state_id": "processing", "state_type": "atomic"})
+    definition["transitions"] = [
+        {
+            "transition_id": "begin",
+            "source_state_ids": ["start"],
+            "target_state_ids": ["processing"],
+            "trigger": {"kind": "event", "event_type": "begin"},
+            "action_ids": [],
+            "priority": 1
+        },
+        {
+            "transition_id": "complete",
+            "source_state_ids": ["processing"],
+            "target_state_ids": ["done"],
+            "trigger": {"kind": "eventless"},
+            "action_ids": [],
+            "priority": 1
+        }
+    ]
+    engine = MachineEngine(definition)
+    store = adapter()
+    store.create_instance(engine, created_by="github-actions")
+    event = Event(str(uuid.uuid4()), "begin", producer="ci")
+
+    result = store.dispatch(engine, event)
+    assert result.outcome == "committed"
+    assert result.selected_transition_ids == ["begin", "complete"]
+    assert result.completion_transition_ids == ["complete"]
+    assert result.microstep_count == 2
+
+    with psycopg.connect(DSN) as connection:
+        trace = connection.execute(
+            "SELECT selected_transition_ids, completion_transition_ids, microstep_count "
+            "FROM usms.execution_records WHERE instance_id = %s AND event_id = %s",
+            (engine.instance_id, event.event_id),
+        ).fetchone()
+
+    assert trace == (["begin", "complete"], ["complete"], 2)
