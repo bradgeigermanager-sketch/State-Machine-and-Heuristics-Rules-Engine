@@ -65,3 +65,14 @@ From this directory:
     pytest
 
 The runtime uses only the Python standard library. Pytest is needed only for the test suite.
+
+
+## PostgreSQL persistence adapter
+
+The optional `PostgresRuntimeAdapter` wraps a runtime dispatch in a PostgreSQL transaction. It uses row locking, durable event-inbox deduplication, immutable machine-definition digests, execution records, branch-hypothesis persistence, and atomic instance snapshot updates. Deferred events can be retried with the same event identity; reusing an event ID with a different payload raises an idempotency conflict.
+
+Install with:
+
+    python -m pip install -e ".[postgres,test]"
+
+The adapter accepts a DB-API connection factory, so psycopg is optional and is not imported by the runtime core. The adapter's database transaction is authoritative; the configured local journal is a best-effort mirror. See [the PostgreSQL persistence profile](../persistence/postgresql/README.md) for its transaction boundary and production limitations.
