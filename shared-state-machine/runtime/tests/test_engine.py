@@ -326,15 +326,71 @@ def test_failed_nested_exit_action_preserves_prior_configuration_and_context():
     assert engine.context == {"unchanged": True}
 
 
-def test_runtime_rejects_parallel_states_instead_of_flattening_them():
-    machine = compound_machine()
-    machine["states"][1] = {
-        "state_id": "work", "state_type": "parallel", "parent_state_id": "root",
-        "regions": [{"region_id": "r1", "initial_state_id": "ready", "state_ids": ["ready"]},
-                    {"region_id": "r2", "initial_state_id": "done", "state_ids": ["done"]}]
+def parallel_machine():
+    return {
+        "machine_id": "test.parallel", "machine_version": "0.2.1",
+        "initial_state_ids": ["root"],
+        "states": [
+            {"state_id": "root", "state_type": "compound", "initial_child_state_id": "parallel"},
+            {"state_id": "parallel", "state_type": "parallel", "parent_state_id": "root",
+             "regions": [
+                 {"region_id": "region-a", "initial_state_id": "a1", "state_ids": ["a1", "a2"]},
+                 {"region_id": "region-b", "initial_state_id": "b1", "state_ids": ["b1", "b2"]}
+             ]},
+            {"state_id": "a1", "state_type": "atomic", "parent_state_id": "parallel"},
+            {"state_id": "a2", "state_type": "atomic", "parent_state_id": "parallel"},
+            {"state_id": "b1", "state_type": "atomic", "parent_state_id": "parallel"},
+            {"state_id": "b2", "state_type": "atomic", "parent_state_id": "parallel"}
+        ],
+        "execution_policy": {"selection_mode": "priority", "unknown_guard_policy": "block",
+                             "event_ordering": "instance_fifo"},
+        "guard_ids": [], "action_ids": [],
+        "transitions": [
+            {"transition_id": "advance-a", "source_state_ids": ["a1"], "target_state_ids": ["a2"],
+             "trigger": {"kind": "event", "event_type": "advance_a"}, "action_ids": [], "priority": 1},
+            {"transition_id": "advance-b", "source_state_ids": ["b1"], "target_state_ids": ["b2"],
+             "trigger": {"kind": "event", "event_type": "advance_b"}, "action_ids": [], "priority": 1},
+            {"transition_id": "tick-a", "source_state_ids": ["a1"], "target_state_ids": ["a2"],
+             "trigger": {"kind": "event", "event_type": "tick"}, "action_ids": [], "priority": 2},
+            {"transition_id": "tick-b", "source_state_ids": ["b1"], "target_state_ids": ["b2"],
+             "trigger": {"kind": "event", "event_type": "tick"}, "action_ids": [], "priority": 1}
+        ]
     }
-    with pytest.raises(DefinitionError, match="parallel states"):
-        MachineEngine(machine)
+
+
+def test_parallel_state_initializes_every_orthogonal_region():
+    engine = MachineEngine(parallel_machine())
+    assert engine.configuration == {"root", "parallel", "a1", "b1"}
+
+
+def test_parallel_region_transition_preserves_other_regions():
+    engine = MachineEngine(parallel_machine())
+    result = engine.dispatch(Event("p1", "advance_a"))
+    assert result.outcome == "committed"
+    assert engine.configuration == {"root", "parallel", "a2", "b1"}
+
+
+def test_parallel_transitions_in_different_regions_conflict_instead_of_dropping_one():
+    engine = MachineEngine(parallel_machine())
+    result = engine.dispatch(Event("p2", "tick"))
+    assert result.outcome == "rejected"
+    assert result.failure_category == "conflict"
+    assert "different orthogonal regions" in result.detail
+    assert engine.configuration == {"root", "parallel", "a1", "b1"}
+
+
+def test_parallel_transition_cannot_cross_region_boundary():
+    machine = parallel_machine()
+    machine["transitions"].append({
+        "transition_id": "cross-region", "source_state_ids": ["a1"], "target_state_ids": ["b2"],
+        "trigger": {"kind": "event", "event_type": "cross_region"}, "action_ids": [], "priority": 1
+    })
+    engine = MachineEngine(machine)
+    result = engine.dispatch(Event("p3", "cross_region"))
+    assert result.outcome == "failed"
+    assert result.failure_category == "invariant"
+    assert "same orthogonal region" in result.detail
+    assert engine.configuration == {"root", "parallel", "a1", "b1"}
 
 
 def test_runtime_rejects_cyclic_compound_hierarchy():
