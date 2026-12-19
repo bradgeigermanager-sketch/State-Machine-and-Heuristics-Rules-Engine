@@ -342,3 +342,12 @@ def test_runtime_rejects_cyclic_compound_hierarchy():
     machine["states"][0]["parent_state_id"] = "work"
     with pytest.raises(DefinitionError):
         MachineEngine(machine)
+
+
+def test_compound_workflow_example_executes_end_to_end():
+    definition = json.loads((EXAMPLES / "compound-workflow.machine.json").read_text())
+    engine = MachineEngine(definition)
+    assert engine.configuration == {"workflow", "work", "queued"}
+    result = engine.dispatch(Event("h4", "work_completed"))
+    assert result.outcome == "committed"
+    assert engine.configuration == {"workflow", "completed"}
