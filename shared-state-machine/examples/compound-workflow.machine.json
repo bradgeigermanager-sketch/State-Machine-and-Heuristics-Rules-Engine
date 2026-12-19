@@ -49,7 +49,8 @@
         "kind": "event",
         "event_type": "work_completed"
       },
-      "action_ids": []
+      "action_ids": [],
+      "priority": 1
     }
   ],
   "guard_ids": [],
