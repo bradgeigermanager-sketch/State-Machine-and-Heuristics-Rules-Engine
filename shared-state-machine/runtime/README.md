@@ -1,4 +1,4 @@
-# USMS Reference Runtime 0.2c
+# USMS Reference Runtime 0.3
 
 This is an executable reference implementation of a deliberately bounded subset of USMS 1.0.0-draft.1.
 
@@ -10,7 +10,9 @@ This is an executable reference implementation of a deliberately bounded subset 
 - Whole-macrostep staging: the external event transition and all completion transitions are committed together only after the configuration reaches stability.
 - Nested compound states with recursive initial-state entry.
 - Parallel states with two or more explicit orthogonal regions.
-- Initialization of every region and preservation of the other regions during a region-local transition.
+- Initialization of every region, region-local transitions, and atomic joint transitions across independent regions.
+- Per-region deterministic/priority selection and one-microstep joint commits against a shared pre-macrostep snapshot.
+- Conflict detection for overlapping state deltas, unresolved cross-region guards, and duplicate context-key writes across transitions.
 - Complete active configuration representation, including all active compound ancestors and one active subconfiguration per parallel region.
 - Atomic and final leaf states.
 - Deterministic and priority selection with explicit conflict on unresolved ties.
@@ -34,11 +36,12 @@ If no event-triggered transition matches, enabled eventless transitions may stil
 
 A parallel state initializes every declared region. Each region has exactly one active direct child, which may itself be a nested compound state. A region-local transition must remain inside the same region and preserves the active configurations of all other regions.
 
-If one event or completion evaluation enables transitions in multiple orthogonal regions, Runtime 0.2c reports a conflict rather than silently selecting one by priority or list order. It does not yet combine disjoint regional transitions into one atomic multi-region microstep. Transitions that exit an active parallel state or cross a region boundary are also rejected.
+Runtime 0.3 can combine one selected transition from each of multiple independent regions of the same active parallel parent into one atomic microstep. All guards read the same pre-macrostep context snapshot. The engine combines each transition's state delta, validates the complete target configuration, runs all exits before transitions before entries in declared region order, stages context writes, and checks invariants against the final combined state/context before committing. The entire event plus completion run-to-stability remains one macrostep and increments context_version once.
+
+The runtime rejects overlapping exit/entry deltas, transitions from unrelated parallel parents, global-plus-regional combinations, cross-region targets, exits of active parallel parents, duplicate context-key writes across different regional transitions, and unresolved guards in a region that would otherwise be omitted from a partial commit. A joint regional set counts as one microstep, regardless of the number of selected regional transitions.
 
 ## Not yet implemented
 
-- Atomic simultaneous transition sets across orthogonal regions.
 - Exiting parallel states through cross-region synchronization.
 - History states.
 - External effects, retry orchestration, saga compensation, and reconciliation.
@@ -55,7 +58,7 @@ This is an in-process staging guarantee, not a distributed transaction guarantee
 
 ## Explicitly unsupported
 
-Runtime 0.2c rejects history pseudostates, eventless transitions in branching mode, multiple active roots, transitions with multiple sources or targets, external/irreversible/human action categories, and unsupported cross-region execution. Specification support does not imply runtime support.
+Runtime 0.3 rejects history pseudostates, eventless transitions in branching mode, multiple active roots, transitions with multiple sources or targets, external/irreversible/human action categories, and unsupported cross-region execution. Specification support does not imply runtime support.
 
 ## Run tests
 
