@@ -102,6 +102,8 @@ class MachineEngine:
         for action_id, spec in action_specs.items():
             if spec.get("effect_class") not in {"pure", "context_write"}:
                 raise DefinitionError(f"Runtime 0.1 refuses non-transactional action effect {spec.get('effect_class')!r} ({action_id})")
+            if spec.get("category") not in {"internal", "informational"}:
+                raise DefinitionError(f"Runtime 0.1 refuses action category {spec.get('category')!r} ({action_id})")
         for transition in self.transitions:
             for sid in transition["source_state_ids"] + transition["target_state_ids"]:
                 if sid not in self.states:
