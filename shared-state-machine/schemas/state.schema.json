@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/state.schema.json",
+  "title": "USMS State Definition",
+  "description": "A state node in a versioned state-machine definition.",
+  "type": "object",
+  "required": [
+    "state_id",
+    "state_type"
+  ],
+  "properties": {
+    "state_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "state_type": {
+      "enum": [
+        "initial",
+        "atomic",
+        "compound",
+        "parallel",
+        "final",
+        "suspended",
+        "error",
+        "recovery",
+        "history"
+      ]
+    },
+    "parent_state_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "initial_child_state_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "region_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "region_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "entry_actions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      }
+    },
+    "exit_actions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      }
+    },
+    "invariant_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "metadata": {
+      "$ref": "common.schema.json#/$defs/metadata"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state_type": {
+            "const": "compound"
+          }
+        },
+        "required": [
+          "state_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "initial_child_state_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state_type": {
+            "const": "parallel"
+          }
+        },
+        "required": [
+          "state_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "region_ids"
+        ],
+        "properties": {
+          "region_ids": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
