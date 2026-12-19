@@ -1,0 +1,121 @@
+id,name,type,system,definition,source_url,aliases,see_also
+c001,Criminal Offense,System,Meta,"An act or omission prohibited by law, punishable by the state.",https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/01%3A_Introduction_to_Criminal_Law/1.04%3A_Classification_of_Crimes,Crime; Offense,c002;c003;c004
+c002,Felony,Classification,Classification,"Most serious crime. Generally >1 year in state prison.",https://www.nolo.com/legal-encyclopedia/felony-misdemeanor-infracton.html,Felony,c003;c004;c005
+c003,Misdemeanor,Classification,Classification,"Less serious than felony. Typically up to 1 year in county jail.",https://www.nolo.com/legal-encyclopedia/felony-misdemeanor-infracton.html,Misdemeanor,c002;c004;c005
+c004,Infraction,Classification,Classification,"Least serious violation. Typically fine only, no jail.",https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/01%3A_Introduction_to_Criminal_Law/1.04%3A_Classification_of_Crimes,Violation; Petty Offense,c002;c003
+c005,Wobbler,Classification,Classification,"Can be prosecuted as either felony or misdemeanor.",https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/01%3A_Introduction_to_Criminal_Law/1.04%3A_Classification_of_Crimes,Felony-Misdemeanor,c002;c003
+c006,Actus Reus,Element,Elements,"Prohibited act or omission. External element.",https://www.britannica.com/topic/criminal-law,Guilty Act,c007;c008
+c007,Mens Rea,Element,Elements,"Mental state: purpose, knowledge, recklessness, negligence.",https://www.britannica.com/topic/criminal-law,Guilty Mind,c006;c009;c010;c011;c012
+c008,Omission,Element,Elements,"Failure to perform legally required act.",https://www.britannica.com/topic/criminal-law,Failure to Act,c006
+c009,Purpose,Element,Elements,"Conscious objective to engage in conduct or cause result. MPC highest.",https://digest.law,Purposely; Intent,c007;c010
+c010,Knowledge,Element,Elements,"Aware conduct is practically certain to cause result.",https://digest.law,Knowingly,c007;c009;c011
+c011,Recklessness,Element,Elements,"Consciously disregards substantial unjustifiable risk.",https://digest.law,Recklessly,c007;c010;c012
+c012,Negligence,Element,Elements,"Should have been aware of substantial unjustifiable risk.",https://digest.law,Negligently,c007;c011
+c013,Strict Liability,Element,Elements,"Liability without Mens Rea.",https://digest.law,Strict Liability Offense,c007
+c014,Causation,Element,Elements,"Link between act and harm: factual + proximate.",https://www.britannica.com/topic/criminal-law,Cause-in-Fact; Proximate Cause,c006;c007
+c015,Concurrence,Element,Elements,"Actus Reus + Mens Rea coincide in time.",https://www.britannica.com/topic/criminal-law,Concurrence,c006;c007
+c016,Homicide,Offense,Persons,"Killing of one human being by another.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Homicide,c017;c018;c019;c020
+c017,Murder,Offense,Persons,"Unlawful killing with malice aforethought. MPC: purposely/knowingly, or recklessly under extreme indifference.",https://digest.law,Murder,c016;c018;c019;c021
+c018,Manslaughter,Offense,Persons,"Unlawful homicide without malice. MPC: recklessly, or under EMED.",https://digest.law,Manslaughter,c016;c017;c022;c023
+c019,First-Degree Murder,Offense,Persons,"Premeditated, willful, deliberate killing. Includes felony murder.",https://digest.law,Murder 1,c017;c020;c021
+c020,Second-Degree Murder,Offense,Persons,"Murder that is not first-degree.",https://digest.law,Murder 2,c017;c019
+c021,Felony Murder,Offense,Persons,"Killing during felony is murder, even if unintended.",https://digest.law,Felony Murder Rule,c017;c019
+c022,Voluntary Manslaughter,Offense,Persons,"Intentional killing in heat of passion, on adequate provocation.",https://digest.law,Voluntary Manslaughter,c018;c023
+c023,Involuntary Manslaughter,Offense,Persons,"Unintentional killing from recklessness or criminal negligence.",https://digest.law,Involuntary Manslaughter,c018;c022
+c024,Negligent Homicide,Offense,Persons,"Killing caused by criminal negligence.",https://digest.law,Negligent Homicide,c016;c018
+c025,Assault,Offense,Persons,"Attempted battery, or placing another in apprehension of immediate harm.",https://digest.law,Assault,c026;c027
+c026,Battery,Offense,Persons,"Intentional harmful or offensive touching.",https://digest.law,Battery,c025;c027
+c027,Aggravated Assault,Offense,Persons,"Attack for purpose of inflicting severe injury, usually with weapon.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Aggravated Assault,c025;c026
+c028,Simple Assault,Offense,Persons,"Assault without weapon and without severe injury.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Simple Assault,c025;c027
+c029,Mayhem,Offense,Persons,"Intentionally disfiguring / disabling a body part.",https://digest.law,Mayhem; Maiming,c026
+c030,Kidnapping,Offense,Persons,"Unlawfully confining / carrying away by force, threat, deception.",https://digest.law,Kidnapping; Abduction,c031
+c031,False Imprisonment,Offense,Persons,"Unlawfully confining without legal authority, without carrying away.",https://digest.law,False Imprisonment,c030
+c032,Stalking,Offense,Persons,"Pattern of repeated unwanted conduct causing fear / harassment.",https://digest.law,Stalking,c033
+c033,Harassment,Offense,Persons,"Course of conduct intended to annoy, alarm, harass.",https://digest.law,Harassment,c032
+c034,Domestic Violence,Offense,Persons,"Violence by current/former intimate partner, family, household. Category, not single offense.",https://digest.law,Domestic Violence; DV,c025;c026;c032
+c035,Sexual Assault,Offense,Persons,"Non-consensual sexual contact, short of rape in some jurisdictions.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Sexual Assault,c036;c037
+c036,Rape,Offense,Persons,"FBI UCR: penetration without consent.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Rape,c035;c037
+c037,Statutory Rape,Offense,Persons,"Sexual activity with person below age of consent. Consent legally impossible.",https://digest.law,Statutory Rape,c036
+c038,Child Abuse,Offense,Persons,"Physical, sexual, emotional abuse or neglect of child.",https://digest.law,Child Abuse,c039
+c039,Child Endangerment,Offense,Persons,"Placing child in situation endangering health/safety.",https://digest.law,Child Endangerment,c038
+c040,Elder Abuse,Offense,Persons,"Abuse, neglect, exploitation of older/vulnerable adult.",https://digest.law,Elder Abuse,c038
+c041,Theft,Offense,Property,"Umbrella: unlawful taking with intent to permanently deprive.",https://bjs.ojp.gov/glossary,Theft; Stealing,c042;c043;c044
+c042,Larceny,Offense,Property,"Trespassory taking + carrying away, no force/fraud, intent to permanently deprive.",https://bjs.ojp.gov/glossary,Larceny,c041;c043;c044
+c043,Burglary,Offense,Property,"Unlawful entry into structure with intent to commit crime inside.",https://bjs.ojp.gov/glossary,Burglary,c042;c044
+c044,Robbery,Offense,Property,"Taking from person/presence by force or threat of force.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Robbery,c042;c043
+c045,Armed Robbery,Offense,Property,"Robbery with deadly weapon.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Armed Robbery,c044
+c046,Carjacking,Offense,Property,"Taking motor vehicle from person by force/threat.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Carjacking,c044;c048
+c047,Shoplifting,Offense,Property,"Taking retail merchandise without paying.",https://bjs.ojp.gov/glossary,Shoplifting; Retail Theft,c042
+c048,Motor Vehicle Theft,Offense,Property,"Theft/attempted theft of motor vehicle.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Motor Vehicle Theft,c042;c046
+c049,Embezzlement,Offense,Property,"Fraudulent conversion by one in lawful possession.",https://bjs.ojp.gov/glossary,Embezzlement,c042;c050;c051
+c050,False Pretenses,Offense,Property,"Obtaining title by false representation, intent to defraud.",https://digest.law,False Pretenses,c049;c051
+c051,Larceny by Trick,Offense,Property,"Obtaining possession (not title) by deception.",https://digest.law,Larceny by Trick,c049;c050
+c052,Fraud,Offense,Property,"Intentional deception to gain advantage, money, property. Umbrella.",https://bjs.ojp.gov/glossary,Fraud,c049;c050;c053;c054
+c053,Mail Fraud,Offense,Property,"Knowing use of mail to perpetrate scheme to defraud.",https://digest.law,Mail Fraud,c052;c054
+c054,Wire Fraud,Offense,Property,"Scheme to defraud using wire/radio/TV in interstate commerce.",https://digest.law,Wire Fraud,c052;c053
+c055,Securities Fraud,Offense,Property,"Deception in purchase/sale of securities.",https://digest.law,Securities Fraud,c052;c056
+c056,Insider Trading,Offense,Property,"Trading on material nonpublic info in breach of duty.",https://digest.law,Insider Trading,c055
+c057,Forgery,Offense,Property,"Making/altering writing to purport to be act of another, intent to defraud.",https://bjs.ojp.gov/glossary,Forgery,c058
+c058,Counterfeiting,Offense,Property,"Making/passing false currency/coins/government obligations.",https://bjs.ojp.gov/glossary,Counterfeiting,c057
+c059,Arson,Offense,Property,"Intentionally setting fire to structure/property.",https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/offense-definitions,Arson,c060
+c060,Criminal Mischief,Offense,Property,"Intentionally damaging/destroying property without consent.",https://digest.law,Criminal Mischief; Vandalism,c059
+c061,Trespass,Offense,Property,"Unlawfully entering/remaining on property after notice.",https://digest.law,Criminal Trespass,c043
+c062,Receiving Stolen Property,Offense,Property,"Receiving/buying/possessing property known stolen.",https://bjs.ojp.gov/glossary,Receiving Stolen Property,c042
+c063,Extortion,Offense,Property,"Obtaining property by threat of harm, exposure, coercion.",https://digest.law,Extortion,c044;c064
+c064,Blackmail,Offense,Property,"Threatening to reveal damaging info unless paid.",https://digest.law,Blackmail,c063
+c065,Bribery,Offense,Public Order,"Offering/giving/soliciting value to influence official act.",https://digest.law,Bribery,c066
+c066,Kickback,Offense,Public Order,"Payment in return for referral/business/favorable treatment.",https://digest.law,Kickback,c065
+c067,Perjury,Offense,Public Order,"Knowingly false statement under oath in legal proceeding.",https://digest.law,Perjury,c068
+c068,False Statement,Offense,Public Order,"Knowingly materially false statement to government agency.",https://digest.law,False Statement,c067
+c069,Obstruction of Justice,Offense,Public Order,"Intentionally interfering with investigation/prosecution.",https://digest.law,Obstruction,c067;c070
+c070,Contempt of Court,Offense,Public Order,"Disobeying court order, or disrupting proceedings.",https://digest.law,Contempt,c069
+c071,Disorderly Conduct,Offense,Public Order,"Conduct disturbing public peace, causing alarm.",https://digest.law,Disorderly Conduct,c072
+c072,Public Intoxication,Offense,Public Order,"Intoxicated in public endangering self/others or disturbing peace.",https://digest.law,Public Intoxication,c071
+c073,DUI,Offense,Public Order,"Operating vehicle while impaired by alcohol/drugs.",https://digest.law,DUI; DWI; OUI,c072
+c074,Drug Possession,Offense,Drugs,"Knowingly possessing controlled substance without authorization.",https://digest.law,Drug Possession,c075;c076
+c075,Drug Distribution,Offense,Drugs,"Selling/giving/delivering controlled substance.",https://digest.law,Drug Distribution,c074;c076
+c076,Drug Trafficking,Offense,Drugs,"Manufacturing/transporting/distributing large quantities.",https://digest.law,Drug Trafficking,c074;c075
+c077,Drug Manufacturing,Offense,Drugs,"Producing/synthesizing controlled substance.",https://digest.law,Drug Manufacturing,c076
+c078,Prostitution,Offense,Public Order,"Sexual activity for money/consideration.",https://digest.law,Prostitution,c079
+c079,Human Trafficking,Offense,Persons,"Recruiting/transporting/exploiting by force, fraud, coercion for labor/sex.",https://digest.law,Human Trafficking,c078
+c080,Gambling,Offense,Public Order,"Operating/participating in unlawful games of chance.",https://digest.law,Gambling,c081
+c081,Bookmaking,Offense,Public Order,"Taking/accepting bets unlawfully.",https://digest.law,Bookmaking,c080
+c082,Tax Evasion,Offense,White Collar,"Willfully attempting to evade/defeat tax obligation.",https://digest.law,Tax Evasion,c083
+c083,Tax Avoidance,Concept,White Collar,"Lawfully minimizing tax. NOT a crime.",https://digest.law,Tax Avoidance,c082
+c084,Money Laundering,Offense,White Collar,"Concealing origin of criminal proceeds.",https://digest.law,Money Laundering,c085
+c085,RICO,Offense,White Collar,"Federal law: pattern of racketeering by enterprise.",https://digest.law,RICO,c084;c086
+c086,Racketeering,Offense,White Collar,"Pattern of illegal activity as part of enterprise.",https://digest.law,Racketeering,c085
+c087,Attempt,Offense,Inchoate,"Specific intent + substantial step, crime not completed.",https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/06%3A_Inchoate_Offenses/6.04%3A_End-of-Chapter_Material,Attempt,c088;c089
+c088,Conspiracy,Offense,Inchoate,"Agreement of 2+ to commit unlawful act + overt act.",https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/06%3A_Inchoate_Offenses/6.04%3A_End-of-Chapter_Material,Conspiracy,c087;c089
+c089,Solicitation,Offense,Inchoate,"Asking/urging/hiring another to commit crime, intent it be committed.",https://biz.libretexts.org/Bookshelves/Criminal_Law/Criminal_Law_1e_(Lumen)/06%3A_Inchoate_Offenses/6.04%3A_End-of-Chapter_Material,Solicitation,c087;c088
+c090,Inchoate Offense,System,Inchoate,"Crime of preparing/seeking to commit another crime.",https://en.wikipedia.org/wiki/Inchoate_offense,Inchoate Offense,c087;c088;c089
+c091,Accomplice Liability,System,Liability,"Liability for helping/encouraging another's crime.",https://digest.law,Accomplice Liability,c092;c093
+c092,Principal,Actor,Liability,"Person who actually commits criminal act.",https://digest.law,Principal,c091;c093
+c093,Accessory After the Fact,Actor,Liability,"Assists felon after crime to hinder apprehension.",https://digest.law,Accessory,c091;c092
+c094,Self-Defense,Defense,Defenses,"Justification: reasonable force vs imminent unlawful force.",https://digest.law,Self-Defense,c095;c096
+c095,Defense of Others,Defense,Defenses,"Justification: reasonable force to protect another.",https://digest.law,Defense of Others,c094
+c096,Defense of Property,Defense,Defenses,"Justification: reasonable non-deadly force to protect property.",https://digest.law,Defense of Property,c094
+c097,Excuse,Defense,Defenses,"Act wrong but actor not blameworthy.",https://digest.law,Excuse,c094;c098;c099;c100
+c098,Insanity Defense,Defense,Defenses,"Excuse: mental disease/defect at time of act.",https://digest.law,Insanity Defense,c097
+c099,Duress,Defense,Defenses,"Excuse: act under imminent threat, no escape.",https://digest.law,Duress,c097
+c100,Necessity,Defense,Defenses,"Lesser harm to avoid greater imminent harm.",https://digest.law,Necessity,c097;c099
+c101,Entrapment,Defense,Defenses,"Government induced non-predisposed person to commit crime.",https://digest.law,Entrapment,c097
+c102,Statute of Limitations,System,Procedure,"Time limit for prosecution.",https://digest.law,Statute of Limitations,c001
+c103,Double Jeopardy,System,Procedure,"Cannot be tried twice for same offense by same sovereign.",https://digest.law,Double Jeopardy,c001
+c104,Burden of Proof,System,Procedure,"Prosecution must prove every element beyond reasonable doubt.",https://www.britannica.com/topic/criminal-law,Burden of Proof,c001
+c105,Probable Cause,System,Procedure,"Facts sufficient for reasonable belief crime committed / evidence found.",https://digest.law,Probable Cause,c106
+c106,Reasonable Suspicion,System,Procedure,"Specific facts suggesting criminal activity. For stop/frisk.",https://digest.law,Reasonable Suspicion,c105
+c107,Arrest,Event,Procedure,"Taking person into custody on probable cause.",https://digest.law,Arrest,c105;c108
+c108,Citation,Event,Procedure,"Written notice to appear, without custodial arrest.",https://digest.law,Citation; Ticket,c107
+c109,Indictment,Event,Procedure,"Grand jury charging document.",https://digest.law,Indictment,c110
+c110,Information,Event,Procedure,"Prosecutor charging document.",https://digest.law,Information,c109
+c111,Arraignment,Event,Procedure,"First appearance: charges read, plea entered, bail set.",https://digest.law,Arraignment,c112
+c112,Plea,Event,Procedure,"Formal response: guilty / not guilty / no contest.",https://digest.law,Plea,c111;c113
+c113,Plea Bargain,Event,Procedure,"Negotiated guilty plea to lesser/fewer charges.",https://digest.law,Plea Bargain,c112
+c114,Bail,System,Procedure,"Money/conditions to secure release before trial.",https://digest.law,Bail,c115
+c115,Bond,System,Procedure,"Money/surety posted to guarantee appearance.",https://digest.law,Bond,c114
+c116,Sentencing,Event,Procedure,"Court imposing punishment after conviction.",https://digest.law,Sentencing,c117;c118;c119
+c117,Probation,System,Procedure,"Supervised release in community instead of prison.",https://digest.law,Probation,c118;c116
+c118,Parole,System,Procedure,"Supervised release from prison before full sentence.",https://digest.law,Parole,c117;c116
+c119,Restitution,System,Procedure,"Payment to victim for losses.",https://digest.law,Restitution,c116
+c120,Fine,System,Procedure,"Monetary penalty paid to state.",https://digest.law,Fine,c119
