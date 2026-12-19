@@ -1,8 +1,8 @@
 """Reference event dispatcher for the bounded USMS execution profile.
 
 Runtime 0.2b supports nested compound states and region-local transitions in parallel states.
-Cross-region simultaneous transition commits, history, eventless transitions, durable
-persistence, and external effects remain unsupported and are rejected explicitly.
+Cross-region simultaneous transition commits, history, durable persistence, and external
+effects remain unsupported and are rejected explicitly.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import uuid
 from copy import deepcopy
 from typing import Any, Callable, Mapping
 
-from .errors import ActionExecutionError, DefinitionError, ExecutionConflict, GuardEvaluationError
+from .errors import ActionExecutionError, DefinitionError, ExecutionConflict, GuardEvaluationError, MicrostepLimitExceeded
 from .journal import InMemoryJournal
 from .models import DispatchResult, Event, GuardResult
 
@@ -163,12 +163,22 @@ class MachineEngine:
             for aid in transition.get("action_ids", []):
                 if aid not in declared_actions or aid not in self.actions:
                     raise DefinitionError(f"Action {aid!r} is not both declared and registered")
-            if transition.get("trigger", {}).get("kind") != "event":
-                raise DefinitionError("Runtime 0.2b supports event-triggered transitions only")
+            if transition.get("trigger", {}).get("kind") not in {"event", "eventless"}:
+                raise DefinitionError("Runtime 0.2c supports event-triggered or eventless transitions only")
         if self.unknown_policy == "fallback":
             fallback = self.policy.get("unknown_guard_fallback_transition_id")
             if fallback not in set(transition_ids):
                 raise DefinitionError("fallback policy requires a registered fallback transition")
+
+        self.has_eventless = any(t.get("trigger", {}).get("kind") == "eventless" for t in self.transitions)
+        self.max_microsteps = self.policy.get("max_microsteps", 100)
+        if not isinstance(self.max_microsteps, int) or isinstance(self.max_microsteps, bool) or self.max_microsteps < 1:
+            raise DefinitionError("max_microsteps must be a positive integer")
+        if self.has_eventless:
+            if self.mode == "branching":
+                raise DefinitionError("Runtime 0.2c does not combine eventless completion with branching hypotheses")
+            if self.policy.get("processing_mode", "run_to_completion") != "run_to_completion":
+                raise DefinitionError("Eventless transitions require processing_mode=run_to_completion")
 
     def _region_for_child(self, parallel_state_id: str, child_state_id: str) -> str:
         for region in self.states[parallel_state_id].get("regions", []):
@@ -302,12 +312,16 @@ class MachineEngine:
                 raise DefinitionError(f"Invariant {invariant_id!r} failed at {phase}")
         return results
 
-    def _guard(self, transition: dict[str, Any], event: Event) -> GuardResult:
+    def _guard(
+        self, transition: dict[str, Any], event: Event,
+        context: Mapping[str, Any] | None = None,
+    ) -> GuardResult:
         guard_id = transition.get("guard_id")
         if not guard_id:
             return GuardResult(True)
+        guard_context = self.context if context is None else context
         try:
-            value = self.guards[guard_id](deepcopy(self.context), deepcopy(event))
+            value = self.guards[guard_id](deepcopy(dict(guard_context)), deepcopy(event))
         except Exception as exc:
             raise GuardEvaluationError(f"Guard {guard_id!r} raised: {exc}") from exc
         if isinstance(value, GuardResult):
