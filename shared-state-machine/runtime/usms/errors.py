@@ -19,3 +19,7 @@ class GuardEvaluationError(RuntimeErrorBase):
 
 class ActionExecutionError(RuntimeErrorBase):
     """An action failed before the state configuration was committed."""
+
+
+class MicrostepLimitExceeded(RuntimeErrorBase):
+    """Run-to-completion exceeded its configured microstep bound."""
