@@ -92,6 +92,14 @@ class MachineEngine:
                 raise DefinitionError(f"Unknown initial state: {state_id}")
         declared_guards = set(d.get("guard_ids", []))
         declared_actions = set(d.get("action_ids", []))
+        action_specs = self._action_specs()
+        if declared_actions != set(action_specs):
+            missing = sorted(declared_actions - set(action_specs))
+            extra = sorted(set(action_specs) - declared_actions)
+            raise DefinitionError(f"Action definitions must match action_ids; missing={missing}, extra={extra}")
+        for action_id, spec in action_specs.items():
+            if spec.get("effect_class") not in {"pure", "context_write"}:
+                raise DefinitionError(f"Runtime 0.1 refuses non-transactional action effect {spec.get('effect_class')!r} ({action_id})")
         for transition in self.transitions:
             for sid in transition["source_state_ids"] + transition["target_state_ids"]:
                 if sid not in self.states:
@@ -102,9 +110,6 @@ class MachineEngine:
             for aid in transition.get("action_ids", []):
                 if aid not in declared_actions or aid not in self.actions:
                     raise DefinitionError(f"Action {aid!r} is not both declared and registered")
-        for aid, spec in self._action_specs().items():
-            if spec.get("effect_class") not in {"pure", "context_write"}:
-                raise DefinitionError(f"Runtime 0.1 refuses non-transactional action effect {spec.get('effect_class')!r} ({aid})")
         if self.unknown_policy == "fallback":
             fallback = self.policy.get("unknown_guard_fallback_transition_id")
             if fallback not in set(ids):
@@ -228,15 +233,21 @@ class MachineEngine:
             invariant_results = self._check_invariants(target, self.context, "pre_action")
             result.invariant_results.extend(invariant_results)
             staged_context = deepcopy(self.context)
+            action_specs = self._action_specs()
             for action_id in selected[0].get("action_ids", []):
                 try:
-                    patch = self.actions[action_id](deepcopy(staged_context), deepcopy(event)) or {}
+                    patch = self.actions[action_id](deepcopy(staged_context), deepcopy(event))
                 except Exception as exc:
                     result.action_results.append({"action_id": action_id, "outcome": "failed", "error": str(exc)})
                     raise ActionExecutionError(f"Context action {action_id!r} raised: {exc}") from exc
-                if not isinstance(patch, Mapping):
-                    raise ActionExecutionError(f"Context action {action_id!r} must return a mapping patch")
-                staged_context.update(deepcopy(dict(patch)))
+                effect_class = action_specs[action_id]["effect_class"]
+                if effect_class == "pure":
+                    if patch not in (None, {}):
+                        raise ActionExecutionError(f"Pure action {action_id!r} must not return a context patch")
+                else:
+                    if not isinstance(patch, Mapping):
+                        raise ActionExecutionError(f"Context-write action {action_id!r} must return a mapping patch")
+                    staged_context.update(deepcopy(dict(patch)))
                 result.action_results.append({"action_id": action_id, "outcome": "succeeded"})
             result.invariant_results.extend(self._check_invariants(target, staged_context, "pre_commit"))
             self.configuration = target
