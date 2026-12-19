@@ -1,0 +1,33 @@
+name: USMS Schema and Semantic Validation
+
+on:
+  push:
+    branches:
+      - main
+      - feature/universal-state-machine-foundation-v1
+    paths:
+      - "shared-state-machine/**"
+      - ".github/workflows/usms-schema-validation.yml"
+  pull_request:
+    paths:
+      - "shared-state-machine/**"
+      - ".github/workflows/usms-schema-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-usms:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator
+        run: python -m pip install --disable-pip-version-check "jsonschema[format]>=4.23,<5"
+      - name: Validate schemas, examples, and semantic references
+        run: python shared-state-machine/validation/validate_usms.py
