@@ -53,3 +53,13 @@ Before execution, validate target configuration, transition compatibility, requi
 ## 7. Audit output
 
 Record candidate IDs, guard results, source specificity, priorities, tie-break decisions, rejected candidates and reasons, selected transition IDs, branch lineage, evaluator versions, and context version.
+
+## 8. Unknown-guard branching semantics
+
+When a machine selects branching mode and applies the branch unknown-guard policy, an unknown guard is not equivalent to true. The runtime MUST preserve at least:
+- a successor hypothesis under the explicit assumption that the unknown guard is true; and
+- a no-transition/current-configuration hypothesis under the assumption that the unknown guard is false, unless another independently eligible transition supersedes that configuration under the declared selection policy.
+
+If multiple unknown guards interact, a profile MUST define whether the runtime constructs the full Cartesian set of combinations, a bounded subset, or a staged decision graph. It MUST record any omitted combinations and the reason. The implementation MUST NOT silently treat unknown as true or silently discard the no-transition possibility.
+
+Branch alternatives are proposals. Actions with external effects MUST NOT execute merely because a hypothesis is generated. Branch-specific effects require an explicit selection/commit protocol.
