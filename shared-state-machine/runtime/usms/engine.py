@@ -130,7 +130,7 @@ class MachineEngine:
             if evaluator is None:
                 raise DefinitionError(f"Invariant {invariant_id!r} is declared but not registered")
             try:
-                passed = evaluator(configuration, context)
+                passed = evaluator(frozenset(configuration), deepcopy(dict(context)))
             except Exception as exc:
                 raise DefinitionError(f"Invariant {invariant_id!r} errored at {phase}: {exc}") from exc
             if not isinstance(passed, bool):
@@ -145,7 +145,7 @@ class MachineEngine:
         if not guard_id:
             return GuardResult(True)
         try:
-            value = self.guards[guard_id](deepcopy(self.context), event)
+            value = self.guards[guard_id](deepcopy(self.context), deepcopy(event))
         except Exception as exc:
             raise GuardEvaluationError(f"Guard {guard_id!r} raised: {exc}") from exc
         if isinstance(value, GuardResult):
@@ -230,7 +230,7 @@ class MachineEngine:
             staged_context = deepcopy(self.context)
             for action_id in selected[0].get("action_ids", []):
                 try:
-                    patch = self.actions[action_id](deepcopy(staged_context), event) or {}
+                    patch = self.actions[action_id](deepcopy(staged_context), deepcopy(event)) or {}
                 except Exception as exc:
                     result.action_results.append({"action_id": action_id, "outcome": "failed", "error": str(exc)})
                     raise ActionExecutionError(f"Context action {action_id!r} raised: {exc}") from exc
