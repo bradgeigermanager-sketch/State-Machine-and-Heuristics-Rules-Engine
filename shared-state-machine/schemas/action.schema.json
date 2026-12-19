@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/action.schema.json",
+  "title": "USMS Action Definition",
+  "description": "A registered operation with declared effects, timeout, retry, and compensation semantics.",
+  "type": "object",
+  "required": [
+    "action_id",
+    "handler_id",
+    "handler_version",
+    "category",
+    "effect_class",
+    "failure_policy"
+  ],
+  "properties": {
+    "action_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "handler_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "handler_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "category": {
+      "enum": [
+        "internal",
+        "external",
+        "informational",
+        "compensating",
+        "human_mediated"
+      ]
+    },
+    "effect_class": {
+      "enum": [
+        "pure",
+        "context_write",
+        "external_reversible",
+        "external_irreversible",
+        "human_effect"
+      ]
+    },
+    "input_schema_ref": {
+      "$ref": "common.schema.json#/$defs/reference"
+    },
+    "output_schema_ref": {
+      "$ref": "common.schema.json#/$defs/reference"
+    },
+    "idempotent": {
+      "type": "boolean"
+    },
+    "idempotency_key_required": {
+      "type": "boolean"
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "retry_policy": {
+      "type": "object",
+      "required": [
+        "max_attempts",
+        "retryable_failure_categories"
+      ],
+      "properties": {
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retryable_failure_categories": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "timeout",
+              "rate_limit",
+              "transient_unavailable",
+              "concurrency"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "backoff": {
+          "enum": [
+            "fixed",
+            "exponential",
+            "exponential_with_jitter",
+            "none"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "compensation_action_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "failure_policy": {
+      "enum": [
+        "abort",
+        "retry",
+        "compensate",
+        "continue_with_record",
+        "require_human"
+      ]
+    },
+    "authorization_scope": {
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "common.schema.json#/$defs/metadata"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "effect_class": {
+            "const": "external_irreversible"
+          }
+        },
+        "required": [
+          "effect_class"
+        ]
+      },
+      "then": {
+        "required": [
+          "idempotent",
+          "idempotency_key_required"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}
