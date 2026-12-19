@@ -123,8 +123,8 @@ class PostgresRuntimeAdapter:
             INSERT INTO usms.execution_records (
                 execution_id, instance_id, machine_id, machine_version, schema_version,
                 event_id, source_configuration, target_configuration,
-                candidate_transition_ids, selected_transition_ids, guard_results,
-                action_results, invariant_results, outcome, failure_category, detail,
+                candidate_transition_ids, selected_transition_ids, completion_transition_ids,
+                microstep_count, guard_results, action_results, invariant_results, outcome, failure_category, detail,
                 context_version_before, context_version_after, correlation_id,
                 started_at, committed_at
             ) VALUES (
@@ -139,6 +139,7 @@ class PostgresRuntimeAdapter:
                 _json(result.source_configuration),
                 _json(result.target_configuration) if result.target_configuration is not None else None,
                 _json(result.candidate_transition_ids), _json(result.selected_transition_ids),
+                _json(result.completion_transition_ids), result.microstep_count,
                 _json(result.guard_results), _json(result.action_results), _json(result.invariant_results),
                 result.outcome, result.failure_category, result.detail,
                 result.context_version_before, result.context_version_after,
@@ -342,7 +343,7 @@ class PostgresRuntimeAdapter:
             engine.configuration = configuration
             engine.context = context
             engine.context_version = version
-            engine._seen_event_ids = seen - {event.event_id}
+            engine._seen_event_ids = seen
             raise
         finally:
             self._close(connection, cursor)
