@@ -1,4 +1,4 @@
-# Runtime 0.2b Parallel-Region Profile
+# Runtime 0.2c Parallel-Region Profile
 
 **Capability identifier:** `usms.runtime.parallel-regions.v1`  
 **Implementation:** Python reference runtime 0.2b  
