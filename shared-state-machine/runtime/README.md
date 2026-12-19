@@ -1,4 +1,4 @@
-# USMS Reference Runtime 0.2a
+# USMS Reference Runtime 0.2b
 
 This is an executable reference implementation of a deliberately bounded subset of USMS 1.0.0-draft.1.
 
@@ -6,7 +6,9 @@ This is an executable reference implementation of a deliberately bounded subset 
 
 - Event-triggered transitions.
 - Nested compound states with recursive initial-state entry.
-- One active root-to-leaf configuration, represented as the complete active ancestor path.
+- Parallel states with two or more explicit orthogonal regions.
+- Initialization of every region and preservation of the other regions during a region-local transition.
+- Complete active configuration representation, including all active compound ancestors and one active subconfiguration per parallel region.
 - Atomic and final leaf states.
 - Deterministic and priority selection with explicit conflict on unresolved ties.
 - Three-valued guards: true, false, unknown.
@@ -17,9 +19,16 @@ This is an executable reference implementation of a deliberately bounded subset 
 - In-memory event-ID deduplication and append-only in-memory/JSON Lines journals.
 - Explicit rejection of unsupported features.
 
+## Parallel-region execution boundary
+
+A parallel state initializes every declared region. Each active region has exactly one active direct child, which may itself be a nested compound state. A region-local transition must remain inside the same region and preserves the active configurations of all other regions.
+
+If one event enables transitions in multiple orthogonal regions, Runtime 0.2b reports a conflict rather than silently selecting one by priority or list order. It does not yet combine disjoint regional transitions into one atomic macrostep. Transitions that exit an active parallel state or cross a region boundary are also rejected.
+
 ## Not yet implemented
 
-- Parallel states and orthogonal regions.
+- Atomic simultaneous transition sets across orthogonal regions.
+- Exiting parallel states through cross-region synchronization.
 - History states.
 - Eventless transitions and run-to-completion microstep loops.
 - Durable deduplication across process restarts.
@@ -28,13 +37,15 @@ This is an executable reference implementation of a deliberately bounded subset 
 - Distributed concurrency control, version compare-and-swap, and durable recovery.
 - State migration execution.
 
-## Compound-state execution boundary
+## Action and failure boundary
 
-Runtime 0.2a requires exactly one root initial state. It recursively enters the designated initial child of each compound state until it reaches one atomic or final leaf. A committed configuration contains the root, every active compound ancestor, and exactly one active child at each compound level.
+State exit actions execute deepest-first, transition actions next, and state entry actions shallowest-first. Equal-depth state actions use ascending state ID as a deterministic tie-breaker. Actions are staged against a copied context. A pure action must return no patch; a context-write action must return a mapping patch. Any action exception, invalid patch, or failed invariant prevents the new configuration and staged context from being committed.
 
-Transitions originate from one active atomic leaf and target one state in the same root tree. Targeting a compound state recursively enters its designated initial descendant. Exits run deepest-first; entries run shallowest-first. State-level entry/exit actions and transition actions are staged as context-only operations. If any action or invariant fails, the prior configuration and context remain committed.
+This is an in-process staging guarantee, not a distributed transaction guarantee. Handlers must remain free of external side effects; the runtime cannot roll back an external system that a handler improperly modifies.
 
-The runtime deliberately rejects parallel regions, history, non-event triggers, multiple roots, and unsupported side effects. Specification support does not imply runtime support.
+## Explicitly unsupported
+
+Runtime 0.2b rejects history pseudostates, eventless/completion transitions, multiple active roots, transitions with multiple sources or targets, external/irreversible/human action categories, and unsupported cross-region execution. Specification support does not imply runtime support.
 
 ## Run tests
 
