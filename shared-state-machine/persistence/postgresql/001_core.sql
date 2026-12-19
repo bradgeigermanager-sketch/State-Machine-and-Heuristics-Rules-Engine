@@ -258,3 +258,59 @@ DROP TRIGGER IF EXISTS branch_hypotheses_identity_immutable ON usms.branch_hypot
 CREATE TRIGGER branch_hypotheses_identity_immutable
 BEFORE UPDATE ON usms.branch_hypotheses
 FOR EACH ROW EXECUTE FUNCTION usms.protect_branch_hypothesis_identity();
+
+
+CREATE OR REPLACE FUNCTION usms.protect_instance_identity()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF ROW(NEW.instance_id, NEW.machine_id, NEW.machine_version, NEW.schema_version, NEW.created_at)
+       IS DISTINCT FROM
+       ROW(OLD.instance_id, OLD.machine_id, OLD.machine_version, OLD.schema_version, OLD.created_at) THEN
+        RAISE EXCEPTION 'USMS machine instance identity and pinned versions are immutable';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS machine_instance_identity_immutable ON usms.machine_instances;
+CREATE TRIGGER machine_instance_identity_immutable
+BEFORE UPDATE ON usms.machine_instances
+FOR EACH ROW EXECUTE FUNCTION usms.protect_instance_identity();
+
+CREATE OR REPLACE FUNCTION usms.protect_action_effect_identity()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF ROW(NEW.effect_id, NEW.instance_id, NEW.execution_id, NEW.action_id,
+           NEW.handler_version, NEW.idempotency_key, NEW.effect_class,
+           NEW.request_digest, NEW.compensation_for, NEW.created_at)
+       IS DISTINCT FROM
+       ROW(OLD.effect_id, OLD.instance_id, OLD.execution_id, OLD.action_id,
+           OLD.handler_version, OLD.idempotency_key, OLD.effect_class,
+           OLD.request_digest, OLD.compensation_for, OLD.created_at) THEN
+        RAISE EXCEPTION 'USMS action effect identity and idempotency fields are immutable';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS action_effect_identity_immutable ON usms.action_effects;
+CREATE TRIGGER action_effect_identity_immutable
+BEFORE UPDATE ON usms.action_effects
+FOR EACH ROW EXECUTE FUNCTION usms.protect_action_effect_identity();
+
+CREATE OR REPLACE FUNCTION usms.protect_outbox_event_identity()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF ROW(NEW.instance_id, NEW.event_id, NEW.event_type, NEW.payload, NEW.created_at)
+       IS DISTINCT FROM
+       ROW(OLD.instance_id, OLD.event_id, OLD.event_type, OLD.payload, OLD.created_at) THEN
+        RAISE EXCEPTION 'USMS outbox event identity and payload are immutable';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS outbox_event_identity_immutable ON usms.outbox_events;
+CREATE TRIGGER outbox_event_identity_immutable
+BEFORE UPDATE ON usms.outbox_events
+FOR EACH ROW EXECUTE FUNCTION usms.protect_outbox_event_identity();
