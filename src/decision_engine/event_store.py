@@ -15,8 +15,9 @@ from .models import Case, CaseEvent, CaseState, EventType, TransitionContext, Tr
 from .transitions import TRANSITIONS
 
 
-def _command_signature(event: CaseEvent) -> tuple:
-    """Capture every event field that changes command meaning or audit intent."""
+def _command_signature(event: CaseEvent, context: TransitionContext | None = None) -> tuple:
+    """Capture command fields and trusted review context for safe idempotent retries."""
+    context = context or TransitionContext()
     return (
         event.event_type,
         event.actor_id,
@@ -28,6 +29,10 @@ def _command_signature(event: CaseEvent) -> tuple:
         event.rule_ids,
         event.input_version_ids,
         event.correlation_id,
+        tuple(sorted(context.actor_roles)),
+        context.required_checks_complete,
+        tuple(sorted(set(context.reviewer_ids))),
+        context.blocking_condition_resolved,
     )
 
 
@@ -68,7 +73,7 @@ class InMemoryEventStore:
             if case is None:
                 raise CaseNotFound(str(event.case_id))
 
-            command_signature = _command_signature(event)
+            command_signature = _command_signature(event, context)
             if event.idempotency_key:
                 prior = self._idempotency.get((event.case_id, event.idempotency_key))
                 if prior is not None:
