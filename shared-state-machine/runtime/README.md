@@ -1,4 +1,4 @@
-# USMS Reference Runtime 0.3
+# USMS Reference Runtime 0.3.0
 
 This is an executable reference implementation of a deliberately bounded subset of USMS 1.0.0-draft.1.
 
@@ -28,7 +28,7 @@ This is an executable reference implementation of a deliberately bounded subset 
 
 One call to `dispatch(event)` processes the matching event-triggered transition, if any, then evaluates enabled eventless transitions until none remain. Completion transitions are evaluated against the configuration and context staged by the preceding microstep. They run before the caller dispatches another external event.
 
-The configured `max_microsteps` counts all transitions in the macrostep, including the event-triggered transition. If the limit is reached while another completion transition remains enabled, the entire macrostep is rolled back and a `microstep_limit` failure is recorded. An unknown completion guard under block/defer policy also prevents the macrostep from committing. The context version increments once per successful macrostep, not once per internal microstep.
+The configured `max_microsteps` counts committed microsteps in the staged macrostep, including the event-triggered transition and each eventless completion step. A compatible joint transition set across multiple regions counts as one microstep, not one microstep per selected transition. If the limit is reached while another completion step remains enabled, the entire macrostep is rolled back and a `microstep_limit` failure is recorded. An unknown completion guard under block/defer policy also prevents the macrostep from committing. The context version increments once per successful macrostep, not once per internal microstep.
 
 If no event-triggered transition matches, enabled eventless transitions may still run. The runtime does not maintain its own external event queue; callers control when they submit the next event.
 
