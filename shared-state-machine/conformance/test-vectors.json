@@ -169,6 +169,30 @@
       "name": "cross-region simultaneous event",
       "setup": "One event enables transitions in two or more orthogonal regions under Runtime 0.2b.",
       "expected": "The runtime reports an explicit conflict and does not silently select one transition or partially commit the others."
+    },
+    {
+      "id": "TV-029",
+      "name": "eventless completion to stability",
+      "setup": "An event transition enters a state with one enabled eventless completion transition.",
+      "expected": "The event transition and completion transition execute in one run-to-completion macrostep and commit together after no completion transition remains enabled."
+    },
+    {
+      "id": "TV-030",
+      "name": "completion microstep limit",
+      "setup": "Eventless transitions continue to enable one another beyond max_microsteps.",
+      "expected": "The runtime records a microstep-limit failure and rolls back the entire staged macrostep without changing committed configuration or context."
+    },
+    {
+      "id": "TV-031",
+      "name": "unknown completion guard",
+      "setup": "An event transition stages a new state, but the next eventless completion guard is unknown under block/defer policy.",
+      "expected": "The runtime does not commit a partial macrostep; it returns a blocked/deferred result with the prior committed configuration intact."
+    },
+    {
+      "id": "TV-032",
+      "name": "branching and completion incompatibility",
+      "setup": "A machine declares eventless transitions while using branching selection.",
+      "expected": "The runtime rejects the unsupported combination rather than emitting incomplete branch hypotheses."
     }
   ],
   "semantic_checks": [
