@@ -15,6 +15,22 @@ from .models import Case, CaseEvent, CaseState, EventType, TransitionContext, Tr
 from .transitions import TRANSITIONS
 
 
+def _command_signature(event: CaseEvent) -> tuple:
+    """Capture every event field that changes command meaning or audit intent."""
+    return (
+        event.event_type,
+        event.actor_id,
+        dict(event.payload),
+        event.expected_version,
+        event.reason,
+        event.correction_of,
+        event.policy_version,
+        event.rule_ids,
+        event.input_version_ids,
+        event.correlation_id,
+    )
+
+
 class InMemoryEventStore:
     def __init__(self) -> None:
         self._lock = RLock()
@@ -42,7 +58,7 @@ class InMemoryEventStore:
             created = replace(initial, version=1)
             self._cases[case_id] = created
             self._events[case_id] = [event]
-            signature = (event.event_type, event.actor_id, dict(event.payload), event.expected_version)
+            signature = _command_signature(event)
             self._idempotency[(case_id, event.idempotency_key)] = (signature, event, created)
             return created, event
 
@@ -52,7 +68,7 @@ class InMemoryEventStore:
             if case is None:
                 raise CaseNotFound(str(event.case_id))
 
-            command_signature = (event.event_type, event.actor_id, dict(event.payload), event.expected_version)
+            command_signature = _command_signature(event)
             if event.idempotency_key:
                 prior = self._idempotency.get((event.case_id, event.idempotency_key))
                 if prior is not None:
