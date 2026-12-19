@@ -90,6 +90,12 @@ def semantic_errors(machine: dict[str, Any], path: Path) -> list[str]:
 
     known_guards = set(machine.get("guard_ids", []))
     known_actions = set(machine.get("action_ids", []))
+    action_definitions = machine.get("actions", [])
+    action_definition_ids = [item.get("action_id") for item in action_definitions]
+    if len(action_definition_ids) != len(set(action_definition_ids)):
+        errors.append(f"{prefix}: duplicate action definition IDs")
+    if set(action_definition_ids) != known_actions:
+        errors.append(f"{prefix}: action definitions must exactly match action_ids")
     for transition in transitions:
         for state_id in transition["source_state_ids"] + transition["target_state_ids"]:
             if state_id not in state_by_id:
