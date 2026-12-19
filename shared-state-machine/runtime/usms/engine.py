@@ -130,9 +130,11 @@ class MachineEngine:
             if evaluator is None:
                 raise DefinitionError(f"Invariant {invariant_id!r} is declared but not registered")
             try:
-                passed = bool(evaluator(configuration, context))
+                passed = evaluator(configuration, context)
             except Exception as exc:
                 raise DefinitionError(f"Invariant {invariant_id!r} errored at {phase}: {exc}") from exc
+            if not isinstance(passed, bool):
+                raise DefinitionError(f"Invariant {invariant_id!r} must return bool, not {type(passed).__name__}")
             results.append({"invariant_id": invariant_id, "passed": passed, "phase": phase})
             if not passed:
                 raise DefinitionError(f"Invariant {invariant_id!r} failed at {phase}")
@@ -147,6 +149,8 @@ class MachineEngine:
         except Exception as exc:
             raise GuardEvaluationError(f"Guard {guard_id!r} raised: {exc}") from exc
         if isinstance(value, GuardResult):
+            if value.value is not True and value.value is not False and value.value is not None:
+                raise GuardEvaluationError(f"Guard {guard_id!r} returned an invalid GuardResult value")
             return value
         if value is None:
             return GuardResult.unknown()
