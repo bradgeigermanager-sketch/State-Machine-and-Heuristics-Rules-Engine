@@ -151,6 +151,24 @@
       "name": "unsupported parallel capability",
       "setup": "A definition contains a parallel state or orthogonal regions and is submitted to Runtime 0.2a.",
       "expected": "The runtime rejects the unsupported capability; it does not flatten or serialize the regions."
+    },
+    {
+      "id": "TV-026",
+      "name": "parallel region initialization",
+      "setup": "A parallel state declares two or more regions with disjoint direct-child sets and a valid initial child per region.",
+      "expected": "The active configuration initializes every region and includes one active direct child and one active leaf in each region."
+    },
+    {
+      "id": "TV-027",
+      "name": "region-local transition isolation",
+      "setup": "An event enables one transition in one active region of a parallel state.",
+      "expected": "Only that region's active subconfiguration changes; the parallel parent and all other region configurations remain active."
+    },
+    {
+      "id": "TV-028",
+      "name": "cross-region simultaneous event",
+      "setup": "One event enables transitions in two or more orthogonal regions under Runtime 0.2b.",
+      "expected": "The runtime reports an explicit conflict and does not silently select one transition or partially commit the others."
     }
   ],
   "semantic_checks": [
