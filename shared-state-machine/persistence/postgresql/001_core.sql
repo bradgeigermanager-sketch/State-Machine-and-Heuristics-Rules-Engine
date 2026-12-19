@@ -76,6 +76,8 @@ CREATE TABLE IF NOT EXISTS usms.execution_records (
     target_configuration JSONB,
     candidate_transition_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
     selected_transition_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+    completion_transition_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+    microstep_count INTEGER NOT NULL DEFAULT 0 CHECK (microstep_count >= 0),
     guard_results JSONB NOT NULL DEFAULT '[]'::jsonb,
     action_results JSONB NOT NULL DEFAULT '[]'::jsonb,
     invariant_results JSONB NOT NULL DEFAULT '[]'::jsonb,
