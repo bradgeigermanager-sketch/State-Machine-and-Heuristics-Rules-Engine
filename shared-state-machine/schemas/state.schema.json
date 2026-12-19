@@ -34,13 +34,6 @@
     "region_id": {
       "$ref": "common.schema.json#/$defs/identifier"
     },
-    "region_ids": {
-      "type": "array",
-      "items": {
-        "$ref": "common.schema.json#/$defs/identifier"
-      },
-      "uniqueItems": true
-    },
     "entry_actions": {
       "type": "array",
       "items": {
@@ -62,6 +55,13 @@
     },
     "metadata": {
       "$ref": "common.schema.json#/$defs/metadata"
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "region.schema.json"
+      }
     }
   },
   "allOf": [
@@ -95,10 +95,11 @@
       },
       "then": {
         "required": [
-          "region_ids"
+          "regions"
         ],
         "properties": {
-          "region_ids": {
+          "regions": {
+            "type": "array",
             "minItems": 2
           }
         }
