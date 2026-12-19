@@ -1,21 +1,12 @@
-"""Reference event dispatcher for the USMS flat-state execution profile.
+"""Reference event dispatcher for the bounded USMS execution profile.
 
-Supported in this first runtime increment:
-- atomic/final states without parent hierarchy or parallel regions;
-- event-triggered transitions;
-- side-effect-free, three-valued guards;
-- deterministic, priority, and alternative-branch selection;
-- context-only actions and pre-commit invariants;
-- in-memory event deduplication and append-only execution records.
-
-Hierarchical/parallel execution, distributed deduplication, durable atomic
-state+history commits, and external-effect sagas remain explicit future work.
+Runtime 0.2a supports nested compound states and atomic/final leaves.
+Parallel regions, history states, eventless transitions, durable persistence,
+and external effects remain unsupported and are rejected explicitly.
 """
-
 from __future__ import annotations
 
 import hashlib
-import json
 import uuid
 from copy import deepcopy
 from typing import Any, Callable, Mapping
@@ -31,29 +22,22 @@ Invariant = Callable[[set[str], Mapping[str, Any]], bool]
 
 class MachineEngine:
     def __init__(
-        self,
-        definition: dict[str, Any],
-        *,
-        guards: Mapping[str, Guard] | None = None,
-        actions: Mapping[str, Action] | None = None,
-        invariants: Mapping[str, Invariant] | None = None,
-        journal: Any | None = None,
-        instance_id: str | None = None,
+        self, definition: dict[str, Any], *, guards: Mapping[str, Guard] | None = None,
+        actions: Mapping[str, Action] | None = None, invariants: Mapping[str, Invariant] | None = None,
+        journal: Any | None = None, instance_id: str | None = None,
         initial_context: Mapping[str, Any] | None = None,
     ) -> None:
         self.definition = deepcopy(definition)
         self.machine_id = definition.get("machine_id", "unnamed")
         self.machine_version = definition.get("machine_version", "0.0.0")
         self.instance_id = instance_id or str(uuid.uuid4())
-        self.guards = dict(guards or {})
-        self.actions = dict(actions or {})
-        self.invariants = dict(invariants or {})
+        self.guards, self.actions, self.invariants = dict(guards or {}), dict(actions or {}), dict(invariants or {})
         self.journal = journal or InMemoryJournal()
-        self.context: dict[str, Any] = deepcopy(dict(initial_context or {}))
+        self.context = deepcopy(dict(initial_context or {}))
         self.context_version = 0
         self._seen_event_ids: set[str] = set()
         self._validate_definition()
-        self.configuration = set(self.definition["initial_state_ids"])
+        self.configuration = self._initial_configuration()
         self._validate_configuration(self.configuration)
         self._check_invariants(self.configuration, self.context, phase="initialization")
 
@@ -66,62 +50,136 @@ class MachineEngine:
         self.states = {s["state_id"]: s for s in states}
         if len(self.states) != len(states):
             raise DefinitionError("Duplicate state_id")
-        # The first implementation deliberately rejects features it does not yet execute.
-        unsupported = [s["state_id"] for s in states if s.get("state_type") in {"compound", "parallel", "history"} or s.get("parent_state_id") or s.get("region_ids")]
-        if unsupported:
-            raise DefinitionError("Hierarchical/parallel states are not supported by runtime 0.1: " + ", ".join(unsupported))
-        bad_types = [s["state_id"] for s in states if s.get("state_type") not in {"atomic", "final", "initial"}]
-        if bad_types:
-            raise DefinitionError("Unsupported state types: " + ", ".join(bad_types))
+        self.children: dict[str, list[str]] = {sid: [] for sid in self.states}
+        for state in states:
+            kind = state.get("state_type")
+            if kind == "parallel" or state.get("regions") or state.get("region_ids"):
+                raise DefinitionError("Runtime 0.2a does not support parallel states or orthogonal regions")
+            if kind == "history":
+                raise DefinitionError("History pseudostates are not supported by runtime 0.2a")
+            if kind not in {"atomic", "final", "compound"}:
+                raise DefinitionError(f"Unsupported state type {kind!r} for state {state['state_id']!r}")
+            parent = state.get("parent_state_id")
+            if parent:
+                if parent not in self.states:
+                    raise DefinitionError(f"State {state['state_id']} references missing parent {parent}")
+                if self.states[parent].get("state_type") != "compound":
+                    raise DefinitionError(f"Parent {parent} must be a compound state")
+                self.children[parent].append(state["state_id"])
+        for sid, state in self.states.items():
+            kind = state["state_type"]
+            child_ids = self.children[sid]
+            if kind == "compound":
+                initial_child = state.get("initial_child_state_id")
+                if not child_ids:
+                    raise DefinitionError(f"Compound state {sid} must have at least one direct child")
+                if initial_child not in child_ids:
+                    raise DefinitionError(f"Compound state {sid} must name one direct initial child")
+            elif child_ids:
+                raise DefinitionError(f"{kind} state {sid} cannot have children")
+        self._validate_acyclic_hierarchy()
+        roots = [sid for sid, state in self.states.items() if not state.get("parent_state_id")]
+        initial_ids = d["initial_state_ids"]
+        if len(initial_ids) != 1 or initial_ids[0] not in roots:
+            raise DefinitionError("Runtime 0.2a requires exactly one root initial_state_id")
+        self.root_state_id = initial_ids[0]
+        if self.states[self.root_state_id]["state_type"] == "final":
+            raise DefinitionError("The root initial state cannot be final")
+
         self.transitions = list(d["transitions"])
-        ids = [t["transition_id"] for t in self.transitions]
-        if len(ids) != len(set(ids)):
+        transition_ids = [t["transition_id"] for t in self.transitions]
+        if len(transition_ids) != len(set(transition_ids)):
             raise DefinitionError("Duplicate transition_id")
         self.policy = d["execution_policy"]
-        mode = self.policy.get("selection_mode")
-        if mode not in {"deterministic", "priority", "branching"}:
-            raise DefinitionError(f"Unsupported selection_mode: {mode}")
-        self.mode = mode
+        self.mode = self.policy.get("selection_mode")
+        if self.mode not in {"deterministic", "priority", "branching"}:
+            raise DefinitionError(f"Unsupported selection_mode: {self.mode}")
         self.unknown_policy = self.policy.get("unknown_guard_policy", "block")
         if self.unknown_policy not in {"block", "defer", "branch", "fallback"}:
             raise DefinitionError(f"Unsupported unknown_guard_policy: {self.unknown_policy}")
         if self.unknown_policy == "branch" and self.mode != "branching":
             raise DefinitionError("unknown_guard_policy=branch requires selection_mode=branching")
-        for state_id in d["initial_state_ids"]:
-            if state_id not in self.states:
-                raise DefinitionError(f"Unknown initial state: {state_id}")
+
         declared_guards = set(d.get("guard_ids", []))
         declared_actions = set(d.get("action_ids", []))
         action_specs = self._action_specs()
         if len(d.get("actions", [])) != len(action_specs):
             raise DefinitionError("Duplicate action_id in action definitions")
         if declared_actions != set(action_specs):
-            missing = sorted(declared_actions - set(action_specs))
-            extra = sorted(set(action_specs) - declared_actions)
-            raise DefinitionError(f"Action definitions must match action_ids; missing={missing}, extra={extra}")
+            raise DefinitionError(
+                f"Action definitions must match action_ids; missing={sorted(declared_actions-set(action_specs))}, "
+                f"extra={sorted(set(action_specs)-declared_actions)}"
+            )
         for action_id, spec in action_specs.items():
             if spec.get("effect_class") not in {"pure", "context_write"}:
-                raise DefinitionError(f"Runtime 0.1 refuses non-transactional action effect {spec.get('effect_class')!r} ({action_id})")
+                raise DefinitionError(f"Runtime 0.2a refuses non-transactional action effect {spec.get('effect_class')!r} ({action_id})")
             if spec.get("category") not in {"internal", "informational"}:
-                raise DefinitionError(f"Runtime 0.1 refuses action category {spec.get('category')!r} ({action_id})")
+                raise DefinitionError(f"Runtime 0.2a refuses action category {spec.get('category')!r} ({action_id})")
+
+        for state in states:
+            for action_id in state.get("entry_actions", []) + state.get("exit_actions", []):
+                if action_id not in declared_actions or action_id not in self.actions:
+                    raise DefinitionError(f"State {state['state_id']} references unregistered action {action_id!r}")
         for transition in self.transitions:
-            for sid in transition["source_state_ids"] + transition["target_state_ids"]:
+            sources, targets = transition["source_state_ids"], transition["target_state_ids"]
+            if len(sources) != 1 or len(targets) != 1:
+                raise DefinitionError("Runtime 0.2a requires exactly one source and one target per transition")
+            for sid in sources + targets:
                 if sid not in self.states:
                     raise DefinitionError(f"Transition {transition['transition_id']} references unknown state {sid}")
+            source_id, target_id = sources[0], targets[0]
+            if self.states[source_id]["state_type"] == "compound":
+                raise DefinitionError("Runtime 0.2a transitions must originate at an active atomic/final leaf")
+            if self.states[source_id]["state_type"] == "final":
+                raise DefinitionError(f"Final state {source_id} cannot be a transition source")
+            if self.states[target_id]["state_type"] == "final" and self.children[target_id]:
+                raise DefinitionError(f"Final target {target_id} cannot have children")
             gid = transition.get("guard_id")
             if gid and (gid not in declared_guards or gid not in self.guards):
                 raise DefinitionError(f"Guard {gid!r} is not both declared and registered")
             for aid in transition.get("action_ids", []):
                 if aid not in declared_actions or aid not in self.actions:
                     raise DefinitionError(f"Action {aid!r} is not both declared and registered")
+            if transition.get("trigger", {}).get("kind") != "event":
+                raise DefinitionError("Runtime 0.2a supports event-triggered transitions only")
         if self.unknown_policy == "fallback":
             fallback = self.policy.get("unknown_guard_fallback_transition_id")
-            if fallback not in set(ids):
+            if fallback not in set(transition_ids):
                 raise DefinitionError("fallback policy requires a registered fallback transition")
 
+    def _validate_acyclic_hierarchy(self) -> None:
+        for sid in self.states:
+            seen: set[str] = set()
+            current = sid
+            while self.states[current].get("parent_state_id"):
+                current = self.states[current]["parent_state_id"]
+                if current in seen or current == sid:
+                    raise DefinitionError(f"State hierarchy contains a cycle involving {sid}")
+                seen.add(current)
+
     def _action_specs(self) -> dict[str, dict[str, Any]]:
-        specs = self.definition.get("actions", [])
-        return {item["action_id"]: item for item in specs}
+        return {item["action_id"]: item for item in self.definition.get("actions", [])}
+
+    def _path_to_root(self, state_id: str) -> list[str]:
+        if state_id not in self.states:
+            raise DefinitionError(f"Unknown state {state_id}")
+        path: list[str] = []
+        current: str | None = state_id
+        while current is not None:
+            path.append(current)
+            current = self.states[current].get("parent_state_id")
+        return list(reversed(path))
+
+    def _expand_initial(self, state_id: str) -> list[str]:
+        path = [state_id]
+        current = state_id
+        while self.states[current]["state_type"] == "compound":
+            current = self.states[current]["initial_child_state_id"]
+            path.append(current)
+        return path
+
+    def _initial_configuration(self) -> set[str]:
+        return set(self._expand_initial(self.root_state_id))
 
     def _validate_configuration(self, configuration: set[str]) -> None:
         if not configuration:
@@ -129,8 +187,37 @@ class MachineEngine:
         unknown = configuration - self.states.keys()
         if unknown:
             raise DefinitionError(f"Configuration contains unknown states: {sorted(unknown)}")
-        if len(configuration) > 1:
-            raise DefinitionError("Runtime 0.1 supports one active atomic state per instance")
+        roots = [sid for sid in configuration if not self.states[sid].get("parent_state_id")]
+        if roots != [self.root_state_id]:
+            raise DefinitionError("Configuration must contain exactly the designated root state")
+        for sid in configuration:
+            parent = self.states[sid].get("parent_state_id")
+            if parent and parent not in configuration:
+                raise DefinitionError(f"Active child {sid} has inactive parent {parent}")
+            if self.states[sid]["state_type"] == "compound":
+                active_children = [child for child in self.children[sid] if child in configuration]
+                if len(active_children) != 1:
+                    raise DefinitionError(f"Active compound state {sid} must have exactly one active direct child")
+            elif any(child in configuration for child in self.children[sid]):
+                raise DefinitionError(f"Leaf state {sid} cannot have active descendants")
+        leaves = [sid for sid in configuration if self.states[sid]["state_type"] in {"atomic", "final"}]
+        if len(leaves) != 1:
+            raise DefinitionError("Runtime 0.2a requires exactly one active atomic/final leaf")
+
+    def _target(self, transition: dict[str, Any], source: set[str]) -> set[str]:
+        source_id = transition["source_state_ids"][0]
+        target_id = transition["target_state_ids"][0]
+        if source_id not in source:
+            raise DefinitionError(f"Transition source {source_id} is not active")
+        if self.states[source_id]["state_type"] not in {"atomic"}:
+            raise DefinitionError("Only an active atomic leaf may be a transition source")
+        target_path = self._path_to_root(target_id)
+        if target_path[0] != self.root_state_id:
+            raise DefinitionError("Transitions cannot cross independent root state trees in runtime 0.2a")
+        expanded_target = target_path[:-1] + self._expand_initial(target_id)
+        target = set(expanded_target)
+        self._validate_configuration(target)
+        return target
 
     def _check_invariants(self, configuration: set[str], context: Mapping[str, Any], phase: str) -> list[dict[str, Any]]:
         results = []
@@ -167,15 +254,47 @@ class MachineEngine:
             return GuardResult(value)
         raise GuardEvaluationError(f"Guard {guard_id!r} returned unsupported type {type(value).__name__}")
 
-    def _target(self, transition: dict[str, Any], source: set[str]) -> set[str]:
-        result = source - set(transition["source_state_ids"])
-        result.update(transition["target_state_ids"])
-        self._validate_configuration(result)
-        return result
-
     def _record(self, result: DispatchResult) -> DispatchResult:
         self.journal.append(result.to_dict())
         return result
+
+    def _run_actions(
+        self, action_ids: list[str], event: Event, staged_context: dict[str, Any],
+        result: DispatchResult, phase: str,
+    ) -> None:
+        specs = self._action_specs()
+        for action_id in action_ids:
+            try:
+                patch = self.actions[action_id](deepcopy(staged_context), deepcopy(event))
+            except Exception as exc:
+                result.action_results.append({"action_id": action_id, "phase": phase, "outcome": "failed", "error": str(exc)})
+                raise ActionExecutionError(f"Action {action_id!r} failed during {phase}: {exc}") from exc
+            effect_class = specs[action_id]["effect_class"]
+            if effect_class == "pure":
+                if patch not in (None, {}):
+                    raise ActionExecutionError(f"Pure action {action_id!r} returned a context patch")
+            elif not isinstance(patch, Mapping):
+                raise ActionExecutionError(f"Context-write action {action_id!r} must return a mapping patch")
+            else:
+                staged_context.update(deepcopy(dict(patch)))
+            result.action_results.append({"action_id": action_id, "phase": phase, "outcome": "succeeded"})
+
+    def _transition_action_plan(self, source: set[str], target: set[str], transition: dict[str, Any]) -> list[tuple[str, list[str]]]:
+        exited = source - target
+        entered = target - source
+        depth = lambda sid: len(self._path_to_root(sid))
+        plan: list[tuple[str, list[str]]] = []
+        for sid in sorted(exited, key=lambda item: (-depth(item), item)):
+            actions = self.states[sid].get("exit_actions", [])
+            if actions:
+                plan.append((f"exit:{sid}", list(actions)))
+        if transition.get("action_ids"):
+            plan.append(("transition", list(transition["action_ids"])))
+        for sid in sorted(entered, key=lambda item: (depth(item), item)):
+            actions = self.states[sid].get("entry_actions", [])
+            if actions:
+                plan.append((f"entry:{sid}", list(actions)))
+        return plan
 
     def dispatch(self, event: Event) -> DispatchResult:
         before = sorted(self.configuration)
@@ -197,7 +316,7 @@ class MachineEngine:
             candidates = [
                 t for t in self.transitions
                 if set(t["source_state_ids"]).issubset(source)
-                and t.get("trigger", {}).get("kind") == "event"
+                and t["trigger"]["kind"] == "event"
                 and t["trigger"].get("event_type") == event.event_type
             ]
             result.candidate_transition_ids = [t["transition_id"] for t in candidates]
@@ -205,10 +324,8 @@ class MachineEngine:
             for transition in candidates:
                 guard = self._guard(transition, event)
                 result.guard_results.append({
-                    "guard_id": transition.get("guard_id"),
-                    "transition_id": transition["transition_id"],
-                    "result": "unknown" if guard.value is None else str(guard.value).lower(),
-                    "reason": guard.reason,
+                    "guard_id": transition.get("guard_id"), "transition_id": transition["transition_id"],
+                    "result": "unknown" if guard.value is None else str(guard.value).lower(), "reason": guard.reason,
                 })
                 if guard.value is True:
                     eligible.append(transition)
@@ -229,35 +346,18 @@ class MachineEngine:
                 result.detail = "No transition eligible for this event."
                 return self._record(result)
             selected = self._select(eligible)
-            result.selected_transition_ids = [t["transition_id"] for t in selected]
-            target = self._target(selected[0], source)
-            if len(selected) > 1:
-                raise ExecutionConflict("Runtime 0.1 does not combine multiple transition actions in one atomic configuration.")
+            if len(selected) != 1:
+                raise ExecutionConflict("One transition must be selected for an atomic compound-state macrostep.")
+            transition = selected[0]
+            result.selected_transition_ids = [transition["transition_id"]]
+            target = self._target(transition, source)
             result.target_configuration = sorted(target)
-            invariant_results = self._check_invariants(target, self.context, "pre_action")
-            result.invariant_results.extend(invariant_results)
+            result.invariant_results.extend(self._check_invariants(target, self.context, "pre_action"))
             staged_context = deepcopy(self.context)
-            action_specs = self._action_specs()
-            for action_id in selected[0].get("action_ids", []):
-                try:
-                    patch = self.actions[action_id](deepcopy(staged_context), deepcopy(event))
-                except Exception as exc:
-                    result.action_results.append({"action_id": action_id, "outcome": "failed", "error": str(exc)})
-                    raise ActionExecutionError(f"Context action {action_id!r} raised: {exc}") from exc
-                effect_class = action_specs[action_id]["effect_class"]
-                if effect_class == "pure":
-                    if patch not in (None, {}):
-                        result.action_results.append({"action_id": action_id, "outcome": "failed", "error": "pure action returned a context patch"})
-                        raise ActionExecutionError(f"Pure action {action_id!r} must not return a context patch")
-                else:
-                    if not isinstance(patch, Mapping):
-                        result.action_results.append({"action_id": action_id, "outcome": "failed", "error": "context-write action returned a non-mapping result"})
-                        raise ActionExecutionError(f"Context-write action {action_id!r} must return a mapping patch")
-                    staged_context.update(deepcopy(dict(patch)))
-                result.action_results.append({"action_id": action_id, "outcome": "succeeded"})
+            for phase, action_ids in self._transition_action_plan(source, target, transition):
+                self._run_actions(action_ids, event, staged_context, result, phase)
             result.invariant_results.extend(self._check_invariants(target, staged_context, "pre_commit"))
-            self.configuration = target
-            self.context = staged_context
+            self.configuration, self.context = target, staged_context
             self.context_version += 1
             result.outcome = "committed"
             result.context_version_after = self.context_version
@@ -286,17 +386,13 @@ class MachineEngine:
         self, event: Event, source: set[str], eligible: list[dict[str, Any]],
         unknown: list[dict[str, Any]], result: DispatchResult,
     ) -> DispatchResult:
-        alternatives = list(eligible)
-        for transition in unknown:
-            alternatives.append(transition)
+        alternatives = list(eligible) + list(unknown)
         include_no_transition = bool(unknown)
         branch_count = len(alternatives) + (1 if include_no_transition else 0)
         if branch_count > self.policy.get("max_branches", 64):
             result.outcome, result.failure_category = "rejected", "conflict"
             result.detail = "max_branches exceeded; no alternatives were discarded silently."
             return self._record(result)
-        # A branch is a hypothesis, not an executed side effect. Runtime 0.1
-        # therefore returns proposed successor configurations without committing.
         for transition in alternatives:
             try:
                 target = self._target(transition, source)
@@ -307,24 +403,16 @@ class MachineEngine:
             transition_id = transition["transition_id"]
             branch_id = hashlib.sha256((self.instance_id + ":" + event.event_id + ":" + transition_id).encode()).hexdigest()[:24]
             result.branches.append({
-                "branch_id": branch_id,
-                "parent_branch_id": None,
-                "transition_id": transition_id,
-                "assumption": assumption,
-                "target_configuration": sorted(target),
-                "context_version": self.context_version,
-                "actions_deferred": True,
+                "branch_id": branch_id, "parent_branch_id": None, "transition_id": transition_id,
+                "assumption": assumption, "target_configuration": sorted(target),
+                "context_version": self.context_version, "actions_deferred": True,
             })
         if include_no_transition:
             branch_id = hashlib.sha256((self.instance_id + ":" + event.event_id + ":no-transition").encode()).hexdigest()[:24]
             result.branches.append({
-                "branch_id": branch_id,
-                "parent_branch_id": None,
-                "transition_id": None,
-                "assumption": "all_unknown_guards_false",
-                "target_configuration": sorted(source),
-                "context_version": self.context_version,
-                "actions_deferred": True,
+                "branch_id": branch_id, "parent_branch_id": None, "transition_id": None,
+                "assumption": "all_unknown_guards_false", "target_configuration": sorted(source),
+                "context_version": self.context_version, "actions_deferred": True,
             })
         result.outcome = "branched"
         result.detail = "Alternative configurations recorded; no branch actions executed and no instance configuration committed."
