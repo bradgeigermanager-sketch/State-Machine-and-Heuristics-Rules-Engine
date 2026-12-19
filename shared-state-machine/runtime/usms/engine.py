@@ -80,6 +80,8 @@ class MachineEngine:
                 if len(regions) < 2:
                     raise DefinitionError(f"Parallel state {sid} requires at least two regions")
                 region_ids = [region.get("region_id") for region in regions]
+                if any(not isinstance(region_id, str) or not region_id.strip() for region_id in region_ids):
+                    raise DefinitionError(f"Parallel state {sid} requires non-empty region IDs")
                 if len(region_ids) != len(set(region_ids)):
                     raise DefinitionError(f"Parallel state {sid} has duplicate region IDs")
                 assigned: list[str] = []
