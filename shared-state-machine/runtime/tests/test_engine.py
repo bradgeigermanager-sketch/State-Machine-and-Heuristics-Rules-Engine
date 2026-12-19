@@ -431,3 +431,120 @@ def test_parallel_example_rejects_two_region_transitions_atomically():
     assert engine.configuration == {
         "workflow", "parallel", "document-received", "identity-pending"
     }
+
+
+def completion_machine(max_microsteps=10, selection_mode="deterministic", unknown_policy="block"):
+    return {
+        "machine_id": "test.completion", "machine_version": "0.2.2",
+        "initial_state_ids": ["start"],
+        "states": [
+            {"state_id": "start", "state_type": "atomic"},
+            {"state_id": "processing", "state_type": "atomic"},
+            {"state_id": "done", "state_type": "final"}
+        ],
+        "execution_policy": {
+            "processing_mode": "run_to_completion", "selection_mode": selection_mode,
+            "unknown_guard_policy": unknown_policy, "event_ordering": "instance_fifo",
+            "max_microsteps": max_microsteps
+        },
+        "guard_ids": [], "action_ids": [],
+        "transitions": [
+            {"transition_id": "begin", "source_state_ids": ["start"], "target_state_ids": ["processing"],
+             "trigger": {"kind": "event", "event_type": "begin"}, "action_ids": [], "priority": 1},
+            {"transition_id": "complete", "source_state_ids": ["processing"], "target_state_ids": ["done"],
+             "trigger": {"kind": "eventless"}, "action_ids": [], "priority": 1}
+        ]
+    }
+
+
+def test_event_dispatch_runs_eventless_completion_to_stability():
+    engine = MachineEngine(completion_machine())
+    result = engine.dispatch(Event("c1", "begin"))
+    assert result.outcome == "committed"
+    assert result.selected_transition_ids == ["begin", "complete"]
+    assert result.completion_transition_ids == ["complete"]
+    assert result.microstep_count == 2
+    assert engine.configuration == {"done"}
+    assert engine.context_version == 1
+
+
+def test_eventless_completion_can_run_without_an_event_transition():
+    machine = completion_machine()
+    machine["initial_state_ids"] = ["processing"]
+    engine = MachineEngine(machine)
+    result = engine.dispatch(Event("c2", "unrelated"))
+    assert result.outcome == "committed"
+    assert result.selected_transition_ids == ["complete"]
+    assert result.microstep_count == 1
+    assert engine.configuration == {"done"}
+
+
+def test_completion_cycle_hits_microstep_limit_and_rolls_back_macrostep():
+    machine = completion_machine(max_microsteps=2)
+    machine["states"].append({"state_id": "middle", "state_type": "atomic"})
+    machine["transitions"] = [
+        {"transition_id": "to-middle", "source_state_ids": ["start"], "target_state_ids": ["middle"],
+         "trigger": {"kind": "eventless"}, "action_ids": [], "priority": 1},
+        {"transition_id": "to-start", "source_state_ids": ["middle"], "target_state_ids": ["start"],
+         "trigger": {"kind": "eventless"}, "action_ids": [], "priority": 1}
+    ]
+    engine = MachineEngine(machine, initial_context={"stable": True})
+    result = engine.dispatch(Event("c3", "unrelated"))
+    assert result.outcome == "failed"
+    assert result.failure_category == "microstep_limit"
+    assert result.microstep_count == 2
+    assert engine.configuration == {"start"}
+    assert engine.context == {"stable": True}
+    assert engine.context_version == 0
+
+
+def test_unknown_completion_guard_rolls_back_entire_macrostep():
+    machine = completion_machine(unknown_policy="defer")
+    machine["guard_ids"] = ["completion_ready"]
+    machine["transitions"][1]["guard_id"] = "completion_ready"
+    engine = MachineEngine(machine, guards={"completion_ready": lambda c, e: None})
+    result = engine.dispatch(Event("c4", "begin"))
+    assert result.outcome == "deferred"
+    assert result.failure_category == "guard_unknown"
+    assert engine.configuration == {"start"}
+    assert engine.context_version == 0
+
+
+def test_eventless_transitions_are_rejected_in_branching_mode():
+    machine = completion_machine(selection_mode="branching")
+    with pytest.raises(DefinitionError, match="eventless completion"):
+        MachineEngine(machine)
+
+
+def test_eventless_action_failure_rolls_back_event_and_completion_steps():
+    machine = completion_machine()
+    machine["action_ids"] = ["fail_completion"]
+    machine["transitions"][1]["action_ids"] = ["fail_completion"]
+    machine["actions"] = [{
+        "action_id": "fail_completion", "handler_id": "fail.handler", "handler_version": "1.0.0",
+        "category": "internal", "effect_class": "context_write", "failure_policy": "abort"
+    }]
+    engine = MachineEngine(machine, actions={
+        "fail_completion": lambda c, e: (_ for _ in ()).throw(RuntimeError("completion failed"))
+    }, initial_context={"unchanged": 1})
+    result = engine.dispatch(Event("c5", "begin"))
+    assert result.outcome == "failed"
+    assert result.failure_category == "action"
+    assert engine.configuration == {"start"}
+    assert engine.context == {"unchanged": 1}
+    assert engine.context_version == 0
+
+
+def test_parallel_completion_transitions_in_separate_regions_conflict():
+    machine = parallel_machine()
+    machine["transitions"].extend([
+        {"transition_id": "complete-a", "source_state_ids": ["a1"], "target_state_ids": ["a2"],
+         "trigger": {"kind": "eventless"}, "action_ids": [], "priority": 1},
+        {"transition_id": "complete-b", "source_state_ids": ["b1"], "target_state_ids": ["b2"],
+         "trigger": {"kind": "eventless"}, "action_ids": [], "priority": 1}
+    ])
+    engine = MachineEngine(machine)
+    result = engine.dispatch(Event("c6", "unrelated"))
+    assert result.outcome == "rejected"
+    assert result.failure_category == "conflict"
+    assert engine.configuration == {"root", "parallel", "a1", "b1"}
