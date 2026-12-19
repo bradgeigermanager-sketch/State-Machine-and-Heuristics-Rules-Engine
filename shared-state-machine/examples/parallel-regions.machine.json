@@ -3,7 +3,7 @@
   "machine_id": "example.parallel-regions",
   "machine_version": "0.2.1",
   "name": "Two-region workflow",
-  "description": "Demonstrates initialization and independent region-local transitions. One event enabling transitions in both regions is deliberately rejected as a conflict by Runtime 0.2b.",
+  "description": "Demonstrates initialization, independent region-local transitions, and one atomic event advancing both orthogonal regions under Runtime 0.3.",
   "execution_policy": {
     "processing_mode": "run_to_completion",
     "selection_mode": "priority",
