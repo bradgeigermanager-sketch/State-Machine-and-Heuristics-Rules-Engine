@@ -1,7 +1,7 @@
-# Runtime 0.2c Run-to-Completion Profile
+# Runtime 0.3.0 Run-to-Completion Profile
 
 **Capability identifier:** `usms.runtime.run-to-completion.v1`  
-**Implementation:** Python reference runtime 0.2c  
+**Implementation:** Python reference runtime 0.3.0  
 **Status:** Bounded eventless execution; branch-mode completion is not supported.
 
 ## Macrostep
@@ -33,11 +33,11 @@ Configuration and context are staged in memory across the whole macrostep. Invar
 
 The context version increments once per successful macrostep. The journal records the full transition sequence and the completion-transition subset.
 
-This is an in-process atomicity guarantee only. External side effects are not rolled back; Runtime 0.2c therefore continues to reject external/irreversible action categories.
+This is an in-process atomicity guarantee only. External side effects are not rolled back; Runtime 0.3.0 therefore continues to reject external/irreversible action categories.
 
 ## Parallel regions
 
-A single eventless transition in one region may execute while other region configurations remain unchanged. If one completion evaluation enables transitions in multiple orthogonal regions, Runtime 0.2c reports a conflict. It does not yet build and commit a joint multi-region transition set.
+A completion evaluation may select one eventless transition per active region of the same parallel parent and commit the compatible set as one microstep. All guards use the same pre-microstep snapshot; combined state deltas, staged writes, and invariants are checked before commit. A conflicting set or unresolved guard that would leave a region unadvanced blocks/defer the entire macrostep. Joint sets count as one microstep.
 
 ## Unsupported combinations
 
