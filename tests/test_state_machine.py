@@ -225,3 +225,23 @@ def test_idempotency_key_reuse_with_different_reason_fails():
     )
     with pytest.raises(IdempotencyConflict):
         store.append(altered)
+
+
+
+def test_approval_idempotency_rejects_changed_trusted_review_context():
+    store = InMemoryEventStore()
+    case = progress_to_review(store)
+    event = command(case, EventType.APPROVE, actor="reviewer-a", key="approval-context")
+    original_context = TransitionContext(
+        actor_roles=frozenset({"reviewer"}),
+        required_checks_complete=True,
+        reviewer_ids=("reviewer-a", "reviewer-b"),
+    )
+    store.append(event, original_context)
+    changed_context = TransitionContext(
+        actor_roles=frozenset({"reviewer"}),
+        required_checks_complete=True,
+        reviewer_ids=("reviewer-a", "reviewer-c"),
+    )
+    with pytest.raises(IdempotencyConflict):
+        store.append(event, changed_context)
