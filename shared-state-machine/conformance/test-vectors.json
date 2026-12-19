@@ -121,6 +121,36 @@
       "name": "completion transition cycle",
       "setup": "Eventless transitions repeatedly enable one another beyond max_microsteps.",
       "expected": "Stop with a recorded microstep-limit outcome and retain the last committed configuration."
+    },
+    {
+      "id": "TV-021",
+      "name": "recursive compound initialization",
+      "setup": "The designated root is compound and its initial child is another compound with its own designated initial child.",
+      "expected": "The active configuration contains the complete root-to-leaf path and exactly one active leaf."
+    },
+    {
+      "id": "TV-022",
+      "name": "nested-to-root transition",
+      "setup": "An active atomic leaf nested beneath compound ancestors transitions to a sibling final state directly beneath the root compound.",
+      "expected": "The target configuration retains the root, exits obsolete nested ancestors deepest-first, and enters the target."
+    },
+    {
+      "id": "TV-023",
+      "name": "entry and exit action order",
+      "setup": "A transition exits nested states and enters a target state with registered state-level actions.",
+      "expected": "Exit actions execute deepest-first, transition actions next, and entry actions shallowest-first; tie order is stable."
+    },
+    {
+      "id": "TV-024",
+      "name": "nested action failure atomicity",
+      "setup": "An exit or entry context action fails before commit.",
+      "expected": "The prior committed configuration and context remain unchanged; failure is recorded."
+    },
+    {
+      "id": "TV-025",
+      "name": "unsupported parallel capability",
+      "setup": "A definition contains a parallel state or orthogonal regions and is submitted to Runtime 0.2a.",
+      "expected": "The runtime rejects the unsupported capability; it does not flatten or serialize the regions."
     }
   ],
   "semantic_checks": [
