@@ -180,10 +180,12 @@ class PostgresRuntimeAdapter:
     def dispatch(self, engine: Any, event: Event) -> DispatchResult:
         """Dispatch one event with inbox deduplication and atomic DB persistence."""
         connection, cursor = self._open()
+        self.last_journal_error = None
         original_journal = engine.journal
         temporary_journal = InMemoryJournal()
         started_at = datetime.now(timezone.utc)
         execution_id = str(uuid.uuid4())
+        pre_sync_snapshot = (set(engine.configuration), dict(engine.context), engine.context_version, set(engine._seen_event_ids))
         synced_snapshot: tuple[set[str], dict[str, Any], int, set[str]] | None = None
         try:
             cursor.execute(
@@ -202,6 +204,8 @@ class PostgresRuntimeAdapter:
             machine_id, machine_version, schema_version, active_configuration, context, context_version, lock_version, lifecycle_status = instance
             if machine_id != engine.machine_id or machine_version != engine.machine_version:
                 raise DefinitionError("Runtime machine identity/version does not match the persisted instance")
+            if schema_version != engine.definition.get("schema_version", "1.0.0"):
+                raise DefinitionError("Runtime schema version does not match the persisted instance")
             if lifecycle_status != "active":
                 raise DefinitionError(f"Machine instance is not active: {lifecycle_status}")
 
@@ -225,7 +229,6 @@ class PostgresRuntimeAdapter:
                 ),
             )
             inbox_row = cursor.fetchone()
-            is_retry = False
             if inbox_row is None:
                 cursor.execute(
                     """
@@ -269,7 +272,6 @@ class PostgresRuntimeAdapter:
                     connection.commit()
                     self._append_mirror(original_journal, duplicate.to_dict())
                     return duplicate
-                is_retry = True
                 cursor.execute(
                     """
                     UPDATE usms.event_inbox
@@ -282,6 +284,8 @@ class PostgresRuntimeAdapter:
             engine.configuration = set(_decoded(active_configuration))
             engine.context = dict(_decoded(context))
             engine.context_version = context_version
+            engine._validate_configuration(engine.configuration)
+            engine._check_invariants(engine.configuration, engine.context, phase="persisted_load")
             synced_snapshot = (
                 set(engine.configuration), dict(engine.context), engine.context_version,
                 set(engine._seen_event_ids),
@@ -333,12 +337,12 @@ class PostgresRuntimeAdapter:
         except Exception:
             connection.rollback()
             engine.journal = original_journal
-            if synced_snapshot is not None:
-                configuration, context, version, seen = synced_snapshot
-                engine.configuration = configuration
-                engine.context = context
-                engine.context_version = version
-                engine._seen_event_ids = seen - {event.event_id}
+            rollback_snapshot = synced_snapshot or pre_sync_snapshot
+            configuration, context, version, seen = rollback_snapshot
+            engine.configuration = configuration
+            engine.context = context
+            engine.context_version = version
+            engine._seen_event_ids = seen - {event.event_id}
             raise
         finally:
             self._close(connection, cursor)
