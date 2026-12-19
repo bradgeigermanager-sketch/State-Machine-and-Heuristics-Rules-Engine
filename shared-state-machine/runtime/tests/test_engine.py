@@ -122,3 +122,31 @@ def test_action_failure_does_not_commit_state_or_context():
     assert result.failure_category == "action"
     assert engine.configuration == {"start"}
     assert engine.context == {"keep": 1}
+
+
+def test_decision_profile_example_runs_through_review():
+    definition = json.loads((EXAMPLES / "decision-review.machine.json").read_text())
+    guards = {
+        "evidence_sufficient": lambda c, e: True,
+        "evidence_insufficient": lambda c, e: False,
+        "authorized_reviewer": lambda c, e: True,
+    }
+    engine = MachineEngine(definition, guards=guards)
+    assert engine.dispatch(Event("d1", "review_requested")).outcome == "committed"
+    assert engine.configuration == {"evidence_review"}
+    assert engine.dispatch(Event("d2", "evidence_review_completed")).outcome == "committed"
+    assert engine.configuration == {"analysis"}
+
+
+def test_linguistic_profile_preserves_unresolved_branch():
+    definition = json.loads((EXAMPLES / "linguistic-ambiguity.machine.json").read_text())
+    guards = {
+        "resolution_evidence_sufficient": lambda c, e: GuardResult.unknown("context insufficient"),
+        "ambiguity_unresolved": lambda c, e: GuardResult.unknown("not yet established"),
+        "translation_ir_valid": lambda c, e: True,
+    }
+    engine = MachineEngine(definition, guards=guards)
+    assert engine.dispatch(Event("l1", "input_accepted")).outcome == "branched"
+    assert engine.configuration == {"input_received"}
+    # The linguistic profile's branching mode emits hypotheses, not a silent winner.
+    assert len(engine.journal.records()[-1]["branches"]) == 1
