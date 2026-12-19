@@ -102,7 +102,7 @@ CREATE TABLE IF NOT EXISTS usms.execution_records (
         REFERENCES usms.event_inbox(instance_id, event_id)
 );
 
-CREATE INDEX IF NOT EXISTS execution_records_instance_time_idx
+-- Forward-compatible additive upgrade for databases created by earlier draft migrations.\nALTER TABLE usms.execution_records\n    ADD COLUMN IF NOT EXISTS completion_transition_ids JSONB NOT NULL DEFAULT '[]'::jsonb,\n    ADD COLUMN IF NOT EXISTS microstep_count INTEGER NOT NULL DEFAULT 0 CHECK (microstep_count >= 0);\n\nCREATE INDEX IF NOT EXISTS execution_records_instance_time_idx
     ON usms.execution_records(instance_id, recorded_at DESC);
 CREATE INDEX IF NOT EXISTS execution_records_outcome_idx
     ON usms.execution_records(outcome, recorded_at DESC);
