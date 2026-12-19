@@ -407,3 +407,27 @@ def test_compound_workflow_example_executes_end_to_end():
     result = engine.dispatch(Event("h4", "work_completed"))
     assert result.outcome == "committed"
     assert engine.configuration == {"workflow", "completed"}
+
+
+def test_parallel_regions_example_executes_region_local_transition():
+    definition = json.loads((EXAMPLES / "parallel-regions.machine.json").read_text())
+    engine = MachineEngine(definition)
+    assert engine.configuration == {
+        "workflow", "parallel", "document-received", "identity-pending"
+    }
+    result = engine.dispatch(Event("p4", "document_verified"))
+    assert result.outcome == "committed"
+    assert engine.configuration == {
+        "workflow", "parallel", "document-verified", "identity-pending"
+    }
+
+
+def test_parallel_example_rejects_two_region_transitions_atomically():
+    definition = json.loads((EXAMPLES / "parallel-regions.machine.json").read_text())
+    engine = MachineEngine(definition)
+    result = engine.dispatch(Event("p5", "both_verified"))
+    assert result.outcome == "rejected"
+    assert result.failure_category == "conflict"
+    assert engine.configuration == {
+        "workflow", "parallel", "document-received", "identity-pending"
+    }
