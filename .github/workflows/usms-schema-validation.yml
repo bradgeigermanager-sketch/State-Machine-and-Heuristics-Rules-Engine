@@ -1,4 +1,4 @@
-name: USMS Schema and Runtime Validation
+name: USMS Schema, Runtime, and Persistence Validation
 
 on:
   push:
@@ -20,6 +20,19 @@ permissions:
 jobs:
   validate-usms:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: usms_ci_password
+          POSTGRES_DB: usms_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d usms_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -37,3 +50,13 @@ jobs:
         run: |
           python -m pip install --no-deps -e .
           python -m pytest -q
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply PostgreSQL schema and run smoke tests
+        env:
+          PGPASSWORD: usms_ci_password
+        run: |
+          psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --file=shared-state-machine/persistence/postgresql/001_core.sql
+          psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --file=shared-state-machine/persistence/postgresql/tests/smoke.sql
