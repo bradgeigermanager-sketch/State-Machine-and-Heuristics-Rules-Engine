@@ -38,15 +38,6 @@ def load_schemas() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]
     return by_name, by_id
 
 
-def validator_for(schema: dict[str, Any], all_schemas: dict[str, dict[str, Any]]):
-    # The store makes local relative references resolvable without network access.
-    return Draft202012Validator(
-        schema,
-        resolver=None,
-        format_checker=FormatChecker(),
-    )
-
-
 def validate_example(path: Path, schema: dict[str, Any], store: dict[str, dict[str, Any]]) -> list[str]:
     from jsonschema import RefResolver
 
@@ -69,20 +60,64 @@ def semantic_errors(machine: dict[str, Any], path: Path) -> list[str]:
     if len(state_ids) != len(set(state_ids)):
         errors.append(f"{prefix}: duplicate state_id")
     state_by_id = {state["state_id"]: state for state in states}
+    children: dict[str, list[str]] = {state_id: [] for state_id in state_by_id}
+
+    for state in states:
+        parent = state.get("parent_state_id")
+        if parent:
+            if parent not in state_by_id:
+                errors.append(f"{prefix}: missing parent state {parent} for {state['state_id']}")
+            else:
+                children[parent].append(state["state_id"])
+                if state_by_id[parent].get("state_type") not in {"compound", "parallel"}:
+                    errors.append(f"{prefix}: parent {parent} must be compound or parallel")
+        child = state.get("initial_child_state_id")
+        if state.get("state_type") == "compound":
+            if not children.get(state["state_id"]) and not any(s.get("parent_state_id") == state["state_id"] for s in states):
+                errors.append(f"{prefix}: compound state {state['state_id']} has no direct children")
+            if not child or child not in state_by_id or state_by_id[child].get("parent_state_id") != state["state_id"]:
+                errors.append(f"{prefix}: compound state {state['state_id']} must name one direct initial child")
+        elif child:
+            errors.append(f"{prefix}: only compound states may declare initial_child_state_id ({state['state_id']})")
+
+        kind = state.get("state_type")
+        if kind in {"atomic", "final"} and any(s.get("parent_state_id") == state["state_id"] for s in states):
+            errors.append(f"{prefix}: {kind} state {state['state_id']} cannot have children")
+
+        regions = state.get("regions", [])
+        if kind == "parallel":
+            if len(regions) < 2:
+                errors.append(f"{prefix}: parallel state {state['state_id']} requires at least two regions")
+            region_ids = [r.get("region_id") for r in regions]
+            if len(region_ids) != len(set(region_ids)):
+                errors.append(f"{prefix}: parallel state {state['state_id']} has duplicate region IDs")
+            assigned: list[str] = []
+            for region in regions:
+                members = region.get("state_ids", [])
+                initial = region.get("initial_state_id")
+                if not members:
+                    errors.append(f"{prefix}: region {region.get('region_id')} has no member states")
+                if initial not in members:
+                    errors.append(f"{prefix}: region {region.get('region_id')} initial state must be one of its members")
+                for member in members:
+                    if member not in state_by_id:
+                        errors.append(f"{prefix}: region {region.get('region_id')} references missing state {member}")
+                    elif state_by_id[member].get("parent_state_id") != state["state_id"]:
+                        errors.append(f"{prefix}: region member {member} must be a direct child of parallel state {state['state_id']}")
+                assigned.extend(members)
+            if len(assigned) != len(set(assigned)):
+                errors.append(f"{prefix}: direct child state assigned to more than one region under {state['state_id']}")
+            direct_children = {s["state_id"] for s in states if s.get("parent_state_id") == state["state_id"]}
+            if set(assigned) != direct_children:
+                errors.append(f"{prefix}: regions of {state['state_id']} must partition all direct child states")
+        elif regions:
+            errors.append(f"{prefix}: only parallel states may declare regions ({state['state_id']})")
 
     for initial_id in machine.get("initial_state_ids", []):
         if initial_id not in state_by_id:
             errors.append(f"{prefix}: initial state does not exist: {initial_id}")
-
-    for state in states:
-        parent = state.get("parent_state_id")
-        if parent and parent not in state_by_id:
-            errors.append(f"{prefix}: missing parent state {parent} for {state['state_id']}")
-        child = state.get("initial_child_state_id")
-        if child and (child not in state_by_id or state_by_id[child].get("parent_state_id") != state["state_id"]):
-            errors.append(f"{prefix}: initial child must be a direct child of {state['state_id']}")
-        if state.get("state_type") == "parallel" and len(state.get("region_ids", [])) < 2:
-            errors.append(f"{prefix}: parallel state requires at least two regions")
+        elif state_by_id[initial_id].get("parent_state_id"):
+            errors.append(f"{prefix}: initial_state_ids must identify root states: {initial_id}")
 
     transition_ids = [item["transition_id"] for item in transitions]
     if len(transition_ids) != len(set(transition_ids)):
@@ -100,6 +135,9 @@ def semantic_errors(machine: dict[str, Any], path: Path) -> list[str]:
         for state_id in transition["source_state_ids"] + transition["target_state_ids"]:
             if state_id not in state_by_id:
                 errors.append(f"{prefix}: transition {transition['transition_id']} references missing state {state_id}")
+        for source_id in transition["source_state_ids"]:
+            if source_id in state_by_id and state_by_id[source_id].get("state_type") == "final":
+                errors.append(f"{prefix}: final state {source_id} cannot be a transition source")
         guard_id = transition.get("guard_id")
         if guard_id and guard_id not in known_guards:
             errors.append(f"{prefix}: transition {transition['transition_id']} references undeclared guard {guard_id}")
@@ -115,7 +153,7 @@ def semantic_errors(machine: dict[str, Any], path: Path) -> list[str]:
     if policy.get("selection_mode") == "branching" and not policy.get("max_branches"):
         errors.append(f"{prefix}: branching machines must declare max_branches")
 
-    # Detect parent cycles.
+    # Detect parent cycles independently of schema validity.
     for state_id in state_by_id:
         seen: set[str] = set()
         current = state_id
@@ -140,7 +178,7 @@ def main() -> int:
         "common.schema.json", "machine.schema.json", "state.schema.json",
         "transition.schema.json", "event.schema.json", "command.schema.json",
         "guard.schema.json", "action.schema.json", "invariant.schema.json",
-        "execution.schema.json", "provenance.schema.json",
+        "execution.schema.json", "provenance.schema.json", "region.schema.json",
     }
     missing = required - set(schemas_by_name)
     if missing:
