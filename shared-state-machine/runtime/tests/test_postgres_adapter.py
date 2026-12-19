@@ -186,6 +186,70 @@ def test_postgres_failed_action_does_not_persist_new_configuration():
     assert inbox == ("dead_letter",)
 
 
+
+def test_postgres_persists_joint_multi_region_macrostep_atomically():
+    import psycopg
+
+    machine_id = "integration.parallel." + uuid.uuid4().hex
+    definition = {
+        "schema_version": "1.0.0",
+        "machine_id": machine_id,
+        "machine_version": "1.0.0",
+        "name": "Parallel integration machine",
+        "initial_state_ids": ["root"],
+        "states": [
+            {"state_id": "root", "state_type": "compound", "initial_child_state_id": "parallel"},
+            {"state_id": "parallel", "state_type": "parallel", "parent_state_id": "root",
+             "regions": [
+                 {"region_id": "region-a", "initial_state_id": "a1", "state_ids": ["a1", "a2"]},
+                 {"region_id": "region-b", "initial_state_id": "b1", "state_ids": ["b1", "b2"]}
+             ]},
+            {"state_id": "a1", "state_type": "atomic", "parent_state_id": "parallel"},
+            {"state_id": "a2", "state_type": "atomic", "parent_state_id": "parallel"},
+            {"state_id": "b1", "state_type": "atomic", "parent_state_id": "parallel"},
+            {"state_id": "b2", "state_type": "atomic", "parent_state_id": "parallel"}
+        ],
+        "execution_policy": {
+            "processing_mode": "run_to_completion",
+            "selection_mode": "priority",
+            "unknown_guard_policy": "block",
+            "event_ordering": "instance_fifo"
+        },
+        "transitions": [
+            {"transition_id": "advance-a", "source_state_ids": ["a1"], "target_state_ids": ["a2"],
+             "trigger": {"kind": "event", "event_type": "advance_both"}, "action_ids": [], "priority": 1},
+            {"transition_id": "advance-b", "source_state_ids": ["b1"], "target_state_ids": ["b2"],
+             "trigger": {"kind": "event", "event_type": "advance_both"}, "action_ids": [], "priority": 1}
+        ],
+        "guard_ids": [], "action_ids": [], "invariant_ids": []
+    }
+    engine = MachineEngine(definition)
+    store = adapter()
+    store.create_instance(engine, created_by="github-actions")
+    event = Event(str(uuid.uuid4()), "advance_both", producer="ci")
+
+    result = store.dispatch(engine, event)
+    assert result.outcome == "committed"
+    assert result.selected_transition_ids == ["advance-a", "advance-b"]
+    assert result.microstep_count == 1
+    assert engine.configuration == {"root", "parallel", "a2", "b2"}
+
+    with psycopg.connect(DSN) as connection:
+        instance = connection.execute(
+            "SELECT active_configuration, context_version, lock_version "
+            "FROM usms.machine_instances WHERE instance_id = %s",
+            (engine.instance_id,),
+        ).fetchone()
+        trace = connection.execute(
+            "SELECT selected_transition_ids, microstep_count, outcome "
+            "FROM usms.execution_records WHERE instance_id = %s AND event_id = %s",
+            (engine.instance_id, event.event_id),
+        ).fetchone()
+
+    assert instance == (["a2", "b2", "parallel", "root"], 1, 1)
+    assert trace == (["advance-a", "advance-b"], 1, "committed")
+
+
 def test_postgres_persists_eventless_completion_trace():
     import psycopg
 
