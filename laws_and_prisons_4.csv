@@ -1,0 +1,245 @@
+country,authority,hq_address,gps_lat,gps_lon,contact_url,parent_ministry,num_prisons,inmate_pop,life_lwop_pop,parole_board,budget_usd_approx,staff_approx,lwop_exists
+Afghanistan,General Directorate of Prisons,Kabul Afghanistan,34.5555,69.1715,https://www.moj.gov.af/,Ministry of Justice,30,30000,500 lifers,Court,Not published,5000,Reviewable
+Albania,Drejtoria e Pergjithshme e Burgjeve,Tirana Albania,41.3275,19.8185,https://www.dpb.gov.al/,Ministry of Justice,20,5000,100 lifers Court review 25y,Court,30000000,2000,Reviewable
+Algeria,DG Prison Administration,Algiers Algeria,36.7375,3.0865,https://www.mjustice.dz/,Ministry of Justice,130,90000,1000 lifers,Court / Pardon,370000000,20000,Reviewable
+Andorra,Serveis Penitenciaris,Andorra la Vella Andorra,42.5065,1.5215,https://www.justicia.ad/,Ministry of Justice and Interior,1,60,No life max 30y,Court,3000000,30,No
+Angola,Servico Penitenciario,Luanda Angola,-8.8395,13.2895,https://www.minjus.gov.ao/,Ministry of Justice,40,25000,500 lifers,Court,35000000,8000,Reviewable
+Anguilla,HM Prison Anguilla,The Valley Anguilla,18.2175,-63.0550,https://www.gov.ai/,Attorney General Chambers,1,50,5 lifers,Parole Board,3000000,50,Reviewable
+Antigua and Barbuda,Prison Service,St Johns Antigua,17.1175,-61.8450,https://www.ab.gov.ag/,Ministry of Legal Affairs,1,300,20 lifers,Parole Board,4000000,150,Reviewable
+Argentina,Servicio Penitenciario Federal,Av. Paseo Colon 755 Buenos Aires Argentina,-34.6135,-58.3700,https://www.spf.gob.ar/contacto/,Ministry of Justice,35,110000,2000 lifers,Court,500000000,15000,Reviewable
+Armenia,Penitentiary Service,Yerevan Armenia,40.1875,44.5150,https://www.moj.am/en/contact,Ministry of Justice,12,2000,100 lifers Court review 20y,Court,25000000,1500,Reviewable
+Aruba,Korrektie Instituut Aruba,Oranjestad Aruba,12.5215,-70.0375,https://www.overheid.aw/,Ministry of Justice,1,300,20 lifers,Court,11000000,200,Reviewable
+Australia ACT,ACT Corrective Services,Canberra ACT Australia,-35.2800,149.1300,https://www.act.gov.au/,Justice and Community Safety ACT,1,500,20 lifers,Sentence Administration Board,100000000,500,Reviewable
+Australia NSW,Corrective Services NSW,Henry Deane Building Lee St Sydney NSW Australia,-33.8835,151.2000,https://correctiveservices.dcj.nsw.gov.au/contact-us.html,Dept of Communities and Justice NSW,35,13000,300 lifers 100 LWOP-equivalent,State Parole Authority,1200000000,6500,Yes
+Australia NT,NT Correctional Services,Darwin NT Australia,-12.4635,130.8445,https://corrections.nt.gov.au/,Dept of Corrections NT,5,2000,50 lifers,Parole Board NT,130000000,800,Reviewable
+Australia Queensland,Queensland Corrective Services,Brisbane QLD Australia,-27.4695,153.0250,https://www.qcs.qld.gov.au/,Dept of Youth Justice and Victim Support QLD,15,11000,300 lifers LWOP possible,Parole Board QLD,1000000000,6000,Yes
+Australia SA,Dept for Correctional Services,Adelaide SA Australia,-34.9285,138.6000,https://www.corrections.sa.gov.au/,Attorney-General Dept SA,10,3000,80 lifers,Parole Board SA,260000000,2000,Reviewable
+Australia Tasmania,Tasmania Prison Service,Hobart TAS Australia,-42.8825,147.3250,https://www.justice.tas.gov.au/,Dept of Justice TAS,5,700,20 lifers,Parole Board TAS,100000000,700,Reviewable
+Australia Victoria,Corrections Victoria,121 Exhibition St Melbourne VIC Australia,-37.8135,144.9700,https://www.corrections.vic.gov.au/contact-us,Dept of Justice and Community Safety VIC,15,7500,100 lifers LWOP possible,Adult Parole Board VIC,1000000000,5000,Yes
+Australia WA,Dept of Justice Corrective Services,Perth WA Australia,-31.9500,115.8600,https://www.wa.gov.au/,Dept of Justice WA,15,7000,150 lifers,Prisoners Review Board WA,660000000,4000,Reviewable
+Austria,Justizwache / BMJ Strafvollzug,Museumstrasse 7 Vienna Austria,48.2025,16.3550,https://www.bmj.gv.at/service/kontakt.html,Federal Ministry of Justice,27,8500,100 lifers review 15y,Court Strafvollstreckungsgericht,500000000,4500,Reviewable
+Azerbaijan,Penitensiar Xidmet,Baku Azerbaijan,40.4095,49.8675,https://www.penitensiar.gov.az/,Ministry of Justice,20,25000,250 lifers review 25y,Court,88000000,8000,Reviewable
+Bahamas,Dept of Correctional Services,Nassau Bahamas,25.0445,-77.3500,https://www.bahamas.gov.bs/,Ministry of National Security,1,1600,100 lifers,Parole Board,40000000,700,Reviewable
+Bahrain,General Directorate of Reformation,Manama Bahrain,26.2285,50.5865,https://www.interior.gov.bh/,Ministry of Interior,3,3500,100 lifers,Court / Pardon,80000000,1500,Reviewable
+Bangladesh,Department of Prisons,Dhaka Bangladesh,23.8105,90.4125,https://www.prison.gov.bd/,Ministry of Home Affairs,70,80000,5000 lifers,Court / Pardon,90000000,8000,Reviewable
+Barbados,Barbados Prison Service,Bridgetown Barbados,13.0975,-59.6000,https://www.barbados.gov.bb/,Attorney General,1,800,50 lifers,Parole Board,25000000,400,Reviewable
+Belarus,Dept of Corrections MVD,Minsk Belarus,53.9000,27.5585,https://mvd.gov.by/,Ministry of Internal Affairs,25,30000,300 lifers,Court / Pardon,60000000,10000,Reviewable
+Belgium,DG Etablissements Penitentiaires,Boulevard de Waterloo 115 Brussels Belgium,50.8385,4.3550,https://justice.belgium.be/fr/contact,Federal Justice,35,11000,200 lifers,Tribunal de l application des peines,600000000,7000,Reviewable
+Belize,Belize Central Prison,Hattieville Belize,17.6825,-88.3915,https://www.belize.gov.bz/,Ministry of Home Affairs,1,1200,100 lifers,Parole Board,7000000,300,Reviewable
+Benin,Direction Generale des Prisons,Cotonou Benin,6.3700,2.3915,https://www.justice.gouv.bj/,Ministry of Justice,12,18000,300 lifers,Court,17000000,2000,Reviewable
+Bermuda,Dept of Corrections,Hamilton Bermuda,32.2945,-64.7865,https://www.gov.bm/,Ministry of National Security,3,250,20 lifers,Parole Board,25000000,200,Reviewable
+Bhutan,Royal Bhutan Police Prisons,Thimphu Bhutan,27.4725,89.6395,https://www.rbp.gov.bt/,Royal Bhutan Police,20,1000,No life max 30y+,Court / Pardon,6000000,300,No
+Bolivia,DG Regimen Penitenciario,La Paz Bolivia,-16.4895,-68.1195,https://www.ministeriodegobierno.gob.bo/,Ministry of Government,20,30000,No life max 30y,Court,72000000,3000,No
+Bosnia and Herzegovina,Ministarstvo pravde,Sarajevo Bosnia,43.8565,18.4135,https://www.mpr.gov.ba/,State + Entity Ministries of Justice,15,1800,50 lifers review 25y,Court,45000000,1200,Reviewable
+Botswana,Botswana Prison Service,Gaborone Botswana,-24.6285,25.9235,https://www.gov.bw/,Ministry of Defence and Security,25,4000,100 lifers,Parole Board,37000000,2000,Reviewable
+Brazil,SENAPPEN,Esplanada dos Ministerios Bloco T Brasilia Brazil,-15.7950,-47.8650,https://www.gov.br/senappen/,Ministry of Justice and Public Security,1400,830000,No life max 40y,Juiz da Execucao Penal,1000000000,80000,No
+British Virgin Islands,HM Prison Balsam Ghut,Tortola BVI,18.4285,-64.6400,https://www.bvi.gov.vg/,Governor Office,1,150,10 lifers,Parole Board,8000000,100,Reviewable
+Brunei,Jabatan Penjara,Bandar Seri Begawan Brunei,4.9035,114.9395,https://www.prisons.gov.bn/,Ministry of Home Affairs,3,400,20 lifers,Court / Pardon,22000000,300,Reviewable
+Bulgaria,GDIN,Bul. General Stoletov 21 Sofia Bulgaria,42.7000,23.3150,https://www.gdin.bg/kontakti,Ministry of Justice,35,6500,100 lifers review 20y,Court,140000000,4000,Reviewable
+Burkina Faso,DG Administration Penitentiaire,Ouagadougou Burkina Faso,12.3715,-1.5195,https://www.justice.gov.bf/,Ministry of Justice,25,9000,200 lifers,Court,17000000,2000,Reviewable
+Burundi,DG Administration Penitentiaire,Bujumbura Burundi,-3.3825,29.3645,https://www.justice.gov.bi/,Ministry of Justice,10,14000,300 lifers,Court,7000000,1500,Reviewable
+Cambodia,General Dept of Prisons,Phnom Penh Cambodia,11.5445,104.9285,https://www.gdp.gov.kh/,Ministry of Interior,30,40000,500 lifers,Court / Pardon,50000000,4000,Reviewable
+Cameroon,Direction de l Administration Penitentiaire,Yaounde Cameroon,3.8485,11.5025,https://www.minjustice.gov.cm/,Ministry of Justice,80,35000,500 lifers,Court,33000000,5000,Reviewable
+Canada,Correctional Service Canada,340 Laurier Ave W Ottawa Canada,45.4200,-75.7016,https://www.csc-scc.gc.ca/contact/index-eng.shtml,Public Safety Canada,43,13000,4500 lifers no true LWOP 25y eligibility,Parole Board of Canada,2000000000,18000,No
+Cayman Islands,HM Prison Service,Grand Cayman Cayman Islands,19.3135,-81.2545,https://www.gov.ky/,Ministry of Home Affairs,3,250,20 lifers,Parole Board,24000000,200,Reviewable
+Central African Republic,Direction de l Administration Penitentiaire,Bangui CAR,4.3615,18.5550,https://www.justice.gouv.cf/,Ministry of Justice,10,2000,50 lifers,Court,3000000,500,Reviewable
+Chad,Direction de l Administration Penitentiaire,N Djamena Chad,12.1345,15.0550,https://www.justice.gouv.td/,Ministry of Justice,15,10000,200 lifers,Court,8000000,1500,Reviewable
+Chile,Gendarmeria de Chile,Rosas 1274 Santiago Chile,-33.4350,-70.6550,https://www.gendarmeria.gob.cl/contacto/,Ministry of Justice,80,50000,1000 lifers,Juez de Ejecucion,800000000,20000,Reviewable
+China,Prison Administration Bureau,Chaoyangmen Nan Dajie 6 Beijing China,39.9085,116.4350,https://www.moj.gov.cn/,Ministry of Justice,700,1700000,50000 lifers,Court / Pardon,5000000000,300000,Reviewable
+Colombia,INPEC,Calle 26 No. 27-48 Bogota Colombia,4.6250,-74.0750,https://www.inpec.gov.co/contactenos,Ministry of Justice,130,100000,2000 lifers,Court,600000000,15000,Reviewable
+Comoros,Direction des Prisons,Moroni Comoros,-11.6455,43.3335,https://www.justice.gov.km/,Ministry of Justice,3,300,10 lifers,Court,1000000,100,Reviewable
+Congo Republic,DG Administration Penitentiaire,Brazzaville Congo,-4.2635,15.2425,https://www.justice.gouv.cg/,Ministry of Justice,15,3000,100 lifers,Court,17000000,1500,Reviewable
+Cook Islands,Cook Islands Prison Service,Rarotonga Cook Islands,-21.2365,-159.7775,https://www.cookislands.gov.ck/,Ministry of Justice,1,50,5 lifers,Parole Board,1200000,30,Reviewable
+Costa Rica,DG Adaptacion Social,San Jose Costa Rica,9.9285,-84.0900,https://www.mjp.go.cr/,Ministry of Justice and Peace,15,15000,200 lifers review 20y,Juez de Ejecucion,100000000,3000,Reviewable
+Croatia,Uprava za zatvorski sustav,Ulica grada Vukovara 49 Zagreb Croatia,45.8075,15.9800,https://mpu.gov.hr/kontakt/,Ministry of Justice,20,3500,No life max 40-50y,Court,100000000,2000,No
+Cuba,Direction de Establecimientos Penitenciarios,Havana Cuba,23.1135,-82.3665,https://www.minint.gob.cu/,Ministry of Interior,200,90000,1000 lifers,Court,Not published,20000,Reviewable
+Curacao,Sentro di Detenshon i Korekshon,Willemstad Curacao,12.1225,-68.9335,https://www.gobiernu.cw/,Ministry of Justice,1,400,20 lifers,Court,17000000,250,Reviewable
+Cyprus,Cyprus Prisons Dept,Nicosia Cyprus,35.1855,33.3825,https://www.mjpo.gov.cy/,Ministry of Justice and Public Order,1,800,50 lifers review 20y,Court / Pardon,30000000,400,Reviewable
+Czechia,Vezenska sluzba CR,Soudni 1672/1a Prague Czechia,50.0525,14.4400,https://www.vscr.cz/kontakty/,Ministry of Justice,35,19000,50 lifers review 20y,Court,550000000,11000,Reviewable
+DR Congo,DG Administration Penitentiaire,Kinshasa DRC,-4.3215,15.3075,https://www.justice.gouv.cd/,Ministry of Justice,100,25000,500 lifers,Court / Pardon,18000000,8000,Reviewable
+Denmark,Kriminalforsorgen,Strandgade 100 Copenhagen Denmark,55.6745,4.3520,https://www.kriminalforsorgen.dk/kontakt/,Ministry of Justice,15,4200,30 lifers review 12y,Kriminalforsorgen,580000000,4500,Reviewable
+Djibouti,Direction de l Administration Penitentiaire,Djibouti City Djibouti,11.5725,43.1450,https://www.justice.gouv.dj/,Ministry of Justice,2,700,20 lifers,Court,3000000,300,Reviewable
+Dominica,Dominica Prison Service,Roseau Dominica,15.3015,-61.3875,https://www.dominica.gov.dm/,Ministry of National Security,1,200,10 lifers,Parole Board,2000000,80,Reviewable
+Dominican Republic,DG Prisiones,Santo Domingo Dominican Republic,18.4865,-69.9315,https://www.pgr.gob.do/,Attorney General Office,40,26000,500 lifers,Court,85000000,5000,Reviewable
+Ecuador,SNAI,Quito Ecuador,-0.1800,-78.4675,https://www.snai.gob.ec/,SNAI Presidency,35,35000,No life max 40y,Court,150000000,5000,No
+Egypt,Prisons Authority,Sheikh Rihan St Cairo Egypt,30.0445,31.2355,https://www.moi.gov.eg/,Ministry of Interior,60,120000,5000 lifers,Court / Pardon,100000000,30000,Reviewable
+El Salvador,DG Centros Penales,San Salvador El Salvador,13.6925,-89.2185,https://www.seguridad.gob.sv/,Ministry of Security,20,100000,1000 lifers,Court,200000000,8000,Reviewable
+Equatorial Guinea,DG Prisiones,Malabo Equatorial Guinea,3.7525,8.7745,https://www.justicia.gq/,Ministry of Justice,5,1000,50 lifers,Court,8000000,500,Reviewable
+Eritrea,Prison Administration,Asmara Eritrea,15.3385,38.9315,https://www.shabait.com/,Ministry of Justice,10,10000,200 lifers,Court,Not published,2000,Reviewable
+Estonia,Vanglateenistus,Tonismagi 5a Tallinn Estonia,59.4325,24.7400,https://www.vangla.ee/en/contact,Ministry of Justice,4,1800,40 lifers review 20y,Court,45000000,800,Reviewable
+Eswatini,His Majesty Correctional Services,Mbabane Eswatini,-26.3050,31.1365,https://www.gov.sz/,Ministry of Justice,10,3500,100 lifers,Parole Board,28000000,1500,Reviewable
+Ethiopia,Federal Prison Administration,Addis Ababa Ethiopia,9.0055,38.7635,https://www.moj.gov.et/,Ministry of Justice,120,110000,2000 lifers review 10-15y,Court / Pardon,88000000,15000,Reviewable
+Faroe Islands,Kriminalforsorgen,Torshavn Faroe Islands,62.0100,-6.7900,https://www.kriminalforsorgen.dk/,Danish Ministry of Justice,1,20,No life,Court,3000000,25,No
+Fiji,Fiji Corrections Service,10 Brown St Suva Fiji,-18.1350,178.4250,https://www.corrections.org.fj/contact-us/,Ministry of Justice,10,2000,100 lifers,Parole Board,30000000,1000,Reviewable
+Finland,Rikosseuraamuslaitos,Lintulahdenkuja 4 Helsinki Finland,60.1875,24.9750,https://www.rikosseuraamus.fi/en/contact,Ministry of Justice,25,2800,200 lifers review 12y,Helsinki Court of Appeal life,250000000,2500,Reviewable
+France,Direction de l administration penitentiaire DAP,13 Place Vendome Paris France,48.8675,2.3295,https://www.justice.gouv.fr/nous-contacter-10043/,Ministry of Justice,190,78000,600 lifers 5 perpetuite incompressible,Juge d application des peines JAP,4500000000,42000,Yes
+French Polynesia,Direction de l Administration Penitentiaire,Papeete French Polynesia,-17.5515,-149.5585,https://www.polynesie-francaise.pref.gouv.fr/,French Ministry of Justice,3,700,20 lifers,JAP,20000000,200,Reviewable
+Gabon,DG Administration Penitentiaire,Libreville Gabon,0.3900,9.4545,https://www.justice.gouv.ga/,Ministry of Justice,15,5000,100 lifers,Court,17000000,2000,Reviewable
+Gambia,Gambia Prison Service,Banjul Gambia,13.4545,-16.5795,https://www.moj.gov.gm/,Ministry of Justice,5,1000,50 lifers,Court,4000000,500,Reviewable
+Georgia,Special Penitentiary Service,Gorgasali St 24a Tbilisi Georgia,41.6935,44.8000,https://www.sps.gov.ge/en/contact,Ministry of Justice,15,9500,100 lifers review 25y,Court / Pardon,75000000,3500,Reviewable
+Germany,Justizvollzug per Land,Mohrenstrasse 37 Berlin Germany,52.5130,13.3900,https://www.bmj.de/DE/Service/Kontakt/kontakt_node.html,Federal + 16 Lander Justice Ministries,180,44000,1800 lifers no LWOP 15y review,Strafvollstreckungskammer court,4000000000,38000,No
+Ghana,Ghana Prisons Service,Cantonments Rd Accra Ghana,5.5900,-0.1750,https://www.ghanaprisons.gov.gh/contact-us,Ministry of Interior,40,18000,500 lifers,Court / Pardon,60000000,8000,Reviewable
+Gibraltar,Gibraltar Prison Service,Gibraltar,36.1375,-5.3535,https://www.gibraltar.gov.gi/,Govt of Gibraltar,1,80,No LWOP,Parole Board,6000000,80,No
+Greece,General Secretariat for Anti-Crime Policy,Mesogeion 96 Athens Greece,37.9750,23.7350,https://www.ministryofjustice.gr/,Ministry of Citizen Protection,35,11000,600 lifers review 16-20y,Court,200000000,4000,Reviewable
+Greenland,Kriminalforsorgen Gronland,Nuuk Greenland,64.1815,-51.6945,https://www.kriminalforsorgen.dk/,Danish Ministry of Justice,4,180,No life max 33y + forvaring,Court,20000000,150,No
+Grenada,Grenada Prison Service,St Georges Grenada,12.0565,-61.6795,https://www.gov.gd/,Ministry of National Security,1,450,30 lifers,Parole Board,4000000,150,Reviewable
+Guam,Dept of Corrections Guam,Hagatna Guam,13.4445,144.7935,https://doc.guam.gov/,Govt of Guam,2,700,50 lifers LWOP possible US,Parole Board Guam,30000000,300,Yes
+Guatemala,DG Sistema Penitenciario,Guatemala City Guatemala,14.6345,-90.5515,https://www.dgsp.gob.gt/,Ministry of Interior,20,22000,500 lifers,Court,129000000,4000,Reviewable
+Guernsey,Guernsey Prison,St Peter Port Guernsey,49.4525,-2.5350,https://www.gov.gg/prison,Committee for Home Affairs,1,100,5 lifers,Parole Board,10000000,90,Reviewable
+Guinea,Direction Nationale de l Administration Penitentiaire,Conakry Guinea,9.5095,-13.7125,https://www.justice.gov.gn/,Ministry of Justice,35,6000,200 lifers,Court,12000000,2000,Reviewable
+Guinea-Bissau,Direccao-Geral dos Servicos Prisionais,Bissau Guinea-Bissau,11.8635,-15.5985,https://www.justica.gov.gw/,Ministry of Justice,5,300,10 lifers,Court,3000000,200,Reviewable
+Guyana,Guyana Prison Service,Georgetown Guyana,6.8015,-58.1550,https://www.guyana.gov.gy/,Ministry of Home Affairs,5,2000,100 lifers,Parole Board,24000000,800,Reviewable
+Haiti,Direction de l Administration Penitentiaire,Port-au-Prince Haiti,18.5425,-72.3385,https://www.mjsp.gouv.ht/,Ministry of Justice,15,10000,200 lifers,Court,15000000,1500,Reviewable
+Honduras,INP,Tegucigalpa Honduras,14.0725,-87.1925,https://www.inp.gob.hn/,Security Secretariat,25,20000,500 lifers,Court,40000000,3000,Reviewable
+Hong Kong,Correctional Services Department,Stanley Prison Rd Hong Kong,22.2185,114.2145,https://www.csd.gov.hk/en_US/contact_us/,Security Bureau,30,8000,200 lifers review 20y,Long-term Prison Sentences Review Board,512000000,6500,Reviewable
+Hungary,Buntetes-vegrehajtas BV,Steindl Imre u 8 Budapest Hungary,47.5035,19.0450,https://bv.gov.hu/hu/kapcsolat,Ministry of Interior,30,17000,250 tenyleges eletfogytiglan,Court,250000000,8000,Yes
+Iceland,Fangelsismalastofnun,Skogarhlid 6 Reykjavik Iceland,64.1425,-21.9150,https://www.fangelsi.is/um-okkur/hafa-samband/,Ministry of Justice,5,150,5 lifers review 12y,Court,14000000,120,Reviewable
+India,BPRD / State Prisons,CGO Complex Lodhi Road New Delhi India,28.5885,77.2225,https://bprd.nic.in/contact-us,Ministry of Home Affairs + States,1350,570000,100000+ lifers 14y+ practice,State Sentence Review Boards,950000000,60000,Reviewable
+Indonesia,Direktorat Jenderal Pemasyarakatan Ditjenpas,Jl Veteran No 11 Jakarta Indonesia,-6.1715,106.8300,https://ditjenpas.go.id/kontak-kami,Ministry of Law and Human Rights,500,270000,5000 lifers,Court / Pardon,800000000,20000,Reviewable
+Iran,Prisons Organization,Tehran Iran,35.6895,51.3895,https://www.prisons.ir/,Judiciary,250,230000,5000 lifers no LWOP review,Court / Pardon,100000000,25000,Reviewable
+Iraq,Iraqi Correctional Service,Baghdad Iraq,33.3155,44.3665,https://www.moj.gov.iq/,Ministry of Justice,30,60000,2000 lifers,Court / Pardon,380000000,15000,Reviewable
+Ireland,Irish Prison Service,IDA Business Park Longford Ireland,53.7255,-7.7930,https://www.irishprisons.ie/contact-us/,Dept of Justice,12,5000,350 lifers no LWOP,Parole Board,400000000,3200,No
+Isle of Man,Prison and Probation Service,Douglas Isle of Man,54.1525,-4.4865,https://www.gov.im/,Dept of Home Affairs,1,120,5 lifers,Parole Committee,13000000,100,Reviewable
+Israel,Israel Prison Service IPS,HaHashmonaim St Ramla Israel,31.9250,34.8700,https://www.gov.il/he/departments/israel_prison_service,Ministry of National Security,30,20000,1000 lifers LWOP for some offences,Parole Board,1100000000,9000,Yes
+Italy,Dipartimento Amministrazione Penitenziaria DAP,Via Arenula 70 Rome Italy,41.8955,12.4750,https://www.giustizia.it/giustizia/it/mg_1_2.page,Ministry of Justice,190,61000,1800 ergastolo 300 ostativo,Magistrato di sorveglianza,3000000000,37000,Yes
+Ivory Coast,Direction de l Administration Penitentiaire,Abidjan Ivory Coast,5.3595,-4.0085,https://www.justice.gouv.ci/,Ministry of Justice,35,25000,300 lifers,Court,33000000,4000,Reviewable
+Jamaica,Department of Correctional Services,5 Tower St Kingston Jamaica,17.9700,-76.7950,https://www.dcs.gov.jm/contact-us/,Ministry of National Security,10,3500,200 lifers,Parole Board,60000000,2000,Reviewable
+Japan,Correction Bureau Ministry of Justice,Kasumigaseki 1-1-1 Tokyo Japan,35.6765,139.7525,https://www.moj.go.jp/ENGLISH/m_contact.html,Ministry of Justice,70,43000,1800 muki no LWOP 10y parole,Hogo Kansatsu / Parole Board,1600000000,18000,No
+Jersey,States of Jersey Prison Service,St Helier Jersey,49.1845,-2.1045,https://www.gov.je/,Justice and Home Affairs,1,150,10 lifers,Parole Board,15000000,120,Reviewable
+Jordan,Correction and Rehabilitation,Amman Jordan,31.9455,35.9285,https://www.psd.gov.jo/,Public Security Directorate,15,18000,300 lifers,Court / Pardon,113000000,5000,Reviewable
+Kazakhstan,Committee of Penal System,Astana Kazakhstan,51.1695,71.4495,https://www.gov.kz/,Ministry of Internal Affairs,80,35000,150 lifers review 25y,Court,220000000,15000,Reviewable
+Kenya,Kenya Prisons Service,Magereza House Prison Rd Nairobi Kenya,-1.2950,36.8150,https://www.prisons.go.ke/contact-us/,Ministry of Interior,120,60000,2000 lifers,Parole Board,120000000,12000,Reviewable
+Kiribati,Kiribati Prison Service,Tarawa Kiribati,1.4515,173.0300,https://www.president.gov.ki/,Office of the President,1,150,No life,Court,1300000,50,No
+Kosovo,Sherbimi Korrektues,Pristina Kosovo,42.6625,21.1650,https://shkk.rks-gov.net/,Ministry of Justice,8,1800,50 lifers review 25y,Court,30000000,1000,Reviewable
+Kuwait,General Admin of Correctional Institutions,Kuwait City Kuwait,29.3755,47.9775,https://www.moi.gov.kw/,Ministry of Interior,3,6000,200 lifers,Court / Pardon,163000000,2500,Reviewable
+Kyrgyzstan,Service of Execution of Punishments,Bishkek Kyrgyzstan,42.8745,74.5695,https://www.mvd.kg/,Ministry of Internal Affairs,15,8000,200 lifers review 25y,Court,23000000,3000,Reviewable
+Laos,Department of Prisons,Vientiane Laos,17.9755,102.6335,https://www.laos.gov.la/,Ministry of Public Security,20,12000,200 lifers,Court / Pardon,5000000,2000,Reviewable
+Latvia,Ieslodzijuma vietu parvalde,Stabu iela 89 Riga Latvia,56.9450,24.1050,https://www.ievp.gov.lv/en/contact,Ministry of Justice,10,3500,50 lifers review 20y,Court,80000000,1500,Reviewable
+Lebanon,ISF Prisons,Beirut Lebanon,33.8935,35.5015,https://www.isf.gov.lb/,Ministry of Interior,25,8000,300 lifers,Court / Pardon,2000000,2000,Reviewable
+Lesotho,Lesotho Correctional Service,Maseru Lesotho,-29.3145,27.4835,https://www.gov.ls/,Ministry of Justice,12,2000,50 lifers,Parole Board,11000000,800,Reviewable
+Liberia,Bureau of Corrections and Rehabilitation,Monrovia Liberia,6.3000,-10.7975,https://www.moj.gov.lr/,Ministry of Justice,15,3000,100 lifers,Parole Board,10000000,1000,Reviewable
+Libya,Judicial Police / Prisons Admin,Tripoli Libya,32.8875,13.1915,https://www.moj.gov.ly/,Ministry of Justice,30,15000,500 lifers,Court,104000000,5000,Reviewable
+Liechtenstein,Justizvollzug Vaduz,Vaduz Liechtenstein,47.1410,9.5215,https://www.llv.li/,Ministry of Justice,1,15,No life,Court,2000000,15,No
+Lithuania,Kalejimu departamentas,L Sapiegos g 1 Vilnius Lithuania,54.6875,25.2800,https://www.kaldep.lt/en/contact/,Ministry of Justice,10,5500,100 lifers review 20y,Court,90000000,2000,Reviewable
+Luxembourg,Administration penitentiaire,Luxembourg City Luxembourg,49.6125,6.1300,https://www.justice.public.lu/fr/contact.html,Ministry of Justice,2,700,15 lifers review 15y,Court,50000000,400,Reviewable
+Macau,Direccao dos Servicos Correccionais,Macau,22.1985,113.5435,https://www.dsc.gov.mo/,Secretariat for Security,1,1500,20 lifers review 20y,Court,62000000,600,Reviewable
+Madagascar,DG Administration Penitentiaire,Antananarivo Madagascar,-18.8795,47.5075,https://www.justice.gov.mg/,Ministry of Justice,80,28000,500 lifers,Court,22000000,4000,Reviewable
+Malawi,Malawi Prison Service,Zomba Malawi,-15.3875,35.3375,https://www.malawi.gov.mw/,Ministry of Homeland Security,30,18000,300 lifers,Court / Pardon,12000000,3000,Reviewable
+Malaysia,Jabatan Penjara Malaysia,Kajang Selangor Malaysia,2.9925,101.7900,https://www.prison.gov.my/en/contact-us,Ministry of Home Affairs,50,80000,2000 lifers,Court / Pardon,500000000,15000,Reviewable
+Maldives,Maldives Correctional Service,Male Maldives,4.1755,73.5095,https://www.corrections.gov.mv/,Ministry of Homeland Security,5,1500,100 lifers,Parole Board,19000000,700,Reviewable
+Mali,Direction Nationale de l Administration Penitentiaire,Bamako Mali,12.6395,-8.0025,https://www.justice.gov.ml/,Ministry of Justice,60,8000,200 lifers,Court,17000000,2500,Reviewable
+Malta,Correctional Services Agency,Corradino Correctional Facility Paola Malta,35.8745,14.4035,https://correctionalservices.gov.mt/en/Pages/Contact-Us.aspx,Ministry for Home Affairs,1,600,20 lifers review 25y,Parole Board,25000000,300,Reviewable
+Marshall Islands,Majuro Jail / Corrections,Majuro Marshall Islands,7.1195,171.1845,https://www.rmi.gov/,Ministry of Justice,1,100,5 lifers,Court,2000000,50,Reviewable
+Mauritania,Direction des Affaires Penitentiaires,Nouakchott Mauritania,18.0855,-15.9785,https://www.justice.gov.mr/,Ministry of Justice,15,3000,100 lifers,Court,13000000,1000,Reviewable
+Mauritius,Mauritius Prison Service,Beau Bassin Mauritius,-20.2325,57.4700,https://www.govmu.org/,Prime Minister Office,8,2500,100 lifers,Parole Board,22000000,1000,Reviewable
+Mexico,OADPRS,Mexico City Mexico,19.4326,-99.1332,https://www.gob.mx/prevencionyreadaptacion,Ministry of Security,300,220000,No federal life some states prision vitalicia,Juez de Ejecucion,1200000000,25000,Reviewable
+Micronesia FSM,FSM National Police Corrections,Palikir Micronesia,6.9245,158.1615,https://www.fsmgov.org/,Dept of Justice,4,150,5 lifers,Court,2000000,80,Reviewable
+Moldova,Administratia Nationala a Penitenciarelor,Chisinau Moldova,47.0100,28.8350,https://anp.gov.md/,Ministry of Justice,15,6500,100 lifers review 25y,Court,28000000,2500,Reviewable
+Monaco,Maison d Arret,Monaco-Ville Monaco,43.7385,7.4245,https://www.gouv.mc/,Dept of Interior,1,30,No life,Court,5000000,25,No
+Mongolia,General Dept of Court Decisions,Ulaanbaatar Mongolia,47.9200,106.9200,https://www.shs.gov.mn/,Ministry of Justice and Internal Affairs,20,5000,No life max 30y,Court,23000000,2000,No
+Montenegro,UIKS,Podgorica Montenegro,42.4400,19.2625,https://www.uiks.gov.me/,Ministry of Justice,3,1100,30 lifers review 25y,Court,20000000,400,Reviewable
+Montserrat,HM Prison Montserrat,Plymouth Montserrat,16.7065,-62.2150,https://www.gov.ms/,Governor Office,1,40,5 lifers,Parole Board,2000000,50,Reviewable
+Morocco,DGAPR,Av Annakhil Hay Riad Rabat Morocco,33.9700,-6.8450,https://www.dgapr.gov.ma/contact/,DGAPR,70,100000,2000 lifers,Court,400000000,20000,Reviewable
+Mozambique,Servico Nacional Penitenciario,Maputo Mozambique,-25.9655,32.5735,https://www.mj.gov.mz/,Ministry of Justice,50,20000,500 lifers,Court,47000000,5000,Reviewable
+Myanmar,Department of Prisons,Naypyidaw Myanmar,19.7635,96.0785,https://www.myanmarprisons.gov.mm/,Ministry of Home Affairs,50,90000,2000 lifers,Court / Pardon,95000000,10000,Reviewable
+Namibia,Namibian Correctional Service,Windhoek Namibia,-22.5600,17.0650,https://www.ncs.gov.na/,Ministry of Home Affairs,15,4000,100 lifers,Parole Board,55000000,2000,Reviewable
+Nauru,Nauru Correctional Service,Yaren Nauru,-0.5465,166.9215,https://www.naurugov.nr/,Dept of Justice,1,50,No life,Court,1300000,30,No
+Nepal,Department of Prison Management,Kathmandu Nepal,27.7175,85.3245,https://www.dopm.gov.np/,Ministry of Home Affairs,75,28000,1000 lifers,Court / Pardon,30000000,3000,Reviewable
+Netherlands,Dienst Justitiele Inrichtingen DJI,Turfmarkt 147 The Hague Netherlands,52.0795,4.3250,https://www.dji.nl/contact/,Ministry of Justice and Security,30,9000,50 lifers review 25y,Adviescollege Levenslanggestraften,2500000000,14000,Reviewable
+New Caledonia,Administration Penitentiaire,Noumea New Caledonia,-22.2715,166.4415,https://www.nouvelle-caledonie.gouv.fr/,French Ministry of Justice,3,600,20 lifers,JAP,20000000,200,Reviewable
+New Zealand,Ara Poutama Aotearoa,Mayfair House 44-52 The Terrace Wellington NZ,-41.2845,174.7750,https://www.corrections.govt.nz/contact_us/,Dept of Corrections,18,8500,1000 lifers no LWOP 10y+ minimum,NZ Parole Board,1100000000,10000,No
+Nicaragua,Sistema Penitenciario Nacional,Managua Nicaragua,12.1365,-86.2515,https://www.spn.gob.ni/,Ministry of Interior,10,20000,300 lifers,Court,27000000,3000,Reviewable
+Niger,DG Administration Penitentiaire,Niamey Niger,13.5115,2.1250,https://www.justice.gouv.ne/,Ministry of Justice,40,12000,300 lifers,Court,17000000,2500,Reviewable
+Nigeria,Nigerian Correctional Service NCoS,Bill Clinton Drive Abuja Nigeria,9.0550,7.4850,https://corrections.gov.ng/contact-us,Ministry of Interior,240,80000,3000 lifers,Parole Board,300000000,30000,Reviewable
+Niue,Niue Police Prison,Alofi Niue,-19.0525,-169.8675,https://www.gov.nu/,Government of Niue,1,10,No life,Court,300000,10,No
+North Korea,Ministry of State Security Corrections,Pyongyang North Korea,39.0395,125.7625,https://www.korea-dpr.com/,Ministry of State Security,20,100000 est,Unknown mugijung life,None / Supreme Court,Not published,Unknown,Unknown
+North Macedonia,UIS,Skopje North Macedonia,41.9985,21.4250,https://www.uis.gov.mk/,Ministry of Justice,10,2000,50 lifers review 25y,Court,26000000,1000,Reviewable
+Northern Cyprus,Central Prison Nicosia,North Nicosia Northern Cyprus,35.1850,33.3650,https://www.kktc.gov.ct.tr/,Ministry of Interior TRNC,1,600,20 lifers,Court,15000000,300,Reviewable
+Norway,Kriminalomsorgen,Storgata 33 Oslo Norway,59.9145,10.7515,https://www.kriminalomsorgen.no/kontakt-oss.448331.no.html,Ministry of Justice and Public Security,40,3200,No life max 21y + forvaring,Kriminalomsorgen,450000000,4000,No
+Oman,General Admin of Prisons,Muscat Oman,23.5885,58.3825,https://www.rop.gov.om/,Royal Oman Police,10,4000,100 lifers,Court / Pardon,130000000,2000,Reviewable
+Pakistan,Punjab Prisons example,Lahore Pakistan,31.5495,74.3435,https://www.punjabprisons.gov.pk/contact-us,Provincial Home Depts,120,100000,10000 lifers,Court / Pardon,54000000,20000,Reviewable
+Palau,Bureau of Public Safety Corrections,Koror Palau,7.5000,134.6245,https://www.palaugov.pw/,Ministry of Justice,1,50,5 lifers,Parole Board,2000000,30,Reviewable
+Palestine,General Directorate of Correction,Ramallah Palestine,31.9035,35.2035,https://www.palestinecabinet.gov.ps/,Ministry of Interior,10,5000,100 lifers,Court / Pardon,27000000,2000,Reviewable
+Panama,DG Sistema Penitenciario,Panama City Panama,8.9825,-79.5195,https://www.mingob.gob.pa/,Ministry of Government,20,20000,300 lifers,Court,100000000,3500,Reviewable
+Papua New Guinea,PNG Correctional Service,Port Moresby PNG,-9.4435,147.1800,https://www.correctionalservice.gov.pg/,Dept of Justice,20,6000,200 lifers,Parole Board,52000000,2000,Reviewable
+Paraguay,Ministry of Justice Prisons,Asuncion Paraguay,-25.2635,-57.5750,https://www.ministeriodejusticia.gov.py/,Ministry of Justice,20,18000,No life max 30y,Court,41000000,2500,No
+Peru,INPE,Jr Carabaya 456 Lima Peru,-12.0450,-77.1550,https://www.gob.pe/inpe,Ministry of Justice,70,90000,1000 lifers,Court,400000000,12000,Reviewable
+Philippines,Bureau of Corrections BuCor,NBP Reservation Muntinlupa Philippines,14.3835,121.0450,https://www.bucor.gov.ph/contact-us,Dept of Justice,10,28000,5000 lifers,Board of Pardons and Parole,300000000,5000,Reviewable
+Poland,Sluzba Wiezienna,ul Rakowiecka 37A Warsaw Poland,52.2085,21.0035,https://www.sw.gov.pl/kontakt,Ministry of Justice,130,70000,400 lifers LWOP since 2023 possible,Court Sad penitencjarny,1100000000,28000,Yes
+Portugal,Direcao-Geral de Reinsercao e Servicos Prisionais DGRSP,Av 5 de Outubro 100 Lisbon Portugal,38.7375,-9.1475,https://dgrsp.justica.gov.pt/Contactos,Ministry of Justice,50,12000,No life max 25y,Tribunal de Execucao de Penas,250000000,6000,No
+Puerto Rico,Dept of Correction and Rehabilitation,San Juan Puerto Rico,18.4655,-66.1055,https://dcr.pr.gov/,Dept of Correction,25,7000,500 lifers LWOP possible,Parole Board,300000000,5000,Yes
+Qatar,Penal and Correctional Institution,Doha Qatar,25.2855,51.5315,https://www.moi.gov.qa/,Ministry of Interior,3,3000,100 lifers,Court / Pardon,137000000,1500,Reviewable
+Romania,Administratia Nationala a Penitenciarelor ANP,Str Maria Ghiculeasa 47 Bucharest Romania,44.4450,26.1150,https://anp.gov.ro/contact/,Ministry of Justice,45,23000,150 lifers review 20y,Court,330000000,12000,Reviewable
+Russia,FSIN,ul Zhitnaya 14 Moscow Russia,55.7550,37.6175,https://fsin.gov.ru/contacts/,Ministry of Justice,700,400000,2000 lifers review 25y,Court / Pardon,3300000000,250000,Reviewable
+Rwanda,Rwanda Correctional Service,Kigali Rwanda,-1.9400,29.8735,https://www.rcs.gov.rw/,Ministry of Justice,15,90000,2000 lifers review 20y,Court,23000000,6000,Reviewable
+Samoa,Samoa Prisons and Corrections,Apia Samoa,-13.8500,-171.7500,https://www.samoa.gov.ws/,Ministry of Justice,2,400,20 lifers,Parole Board,7000000,200,Reviewable
+San Marino,Polizia Civile Sezione Carceraria,San Marino City San Marino,43.9425,12.4575,https://www.interni.segreteria.sm/,Secretariat for Internal Affairs,1,10,No life,Court,1000000,10,No
+Sao Tome and Principe,Direccao dos Servicos Prisionais,Sao Tome Sao Tome,0.3365,6.7275,https://www.justica.gov.st/,Ministry of Justice,2,300,10 lifers,Court,1000000,100,Reviewable
+Saudi Arabia,General Directorate of Prisons,Riyadh Saudi Arabia,24.7135,46.6755,https://www.moi.gov.sa/,Ministry of Interior,50,70000,2000 lifers,Court / Pardon,1300000000,20000,Reviewable
+Senegal,Direction de l Administration Penitentiaire,Dakar Senegal,14.7165,-17.4675,https://www.justice.gouv.sn/,Ministry of Justice,35,13000,300 lifers,Court,33000000,3000,Reviewable
+Serbia,Uprava za izvrsenje krivicnih sankcija,Nemanjina 26 Belgrade Serbia,44.8045,20.4595,https://www.mpravde.gov.rs/kontakt,Ministry of Justice,30,10000,50 lifers LWOP since 2019 possible,Court,90000000,4500,Yes
+Seychelles,Seychelles Prison Services,Mahe Seychelles,-4.6795,55.4500,https://www.gov.sc/,Ministry of Internal Affairs,3,400,20 lifers,Parole Board,15000000,250,Reviewable
+Sierra Leone,Sierra Leone Correctional Service,Freetown Sierra Leone,8.4845,-13.2345,https://www.slcorrectionalservice.gov.sl/,Ministry of Internal Affairs,20,4500,100 lifers,Parole Board,9000000,1500,Reviewable
+Singapore,Singapore Prison Service SPS,407 Upper Changi Road North Singapore,1.3700,103.9850,https://www.sps.gov.sg/contact-us/,Ministry of Home Affairs,15,10000,200 lifers,Parole Board,600000000,3000,Reviewable
+Slovakia,Zbor vazenskej a justicnej straze ZVJS,Sagatova 1 Bratislava Slovakia,48.1485,17.1075,https://www.zvjs.sk/kontakt,Ministry of Justice,18,10000,50 lifers review 25y,Court,150000000,5000,Reviewable
+Slovenia,URSIKS,Ljubljana Slovenia,46.0525,14.5050,https://www.gov.si/,Ministry of Justice,7,1500,30 lifers review 25y,Court,60000000,800,Reviewable
+Solomon Islands,Correctional Services Solomon Islands,Honiara Solomon Islands,-9.6455,160.0595,https://www.solomonislands.gov.sb/,Ministry of Police and Justice,3,500,20 lifers,Parole Board,12000000,300,Reviewable
+Somalia,Somali Custodial Corps,Mogadishu Somalia,2.0375,45.3435,https://www.moj.gov.so/,Ministry of Justice,15,4000,100 lifers,Court,20000000,2000,Reviewable
+South Africa,Department of Correctional Services DCS,124 WF Nkomo St Pretoria South Africa,-25.7450,28.1850,https://www.dcs.gov.za/,Dept of Correctional Services,240,150000,10000 lifers,Parole Board,1200000000,40000,Reviewable
+South Korea,Correctional Headquarters,Gwacheon South Korea,37.4250,126.9875,https://www.corrections.go.kr/,Ministry of Justice,55,55000,1500 lifers no LWOP,Parole Review Committee,1100000000,16000,No
+South Sudan,National Prisons Service,Juba South Sudan,4.8595,31.5825,https://www.goss.org/,Ministry of Interior,20,8000,200 lifers,Court,7000000,3000,Reviewable
+Spain,Secretaria General de Instituciones Penitenciarias,Calle Alcala 38-40 Madrid Spain,40.4175,-3.6945,https://www.institucionespenitenciarias.es/web/portal/contacto/,Ministry of Interior,80,46000,150 prision permanente revisable,Juez de Vigilancia Penitenciaria,1500000000,24000,Reviewable
+Sri Lanka,Department of Prisons,Colombo Sri Lanka,6.9275,79.8615,https://www.prisons.gov.lk/,Ministry of Justice,25,30000,1000 lifers,Court / Pardon,50000000,6000,Reviewable
+St Kitts and Nevis,Prison Service,Basseterre St Kitts,17.3025,-62.7835,https://www.gov.kn/,Ministry of National Security,1,250,20 lifers,Parole Board,3000000,100,Reviewable
+St Lucia,Bordelais Correctional Facility,Castries St Lucia,13.9955,-60.9850,https://www.govt.lc/,Ministry of Home Affairs,1,550,40 lifers,Parole Board,6000000,200,Reviewable
+St Vincent and Grenadines,Prison Service,Kingstown St Vincent,13.1600,-61.2245,https://www.gov.vc/,Ministry of National Security,1,400,30 lifers,Parole Board,4000000,150,Reviewable
+Sudan,General Admin of Prisons,Khartoum Sudan,15.5000,32.5595,https://www.moj.gov.sd/,Ministry of Interior,30,25000,500 lifers,Court,83000000,8000,Reviewable
+Suriname,Korps Penitentiaire Ambtenaren,Paramaribo Suriname,5.8525,-55.2035,https://www.gov.sr/,Ministry of Justice and Police,5,1000,50 lifers,Court,14000000,500,Reviewable
+Sweden,Kriminalvarden,Slottsgatan 78 Norrkoping Sweden,58.5850,16.1875,https://www.kriminalvarden.se/en/contact-us/,Ministry of Justice,45,6500,150 lifers no LWOP,Kriminalvarden + Court conversion,1000000000,11000,No
+Switzerland,Office federal de la justice,Bundesrain 20 Bern Switzerland,46.9425,7.4375,https://www.bj.admin.ch/bj/fr/home/kontakt.html,Federal Dept of Justice and Police,100,6500,100 lifers,Cantonal authorities,800000000,4500,Reviewable
+Syria,General Directorate of Prisons,Damascus Syria,33.5135,36.2765,https://www.syriamoi.gov.sy/,Ministry of Interior,25,20000,500 lifers,Court,Not published,5000,Reviewable
+Taiwan,Agency of Corrections,Chongqing S Rd Taipei Taiwan,25.0325,121.5650,https://www.mjac.moj.gov.tw/,Ministry of Justice ROC,50,50000,1500 lifers review 25y,Parole Review Committee,310000000,8000,Reviewable
+Tajikistan,Main Dept of Corrections,Dushanbe Tajikistan,38.5595,68.7875,https://www.adliya.tj/,Ministry of Justice,15,12000,100 lifers review 25y,Court / Pardon,14000000,4000,Reviewable
+Tanzania,Tanzania Prisons Service,Dodoma Tanzania,-6.1635,35.7515,https://www.prisons.go.tz/contact,Ministry of Home Affairs,130,35000,1000 lifers,Parole Board,80000000,10000,Reviewable
+Thailand,Department of Corrections,Suankularb Rd Nonthaburi Thailand,13.8600,100.5135,https://www.correct.go.th/contact/,Ministry of Justice,140,280000,10000 lifers,Parole Board / Court,550000000,15000,Reviewable
+Timor-Leste,Direccao Nacional dos Servicos Prisionais,Dili Timor-Leste,-8.5585,125.5735,https://www.mj.gov.tl/,Ministry of Justice,3,700,No life max 30y,Court,5000000,300,No
+Togo,Direction de l Administration Penitentiaire,Lome Togo,6.1375,1.2225,https://www.justice.gouv.tg/,Ministry of Justice,15,5000,100 lifers,Court,8000000,1500,Reviewable
+Tonga,Tonga Prisons Department,Nuku alofa Tonga,-21.1395,-175.2045,https://www.gov.to/,Ministry of Justice,3,200,10 lifers,Court / Pardon,2000000,100,Reviewable
+Trinidad and Tobago,Prison Service,Port of Spain Trinidad,10.6545,-61.5185,https://www.ttprisons.com/contact-us/,Ministry of National Security,8,4000,200 lifers,Parole Board,74000000,2000,Reviewable
+Tunisia,General Authority for Prisons,Tunis Tunisia,36.8065,10.1815,https://www.justice.gov.tn/,Ministry of Justice,25,25000,500 lifers,Court,64000000,7000,Reviewable
+Turkey,Ceza ve Tevkifevleri Genel Mudurlugu CTE,Milli Mudafaa Cad Ankara Turkiye,39.9225,32.8535,https://cte.adalet.gov.tr/iletisim,Ministry of Justice,400,340000,10000+ agirlastirilmis muebbet,Infaz Hakimligi / Court,1500000000,70000,Yes
+Turkmenistan,MVD Corrections,Ashgabat Turkmenistan,37.9600,58.3250,https://www.mvd.gov.tm/,Ministry of Internal Affairs,20,35000,200 lifers,Court / Pardon,Not published,8000,Reviewable
+Turks and Caicos,Dept of Correction and Rehabilitation,Grand Turk Turks and Caicos,21.4675,-71.1385,https://www.gov.tc/,Ministry of Home Affairs,1,150,10 lifers,Parole Board,8000000,100,Reviewable
+Tuvalu,Tuvalu Police Prison,Funafuti Tuvalu,-8.5215,179.1965,https://www.tuvalu.gov.tv/,Ministry of Justice,1,20,No life,Court,330000,20,No
+Uganda,Uganda Prisons Service,Parliament Ave Kampala Uganda,0.3150,32.5800,https://www.prisons.go.ug/contact-us,Ministry of Internal Affairs,250,75000,3000 lifers,Parole Board,100000000,12000,Reviewable
+Ukraine,DKVS,vul Melnykova 81 Kyiv Ukraine,50.4645,30.4815,https://www.kvs.gov.ua/kontakti/,Ministry of Justice,130,45000,1500 dovitchne,Court / Pardon Commission,250000000,25000,Reviewable
+United Arab Emirates,Correctional and Penal Institutions,Abu Dhabi UAE,24.4535,54.3775,https://www.moi.gov.ae/,Ministry of Interior,10,12000,500 lifers,Court / Pardon,272000000,5000,Reviewable
+UK England and Wales,HM Prison and Probation Service HMPPS,102 Petty France London UK,51.4995,-0.1347,https://www.gov.uk/government/organisations/hm-prison-and-probation-service,Ministry of Justice,120,87000,7000 lifers 70 whole-life,Parole Board for England and Wales,7000000000,60000,Yes
+UK Northern Ireland,Northern Ireland Prison Service,Dundonald House Belfast UK,54.5935,-5.8520,https://www.justice-ni.gov.uk/contacts/prison-service,Dept of Justice NI,3,1500,100 lifers,Parole Commissioners NI,150000000,1500,Reviewable
+UK Scotland,Scottish Prison Service,Calton House Edinburgh UK,55.9275,-3.3150,https://www.sps.gov.uk/contact-us/,Scottish Government Justice,15,8000,300 lifers,Parole Board Scotland,550000000,4500,Reviewable
+USA Arizona,ADCRR,Phoenix AZ USA,33.4485,-112.0745,https://corrections.az.gov/,State of Arizona,10,34000,3500 lifers 400 LWOP,Arizona Board of Executive Clemency,1300000000,8000,Yes
+USA California,CDCR,1515 S St Sacramento CA USA,38.5729,-121.4944,https://www.cdcr.ca.gov/contact-us/,State of California,34,92000,35000 lifers 5000+ LWOP,Board of Parole Hearings BPH,14000000000,55000,Yes
+USA Federal,Federal Bureau of Prisons BOP,320 First St NW Washington DC USA,38.8959,-77.0128,https://www.bop.gov/contact/,Dept of Justice,122,158000,3000+ federal lifers 1500+ LWOP-equivalent,US Parole Commission,8500000000,35000,Yes
+USA Florida,Florida Dept of Corrections,Tallahassee FL USA,30.4385,-84.2800,https://www.fdc.myflorida.com/,State of Florida,50,80000,10000 lifers LWOP possible,Florida Commission on Offender Review,3000000000,22000,Yes
+USA Georgia,GDC,Forsyth GA USA,33.0325,-83.9425,https://gdc.ga.gov/,State of Georgia,35,50000,7000 lifers 1000 LWOP,State Board of Pardons and Paroles,1200000000,10000,Yes
+USA Illinois,IDOC,Springfield IL USA,39.7815,-89.6500,https://www2.illinois.gov/idoc/,State of Illinois,30,29000,3000 lifers LWOP possible,Prisoner Review Board,1500000000,11000,Yes
+USA Louisiana,LDOC,Baton Rouge LA USA,30.4515,-91.1875,https://doc.louisiana.gov/,State of Louisiana,10,26000,4000 lifers 3000 LWOP,Board of Pardons and Parole,600000000,5000,Yes
+USA Michigan,MDOC,Lansing MI USA,42.7325,-84.5550,https://www.michigan.gov/corrections,State of Michigan,30,33000,3500 lifers LWOP possible,Michigan Parole Board,2000000000,12000,Yes
+USA New York,DOCCS,1220 Washington Ave Albany NY USA,42.6537,-73.7572,https://doccs.ny.gov/contact-us,State of New York,45,32000,8000 lifers LWOP possible,Board of Parole,3000000000,18000,Yes
+USA North Carolina,NCDAC,Raleigh NC USA,35.7795,-78.6385,https://www.dac.nc.gov/,Dept of Adult Correction,55,30000,3000 lifers LWOP possible,Post-Release Supervision and Parole Commission,1600000000,13000,Yes
+USA Ohio,ODRC,Columbus OH USA,39.9615,-82.9985,https://drc.ohio.gov/,State of Ohio,30,44000,5000 lifers 500 LWOP,Ohio Parole Board,1800000000,12000,Yes
+USA Pennsylvania,PA DOC,Mechanicsburg PA USA,40.2135,-77.0085,https://www.pa.gov/agencies/corrections.html,Commonwealth of PA,25,36000,5000 lifers LWOP for 1st-degree murder,PA Board of Probation and Parole,2800000000,14000,Yes
+USA Texas,TDCJ,861-B IH-45 North Huntsville TX USA,30.7235,-95.5508,https://www.tdcj.texas.gov/contact/index.html,State of Texas,100,134000,9000 lifers 800+ LWOP,Board of Pardons and Paroles,3800000000,35000,Yes
+USA US Virgin Islands,Bureau of Corrections,St Thomas USVI,18.3415,-64.9300,https://boc.vi.gov/,Dept of Justice VI,2,500,50 lifers,Parole Board VI,30000000,300,Reviewable
+USA Virginia,VADOC,Richmond VA USA,37.5400,-77.4365,https://www.vadoc.virginia.gov/,Secretary of Public Safety,40,24000,2500 lifers LWOP abolished parole 1995,Parole Board pre-1995 only,1300000000,11000,Yes
+USA Washington,WA DOC,Tumwater WA USA,47.0035,-122.9095,https://www.doc.wa.gov/,State of Washington,12,13000,1500 lifers LWOP possible,Indeterminate Sentence Review Board,1200000000,8000,Yes
+USA American Samoa,Dept of Public Safety Corrections,Pago Pago American Samoa,-14.2715,-170.1325,https://www.americansamoa.gov/,Govt of American Samoa,1,200,20 lifers,Parole Board,5000000,100,Reviewable
+USA Northern Mariana Islands,Dept of Corrections,Saipan CNMI,15.1775,145.7500,https://www.cnmigov.org/,CNMI Government,1,200,10 lifers,Parole Board,5000000,100,Reviewable
+Uzbekistan,Main Dept of Corrections,Tashkent Uzbekistan,41.2995,69.2400,https://www.iiv.uz/,Ministry of Internal Affairs,50,30000,100 lifers review 25y,Court,80000000,12000,Reviewable
+Vanuatu,Vanuatu Correctional Services,Port Vila Vanuatu,-17.7335,168.3225,https://www.gov.vu/,Ministry of Justice,3,300,10 lifers,Parole Board,4000000,150,Reviewable
+Venezuela,MPPSP,Caracas Venezuela,10.4800,-66.9035,https://www.mppsp.gob.ve/,Ministry for Penitentiary Service,30,60000,1000 lifers,Court,Not published,10000,Reviewable
+Vietnam,C10,Hanoi Vietnam,21.0275,105.8345,https://bocongan.gov.vn/,Ministry of Public Security,55,200000,5000 lifers review 20y,Court / Pardon,200000000,25000,Reviewable
+Wallis and Futuna,Administration Penitentiaire,Mata-Utu Wallis and Futuna,-13.2815,-176.1715,https://www.wallis-et-futuna.pref.gouv.fr/,French Ministry of Justice,1,20,No life,Court,2000000,20,No
+Yemen,Rehabilitation and Correction Authority,Sanaa Yemen,15.3695,44.1915,https://www.moi.gov.ye/,Ministry of Interior,15,15000,300 lifers,Court,Not published,4000,Reviewable
+Zambia,Zambia Correctional Service,Lusaka Zambia,-15.3875,28.3225,https://www.zambia.gov.zm/,Ministry of Home Affairs,60,25000,500 lifers,Parole Board,39000000,5000,Reviewable
+Zimbabwe,Zimbabwe Prisons and Correctional Service ZPCS,Harare Zimbabwe,-17.8255,31.0335,https://www.zpcs.gov.zw/,Ministry of Justice,45,20000,300 lifers,Parole Board,80000000,7000,Reviewable
