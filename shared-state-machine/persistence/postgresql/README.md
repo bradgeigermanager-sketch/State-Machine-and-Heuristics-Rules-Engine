@@ -39,7 +39,7 @@ The adapter uses one database transaction for:
 
 The instance update is guarded by the expected `lock_version`, even though the row lock serializes updates for the current adapter.
 
-External effects cannot be made atomic with a PostgreSQL transaction. Runtime 0.2c restricts actions to pure/context-write handlers. Future external effects require idempotent providers, durable action intents, outbox/saga orchestration, and reconciliation. A timeout after an external request may be indeterminate and must not be blindly retried if duplicate execution is harmful.
+External effects cannot be made atomic with a PostgreSQL transaction. Runtime 0.3.0 restricts actions to pure/context-write handlers. Future external effects require idempotent providers, durable action intents, outbox/saga orchestration, and reconciliation. A timeout after an external request may be indeterminate and must not be blindly retried if duplicate execution is harmful.
 
 ## Version pinning
 
