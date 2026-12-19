@@ -195,3 +195,46 @@ FOR EACH ROW EXECUTE FUNCTION usms.reject_mutation();
 -- delivery status are operational mutable records with explicit versioning/
 -- idempotency controls; their immutable source payloads should be guarded by
 -- application permissions and, where required, additional column triggers.
+
+
+CREATE OR REPLACE FUNCTION usms.protect_event_inbox_identity()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF ROW(NEW.instance_id, NEW.event_id, NEW.event_type, NEW.schema_version,
+           NEW.payload, NEW.producer, NEW.occurred_at, NEW.received_at,
+           NEW.sequence_number, NEW.correlation_id, NEW.causation_id)
+       IS DISTINCT FROM
+       ROW(OLD.instance_id, OLD.event_id, OLD.event_type, OLD.schema_version,
+           OLD.payload, OLD.producer, OLD.occurred_at, OLD.received_at,
+           OLD.sequence_number, OLD.correlation_id, OLD.causation_id) THEN
+        RAISE EXCEPTION 'USMS event identity and payload are immutable';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS event_inbox_identity_immutable ON usms.event_inbox;
+CREATE TRIGGER event_inbox_identity_immutable
+BEFORE UPDATE ON usms.event_inbox
+FOR EACH ROW EXECUTE FUNCTION usms.protect_event_inbox_identity();
+
+CREATE OR REPLACE FUNCTION usms.protect_branch_hypothesis_identity()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF ROW(NEW.instance_id, NEW.parent_branch_id, NEW.event_id, NEW.machine_id,
+           NEW.machine_version, NEW.target_configuration, NEW.assumption,
+           NEW.context_snapshot, NEW.context_version, NEW.created_at)
+       IS DISTINCT FROM
+       ROW(OLD.instance_id, OLD.parent_branch_id, OLD.event_id, OLD.machine_id,
+           OLD.machine_version, OLD.target_configuration, OLD.assumption,
+           OLD.context_snapshot, OLD.context_version, OLD.created_at) THEN
+        RAISE EXCEPTION 'USMS branch hypothesis content and lineage are immutable';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS branch_hypotheses_identity_immutable ON usms.branch_hypotheses;
+CREATE TRIGGER branch_hypotheses_identity_immutable
+BEFORE UPDATE ON usms.branch_hypotheses
+FOR EACH ROW EXECUTE FUNCTION usms.protect_branch_hypothesis_identity();
