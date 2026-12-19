@@ -1,0 +1,92 @@
+country_iso,language_iso,country_name,language_name,code_url,procedure_url,prison_sentencing_url,statistics_url
+SN,fr,Senegal,French,https://www.sec.gouv.sn/laws,https://www.sec.gouv.sn/laws,https://www.sec.gouv.sn/laws,https://www.ansd.sn/
+CI,fr,Côte d'Ivoire,French,https://www.loidici.com/,https://www.loidici.com/,https://www.loidici.com/,https://www.ins.ci/
+DZ,ar,Algeria,Arabic,https://www.joradp.dz/FTP/JO-FRANCAIS/1966/F1966026.pdf,https://www.joradp.dz/,https://www.joradp.dz/,https://www.ons.dz/
+DZ,fr,Algeria,French,https://www.joradp.dz/FTP/JO-FRANCAIS/1966/F1966026.pdf,https://www.joradp.dz/,https://www.joradp.dz/,https://www.ons.dz/
+TN,ar,Tunisia,Arabic,https://www.legislation.tn/,https://www.legislation.tn/,https://www.legislation.tn/,https://www.ins.tn/
+TN,fr,Tunisia,French,https://www.legislation.tn/,https://www.legislation.tn/,https://www.legislation.tn/,https://www.ins.tn/
+KE,en,Kenya,English,https://www.kenyalaw.org/kl/index.php?id=10584,https://www.kenyalaw.org/kl/index.php?id=10585,https://www.kenyalaw.org/kl/index.php?id=10586,https://www.knbs.or.ke/
+KE,sw,Kenya,Swahili,https://www.kenyalaw.org/kl/index.php?id=10584,https://www.kenyalaw.org/kl/index.php?id=10585,https://www.kenyalaw.org/kl/index.php?id=10586,https://www.knbs.or.ke/
+NG,en,Nigeria,English,https://www.lawsofnigeria.placng.org/,https://www.lawsofnigeria.placng.org/,https://www.lawsofnigeria.placng.org/,https://www.nigerianstat.gov.ng/
+GH,en,Ghana,English,https://www.mojagd.gov.gh/,https://www.mojagd.gov.gh/,https://www.mojagd.gov.gh/,https://www.statsghana.gov.gh/
+CM,fr,Cameroon,French,https://www.legalis-cameroun.com/,https://www.legalis-cameroun.com/,https://www.legalis-cameroun.com/,https://www.ins-cameroun.cm/
+CM,en,Cameroon,English,https://www.legalis-cameroun.com/,https://www.legalis-cameroun.com/,https://www.legalis-cameroun.com/,https://www.ins-cameroun.cm/
+CD,fr,Democratic Republic of the Congo,French,https://www.leganet.cd/,https://www.leganet.cd/,https://www.leganet.cd/,https://www.ins.cd/
+AO,pt,Angola,Portuguese,https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=3334&artigo=1&tabela=leis,https://www.pgdlisboa.pt/,https://www.pgdlisboa.pt/,https://www.ine.gov.ao/
+ZW,en,Zimbabwe,English,https://www.veritaszim.net/,https://www.veritaszim.net/,https://www.veritaszim.net/,https://www.zimstat.co.zw/
+ZM,en,Zambia,English,https://www.parliament.gov.zm/,https://www.parliament.gov.zm/,https://www.parliament.gov.zm/,https://www.zamstats.gov.zm/
+BW,en,Botswana,English,https://www.gov.bw/,https://www.gov.bw/,https://www.gov.bw/,https://www.statsbots.org.bw/
+NA,en,Namibia,English,https://www.lac.org.na/laws/,https://www.lac.org.na/laws/,https://www.lac.org.na/laws/,https://nsa.org.na/
+MU,en,Mauritius,English,https://www.mauritiuslaws.gov.mu/,https://www.mauritiuslaws.gov.mu/,https://www.mauritiuslaws.gov.mu/,https://statsmauritius.govmu.org/
+MU,fr,Mauritius,French,https://www.mauritiuslaws.gov.mu/,https://www.mauritiuslaws.gov.mu/,https://www.mauritiuslaws.gov.mu/,https://statsmauritius.govmu.org/
+MG,fr,Madagascar,French,https://www.justice.gov.mg/,https://www.justice.gov.mg/,https://www.justice.gov.mg/,https://www.instat.mg/
+RW,en,Rwanda,English,https://www.minijust.gov.rw/,https://www.minijust.gov.rw/,https://www.minijust.gov.rw/,https://www.statistics.gov.rw/
+RW,fr,Rwanda,French,https://www.minijust.gov.rw/,https://www.minijust.gov.rw/,https://www.minijust.gov.rw/,https://www.statistics.gov.rw/
+UG,en,Uganda,English,https://www.ulii.org/,https://www.ulii.org/,https://www.ulii.org/,https://www.ubos.org/
+LY,ar,Libya,Arabic,https://www.legal-agenda.com/,https://www.legal-agenda.com/,https://www.legal-agenda.com/,https://www.bsc.ly/
+SD,ar,Sudan,Arabic,https://www.moj.gov.sd/,https://www.moj.gov.sd/,https://www.moj.gov.sd/,https://www.cbs.gov.sd/
+SO,so,Somalia,Somali,https://www.somalilaw.org/,https://www.somalilaw.org/,https://www.somalilaw.org/,https://www.nbs.gov.so/
+SO,en,Somalia,English,https://www.somalilaw.org/,https://www.somalilaw.org/,https://www.somalilaw.org/,https://www.nbs.gov.so/
+AL,sq,Albania,Albanian,https://qbz.gov.al/,https://qbz.gov.al/,https://qbz.gov.al/,https://www.instat.gov.al/
+BA,bs,Bosnia and Herzegovina,Bosnian,https://www.parlament.ba/,https://www.parlament.ba/,https://www.parlament.ba/,https://www.bhas.gov.ba/
+BA,hr,Bosnia and Herzegovina,Croatian,https://www.parlament.ba/,https://www.parlament.ba/,https://www.parlament.ba/,https://www.bhas.gov.ba/
+BA,sr,Bosnia and Herzegovina,Serbian,https://www.parlament.ba/,https://www.parlament.ba/,https://www.parlament.ba/,https://www.bhas.gov.ba/
+ME,cnr,Montenegro,Montenegrin,https://www.gov.me/,https://www.gov.me/,https://www.gov.me/,https://www.monstat.org/
+MK,mk,North Macedonia,Macedonian,https://www.slvesnik.com.mk/,https://www.slvesnik.com.mk/,https://www.slvesnik.com.mk/,https://www.stat.gov.mk/
+SI,sl,Slovenia,Slovenian,https://www.uradni-list.si/,https://www.uradni-list.si/,https://www.uradni-list.si/,https://www.stat.si/
+EE,et,Estonia,Estonian,https://www.riigiteataja.ee/en/eli/502012017001/conversion,https://www.riigiteataja.ee/en/eli/530102013148/conversion,https://www.riigiteataja.ee/en/eli/516012012002/conversion,https://www.stat.ee/
+IE,en,Ireland,English,https://www.irishstatutebook.ie/eli/1861/act/100/enacted/en/html,https://www.irishstatutebook.ie/,https://www.irishstatutebook.ie/,https://www.cso.ie/
+IE,ga,Ireland,Irish,https://www.irishstatutebook.ie/,https://www.irishstatutebook.ie/,https://www.irishstatutebook.ie/,https://www.cso.ie/
+MT,en,Malta,English,https://legislation.mt/eli/cap/9/eng,https://legislation.mt/eli/cap/12/eng,https://legislation.mt/eli/cap/16/eng,https://nso.gov.mt/
+MT,mt,Malta,Maltese,https://legislation.mt/eli/cap/9/mlt,https://legislation.mt/eli/cap/12/mlt,https://legislation.mt/eli/cap/16/mlt,https://nso.gov.mt/
+CY,en,Cyprus,English,https://www.cylaw.org/,https://www.cylaw.org/,https://www.cylaw.org/,https://www.cystat.gov.cy/
+CY,el,Cyprus,Greek,https://www.cylaw.org/,https://www.cylaw.org/,https://www.cylaw.org/,https://www.cystat.gov.cy/
+AZ,az,Azerbaijan,Azerbaijani,https://www.e-qanun.az/,https://www.e-qanun.az/,https://www.e-qanun.az/,https://www.stat.gov.az/
+GE,ka,Georgia,Georgian,https://www.matsne.gov.ge/,https://www.matsne.gov.ge/,https://www.matsne.gov.ge/,https://www.geostat.ge/
+AM,hy,Armenia,Armenian,https://www.arlis.am/,https://www.arlis.am/,https://www.arlis.am/,https://www.armstat.am/
+KZ,kk,Kazakhstan,Kazakh,https://adilet.zan.kz/kaz/docs/K970000167_,https://adilet.zan.kz/kaz/docs/K140000231_,https://adilet.zan.kz/kaz/docs/Z1400000231,https://stat.gov.kz/
+KZ,ru,Kazakhstan,Russian,https://adilet.zan.kz/rus/docs/K970000167_,https://adilet.zan.kz/rus/docs/K140000231_,https://adilet.zan.kz/rus/docs/Z1400000231,https://stat.gov.kz/
+KG,ky,Kyrgyzstan,Kyrgyz,https://cbd.minjust.gov.kg/,https://cbd.minjust.gov.kg/,https://cbd.minjust.gov.kg/,https://www.stat.kg/
+KG,ru,Kyrgyzstan,Russian,https://cbd.minjust.gov.kg/,https://cbd.minjust.gov.kg/,https://cbd.minjust.gov.kg/,https://www.stat.kg/
+UZ,uz,Uzbekistan,Uzbek,https://lex.uz/docs/111453,https://lex.uz/docs/111460,https://lex.uz/,https://stat.uz/
+UZ,ru,Uzbekistan,Russian,https://lex.uz/docs/111453,https://lex.uz/docs/111460,https://lex.uz/,https://stat.uz/
+TJ,tg,Tajikistan,Tajik,https://www.mmk.tj/,https://www.mmk.tj/,https://www.mmk.tj/,https://www.stat.tj/
+TM,tk,Turkmenistan,Turkmen,https://www.turkmenlaw.com/,https://www.turkmenlaw.com/,https://www.turkmenlaw.com/,https://www.stat.gov.tm/
+MN,mn,Mongolia,Mongolian,https://www.legalinfo.mn/,https://www.legalinfo.mn/,https://www.legalinfo.mn/,https://www.nso.mn/
+KH,km,Cambodia,Khmer,https://www.cambodia.gov.kh/,https://www.cambodia.gov.kh/,https://www.cambodia.gov.kh/,https://www.nis.gov.kh/
+LA,lo,Laos,Lao,https://www.laoofficialgazette.gov.la/,https://www.laoofficialgazette.gov.la/,https://www.laoofficialgazette.gov.la/,https://www.lsb.gov.la/
+MM,my,Myanmar,Burmese,https://www.myanmar-law-library.org/,https://www.myanmar-law-library.org/,https://www.myanmar-law-library.org/,https://www.csostat.gov.mm/
+BN,ms,Brunei,Malay,https://www.laws.gov.bn/,https://www.laws.gov.bn/,https://www.laws.gov.bn/,https://www.deps.gov.bn/
+SG,en,Singapore,English,https://sso.agc.gov.sg/Act/PC1871,https://sso.agc.gov.sg/Act/CPA2010,https://sso.agc.gov.sg/Act/PA1930,https://www.singstat.gov.sg/
+MY,ms,Malaysia,Malay,https://lom.agc.gov.my/,https://lom.agc.gov.my/,https://lom.agc.gov.my/,https://www.dosm.gov.my/
+MY,en,Malaysia,English,https://lom.agc.gov.my/,https://lom.agc.gov.my/,https://lom.agc.gov.my/,https://www.dosm.gov.my/
+TL,pt,Timor-Leste,Portuguese,https://www.mj.gov.tl/,https://www.mj.gov.tl/,https://www.mj.gov.tl/,https://www.statistics.gov.tl/
+TL,tet,Timor-Leste,Tetum,https://www.mj.gov.tl/,https://www.mj.gov.tl/,https://www.mj.gov.tl/,https://www.statistics.gov.tl/
+FJ,en,Fiji,English,https://www.laws.gov.fj/,https://www.laws.gov.fj/,https://www.laws.gov.fj/,https://www.statsfiji.gov.fj/
+PG,en,Papua New Guinea,English,https://www.paclii.org/pg/legis/consol_act/,https://www.paclii.org/pg/legis/consol_act/,https://www.paclii.org/pg/legis/consol_act/,https://www.nso.gov.pg/
+JM,en,Jamaica,English,https://www.japarliament.gov.jm/,https://www.japarliament.gov.jm/,https://www.japarliament.gov.jm/,https://statinja.gov.jm/
+TT,en,Trinidad and Tobago,English,https://www.ttparliament.org/,https://www.ttparliament.org/,https://www.ttparliament.org/,https://www.cso.gov.tt/
+HT,fr,Haiti,French,https://www.haiti.org/,https://www.haiti.org/,https://www.haiti.org/,https://www.ihsi.ht/
+HT,ht,Haiti,Haitian Creole,https://www.haiti.org/,https://www.haiti.org/,https://www.haiti.org/,https://www.ihsi.ht/
+BS,en,Bahamas,English,https://laws.bahamas.gov.bs/,https://laws.bahamas.gov.bs/,https://laws.bahamas.gov.bs/,https://www.bahamas.gov.bs/
+BB,en,Barbados,English,https://www.barbadosparliament.com/,https://www.barbadosparliament.com/,https://www.barbadosparliament.com/,https://www.barstats.gov.bb/
+BZ,en,Belize,English,https://www.belizejudiciary.org/,https://www.belizejudiciary.org/,https://www.belizejudiciary.org/,https://www.sib.org.bz/
+GY,en,Guyana,English,https://www.parliament.gov.gy/,https://www.parliament.gov.gy/,https://www.parliament.gov.gy/,https://statisticsguyana.gov.gy/
+SR,nl,Suriname,Dutch,https://www.sr.net/,https://www.sr.net/,https://www.sr.net/,https://www.statistics-suriname.org/
+PA,es,Panama,Spanish,https://www.gacetaoficial.gob.pa/,https://www.gacetaoficial.gob.pa/,https://www.gacetaoficial.gob.pa/,https://www.inec.gob.pa/
+HN,es,Honduras,Spanish,https://www.poderjudicial.gob.hn/,https://www.poderjudicial.gob.hn/,https://www.poderjudicial.gob.hn/,https://www.ine.gob.hn/
+NI,es,Nicaragua,Spanish,https://www.asamblea.gob.ni/,https://www.asamblea.gob.ni/,https://www.asamblea.gob.ni/,https://www.inide.gob.ni/
+SV,es,El Salvador,Spanish,https://www.asamblea.gob.sv/,https://www.asamblea.gob.sv/,https://www.asamblea.gob.sv/,https://www.digestyc.gob.sv/
+IQ,ar,Iraq,Arabic,https://www.moj.gov.iq/,https://www.moj.gov.iq/,https://www.moj.gov.iq/,https://cosit.gov.iq/
+SY,ar,Syria,Arabic,https://www.parliament.gov.sy/,https://www.parliament.gov.sy/,https://www.parliament.gov.sy/,https://www.cbssyr.sy/
+YE,ar,Yemen,Arabic,https://www.yemen.gov.ye/,https://www.yemen.gov.ye/,https://www.yemen.gov.ye/,https://cso-yemen.org/
+OM,ar,Oman,Arabic,https://www.oman.om/,https://www.oman.om/,https://www.oman.om/,https://www.ncsi.gov.om/
+BH,ar,Bahrain,Arabic,https://www.legalaffairs.gov.bh/,https://www.legalaffairs.gov.bh/,https://www.legalaffairs.gov.bh/,https://www.data.gov.bh/
+PS,ar,Palestine,Arabic,https://www.moj.pna.ps/,https://www.moj.pna.ps/,https://www.moj.pna.ps/,https://www.pcbs.gov.ps/
+CV,pt,Cape Verde,Portuguese,https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=942&artigo=1&tabela=leis,https://www.pgdlisboa.pt/,https://www.pgdlisboa.pt/,https://ine.cv/
+ST,pt,São Tomé and Príncipe,Portuguese,https://www.stp.gov.st/,https://www.stp.gov.st/,https://www.stp.gov.st/,https://ine.st/
+GW,pt,Guinea-Bissau,Portuguese,https://www.guineebissau.gov.gw/,https://www.guineebissau.gov.gw/,https://www.guineebissau.gov.gw/,https://www.stat-guinebissau.com/
+GQ,es,Equatorial Guinea,Spanish,https://www.guineaecuatorialpress.com/,https://www.guineaecuatorialpress.com/,https://www.guineaecuatorialpress.com/,https://www.inege.gq/
+BT,dz,Bhutan,Dzongkha,https://www.nab.gov.bt/,https://www.nab.gov.bt/,https://www.nab.gov.bt/,https://www.nsb.gov.bt/
+LK,si,Sri Lanka,Sinhala,https://www.lawnet.gov.lk/,https://www.lawnet.gov.lk/,https://www.lawnet.gov.lk/,https://www.statistics.gov.lk/
+LK,ta,Sri Lanka,Tamil,https://www.lawnet.gov.lk/,https://www.lawnet.gov.lk/,https://www.lawnet.gov.lk/,https://www.statistics.gov.lk/
