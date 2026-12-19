@@ -85,6 +85,42 @@
       "name": "branch cap reached",
       "setup": "The number of valid branch hypotheses exceeds max_branches.",
       "expected": "Reject or defer branch expansion under the declared policy and record the limit; do not silently prune hypotheses."
+    },
+    {
+      "id": "TV-015",
+      "name": "compound initial configuration",
+      "setup": "A root compound state declares one direct initial child, which is itself compound or parallel.",
+      "expected": "Recursively initialize exactly the designated child path; do not activate sibling children."
+    },
+    {
+      "id": "TV-016",
+      "name": "parallel region initialization",
+      "setup": "A parallel state declares two or more disjoint regions, each with a valid initial direct child.",
+      "expected": "Activate the parent and initialize every region; reject incomplete or overlapping region membership."
+    },
+    {
+      "id": "TV-017",
+      "name": "hierarchy exit and entry order",
+      "setup": "A transition crosses nested compound-state boundaries with exit and entry actions.",
+      "expected": "Exit deepest-first and enter shallowest-first using deterministic tie-break ordering."
+    },
+    {
+      "id": "TV-018",
+      "name": "disjoint orthogonal transitions",
+      "setup": "Two transitions are enabled in separate regions and have disjoint exit sets and compatible staged effects.",
+      "expected": "Jointly select and commit only if the profile guarantees one atomic configuration update; otherwise report unsupported concurrency."
+    },
+    {
+      "id": "TV-019",
+      "name": "overlapping orthogonal transitions",
+      "setup": "Two enabled transitions in different regions have overlapping exit sets or incompatible effects.",
+      "expected": "Report a transition conflict; do not silently select one by list order."
+    },
+    {
+      "id": "TV-020",
+      "name": "completion transition cycle",
+      "setup": "Eventless transitions repeatedly enable one another beyond max_microsteps.",
+      "expected": "Stop with a recorded microstep-limit outcome and retain the last committed configuration."
     }
   ],
   "semantic_checks": [
