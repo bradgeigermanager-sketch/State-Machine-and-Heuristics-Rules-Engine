@@ -13,5 +13,6 @@ The reusable, domain-neutral state-machine contracts are being developed under [
 - [Conformance Test Vectors](shared-state-machine/conformance/test-vectors.json)
 - [Domain profiles](shared-state-machine/profiles/)  
 - [Python reference runtime](shared-state-machine/runtime/README.md)  
+- [PostgreSQL persistence profile](shared-state-machine/persistence/postgresql/README.md)  
 
 The new foundation is additive. The existing `architecture.md` remains the canonical description of the six-layer Fact-Checked Decision Engine. The current foundation is a draft and does not yet constitute a production runtime.
