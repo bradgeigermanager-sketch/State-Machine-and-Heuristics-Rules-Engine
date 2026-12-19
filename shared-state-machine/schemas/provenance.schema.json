@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/provenance.schema.json",
+  "title": "USMS Provenance Record",
+  "description": "Origin and derivation metadata for evidence, data, and execution results.",
+  "type": "object",
+  "required": [
+    "provenance_id",
+    "subject_ref",
+    "origin_type",
+    "recorded_at"
+  ],
+  "properties": {
+    "provenance_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "subject_ref": {
+      "$ref": "common.schema.json#/$defs/reference"
+    },
+    "origin_type": {
+      "enum": [
+        "human_observation",
+        "system_event",
+        "external_source",
+        "derived",
+        "imported",
+        "generated"
+      ]
+    },
+    "source_ref": {
+      "$ref": "common.schema.json#/$defs/reference"
+    },
+    "actor": {
+      "$ref": "common.schema.json#/$defs/actor"
+    },
+    "recorded_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "observed_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "retrieved_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "derivation_method": {
+      "type": "string"
+    },
+    "parent_provenance_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
