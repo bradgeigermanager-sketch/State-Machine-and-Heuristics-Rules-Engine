@@ -1,4 +1,4 @@
-# Runtime 0.2a Compound-State Profile
+# Runtime 0.2b Compound-State Profile
 
 **Capability identifier:** `usms.runtime.compound.v1`  
 **Implementation:** Python reference runtime 0.2a  
