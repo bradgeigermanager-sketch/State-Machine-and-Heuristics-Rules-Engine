@@ -32,7 +32,7 @@ The profiles share the generic execution contract but retain separate domain obj
 
 ## Reference runtime
 
-See [runtime/README.md](runtime/README.md). Runtime 0.2a executes nested compound states with one active root-to-leaf path and deterministic entry/exit actions. Parallel regions and history remain specification/schema/validation work only; the reference runtime rejects them until a later implementation passes the relevant conformance vectors. External effects are also rejected rather than silently approximated.
+See [runtime/README.md](runtime/README.md). Runtime 0.2b executes nested compound states and initializes parallel states with explicit orthogonal regions. Region-local transitions preserve other regions; simultaneous transitions across regions are rejected as conflicts until atomic multi-region execution is implemented. History remains specification/schema/validation work only. External effects are also rejected rather than silently approximated.
 
 ## Conformance levels
 
