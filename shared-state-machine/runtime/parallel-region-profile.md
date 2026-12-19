@@ -1,8 +1,8 @@
-# Runtime 0.2c Parallel-Region Profile
+# Runtime 0.3 Parallel-Region Profile
 
 **Capability identifier:** `usms.runtime.parallel-regions.v1`  
-**Implementation:** Python reference runtime 0.2c  
-**Status:** Bounded region execution; atomic multi-region macrosteps are not implemented.
+**Implementation:** Python reference runtime 0.3  
+**Status:** Bounded region execution with atomic disjoint-region macrosteps.
 
 ## Configuration
 
@@ -24,9 +24,13 @@ A transition source must be one active atomic leaf. If that leaf is inside a par
 
 ## Simultaneous transitions
 
-Runtime 0.2c does not yet implement an atomic set of simultaneous transitions across orthogonal regions. If one external event or one eventless-completion evaluation enables eligible transitions in multiple regions, the runtime reports a conflict. Priority values and input list order must not silently choose one region and discard another.
+Runtime 0.3 may select one transition per active region when the same event or completion evaluation enables independent transitions in multiple regions of the same active parallel parent. Each region applies its declared deterministic/priority selection policy independently. The selected set is committed as one macrostep, not as a sequence of partially visible region updates.
 
-A single region-local eventless completion transition may execute within a run-to-completion macrostep while all other regions remain unchanged. If multiple regions have enabled completion transitions at the same evaluation point, the macrostep is rejected rather than partially completing one region.
+All guards in the joint selection are evaluated against the same pre-macrostep configuration and context snapshot. The runtime computes each transition's target against that same source configuration, combines disjoint exit/entry deltas, and validates the complete resulting configuration before actions execute. A global transition cannot be combined with regional transitions; regions belonging to different active parallel parents cannot be combined; cross-region targets and exits of active parallel parents remain rejected.
+
+A joint set is rejected if exit/entry sets overlap, one transition enters a state another exits, or multiple transitions attempt to write the same context key. An unknown guard in a region with no selected transition blocks/defer the whole macrostep under block/defer policy; the runtime never commits only the known region while silently leaving the unresolved region behind. An invariant is evaluated against the combined target configuration and final staged context. Any failure rolls back the entire macrostep.
+
+A joint set counts as one microstep. Exit actions run before transition actions, which run before entry actions. Region order follows the parallel state's declared region order; within each transition, state/action ordering is deterministic. Context writes from different transitions must use distinct keys unless they are coordinated by a single transition. Intra-transition action patches retain their declared sequential order.
 
 In branching mode, alternative regional transitions may be represented as separate hypotheses; these are alternatives, not a simultaneous multi-region commit. Actions remain deferred for branch proposals.
 
@@ -36,7 +40,6 @@ Exit, transition, and entry actions retain the common ordering: deepest-first ex
 
 ## Not yet supported
 
-- Atomic simultaneous transitions across multiple regions.
 - Cross-region synchronization/barriers.
 - Transitions that exit an active parallel parent.
 - History states.
