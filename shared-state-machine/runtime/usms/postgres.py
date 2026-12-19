@@ -130,7 +130,8 @@ class PostgresRuntimeAdapter:
             ) VALUES (
                 %s, %s, %s, %s, %s, %s,
                 %s::jsonb, %s::jsonb, %s::jsonb, %s::jsonb, %s::jsonb,
-                %s::jsonb, %s::jsonb, %s, %s, %s, %s, %s, %s, %s, %s
+                %s, %s::jsonb, %s::jsonb, %s::jsonb,
+                %s, %s, %s, %s, %s, %s, %s, %s
             )
             """,
             (
