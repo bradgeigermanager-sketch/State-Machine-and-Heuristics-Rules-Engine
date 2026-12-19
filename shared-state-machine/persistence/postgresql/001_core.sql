@@ -108,7 +108,7 @@ CREATE INDEX IF NOT EXISTS execution_records_outcome_idx
 CREATE TABLE IF NOT EXISTS usms.branch_hypotheses (
     branch_id TEXT PRIMARY KEY,
     instance_id UUID NOT NULL REFERENCES usms.machine_instances(instance_id),
-    parent_branch_id TEXT REFERENCES usms.branch_hypotheses(branch_id),
+    parent_branch_id TEXT,
     event_id TEXT NOT NULL,
     machine_id TEXT NOT NULL,
     machine_version TEXT NOT NULL,
@@ -121,6 +121,11 @@ CREATE TABLE IF NOT EXISTS usms.branch_hypotheses (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     resolved_at TIMESTAMPTZ,
     resolution_execution_id UUID REFERENCES usms.execution_records(execution_id),
+    UNIQUE (instance_id, branch_id),
+    FOREIGN KEY (instance_id, parent_branch_id)
+        REFERENCES usms.branch_hypotheses(instance_id, branch_id),
+    FOREIGN KEY (instance_id, event_id)
+        REFERENCES usms.event_inbox(instance_id, event_id),
     FOREIGN KEY (machine_id, machine_version)
         REFERENCES usms.machine_definitions(machine_id, machine_version)
 );
