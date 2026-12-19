@@ -93,6 +93,8 @@ class MachineEngine:
         declared_guards = set(d.get("guard_ids", []))
         declared_actions = set(d.get("action_ids", []))
         action_specs = self._action_specs()
+        if len(d.get("actions", [])) != len(action_specs):
+            raise DefinitionError("Duplicate action_id in action definitions")
         if declared_actions != set(action_specs):
             missing = sorted(declared_actions - set(action_specs))
             extra = sorted(set(action_specs) - declared_actions)
