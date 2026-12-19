@@ -370,13 +370,40 @@ def test_parallel_region_transition_preserves_other_regions():
     assert engine.configuration == {"root", "parallel", "a2", "b1"}
 
 
-def test_parallel_transitions_in_different_regions_conflict_instead_of_dropping_one():
+def test_parallel_transitions_in_different_regions_commit_as_one_macrostep():
     engine = MachineEngine(parallel_machine())
     result = engine.dispatch(Event("p2", "tick"))
+    assert result.outcome == "committed"
+    assert result.selected_transition_ids == ["tick-a", "tick-b"]
+    assert result.microstep_count == 1
+    assert engine.configuration == {"root", "parallel", "a2", "b2"}
+
+
+
+def test_parallel_joint_transitions_reject_conflicting_context_writes_atomically():
+    machine = parallel_machine()
+    machine["action_ids"] = ["write-a", "write-b"]
+    machine["actions"] = [
+        {"action_id": "write-a", "handler_id": "write.a", "handler_version": "1.0.0",
+         "category": "internal", "effect_class": "context_write", "failure_policy": "abort"},
+        {"action_id": "write-b", "handler_id": "write.b", "handler_version": "1.0.0",
+         "category": "internal", "effect_class": "context_write", "failure_policy": "abort"}
+    ]
+    machine["transitions"][2]["action_ids"] = ["write-a"]
+    machine["transitions"][3]["action_ids"] = ["write-b"]
+    engine = MachineEngine(
+        machine,
+        actions={"write-a": lambda c, e: {"shared": "a"},
+                 "write-b": lambda c, e: {"shared": "b"}},
+        initial_context={"stable": True}
+    )
+    result = engine.dispatch(Event("p2-conflict", "tick"))
     assert result.outcome == "rejected"
     assert result.failure_category == "conflict"
-    assert "different orthogonal regions" in result.detail
+    assert "both write context key 'shared'" in result.detail
     assert engine.configuration == {"root", "parallel", "a1", "b1"}
+    assert engine.context == {"stable": True}
+    assert engine.context_version == 0
 
 
 def test_parallel_transition_cannot_cross_region_boundary():
@@ -422,14 +449,15 @@ def test_parallel_regions_example_executes_region_local_transition():
     }
 
 
-def test_parallel_example_rejects_two_region_transitions_atomically():
+def test_parallel_example_commits_two_disjoint_region_transitions_atomically():
     definition = json.loads((EXAMPLES / "parallel-regions.machine.json").read_text())
     engine = MachineEngine(definition)
     result = engine.dispatch(Event("p5", "both_verified"))
-    assert result.outcome == "rejected"
-    assert result.failure_category == "conflict"
+    assert result.outcome == "committed"
+    assert result.microstep_count == 1
+    assert len(result.selected_transition_ids) == 2
     assert engine.configuration == {
-        "workflow", "parallel", "document-received", "identity-pending"
+        "workflow", "parallel", "document-verified", "identity-verified"
     }
 
 
@@ -535,7 +563,7 @@ def test_eventless_action_failure_rolls_back_event_and_completion_steps():
     assert engine.context_version == 0
 
 
-def test_parallel_completion_transitions_in_separate_regions_conflict():
+def test_parallel_completion_transitions_in_separate_regions_commit_together():
     machine = parallel_machine()
     machine["transitions"].extend([
         {"transition_id": "complete-a", "source_state_ids": ["a1"], "target_state_ids": ["a2"],
@@ -545,9 +573,10 @@ def test_parallel_completion_transitions_in_separate_regions_conflict():
     ])
     engine = MachineEngine(machine)
     result = engine.dispatch(Event("c6", "unrelated"))
-    assert result.outcome == "rejected"
-    assert result.failure_category == "conflict"
-    assert engine.configuration == {"root", "parallel", "a1", "b1"}
+    assert result.outcome == "committed"
+    assert result.completion_transition_ids == ["complete-a", "complete-b"]
+    assert result.microstep_count == 1
+    assert engine.configuration == {"root", "parallel", "a2", "b2"}
 
 
 def test_completion_workflow_example_executes_end_to_end():
