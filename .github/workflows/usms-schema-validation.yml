@@ -58,5 +58,5 @@ jobs:
         env:
           PGPASSWORD: usms_ci_password
         run: |
-          psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --file=shared-state-machine/persistence/postgresql/001_core.sql
+          psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --single-transaction --file=shared-state-machine/persistence/postgresql/001_core.sql
           psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --file=shared-state-machine/persistence/postgresql/tests/smoke.sql
