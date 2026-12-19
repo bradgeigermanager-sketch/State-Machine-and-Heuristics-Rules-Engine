@@ -1,0 +1,90 @@
+{
+  "specification_version": "1.0.0-draft.1",
+  "description": "Minimum behavioral vectors. A runtime conformance suite must execute these against the implementation.",
+  "vectors": [
+    {
+      "id": "TV-001",
+      "name": "valid deterministic transition",
+      "setup": "One active source state, one matching event, guard true, one target state.",
+      "expected": "Select and commit the declared transition."
+    },
+    {
+      "id": "TV-002",
+      "name": "false guard",
+      "setup": "One matching transition with guard false.",
+      "expected": "Transition is not selected; no transition actions execute."
+    },
+    {
+      "id": "TV-003",
+      "name": "unknown guard blocks",
+      "setup": "Unknown guard and policy block.",
+      "expected": "No transition is selected; record unknown and blocked outcome."
+    },
+    {
+      "id": "TV-004",
+      "name": "unknown guard branches",
+      "setup": "Unknown guard and policy branch.",
+      "expected": "Retain alternatives only when branch policy defines both paths and their assumptions."
+    },
+    {
+      "id": "TV-005",
+      "name": "priority tie",
+      "setup": "Two eligible transitions with equal priority and no stable tie-break rule.",
+      "expected": "Raise conflict; do not rely on collection iteration order."
+    },
+    {
+      "id": "TV-006",
+      "name": "illegal target configuration",
+      "setup": "Transition target omits a required active ancestor or parallel region.",
+      "expected": "Reject before commit and record invariant failure."
+    },
+    {
+      "id": "TV-007",
+      "name": "duplicate event",
+      "setup": "Same event identifier is delivered twice to the same instance.",
+      "expected": "Second delivery is deduplicated or explicitly handled under the declared replay policy; no duplicate external effect."
+    },
+    {
+      "id": "TV-008",
+      "name": "external action timeout",
+      "setup": "External action times out and outcome cannot be established.",
+      "expected": "Record indeterminate; reconcile before unsafe retry."
+    },
+    {
+      "id": "TV-009",
+      "name": "compensation",
+      "setup": "First external action succeeds; second fails; compensation is defined.",
+      "expected": "Record first success, second failure, compensation attempt and result separately."
+    },
+    {
+      "id": "TV-010",
+      "name": "version pinning",
+      "setup": "Instance created with machine version 1.0.0; version 1.1.0 is later published.",
+      "expected": "Existing instance continues with 1.0.0 until explicit migration."
+    },
+    {
+      "id": "TV-011",
+      "name": "branch identity",
+      "setup": "One configuration yields two valid semantic hypotheses.",
+      "expected": "Create distinct branch IDs and preserve evidence and parent lineage."
+    },
+    {
+      "id": "TV-012",
+      "name": "command is not success event",
+      "setup": "Command is accepted but external action later fails.",
+      "expected": "Do not emit a success event; emit rejection/failure facts appropriate to the actual outcome."
+    }
+  ],
+  "semantic_checks": [
+    "All state IDs are unique within a machine.",
+    "All transition source and target references resolve.",
+    "All guard and action references resolve to registered definitions.",
+    "Initial states exist and form a legal initial configuration.",
+    "Compound and parallel state requirements are satisfied.",
+    "Terminal-state rules are respected.",
+    "The declared selection mode and tie-break policy are consistent.",
+    "Unknown-guard policy is explicit.",
+    "Machine and schema versions are pinned.",
+    "Every action has declared effects and failure semantics."
+  ]
+}
