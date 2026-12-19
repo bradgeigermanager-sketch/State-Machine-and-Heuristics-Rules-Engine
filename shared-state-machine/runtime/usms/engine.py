@@ -53,18 +53,18 @@ class MachineEngine:
         self.children: dict[str, list[str]] = {sid: [] for sid in self.states}
         for state in states:
             kind = state.get("state_type")
-            if kind == "parallel" or state.get("regions") or state.get("region_ids"):
-                raise DefinitionError("Runtime 0.2a does not support parallel states or orthogonal regions")
             if kind == "history":
-                raise DefinitionError("History pseudostates are not supported by runtime 0.2a")
-            if kind not in {"atomic", "final", "compound"}:
+                raise DefinitionError("History pseudostates are not supported by runtime 0.2b")
+            if kind not in {"atomic", "final", "compound", "parallel"}:
                 raise DefinitionError(f"Unsupported state type {kind!r} for state {state['state_id']!r}")
+            if kind != "parallel" and (state.get("regions") or state.get("region_ids")):
+                raise DefinitionError(f"Only parallel states may declare regions ({state['state_id']})")
             parent = state.get("parent_state_id")
             if parent:
                 if parent not in self.states:
                     raise DefinitionError(f"State {state['state_id']} references missing parent {parent}")
-                if self.states[parent].get("state_type") != "compound":
-                    raise DefinitionError(f"Parent {parent} must be a compound state")
+                if self.states[parent].get("state_type") not in {"compound", "parallel"}:
+                    raise DefinitionError(f"Parent {parent} must be compound or parallel")
                 self.children[parent].append(state["state_id"])
         for sid, state in self.states.items():
             kind = state["state_type"]
@@ -75,6 +75,29 @@ class MachineEngine:
                     raise DefinitionError(f"Compound state {sid} must have at least one direct child")
                 if initial_child not in child_ids:
                     raise DefinitionError(f"Compound state {sid} must name one direct initial child")
+            elif kind == "parallel":
+                regions = state.get("regions", [])
+                if len(regions) < 2:
+                    raise DefinitionError(f"Parallel state {sid} requires at least two regions")
+                region_ids = [region.get("region_id") for region in regions]
+                if len(region_ids) != len(set(region_ids)):
+                    raise DefinitionError(f"Parallel state {sid} has duplicate region IDs")
+                assigned: list[str] = []
+                for region in regions:
+                    members = region.get("state_ids", [])
+                    initial = region.get("initial_state_id")
+                    if not members or initial not in members:
+                        raise DefinitionError(f"Region {region.get('region_id')} must have members and a valid initial state")
+                    if len(members) != len(set(members)):
+                        raise DefinitionError(f"Region {region.get('region_id')} has duplicate state IDs")
+                    for member in members:
+                        if member not in self.states or self.states[member].get("parent_state_id") != sid:
+                            raise DefinitionError(f"Region member {member} must be a direct child of parallel state {sid}")
+                    assigned.extend(members)
+                if len(assigned) != len(set(assigned)) or set(assigned) != set(child_ids):
+                    raise DefinitionError(f"Regions of parallel state {sid} must partition all direct children")
+                if state.get("initial_child_state_id"):
+                    raise DefinitionError(f"Parallel state {sid} uses region initial states, not initial_child_state_id")
             elif child_ids:
                 raise DefinitionError(f"{kind} state {sid} cannot have children")
         self._validate_acyclic_hierarchy()
@@ -112,9 +135,9 @@ class MachineEngine:
             )
         for action_id, spec in action_specs.items():
             if spec.get("effect_class") not in {"pure", "context_write"}:
-                raise DefinitionError(f"Runtime 0.2a refuses non-transactional action effect {spec.get('effect_class')!r} ({action_id})")
+                raise DefinitionError(f"Runtime 0.2b refuses non-transactional action effect {spec.get('effect_class')!r} ({action_id})")
             if spec.get("category") not in {"internal", "informational"}:
-                raise DefinitionError(f"Runtime 0.2a refuses action category {spec.get('category')!r} ({action_id})")
+                raise DefinitionError(f"Runtime 0.2b refuses action category {spec.get('category')!r} ({action_id})")
 
         for state in states:
             for action_id in state.get("entry_actions", []) + state.get("exit_actions", []):
@@ -123,13 +146,13 @@ class MachineEngine:
         for transition in self.transitions:
             sources, targets = transition["source_state_ids"], transition["target_state_ids"]
             if len(sources) != 1 or len(targets) != 1:
-                raise DefinitionError("Runtime 0.2a requires exactly one source and one target per transition")
+                raise DefinitionError("Runtime 0.2b requires exactly one source and one target per transition")
             for sid in sources + targets:
                 if sid not in self.states:
                     raise DefinitionError(f"Transition {transition['transition_id']} references unknown state {sid}")
             source_id, target_id = sources[0], targets[0]
             if self.states[source_id]["state_type"] == "compound":
-                raise DefinitionError("Runtime 0.2a transitions must originate at an active atomic/final leaf")
+                raise DefinitionError("Runtime 0.2b transitions must originate at an active atomic/final leaf")
             if self.states[source_id]["state_type"] == "final":
                 raise DefinitionError(f"Final state {source_id} cannot be a transition source")
             if self.states[target_id]["state_type"] == "final" and self.children[target_id]:
@@ -141,7 +164,7 @@ class MachineEngine:
                 if aid not in declared_actions or aid not in self.actions:
                     raise DefinitionError(f"Action {aid!r} is not both declared and registered")
             if transition.get("trigger", {}).get("kind") != "event":
-                raise DefinitionError("Runtime 0.2a supports event-triggered transitions only")
+                raise DefinitionError("Runtime 0.2b supports event-triggered transitions only")
         if self.unknown_policy == "fallback":
             fallback = self.policy.get("unknown_guard_fallback_transition_id")
             if fallback not in set(transition_ids):
