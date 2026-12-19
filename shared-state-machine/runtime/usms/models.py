@@ -41,6 +41,8 @@ class DispatchResult:
     target_configuration: list[str] | None = None
     candidate_transition_ids: list[str] = field(default_factory=list)
     selected_transition_ids: list[str] = field(default_factory=list)
+    completion_transition_ids: list[str] = field(default_factory=list)
+    microstep_count: int = 0
     guard_results: list[dict[str, Any]] = field(default_factory=list)
     action_results: list[dict[str, Any]] = field(default_factory=list)
     invariant_results: list[dict[str, Any]] = field(default_factory=list)
