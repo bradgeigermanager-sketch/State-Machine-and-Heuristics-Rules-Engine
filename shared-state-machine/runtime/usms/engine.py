@@ -188,8 +188,8 @@ class MachineEngine:
         if unknown:
             raise DefinitionError(f"Configuration contains unknown states: {sorted(unknown)}")
         roots = [sid for sid in configuration if not self.states[sid].get("parent_state_id")]
-        if roots != [self.root_state_id]:
-            raise DefinitionError("Configuration must contain exactly the designated root state")
+        if len(roots) != 1:
+            raise DefinitionError("Configuration must contain exactly one active root state")
         for sid in configuration:
             parent = self.states[sid].get("parent_state_id")
             if parent and parent not in configuration:
@@ -212,8 +212,6 @@ class MachineEngine:
         if self.states[source_id]["state_type"] not in {"atomic"}:
             raise DefinitionError("Only an active atomic leaf may be a transition source")
         target_path = self._path_to_root(target_id)
-        if target_path[0] != self.root_state_id:
-            raise DefinitionError("Transitions cannot cross independent root state trees in runtime 0.2a")
         expanded_target = target_path[:-1] + self._expand_initial(target_id)
         target = set(expanded_target)
         self._validate_configuration(target)
