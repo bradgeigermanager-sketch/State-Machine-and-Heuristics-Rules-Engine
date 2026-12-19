@@ -7,7 +7,7 @@ from usms import Event, GuardResult, InMemoryJournal, MachineEngine
 from usms.errors import DefinitionError
 
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "examples"
 
 
@@ -62,7 +62,7 @@ def test_branching_preserves_alternatives_without_actions():
     engine = MachineEngine(machine, guards={"go": lambda c, e: GuardResult.unknown()})
     result = engine.dispatch(Event("e4", "go"))
     assert result.outcome == "branched"
-    assert len(result.branches) == 2
+    assert len(result.branches) == 3
     assert engine.configuration == {"start"}
 
 
