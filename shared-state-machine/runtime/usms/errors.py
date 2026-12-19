@@ -23,3 +23,7 @@ class ActionExecutionError(RuntimeErrorBase):
 
 class MicrostepLimitExceeded(RuntimeErrorBase):
     """Run-to-completion exceeded its configured microstep bound."""
+
+
+class IdempotencyConflict(RuntimeErrorBase):
+    """An event identifier was reused with a different immutable payload."""
