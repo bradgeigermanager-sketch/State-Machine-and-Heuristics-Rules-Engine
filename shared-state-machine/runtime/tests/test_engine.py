@@ -196,7 +196,9 @@ def test_branch_proposals_do_not_execute_actions():
 
 
 def test_branching_with_no_eligible_transition_is_rejected():
-    engine = MachineEngine(simple_machine(mode="branching"), guards={"go": lambda c, e: False})
+    machine = simple_machine(mode="branching")
+    machine["transitions"][1]["guard_id"] = "go"
+    engine = MachineEngine(machine, guards={"go": lambda c, e: False})
     result = engine.dispatch(Event("e12", "go"))
     assert result.outcome == "rejected"
     assert result.branches == []
