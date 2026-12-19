@@ -449,18 +449,32 @@ class MachineEngine:
             self._transition_action_plan(source, target, transition)
             for transition, target in zip(transitions, individual_targets)
         ]
+        exit_items: list[tuple[int, str, int, list[str]]] = []
+        transition_items: list[tuple[int, str, int, list[str]]] = []
+        entry_items: list[tuple[int, str, int, list[str]]] = []
+        for transition_index, plan in enumerate(plans):
+            for phase, action_ids in plan:
+                if phase.startswith("exit:"):
+                    state_id = phase.split(":", 1)[1]
+                    exit_items.append((-len(self._path_to_root(state_id)), state_id, transition_index, action_ids))
+                elif phase == "transition":
+                    transition_items.append((transition_index, phase, transition_index, action_ids))
+                elif phase.startswith("entry:"):
+                    state_id = phase.split(":", 1)[1]
+                    entry_items.append((len(self._path_to_root(state_id)), state_id, transition_index, action_ids))
+        exit_items.sort(key=lambda item: (item[0], item[1], item[2]))
+        entry_items.sort(key=lambda item: (item[0], item[1], item[2]))
+        ordered_actions = [
+            (item[2], f"exit:{item[1]}", item[3]) for item in exit_items
+        ] + [
+            (item[0], item[1], item[3]) for item in transition_items
+        ] + [
+            (item[2], f"entry:{item[1]}", item[3]) for item in entry_items
+        ]
         staged_context = deepcopy(dict(context))
         write_owners: dict[str, int] = {}
-        for phase_name in ("exit", "transition", "entry"):
-            for transition_index, plan in enumerate(plans):
-                for phase, action_ids in plan:
-                    if not (
-                        (phase_name == "exit" and phase.startswith("exit:")) or
-                        (phase_name == "transition" and phase == "transition") or
-                        (phase_name == "entry" and phase.startswith("entry:"))
-                    ):
-                        continue
-                    for action_id in action_ids:
+        for transition_index, phase, action_ids in ordered_actions:
+            for action_id in action_ids:
                         try:
                             patch = self.actions[action_id](
                                 deepcopy(staged_context), deepcopy(event)
