@@ -176,9 +176,29 @@ BEGIN
 END;
 $$;
 
+CREATE OR REPLACE FUNCTION usms.protect_machine_definition_identity()
+RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+    IF ROW(NEW.machine_id, NEW.machine_version, NEW.schema_version, NEW.definition,
+           NEW.definition_sha256, NEW.created_at, NEW.created_by)
+       IS DISTINCT FROM
+       ROW(OLD.machine_id, OLD.machine_version, OLD.schema_version, OLD.definition,
+           OLD.definition_sha256, OLD.created_at, OLD.created_by) THEN
+        RAISE EXCEPTION 'USMS machine definition content and version identity are immutable';
+    END IF;
+    RETURN NEW;
+END;
+$;
+
 DROP TRIGGER IF EXISTS machine_definitions_immutable ON usms.machine_definitions;
-CREATE TRIGGER machine_definitions_immutable
-BEFORE UPDATE OR DELETE ON usms.machine_definitions
+DROP TRIGGER IF EXISTS machine_definitions_identity_immutable ON usms.machine_definitions;
+CREATE TRIGGER machine_definitions_identity_immutable
+BEFORE UPDATE ON usms.machine_definitions
+FOR EACH ROW EXECUTE FUNCTION usms.protect_machine_definition_identity();
+
+DROP TRIGGER IF EXISTS machine_definitions_no_delete ON usms.machine_definitions;
+CREATE TRIGGER machine_definitions_no_delete
+BEFORE DELETE ON usms.machine_definitions
 FOR EACH ROW EXECUTE FUNCTION usms.reject_mutation();
 
 DROP TRIGGER IF EXISTS execution_records_immutable ON usms.execution_records;
