@@ -244,3 +244,101 @@ def test_pure_action_cannot_write_context():
     assert result.failure_category == "action"
     assert engine.configuration == {"start"}
     assert "unauthorized_write" not in engine.context
+
+
+
+def compound_machine():
+    return {
+        "machine_id": "test.compound", "machine_version": "0.2.0",
+        "initial_state_ids": ["root"],
+        "states": [
+            {"state_id": "root", "state_type": "compound", "initial_child_state_id": "work"},
+            {"state_id": "work", "state_type": "compound", "parent_state_id": "root",
+             "initial_child_state_id": "ready", "exit_actions": ["leave_work"]},
+            {"state_id": "ready", "state_type": "atomic", "parent_state_id": "work",
+             "exit_actions": ["leave_ready"]},
+            {"state_id": "done", "state_type": "atomic", "parent_state_id": "work",
+             "entry_actions": ["enter_done"]},
+            {"state_id": "archived", "state_type": "final", "parent_state_id": "root",
+             "entry_actions": ["enter_archived"]},
+        ],
+        "execution_policy": {"selection_mode": "deterministic", "unknown_guard_policy": "block",
+                             "event_ordering": "instance_fifo"},
+        "guard_ids": [], "action_ids": [],
+        "transitions": [
+            {"transition_id": "finish", "source_state_ids": ["ready"], "target_state_ids": ["done"],
+             "trigger": {"kind": "event", "event_type": "finish"}, "action_ids": []},
+            {"transition_id": "archive", "source_state_ids": ["ready"], "target_state_ids": ["archived"],
+             "trigger": {"kind": "event", "event_type": "archive"}, "action_ids": []}
+        ]
+    }
+
+
+def test_compound_initial_configuration_recurses_to_leaf():
+    engine = MachineEngine(compound_machine())
+    assert engine.configuration == {"root", "work", "ready"}
+
+
+def test_compound_transition_preserves_ancestors_and_changes_leaf():
+    engine = MachineEngine(compound_machine())
+    result = engine.dispatch(Event("h1", "finish"))
+    assert result.outcome == "committed"
+    assert engine.configuration == {"root", "work", "done"}
+    assert result.source_configuration == ["ready", "root", "work"]
+    assert result.target_configuration == ["done", "root", "work"]
+
+
+def test_nested_exit_and_entry_actions_have_deterministic_order():
+    machine = compound_machine()
+    machine["action_ids"] = ["leave_ready", "leave_work", "enter_archived"]
+    machine["actions"] = [
+        {"action_id": aid, "handler_id": aid + ".handler", "handler_version": "1.0.0",
+         "category": "internal", "effect_class": "context_write", "failure_policy": "abort"}
+        for aid in machine["action_ids"]
+    ]
+    engine = MachineEngine(machine, actions={
+        aid: (lambda label: lambda c, e: {"order": c.get("order", []) + [label]})(aid)
+        for aid in machine["action_ids"]
+    })
+    result = engine.dispatch(Event("h2", "archive"))
+    assert result.outcome == "committed"
+    assert engine.configuration == {"root", "archived"}
+    assert engine.context["order"] == ["leave_ready", "leave_work", "enter_archived"]
+    assert [item["phase"] for item in result.action_results] == [
+        "exit:ready", "exit:work", "entry:archived"
+    ]
+
+
+def test_failed_nested_exit_action_preserves_prior_configuration_and_context():
+    machine = compound_machine()
+    machine["action_ids"] = ["leave_ready"]
+    machine["states"][2]["exit_actions"] = ["leave_ready"]
+    machine["actions"] = [{
+        "action_id": "leave_ready", "handler_id": "leave.handler", "handler_version": "1.0.0",
+        "category": "internal", "effect_class": "context_write", "failure_policy": "abort"
+    }]
+    engine = MachineEngine(machine, actions={"leave_ready": lambda c, e: (_ for _ in ()).throw(RuntimeError("nope"))},
+                           initial_context={"unchanged": True})
+    result = engine.dispatch(Event("h3", "finish"))
+    assert result.outcome == "failed"
+    assert result.failure_category == "action"
+    assert engine.configuration == {"root", "work", "ready"}
+    assert engine.context == {"unchanged": True}
+
+
+def test_runtime_rejects_parallel_states_instead_of_flattening_them():
+    machine = compound_machine()
+    machine["states"][1] = {
+        "state_id": "work", "state_type": "parallel", "parent_state_id": "root",
+        "regions": [{"region_id": "r1", "initial_state_id": "ready", "state_ids": ["ready"]},
+                    {"region_id": "r2", "initial_state_id": "done", "state_ids": ["done"]}]
+    }
+    with pytest.raises(DefinitionError, match="parallel states"):
+        MachineEngine(machine)
+
+
+def test_runtime_rejects_cyclic_compound_hierarchy():
+    machine = compound_machine()
+    machine["states"][0]["parent_state_id"] = "work"
+    with pytest.raises(DefinitionError):
+        MachineEngine(machine)
