@@ -376,6 +376,18 @@ class MachineEngine:
                 plan.append((f"entry:{sid}", list(actions)))
         return plan
 
+    def _stage_transition(
+        self, transition: dict[str, Any], source: set[str], context: Mapping[str, Any],
+        event: Event, result: DispatchResult,
+    ) -> tuple[set[str], dict[str, Any]]:
+        target = self._target(transition, source)
+        result.invariant_results.extend(self._check_invariants(target, context, "pre_action"))
+        staged_context = deepcopy(dict(context))
+        for phase, action_ids in self._transition_action_plan(source, target, transition):
+            self._run_actions(action_ids, event, staged_context, result, phase)
+        result.invariant_results.extend(self._check_invariants(target, staged_context, "pre_commit"))
+        return target, staged_context
+
     def dispatch(self, event: Event) -> DispatchResult:
         before = sorted(self.configuration)
         if event.event_id in self._seen_event_ids:
@@ -386,71 +398,158 @@ class MachineEngine:
                 context_version_before=self.context_version, context_version_after=self.context_version,
             ))
         self._seen_event_ids.add(event.event_id)
-        source = set(self.configuration)
+        working_configuration = set(self.configuration)
+        working_context = deepcopy(self.context)
+        transition_count = 0
         result = DispatchResult(
             outcome="rejected", instance_id=self.instance_id, event_id=event.event_id,
             source_configuration=before, context_version_before=self.context_version,
             context_version_after=self.context_version,
         )
-        try:
-            candidates = [
-                t for t in self.transitions
-                if set(t["source_state_ids"]).issubset(source)
-                and t["trigger"]["kind"] == "event"
-                and t["trigger"].get("event_type") == event.event_type
-            ]
-            result.candidate_transition_ids = [t["transition_id"] for t in candidates]
-            eligible, unknown = [], []
-            for transition in candidates:
-                guard = self._guard(transition, event)
+
+        def evaluate(candidates: list[dict[str, Any]], evaluation_event: Event,
+                     evaluation_context: Mapping[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+            eligible: list[dict[str, Any]] = []
+            unknown: list[dict[str, Any]] = []
+            for candidate in candidates:
+                guard = self._guard(candidate, evaluation_event, evaluation_context)
                 result.guard_results.append({
-                    "guard_id": transition.get("guard_id"), "transition_id": transition["transition_id"],
-                    "result": "unknown" if guard.value is None else str(guard.value).lower(), "reason": guard.reason,
+                    "guard_id": candidate.get("guard_id"),
+                    "transition_id": candidate["transition_id"],
+                    "result": "unknown" if guard.value is None else str(guard.value).lower(),
+                    "reason": guard.reason,
                 })
                 if guard.value is True:
-                    eligible.append(transition)
+                    eligible.append(candidate)
                 elif guard.value is None:
-                    unknown.append(transition)
+                    unknown.append(candidate)
+            return eligible, unknown
+
+        def ensure_region_compatibility(candidates: list[dict[str, Any]]) -> None:
+            regions = {self._active_region(item["source_state_ids"][0]) for item in candidates}
+            if len(regions) > 1:
+                raise ExecutionConflict(
+                    "Transitions enabled in different orthogonal regions cannot yet be combined atomically by runtime 0.2c."
+                )
+
+        try:
+            event_candidates = [
+                transition for transition in self.transitions
+                if transition["trigger"]["kind"] == "event"
+                and transition["trigger"].get("event_type") == event.event_type
+                and set(transition["source_state_ids"]).issubset(working_configuration)
+            ]
+            result.candidate_transition_ids.extend(t["transition_id"] for t in event_candidates)
+            eligible, unknown = evaluate(event_candidates, event, working_context)
+
             if self.mode == "branching":
                 branch_unknown = unknown if self.unknown_policy == "branch" else []
                 if not eligible and not branch_unknown:
                     result.outcome = "deferred" if self.unknown_policy == "defer" and unknown else "rejected"
                     result.detail = "No transition eligible for this event."
                     return self._record(result)
-                return self._dispatch_branches(event, source, eligible, branch_unknown, result)
+                return self._dispatch_branches(event, working_configuration, eligible, branch_unknown, result)
+
             if self.unknown_policy == "fallback" and unknown:
                 fallback_id = self.policy["unknown_guard_fallback_transition_id"]
-                eligible = [t for t in self.transitions if t["transition_id"] == fallback_id and set(t["source_state_ids"]).issubset(source)]
-            if not eligible:
-                result.outcome = "deferred" if self.unknown_policy == "defer" and unknown else "rejected"
-                result.detail = "No transition eligible for this event."
+                eligible = [t for t in event_candidates if t["transition_id"] == fallback_id]
+
+            if not eligible and unknown:
+                result.outcome = "deferred" if self.unknown_policy == "defer" else "rejected"
+                result.failure_category = "guard_unknown"
+                result.detail = "An event-triggered transition guard is unknown; the macrostep was not committed."
+                result.target_configuration = before
                 return self._record(result)
-            active_regions = {self._active_region(t["source_state_ids"][0]) for t in eligible}
-            if len(active_regions) > 1:
-                raise ExecutionConflict("Transitions enabled in different orthogonal regions cannot yet be combined atomically by runtime 0.2b.")
-            selected = self._select(eligible)
-            if len(selected) != 1:
-                raise ExecutionConflict("One transition must be selected for an atomic compound-state macrostep.")
-            transition = selected[0]
-            result.selected_transition_ids = [transition["transition_id"]]
-            target = self._target(transition, source)
-            result.target_configuration = sorted(target)
-            result.invariant_results.extend(self._check_invariants(target, self.context, "pre_action"))
-            staged_context = deepcopy(self.context)
-            for phase, action_ids in self._transition_action_plan(source, target, transition):
-                self._run_actions(action_ids, event, staged_context, result, phase)
-            result.invariant_results.extend(self._check_invariants(target, staged_context, "pre_commit"))
-            self.configuration, self.context = target, staged_context
+
+            if eligible:
+                ensure_region_compatibility(eligible)
+                selected = self._select(eligible)
+                if len(selected) != 1:
+                    raise ExecutionConflict("One event transition must be selected for this atomic macrostep.")
+                transition = selected[0]
+                result.selected_transition_ids.append(transition["transition_id"])
+                working_configuration, working_context = self._stage_transition(
+                    transition, working_configuration, working_context, event, result
+                )
+                transition_count += 1
+
+            # Completion transitions run to stability before the next external event.
+            while True:
+                completion_candidates = [
+                    transition for transition in self.transitions
+                    if transition["trigger"]["kind"] == "eventless"
+                    and set(transition["source_state_ids"]).issubset(working_configuration)
+                ]
+                if not completion_candidates:
+                    break
+                result.candidate_transition_ids.extend(t["transition_id"] for t in completion_candidates)
+                completion_event = Event(
+                    event_id=f"{event.event_id}:completion:{transition_count + 1}",
+                    event_type="__completion__",
+                    producer="usms.runtime",
+                    correlation_id=event.correlation_id,
+                    causation_id=event.event_id,
+                )
+                completion_eligible, completion_unknown = evaluate(
+                    completion_candidates, completion_event, working_context
+                )
+                if self.unknown_policy == "fallback" and completion_unknown:
+                    fallback_id = self.policy["unknown_guard_fallback_transition_id"]
+                    completion_eligible = [
+                        t for t in completion_candidates if t["transition_id"] == fallback_id
+                    ]
+                if not completion_eligible:
+                    if completion_unknown:
+                        result.outcome = "deferred" if self.unknown_policy == "defer" else "rejected"
+                        result.failure_category = "guard_unknown"
+                        result.detail = "An eventless transition guard is unknown; the entire macrostep was rolled back."
+                        result.target_configuration = before
+                        result.microstep_count = transition_count
+                        return self._record(result)
+                    break
+
+                ensure_region_compatibility(completion_eligible)
+                selected = self._select(completion_eligible)
+                if len(selected) != 1:
+                    raise ExecutionConflict("One completion transition must be selected per microstep.")
+                if transition_count >= self.max_microsteps:
+                    raise MicrostepLimitExceeded(
+                        f"Run-to-completion exceeded max_microsteps={self.max_microsteps}; macrostep rolled back."
+                    )
+                transition = selected[0]
+                result.selected_transition_ids.append(transition["transition_id"])
+                result.completion_transition_ids.append(transition["transition_id"])
+                working_configuration, working_context = self._stage_transition(
+                    transition, working_configuration, working_context, completion_event, result
+                )
+                transition_count += 1
+
+            result.microstep_count = transition_count
+            result.target_configuration = sorted(working_configuration)
+            if transition_count == 0:
+                result.outcome = "rejected"
+                result.detail = "No event-triggered or eventless transition was eligible."
+                return self._record(result)
+
+            # The complete macrostep is committed once, after completion reaches stability.
+            self.configuration = working_configuration
+            self.context = working_context
             self.context_version += 1
             result.outcome = "committed"
             result.context_version_after = self.context_version
             return self._record(result)
+
+        except MicrostepLimitExceeded as exc:
+            result.outcome, result.failure_category, result.detail = "failed", "microstep_limit", str(exc)
         except ExecutionConflict as exc:
             result.outcome, result.failure_category, result.detail = "rejected", "conflict", str(exc)
         except GuardEvaluationError as exc:
             result.outcome, result.failure_category, result.detail = "failed", "guard", str(exc)
         except (DefinitionError, ActionExecutionError) as exc:
             result.outcome, result.failure_category, result.detail = "failed", "invariant" if isinstance(exc, DefinitionError) else "action", str(exc)
+
+        result.microstep_count = transition_count
+        result.target_configuration = before
         return self._record(result)
 
     def _select(self, eligible: list[dict[str, Any]]) -> list[dict[str, Any]]:
