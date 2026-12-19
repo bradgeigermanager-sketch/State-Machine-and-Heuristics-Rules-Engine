@@ -107,8 +107,8 @@
     {
       "id": "TV-018",
       "name": "disjoint orthogonal transitions",
-      "setup": "Two transitions are enabled in separate regions and have disjoint exit sets and compatible staged effects.",
-      "expected": "Jointly select and commit only if the profile guarantees one atomic configuration update; otherwise report unsupported concurrency."
+      "setup": "Two transitions are enabled in separate regions of the same active parallel parent, with disjoint exit/entry sets and compatible staged effects under Runtime 0.3.",
+      "expected": "Select one transition per region and commit the combined configuration and context as one atomic macrostep; record both transition IDs and one microstep."
     },
     {
       "id": "TV-019",
@@ -167,8 +167,8 @@
     {
       "id": "TV-028",
       "name": "cross-region simultaneous event",
-      "setup": "One event enables transitions in two or more orthogonal regions under Runtime 0.2b.",
-      "expected": "The runtime reports an explicit conflict and does not silently select one transition or partially commit the others."
+      "setup": "One event enables compatible transitions in two or more orthogonal regions under Runtime 0.3.",
+      "expected": "The runtime jointly selects one transition per region and commits the compatible set as one atomic macrostep; conflicts or unsupported transition domains are rejected without partial commit."
     },
     {
       "id": "TV-029",
@@ -193,6 +193,24 @@
       "name": "branching and completion incompatibility",
       "setup": "A machine declares eventless transitions while using branching selection.",
       "expected": "The runtime rejects the unsupported combination rather than emitting incomplete branch hypotheses."
+    },
+    {
+      "id": "TV-033",
+      "name": "joint regional context-write conflict",
+      "setup": "Two selected transitions in distinct regions attempt to write the same context key and no explicit merge operator is defined.",
+      "expected": "Reject the complete macrostep, preserve the prior configuration/context, and record a conflict identifying the shared key."
+    },
+    {
+      "id": "TV-034",
+      "name": "unknown guard prevents partial regional commit",
+      "setup": "One region has an eligible transition while another region has an unknown guard under block/defer policy.",
+      "expected": "Do not commit the known region alone; block/defer the complete macrostep and preserve the prior configuration/context."
+    },
+    {
+      "id": "TV-035",
+      "name": "joint regional invariant evaluation",
+      "setup": "Two disjoint regional transitions produce a combined configuration/context that is valid only when evaluated as a whole.",
+      "expected": "Evaluate pre-commit invariants against the combined target configuration and final staged context, then commit or roll back the entire joint set."
     }
   ],
   "semantic_checks": [
