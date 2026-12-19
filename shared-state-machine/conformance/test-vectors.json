@@ -24,7 +24,7 @@
       "id": "TV-004",
       "name": "unknown guard branches",
       "setup": "Unknown guard and policy branch.",
-      "expected": "Retain alternatives only when branch policy defines both paths and their assumptions."
+      "expected": "Retain a successor hypothesis under the assumption that the unknown guard is true and a no-transition/current-configuration hypothesis under the assumption that it is false; execute no branch actions before explicit branch selection."
     },
     {
       "id": "TV-005",
@@ -73,6 +73,18 @@
       "name": "command is not success event",
       "setup": "Command is accepted but external action later fails.",
       "expected": "Do not emit a success event; emit rejection/failure facts appropriate to the actual outcome."
+    },
+    {
+      "id": "TV-013",
+      "name": "branch mode with multiple eligible transitions",
+      "setup": "Two or more transitions are eligible from one configuration under branching selection mode.",
+      "expected": "Emit separate successor configuration hypotheses with stable IDs and common parent configuration; do not commit one hypothesis or execute branch effects."
+    },
+    {
+      "id": "TV-014",
+      "name": "branch cap reached",
+      "setup": "The number of valid branch hypotheses exceeds max_branches.",
+      "expected": "Reject or defer branch expansion under the declared policy and record the limit; do not silently prune hypotheses."
     }
   ],
   "semantic_checks": [
