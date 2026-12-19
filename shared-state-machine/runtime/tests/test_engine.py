@@ -63,6 +63,9 @@ def test_branching_preserves_alternatives_without_actions():
     result = engine.dispatch(Event("e4", "go"))
     assert result.outcome == "branched"
     assert len(result.branches) == 3
+    assert {branch["assumption"] for branch in result.branches} == {
+        "guard_true", "guard_unknown_assumed_true", "all_unknown_guards_false"
+    }
     assert engine.configuration == {"start"}
 
 
@@ -78,7 +81,7 @@ def test_context_action_is_staged_and_committed():
     machine = simple_machine()
     machine["action_ids"] = ["set_flag"]
     machine["transitions"][0]["action_ids"] = ["set_flag"]
-    machine["actions"] = [{"action_id": "set_flag", "effect_class": "context_write"}]
+    machine["actions"] = [{"action_id": "set_flag", "handler_id": "set_flag.handler", "handler_version": "1.0.0", "category": "internal", "effect_class": "context_write", "failure_policy": "abort"}]
     engine = MachineEngine(machine, guards={"go": lambda c, e: True},
                            actions={"set_flag": lambda c, e: {"approved": True}})
     result = engine.dispatch(Event("e6", "go"))
@@ -99,3 +102,23 @@ def test_journal_is_append_only():
     engine = MachineEngine(simple_machine(), guards={"go": lambda c, e: True}, journal=journal)
     engine.dispatch(Event("e7", "go"))
     assert len(journal.records()) == 1
+
+
+def test_action_failure_does_not_commit_state_or_context():
+    machine = simple_machine()
+    machine["action_ids"] = ["explode"]
+    machine["transitions"][0]["action_ids"] = ["explode"]
+    machine["actions"] = [{
+        "action_id": "explode", "handler_id": "explode.handler",
+        "handler_version": "1.0.0", "category": "internal",
+        "effect_class": "context_write", "failure_policy": "abort"
+    }]
+    def explode(context, event):
+        raise RuntimeError("simulated failure")
+    engine = MachineEngine(machine, guards={"go": lambda c, e: True},
+                           actions={"explode": explode}, initial_context={"keep": 1})
+    result = engine.dispatch(Event("e8", "go"))
+    assert result.outcome == "failed"
+    assert result.failure_category == "action"
+    assert engine.configuration == {"start"}
+    assert engine.context == {"keep": 1}
