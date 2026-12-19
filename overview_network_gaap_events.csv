@@ -1,0 +1,21 @@
+date,company,event_type,description,affected_nodes,triggered_edges
+2026-01-15,Generic Corp,Standard Adoption,"Adopt ASC 842: leases move on-balance-sheet, ROU Asset + Lease Liability recognized",g087;g093;g094;g065,g087-g093;g087-g094;g093-g065
+2026-02-01,Generic Corp,Restatement,"Revenue restated: performance obligations split incorrectly under ASC 606, prior quarter revenue overstated",g086;g092;g100;g099,g086-g092;g099-g100
+2026-02-15,Generic Corp,Audit,"Unqualified opinion issued, but material weakness in internal controls noted",g102;g097;g096,g096-g102;g097-g099
+2026-03-10,Generic Corp,Inventory Change,"Switch from LIFO to FIFO disclosed, Consistency principle invoked, comparability restated",g079;g078;g011;g026,g011-g079;g011-g078
+2026-04-01,Generic Corp,Quarter Close,"Q1 close: Adjusting entries for accruals/deferrals, Trial Balance balances",g076;g074;g075;g047,g076-g047;g023-g076
+2026-04-15,Generic Corp,Going Concern,"Auditor issues Going Concern Warning: 12-month survival doubt, Historical Cost basis questioned",g101;g021;g035,g101-g021;g021-g035
+2026-05-01,Generic Corp,Impairment,"Goodwill impaired under ASC 350, Prudence/Conservatism applied",g084;g090;g015,g090-g084;g015-g049
+2026-05-20,Generic Corp,Disclosure,"Full Disclosure: contingency footnote added for lawsuit, Notes updated",g038;g069;g018,g038-g069
+2026-06-30,Generic Corp,Year-End Close,"Closing entries: Revenue/Expense zeroed into Retained Earnings",g077;g071;g052;g053,g077-g071;g077-g052;g077-g053
+2026-07-10,Generic Corp,IFRS Comparison,"Subsidiary reports under IFRS: LIFO inventory must be converted to FIFO for consolidation",g108;g079;g078;g006,g108-g079;g001-g079
+2026-07-25,Generic Corp,Lease Event,"New lease signed: ROU Asset + Lease Liability recognized under ASC 842",g087;g093;g094,g087-g093;g087-g094
+2026-08-01,Generic Corp,Revenue Event,"Multi-element contract: Performance Obligations split, revenue recognized over time under ASC 606",g086;g092;g036;g052,g036-g092;g036-g052
+2026-09-01,Generic Corp,Control Failure,"Internal control failure: Material Misstatement found in Accounts Receivable",g097;g099;g057,g097-g099;g099-g100
+2026-09-15,Generic Corp,Restatement,"Restatement filed: prior AR overstated, Retained Earnings corrected",g100;g057;g071,g099-g100;g070-g071
+2026-10-01,Generic Corp,Standard Update,"ASU issued: FASB amends ASC, new disclosure required next quarter",g009;g005;g002,g002-g009;g009-g005
+2026-11-12,Generic Corp,Audit Finding,"SOX 404: Management + Auditor attest to Internal Controls, no material weakness",g098;g097;g096,g098-g097;g096-g102
+2026-12-01,Generic Corp,Inventory Write-Down,"Inventory written down to NRV, Conservatism applied, Loss recognized",g081;g058;g040;g055,g081-g058;g040-g049
+2026-12-15,Generic Corp,Depreciation,"Year-end Depreciation: PPE cost allocated, Accumulated Depreciation updated",g082;g059;g064,g082-g059;g082-g064
+2026-12-31,Generic Corp,Year-End Close,"Year-end close: Trial Balance balances, Balance Sheet + Income Statement + Cash Flows issued",g047;g065;g066;g067,g047-g065;g047-g066
+2026-12-31,Generic Corp,Analytics Review,"Year review: Restatement drove churn in investor trust, LIFO vs FIFO changed COGS, ASC 606 restatement was largest error",g100;g079;g086;g099,g099-g100;g001-g079
