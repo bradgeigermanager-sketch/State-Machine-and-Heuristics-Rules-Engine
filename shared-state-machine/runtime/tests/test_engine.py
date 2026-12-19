@@ -1,0 +1,101 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from usms import Event, GuardResult, InMemoryJournal, MachineEngine
+from usms.errors import DefinitionError
+
+
+ROOT = Path(__file__).resolve().parents[3]
+EXAMPLES = ROOT / "examples"
+
+
+def simple_machine(mode="priority", unknown="block"):
+    return {
+        "machine_id": "test.machine", "machine_version": "1.0.0",
+        "initial_state_ids": ["start"],
+        "states": [{"state_id": "start", "state_type": "atomic"},
+                   {"state_id": "done", "state_type": "final"},
+                   {"state_id": "other", "state_type": "final"}],
+        "execution_policy": {"selection_mode": mode, "unknown_guard_policy": unknown,
+                             "event_ordering": "instance_fifo"},
+        "guard_ids": ["go"], "action_ids": [],
+        "transitions": [
+            {"transition_id": "finish", "source_state_ids": ["start"],
+             "target_state_ids": ["done"], "trigger": {"kind": "event", "event_type": "go"},
+             "guard_id": "go", "action_ids": [], "priority": 10},
+            {"transition_id": "alternate", "source_state_ids": ["start"],
+             "target_state_ids": ["other"], "trigger": {"kind": "event", "event_type": "go"},
+             "action_ids": [], "priority": 1}
+        ]
+    }
+
+
+def test_priority_selects_highest():
+    engine = MachineEngine(simple_machine(), guards={"go": lambda c, e: True})
+    result = engine.dispatch(Event("e1", "go"))
+    assert result.outcome == "committed"
+    assert engine.configuration == {"done"}
+
+
+def test_unknown_is_not_true():
+    engine = MachineEngine(simple_machine(unknown="block"),
+                           guards={"go": lambda c, e: GuardResult.unknown("missing fact")})
+    result = engine.dispatch(Event("e2", "go"))
+    assert result.outcome == "committed"
+    # The unguarded alternative is still eligible; the unknown guard is not.
+    assert engine.configuration == {"other"}
+
+
+def test_deterministic_conflict():
+    machine = simple_machine(mode="deterministic")
+    machine["transitions"][1]["guard_id"] = "go"
+    engine = MachineEngine(machine, guards={"go": lambda c, e: True})
+    result = engine.dispatch(Event("e3", "go"))
+    assert result.outcome == "rejected"
+    assert result.failure_category == "conflict"
+
+
+def test_branching_preserves_alternatives_without_actions():
+    machine = simple_machine(mode="branching", unknown="branch")
+    engine = MachineEngine(machine, guards={"go": lambda c, e: GuardResult.unknown()})
+    result = engine.dispatch(Event("e4", "go"))
+    assert result.outcome == "branched"
+    assert len(result.branches) == 2
+    assert engine.configuration == {"start"}
+
+
+def test_duplicate_event_is_ignored():
+    engine = MachineEngine(simple_machine(), guards={"go": lambda c, e: True})
+    first = engine.dispatch(Event("e5", "go"))
+    duplicate = engine.dispatch(Event("e5", "go"))
+    assert first.outcome == "committed"
+    assert duplicate.outcome == "duplicate"
+
+
+def test_context_action_is_staged_and_committed():
+    machine = simple_machine()
+    machine["action_ids"] = ["set_flag"]
+    machine["transitions"][0]["action_ids"] = ["set_flag"]
+    machine["actions"] = [{"action_id": "set_flag", "effect_class": "context_write"}]
+    engine = MachineEngine(machine, guards={"go": lambda c, e: True},
+                           actions={"set_flag": lambda c, e: {"approved": True}})
+    result = engine.dispatch(Event("e6", "go"))
+    assert result.outcome == "committed"
+    assert engine.context["approved"] is True
+    assert engine.context_version == 1
+
+
+def test_rejects_unimplemented_hierarchy_explicitly():
+    machine = simple_machine()
+    machine["states"][0]["parent_state_id"] = "parent"
+    with pytest.raises(DefinitionError):
+        MachineEngine(machine, guards={"go": lambda c, e: True})
+
+
+def test_journal_is_append_only():
+    journal = InMemoryJournal()
+    engine = MachineEngine(simple_machine(), guards={"go": lambda c, e: True}, journal=journal)
+    engine.dispatch(Event("e7", "go"))
+    assert len(journal.records()) == 1
