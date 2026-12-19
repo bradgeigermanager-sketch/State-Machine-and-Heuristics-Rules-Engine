@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "machine_id": "example.parallel-regions",
+  "machine_version": "0.2.1",
+  "name": "Two-region workflow",
+  "description": "Demonstrates initialization and independent region-local transitions. One event enabling transitions in both regions is deliberately rejected as a conflict by Runtime 0.2b.",
+  "execution_policy": {
+    "processing_mode": "run_to_completion",
+    "selection_mode": "priority",
+    "unknown_guard_policy": "block",
+    "event_ordering": "instance_fifo"
+  },
+  "initial_state_ids": [
+    "workflow"
+  ],
+  "states": [
+    {
+      "state_id": "workflow",
+      "state_type": "compound",
+      "initial_child_state_id": "parallel"
+    },
+    {
+      "state_id": "parallel",
+      "state_type": "parallel",
+      "parent_state_id": "workflow",
+      "regions": [
+        {
+          "region_id": "document-region",
+          "initial_state_id": "document-received",
+          "state_ids": [
+            "document-received",
+            "document-verified"
+          ]
+        },
+        {
+          "region_id": "identity-region",
+          "initial_state_id": "identity-pending",
+          "state_ids": [
+            "identity-pending",
+            "identity-verified"
+          ]
+        }
+      ]
+    },
+    {
+      "state_id": "document-received",
+      "state_type": "atomic",
+      "parent_state_id": "parallel"
+    },
+    {
+      "state_id": "document-verified",
+      "state_type": "final",
+      "parent_state_id": "parallel"
+    },
+    {
+      "state_id": "identity-pending",
+      "state_type": "atomic",
+      "parent_state_id": "parallel"
+    },
+    {
+      "state_id": "identity-verified",
+      "state_type": "final",
+      "parent_state_id": "parallel"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": "verify-document",
+      "source_state_ids": [
+        "document-received"
+      ],
+      "target_state_ids": [
+        "document-verified"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "document_verified"
+      },
+      "action_ids": [],
+      "priority": 1
+    },
+    {
+      "transition_id": "verify-identity",
+      "source_state_ids": [
+        "identity-pending"
+      ],
+      "target_state_ids": [
+        "identity-verified"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "identity_verified"
+      },
+      "action_ids": [],
+      "priority": 1
+    },
+    {
+      "transition_id": "both-regions",
+      "source_state_ids": [
+        "document-received"
+      ],
+      "target_state_ids": [
+        "document-verified"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "both_verified"
+      },
+      "action_ids": [],
+      "priority": 2
+    },
+    {
+      "transition_id": "both-regions-identity",
+      "source_state_ids": [
+        "identity-pending"
+      ],
+      "target_state_ids": [
+        "identity-verified"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "both_verified"
+      },
+      "action_ids": [],
+      "priority": 1
+    }
+  ],
+  "guard_ids": [],
+  "action_ids": [],
+  "invariant_ids": []
+}
