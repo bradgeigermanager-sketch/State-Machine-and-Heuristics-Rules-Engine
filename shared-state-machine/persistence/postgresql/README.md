@@ -31,7 +31,7 @@ Each instance references an exact `(machine_id, machine_version)` pair. Publishi
 
 ## Append-only policy
 
-Machine definitions and execution records reject UPDATE and DELETE. Branch hypotheses reject DELETE; resolution is represented by a new resolution event/record or a status-bearing append-only branch event in a later refinement. Operational rows such as instances, inbox status, action-effect status, and outbox delivery state remain mutable under controlled transactions.
+Machine definitions and execution records reject UPDATE and DELETE. Branch hypothesis content and lineage are immutable; lifecycle status, resolution time, and resolution execution reference may change under controlled transactions. Deletion is rejected. Operational rows such as instances, inbox status, action-effect status, and outbox delivery state remain mutable under controlled transactions.
 
 ## Required verification before production
 
