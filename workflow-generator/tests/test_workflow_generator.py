@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from workflow_generator.generator import build_definition
 from workflow_generator.requirements import normalize_requirements
@@ -64,3 +65,14 @@ def test_tracker_is_projection_not_runtime_state():
     assert projection["projection_only"] is True
     assert projection["tasks"]
     assert "status" not in projection["tasks"][0]
+
+
+def test_generated_definition_conforms_to_published_json_schema():
+    try:
+        from jsonschema import Draft202012Validator
+    except ImportError:
+        return
+    schema_path = Path(__file__).resolve().parents[1] / "schemas" / "workflow-definition.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    errors = list(Draft202012Validator(schema).iter_errors(make_definition()))
+    assert not errors, [error.message for error in errors]
