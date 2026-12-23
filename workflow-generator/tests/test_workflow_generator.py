@@ -76,3 +76,47 @@ def test_generated_definition_conforms_to_published_json_schema():
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     errors = list(Draft202012Validator(schema).iter_errors(make_definition()))
     assert not errors, [error.message for error in errors]
+
+
+def test_structured_process_model_preserves_parallel_steps_and_operator_contracts():
+    register = normalize_requirements("Retain provenance.", source_ref="spec.md")
+    register["process"] = {
+        "name": "Parallel Review",
+        "purpose": "Review two independent evidence sets.",
+        "steps": [
+            {"id": "review-a", "name": "Review evidence A", "type": "HUMAN_REVIEW", "role": "Reviewer A"},
+            {"id": "review-b", "name": "Review evidence B", "type": "HUMAN_REVIEW", "role": "Reviewer B"},
+        ],
+        "processing": {
+            "mode": "batch",
+            "operators": [{
+                "id": "op-validate", "type": "VALIDATE", "version": "1.0.0",
+                "inputs": [{"id": "input", "contract_ref": "contract.input"}],
+                "outputs": [{"id": "output", "contract_ref": "contract.output"}],
+                "execution": {"deterministic": True, "side_effects": "none", "idempotent": True},
+            }],
+            "delivery_semantics": "at_least_once",
+            "lineage_required": True,
+        },
+    }
+    definition = build_definition(register)
+    graph = definition["spec"]["graph"]
+    assert {e["to"] for e in graph["edges"] if e["from"] == "node.start"} == {"node.review-a", "node.review-b"}
+    assert {e["from"] for e in graph["edges"] if e["to"] == "node.end"} == {"node.review-a", "node.review-b"}
+    assert definition["spec"]["processing"]["operators"][0]["id"] == "op-validate"
+    assert validate_definition(definition)["overall"] == "PASS"
+
+
+def test_structured_decision_requires_explicit_conditional_routes():
+    register = normalize_requirements("Route according to validation.")
+    register["process"] = {
+        "name": "Conditional Route",
+        "steps": [{"id": "decision", "name": "Choose route", "type": "DECISION"}],
+        "edges": [
+            {"id": "start-decision", "from": "$start", "to": "decision"},
+            {"id": "decision-pass", "type": "conditional", "from": "decision", "to": "$end", "condition": "passed"},
+            {"id": "decision-fail", "type": "conditional", "from": "decision", "to": "$end", "condition": "failed"},
+        ],
+    }
+    definition = build_definition(register)
+    assert validate_definition(definition)["overall"] == "PASS"
