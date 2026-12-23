@@ -36,7 +36,7 @@ def normalize_requirements(
         statement = raw.strip()
         if not statement:
             continue
-        statement = re.sub(r"^(?:[-*+]\\s+|\\d+[.)]\\s+)", "", statement).strip()
+        statement = re.sub(r"^(?:[-*+]\s+|\d+[.)]\s+)", "", statement).strip()
         if not statement or statement.startswith("#"):
             continue
         rid = f"REQ-{len(requirements) + 1:03d}"
