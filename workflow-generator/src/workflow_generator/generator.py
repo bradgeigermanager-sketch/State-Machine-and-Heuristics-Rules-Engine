@@ -26,8 +26,8 @@ def _build_graph(process: dict[str, Any], requirements: list[dict[str, Any]]) ->
         steps = [
             {"id": "capture", "name": "Review and confirm supplied requirements", "type": "TASK",
              "requirement_refs": [r["id"] for r in requirements], "role": "TODO"},
-            {"id": "validate", "name": "Validate requirements completeness", "type": "VALIDATE"},
-            {"id": "review", "name": "Resolve material gaps and review workflow design", "type": "HUMAN_REVIEW"},
+            {"id": "validate", "name": "Validate requirements completeness", "type": "VALIDATE", "depends_on": ["capture"]},
+            {"id": "review", "name": "Resolve material gaps and review workflow design", "type": "HUMAN_REVIEW", "depends_on": ["validate"]},
         ]
 
     nodes = [{"id": "node.start", "type": "START", "name": "Start"}]
