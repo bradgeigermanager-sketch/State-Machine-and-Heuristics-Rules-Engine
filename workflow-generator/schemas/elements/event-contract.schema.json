@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/eventcontract.schema.json",
+  "title": "EventContract",
+  "description": "Design-time contract for EventContract; does not itself execute or authorize runtime behavior.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "EventContract"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "event_type",
+            "event_version",
+            "payload_schema_ref",
+            "producer_ref",
+            "identity",
+            "delivery",
+            "idempotency"
+          ],
+          "properties": {
+            "event_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event_version": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "payload_schema_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "producer_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "consumers": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "identity": {
+              "type": "object",
+              "required": [
+                "id_field"
+              ],
+              "properties": {
+                "id_field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueness_scope": {
+                  "enum": [
+                    "global",
+                    "producer",
+                    "aggregate",
+                    "stream"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "time": {
+              "type": "object",
+              "properties": {
+                "occurred_at_field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "recorded_at_field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "clock_basis": {
+                  "enum": [
+                    "utc",
+                    "source_local",
+                    "logical",
+                    "unspecified"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "causality": {
+              "type": "object",
+              "properties": {
+                "correlation_id_field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "causation_id_field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "aggregate_id_field": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "ordering": {
+              "enum": [
+                "none",
+                "per_key",
+                "per_partition",
+                "global",
+                "causal"
+              ]
+            },
+            "delivery": {
+              "enum": [
+                "at_most_once",
+                "at_least_once",
+                "effectively_once",
+                "exactly_once_claim_requires_evidence"
+              ]
+            },
+            "idempotency": {
+              "enum": [
+                "required",
+                "recommended",
+                "not_applicable",
+                "unspecified"
+              ]
+            },
+            "compatibility": {
+              "enum": [
+                "backward_compatible",
+                "forward_compatible",
+                "breaking",
+                "explicitly_versioned"
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ]
+}
