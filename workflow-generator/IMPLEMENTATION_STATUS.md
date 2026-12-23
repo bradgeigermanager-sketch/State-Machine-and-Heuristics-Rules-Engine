@@ -13,7 +13,7 @@
 - [x] Topology-only path enumeration with bounded depth/path count.
 - [x] Read-only tracker projection.
 - [x] CLI commands for intake, generate, validate, simulate, and tracker.
-- [x] Unit tests and GitHub Actions CI (including JSON Schema validation).
+- [x] Unit tests and GitHub Actions CI (including JSON Schema validation).\n- [x] Framework facade composing generation, validation, simulation, tracker projection, and registry operations.\n- [x] Append-only, content-addressed workflow registry with immutable semantic versions, digest-bound approval evidence, retrieval, listing, and integrity verification.\n- [x] CLI commands for registry registration, listing, retrieval, and verification.
 
 ## Deliberately not implemented yet
 
