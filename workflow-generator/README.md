@@ -73,3 +73,7 @@ workflow-generator tracker workflow.json
 See [implementation status](IMPLEMENTATION_STATUS.md), the [framework and immutable registry design](REGISTRY_AND_FRAMEWORK.md), and [approval-record schema](schemas/approval-record.schema.json). CI is defined in `.github/workflows/workflow-generator-tests.yml`.
 
 This is an initial reference implementation, not a production orchestration service. In particular, simulation explores graph topology without evaluating conditions, executing operators, predicting timing, or touching external systems. Generated definitions remain inactive drafts.
+
+## Framework ontology
+
+The shared structural vocabulary is being developed under [`ontology/`](ontology/taxonomy.md): see the [element taxonomy](ontology/taxonomy.md), [machine-readable element catalog](ontology/element-catalog.json), [relationship catalog](ontology/relationship-catalog.json), [common element envelope schema](ontology/element-envelope.schema.json), and [lifecycle/governance model](ontology/lifecycle-model.md). These are proposed baseline contracts; specialized schemas and runtime implementations are being developed incrementally.
