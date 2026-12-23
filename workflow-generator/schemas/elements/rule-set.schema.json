@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/ruleset.schema.json",
+  "title": "RuleSet",
+  "description": "Design-time contract for RuleSet; does not itself execute or authorize runtime behavior.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "RuleSet"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "evaluation_strategy",
+            "rule_refs",
+            "conflict_resolution",
+            "execution_mode",
+            "termination"
+          ],
+          "properties": {
+            "evaluation_strategy": {
+              "enum": [
+                "forward_chaining",
+                "backward_chaining",
+                "decision_table",
+                "priority_agenda",
+                "sequential",
+                "single_pass"
+              ]
+            },
+            "rule_refs": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "conflict_resolution": {
+              "enum": [
+                "priority",
+                "specificity",
+                "salience",
+                "explicit_order",
+                "reject_ambiguous"
+              ]
+            },
+            "execution_mode": {
+              "enum": [
+                "first_match",
+                "all_matches",
+                "collect",
+                "aggregate"
+              ]
+            },
+            "short_circuit": {
+              "type": "boolean"
+            },
+            "termination": {
+              "type": "object",
+              "required": [
+                "max_firings"
+              ],
+              "properties": {
+                "max_firings": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "max_cycles": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "repeat_firing": {
+                  "enum": [
+                    "allow",
+                    "prevent_same_rule_same_facts",
+                    "prevent_any_repeated_configuration"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "conflict_group": {
+              "type": "string"
+            },
+            "explanation_required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ]
+}
