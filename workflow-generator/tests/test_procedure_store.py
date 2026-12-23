@@ -59,7 +59,7 @@ def test_journal_tampering_detected(tmp_path):
     journal = tmp_path / "procedure-runs.jsonl"
     record = json.loads(journal.read_text().splitlines()[0])
     record["operation"] = "ALTERED"
-    journal.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+    journal.write_text(json.dumps(record) + "\n", encoding="utf-8")
     report = store.verify()
     assert report["overall"] == "FAIL"
     assert any("hash mismatch" in item for item in report["errors"])
