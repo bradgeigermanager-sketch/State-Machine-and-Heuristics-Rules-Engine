@@ -41,7 +41,7 @@ A generated definition is reusable; each use creates a separate workflow instanc
 
 ## Initial implementation boundary
 
-This release establishes the formal contract, intake, generator procedure, template, and self-hosting example. It does not claim to provide a production workflow runtime, YAML parser, JSON Schema validator, simulator, queue, scheduler, or processing engine. Those are subsequent implementation milestones.
+This release establishes the formal contract, intake, generator procedure, templates, and self-hosting example. The reference implementation provides baseline structural checks, optional full JSON Schema validation, topology-only simulation, and tracker projections. It is not a production workflow runtime, YAML parser, durable queue, scheduler, distributed executor, or production processing engine.
 
 ## Reference implementation
 
@@ -58,7 +58,7 @@ A dependency-light Python reference package now implements the first design-time
 Install and run from this directory:
 
 ```bash
-python -m pip install -e ".[test]"
+python -m pip install -e ".[test,schema]"
 python -m pytest
 workflow-generator intake requirements.md -o requirements.json
 workflow-generator generate requirements.json -o workflow.json --name "Example"
