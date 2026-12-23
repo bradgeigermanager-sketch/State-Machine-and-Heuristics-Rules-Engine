@@ -86,6 +86,12 @@ spec:
     - id: contract.workflow-definition
       format: workflow-engine/v1alpha1
       schema_ref: workflow-generator/schemas/workflow-definition.schema.json
+    - id: contract.validation-report
+      format: workflow-validation-report/v1
+      required_fields: [check_id, status, findings, checked_definition_digest]
+    - id: contract.generation-package
+      format: workflow-generation-package/v1
+      required_fields: [definition, requirements_register, validation_report, provenance]
   artifacts:
     - id: artifact.source-bundle
       type: source-material
@@ -170,11 +176,13 @@ spec:
       - {id: e04, type: conditional, from: node.gap-gate, to: node.model, condition: gaps_resolved_or_nonblocking}
       - {id: e05, type: conditional, from: node.gap-gate, to: node.draft-blocked, condition: material_gaps_unresolved}
       - {id: e06, type: control, from: node.model, to: node.validate}
-      - {id: e07, type: control, from: node.validate, to: node.simulation-plan}
+      - {id: e07, type: conditional, from: node.validate, to: node.simulation-plan, condition: validation_passes}
+      - {id: e07b, type: conditional, from: node.validate, to: node.draft-blocked, condition: validation_fails_or_unknown}
       - {id: e08, type: control, from: node.simulation-plan, to: node.review}
       - {id: e09, type: conditional, from: node.review, to: node.approval, condition: review_accepts}
       - {id: e10, type: conditional, from: node.review, to: node.draft-blocked, condition: review_rejects_or_requires_revision}
-      - {id: e11, type: control, from: node.approval, to: node.package}
+      - {id: e11, type: conditional, from: node.approval, to: node.package, condition: exact_definition_version_approved}
+      - {id: e11b, type: conditional, from: node.approval, to: node.draft-blocked, condition: approval_denied_or_withdrawn}
       - {id: e12, type: control, from: node.package, to: node.registered}
   processing:
     mode: request_response
