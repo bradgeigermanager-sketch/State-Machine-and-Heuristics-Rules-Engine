@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/rule.schema.json",
+  "title": "Rule",
+  "description": "An explicit conditional statement evaluated under declared semantics. Conflict resolution belongs to a rule-set/evaluator.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "Rule"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "rule_type",
+            "condition",
+            "conclusion"
+          ],
+          "properties": {
+            "rule_type": {
+              "enum": [
+                "production",
+                "constraint",
+                "derivation",
+                "classification",
+                "decision_table_row",
+                "event_condition",
+                "custom"
+              ]
+            },
+            "condition": {
+              "$ref": "#/$defs/condition"
+            },
+            "conclusion": {
+              "type": [
+                "object",
+                "array",
+                "string",
+                "number",
+                "boolean"
+              ]
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "priority": {
+              "type": "integer"
+            },
+            "salience": {
+              "type": "number"
+            },
+            "scope": {
+              "type": "object",
+              "properties": {
+                "applies_to": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "context": {
+                  "type": "object"
+                }
+              },
+              "additionalProperties": true
+            },
+            "validity": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "until": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "additionalProperties": false
+            },
+            "explanation": {
+              "type": "string"
+            },
+            "conflict_group": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "port": {
+      "type": "object",
+      "required": [
+        "name",
+        "schema_ref"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "schema_ref": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "optional",
+            "many",
+            "stream"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
