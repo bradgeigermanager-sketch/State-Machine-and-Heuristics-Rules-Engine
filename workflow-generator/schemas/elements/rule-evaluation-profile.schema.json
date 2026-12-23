@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/ruleevaluationprofile.schema.json",
+  "title": "RuleEvaluationProfile",
+  "description": "Design-time contract for RuleEvaluationProfile; does not itself execute or authorize runtime behavior.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "RuleEvaluationProfile"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "input_contract_ref",
+            "output_contract_ref",
+            "matching",
+            "agenda",
+            "determinism",
+            "error_behavior"
+          ],
+          "properties": {
+            "input_contract_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output_contract_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "matching": {
+              "enum": [
+                "exact",
+                "unification",
+                "pattern",
+                "expression",
+                "decision_table"
+              ]
+            },
+            "agenda": {
+              "enum": [
+                "depth_first",
+                "breadth_first",
+                "priority",
+                "recency",
+                "specificity",
+                "explicit_order"
+              ]
+            },
+            "determinism": {
+              "enum": [
+                "deterministic",
+                "order_dependent",
+                "nondeterministic"
+              ]
+            },
+            "trace": {
+              "type": "object",
+              "properties": {
+                "capture": {
+                  "enum": [
+                    "none",
+                    "summary",
+                    "matched_rules",
+                    "full"
+                  ]
+                },
+                "include_bindings": {
+                  "type": "boolean"
+                },
+                "include_conflicts": {
+                  "type": "boolean"
+                },
+                "redact_sensitive_values": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "bounds": {
+              "type": "object",
+              "properties": {
+                "max_evaluations": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "max_depth": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "timeout_ms": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "error_behavior": {
+              "enum": [
+                "fail_closed",
+                "fail_open",
+                "return_partial_with_error",
+                "manual_review"
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ]
+}
