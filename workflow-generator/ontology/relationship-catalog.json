@@ -1,0 +1,308 @@
+{
+  "apiVersion": "framework-ontology/v1alpha1",
+  "kind": "RelationshipCatalog",
+  "status": "proposed",
+  "version": "0.1.0",
+  "relationships": [
+    {
+      "type": "contains",
+      "meaning": "Whole structurally includes a part.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "specializes",
+      "meaning": "Source is a narrower subtype or specialization of target.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "depends_on",
+      "meaning": "Source requires target to be available or satisfied.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "invokes",
+      "meaning": "Source initiates or calls target.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "transitions_to",
+      "meaning": "State or configuration changes from source to target.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "routes_to",
+      "meaning": "Control-flow decision selects target as successor.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "transfers_to",
+      "meaning": "Source passes data or a message to target.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "emits",
+      "meaning": "Source produces an event.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "consumes",
+      "meaning": "Source subscribes to or handles an event.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "constrained_by",
+      "meaning": "Source must satisfy target constraint.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "governed_by",
+      "meaning": "Source is subject to target policy.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "evaluated_by",
+      "meaning": "Source is assessed by target evaluator.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "validated_by",
+      "meaning": "Source is checked by target validator.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "supported_by",
+      "meaning": "Claim or decision is supported by target evidence.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "derived_from",
+      "meaning": "Source was derived from target source/artifact.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "approved_by",
+      "meaning": "Target approval record attests to source artifact.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "registered_as",
+      "meaning": "Source has a registry representation in target.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "supersedes",
+      "meaning": "Source is a later version replacing target for current use.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "instantiates",
+      "meaning": "Source definition/template gives rise to target instance.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    {
+      "type": "projects_to",
+      "meaning": "Source canonical record is rendered as target projection.",
+      "requiredFields": [
+        "source_id",
+        "target_id",
+        "type"
+      ],
+      "optionalFields": [
+        "qualifiers",
+        "provenance",
+        "valid_from",
+        "valid_until"
+      ]
+    }
+  ]
+}
