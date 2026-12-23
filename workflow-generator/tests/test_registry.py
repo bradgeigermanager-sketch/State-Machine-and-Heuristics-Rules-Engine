@@ -95,3 +95,17 @@ def test_framework_facade_uses_registry(tmp_path):
     framework.register(definition, approval_for(definition))
     assert framework.retrieve(definition["metadata"]["id"])["definition"] == definition
     assert framework.registered(definition["metadata"]["id"])
+
+
+def test_integrity_verification_detects_modified_object(tmp_path):
+    registry = WorkflowRegistry(tmp_path)
+    definition = approved_definition()
+    registered = registry.register(definition, approval_for(definition))
+    object_path = tmp_path / registered["object_path"]
+    envelope = json.loads(object_path.read_text(encoding="utf-8"))
+    envelope["definition"]["spec"]["purpose"] = "Tampered after registration"
+    object_path.write_text(json.dumps(envelope), encoding="utf-8")
+    report = registry.verify()
+    assert report["overall"] == "FAIL"
+    assert report["verified_versions"] == 0
+    assert report["errors"]
