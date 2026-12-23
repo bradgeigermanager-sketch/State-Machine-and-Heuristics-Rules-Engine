@@ -1,11 +1,84 @@
 """Build a conservative draft workflow from a normalized requirements register."""
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from typing import Any
 
 from . import __version__
-from .requirements import infer_workflow_identity
+
+
+_ALLOWED_NODE_TYPES = {
+    "TASK", "SUBPROCESS", "DECISION", "GATE", "PARALLEL_SPLIT", "PARALLEL_JOIN",
+    "EVENT_WAIT", "EVENT_EMIT", "TIMER", "DELAY", "HUMAN_REVIEW", "APPROVAL",
+    "TRANSFORM", "VALIDATE", "COMPENSATE", "QUEUE", "DISPATCH", "CHECKPOINT",
+    "ESCALATE", "TERMINATE", "CANCEL",
+}
+
+
+def _slug(value: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9]+", "-", value.strip().lower()).strip("-") or "step"
+
+
+def _build_graph(process: dict[str, Any], requirements: list[dict[str, Any]]) -> dict[str, Any]:
+    steps = process.get("steps") or []
+    if not steps:
+        steps = [
+            {"id": "capture", "name": "Review and confirm supplied requirements", "type": "TASK",
+             "requirement_refs": [r["id"] for r in requirements], "role": "TODO"},
+            {"id": "validate", "name": "Validate requirements completeness", "type": "VALIDATE"},
+            {"id": "review", "name": "Resolve material gaps and review workflow design", "type": "HUMAN_REVIEW"},
+        ]
+
+    nodes = [{"id": "node.start", "type": "START", "name": "Start"}]
+    nodes.extend([
+        {
+            "id": f"node.{_slug(str(step['id']))}",
+            "type": step.get("type", "TASK") if step.get("type", "TASK") in _ALLOWED_NODE_TYPES else "TASK",
+            "name": step.get("name", str(step["id"])),
+            "requirement_refs": step.get("requirement_refs", []),
+            "inputs": step.get("inputs", []),
+            "outputs": step.get("outputs", []),
+            "assignment": {"role": step.get("role"), "accountable_actor": step.get("accountable_actor")},
+            "preconditions": step.get("preconditions", []),
+            "postconditions": step.get("postconditions", []),
+            "evidence": step.get("evidence", []),
+            "execution": step.get("execution", {"idempotent": None, "side_effects": "unknown"}),
+            "failure_routes": step.get("failure_routes", []),
+        }
+        for step in steps
+    ])
+    nodes.append({"id": "node.end", "type": "END", "name": "End"})
+
+    step_ids = {str(step["id"]): f"node.{_slug(str(step['id']))}" for step in steps}
+    edges: list[dict[str, Any]] = []
+    explicit_edges = process.get("edges") or []
+    if explicit_edges:
+        for index, edge in enumerate(explicit_edges, 1):
+            source = "node.start" if edge.get("from") == "$start" else "node.end" if edge.get("from") == "$end" else step_ids.get(str(edge.get("from")), str(edge.get("from")))
+            target = "node.start" if edge.get("to") == "$start" else "node.end" if edge.get("to") == "$end" else step_ids.get(str(edge.get("to")), str(edge.get("to")))
+            item = {"id": edge.get("id", f"edge.explicit-{index}"), "type": edge.get("type", "control"), "from": source, "to": target}
+            if "condition" in edge:
+                item["condition"] = edge["condition"]
+            if "trigger" in edge:
+                item["trigger"] = edge["trigger"]
+            edges.append(item)
+    else:
+        for step in steps:
+            sid = step_ids[str(step["id"])]
+            dependencies = step.get("depends_on", [])
+            for dep in dependencies:
+                edges.append({"id": f"edge.{_slug(str(dep))}-{_slug(str(step['id']))}",
+                              "type": "control", "from": step_ids.get(str(dep), f"node.{_slug(str(dep))}"), "to": sid})
+        roots = [step_ids[str(s["id"])] for s in steps if not s.get("depends_on")]
+        sinks = [step_ids[str(s["id"])] for s in steps
+                 if not any(str(s["id"]) in [str(d) for d in other.get("depends_on", [])] for other in steps)]
+        for index, root in enumerate(roots, 1):
+            edges.append({"id": f"edge.start-{index}", "type": "control", "from": "node.start", "to": root})
+        for index, sink in enumerate(sinks, 1):
+            edges.append({"id": f"edge.end-{index}", "type": "control", "from": sink, "to": "node.end"})
+
+    return {"start_nodes": ["node.start"], "end_nodes": ["node.end"], "nodes": nodes, "edges": edges}
 
 
 def build_definition(
@@ -14,51 +87,26 @@ def build_definition(
     name: str | None = None,
     domain: str = "unspecified",
 ) -> dict[str, Any]:
-    workflow_id, title = infer_workflow_identity(register, name)
+    process = register.get("process", {})
+    title = name or process.get("name") or "Generated Workflow"
+    workflow_id = f"generated.{_slug(title)}"
     reqs = register.get("requirements", [])
-    nodes = [
-        {
-            "id": "node.start", "type": "START", "name": "Start",
-            "requirement_refs": [], "inputs": [], "outputs": [],
-        },
-        {
-            "id": "node.capture", "type": "TASK", "name": "Review and confirm supplied requirements",
-            "requirement_refs": [r["id"] for r in reqs],
-            "inputs": ["source-material"], "outputs": ["confirmed-requirements"],
-            "assignment": {"role": "TODO", "accountable_actor": None},
-            "preconditions": ["Source material is available."],
-            "postconditions": ["Requirements have been reviewed or explicitly left unresolved."],
-            "evidence": ["Requirements review record"],
-            "execution": {"idempotent": True, "side_effects": "none", "timeout": None, "retry_policy": None},
-            "failure_routes": [],
-        },
-        {
-            "id": "node.validate", "type": "VALIDATE", "name": "Validate requirements completeness",
-            "requirement_refs": [], "inputs": ["confirmed-requirements"],
-            "outputs": ["validation-report"], "validation_profile": "requirements-completeness",
-            "failure_routes": ["node.review"],
-        },
-        {
-            "id": "node.review", "type": "HUMAN_REVIEW", "name": "Resolve material gaps and approve workflow design",
-            "requirement_refs": [], "inputs": ["validation-report"],
-            "outputs": ["review-disposition"], "assignment": {"role": "Domain reviewer"},
-            "evidence": ["Review disposition and unresolved-gap register"],
-        },
-        {"id": "node.end", "type": "END", "name": "Draft package ready for review",
-         "requirement_refs": [], "inputs": [], "outputs": []},
-    ]
-    edges = [
-        {"id": "edge.start-capture", "type": "control", "from": "node.start", "to": "node.capture"},
-        {"id": "edge.capture-validate", "type": "control", "from": "node.capture", "to": "node.validate"},
-        {"id": "edge.validate-review", "type": "control", "from": "node.validate", "to": "node.review"},
-        {"id": "edge.review-end", "type": "control", "from": "node.review", "to": "node.end"},
-    ]
+    graph = _build_graph(process, reqs)
+    actors = process.get("actors", [])
+    processing = process.get("processing", {
+        "mode": "none", "operators": [], "delivery_semantics": "not_applicable", "lineage_required": True,
+    })
+    warnings = ["Generated draft only; no execution authorization is implied."]
+    if not process.get("steps"):
+        warnings.append("No structured process steps were supplied; placeholder analysis/review steps were generated.")
+    if len(graph["nodes"]) > 3 and not process.get("edges") and not any(s.get("depends_on") for s in process.get("steps", [])):
+        warnings.append("No dependencies were supplied; steps are modeled as independent branches rather than inventing an order.")
     return {
         "apiVersion": "workflow-engine/v1alpha1",
         "kind": "WorkflowDefinition",
         "metadata": {
             "id": workflow_id, "name": title, "version": "0.1.0", "status": "draft",
-            "domain": domain, "description": "Conservatively generated draft; review all TODOs and open questions.",
+            "domain": domain, "description": process.get("description", "Conservatively generated draft; review all TODOs and open questions."),
             "tags": ["generated", "draft"],
             "provenance": {
                 "generation_id": register.get("generation_id", "GEN-UNKNOWN"),
@@ -69,40 +117,43 @@ def build_definition(
             "compatibility": {"migration_policy": "pin_existing_runs"},
         },
         "spec": {
-            "purpose": f"TODO: confirm intended outcome for {title}.",
-            "scope": {"included": [], "excluded": []},
-            "triggers": [{"id": "trigger.manual", "type": "manual"}],
-            "work_item": {
+            "purpose": process.get("purpose", f"TODO: confirm intended outcome for {title}."),
+            "scope": process.get("scope", {"included": [], "excluded": []}),
+            "triggers": process.get("triggers", [{"id": "trigger.manual", "type": "manual"}]),
+            "work_item": process.get("work_item", {
                 "entity_type": "TODO", "identity": {"strategy": "stable_unique_id", "fields": ["TODO"]},
                 "cardinality": "one",
-            },
-            "outcomes": {"success": [], "partial": [], "failure": [], "cancelled": []},
+            }),
+            "outcomes": process.get("outcomes", {"success": [], "partial": [], "failure": [], "cancelled": []}),
             "requirements": reqs,
-            "actors": [],
-            "policies": [],
-            "data_contracts": [],
-            "artifacts": [{"id": "source-material", "type": "source"},
-                          {"id": "validation-report", "type": "validation-report"}],
-            "graph": {"start_nodes": ["node.start"], "end_nodes": ["node.end"], "nodes": nodes, "edges": edges},
-            "processing": {"mode": "none", "operators": [], "delivery_semantics": "not_applicable", "lineage_required": True},
-            "runtime": {
+            "actors": actors,
+            "policies": process.get("policies", []),
+            "data_contracts": process.get("data_contracts", []),
+            "artifacts": process.get("artifacts", [{"id": "source-material", "type": "source"},
+                                                   {"id": "validation-report", "type": "validation-report"}]),
+            "graph": graph,
+            "processing": processing,
+            "runtime": process.get("runtime", {
                 "concurrency": {"max_active_tasks": 1, "fairness_policy": "unspecified"},
                 "scheduling": {"deadlines": [], "timers": []},
                 "retries": {"max_attempts": 0, "backoff": "none"},
                 "checkpointing": {"enabled": False},
                 "cancellation": {"policy": "manual-review-required"},
                 "compensation": [],
-            },
-            "observability": {"events": ["run.created", "task.started", "task.completed"], "metrics": [],
-                              "audit_requirements": ["source-to-requirement-traceability"]},
-            "generated_views": {"master_tracker": True, "task_queue": True, "kanban": False,
-                                "hold_register": True, "batch_view": False, "lineage_view": True,
-                                "exception_view": True},
+            }),
+            "observability": process.get("observability", {
+                "events": ["run.created", "task.started", "task.completed"], "metrics": [],
+                "audit_requirements": ["source-to-requirement-traceability"],
+            }),
+            "generated_views": process.get("generated_views", {
+                "master_tracker": True, "task_queue": True, "kanban": False,
+                "hold_register": True, "batch_view": False, "lineage_view": True, "exception_view": True,
+            }),
             "validation": {
                 "required_checks": ["schema", "graph", "requirement_traceability", "policy", "security", "failure_paths"],
                 "unresolved_questions": register.get("open_questions", []),
                 "assumptions": register.get("assumptions", []),
-                "warnings": ["Generated draft only; no execution authorization is implied."],
+                "warnings": warnings,
                 "approval_required": True,
             },
             "activation": {"enabled": False, "approved_definition_digest": None, "approved_by": None, "approved_at": None},
