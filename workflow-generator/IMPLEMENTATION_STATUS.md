@@ -48,3 +48,5 @@ workflow-generator tracker workflow.json
 ```
 
 A generated definition remains a draft and is not execution-authorized.
+
+- [x] Advanced design-time contracts for rule sets, rule-evaluation profiles, statechart profiles, Petri nets, and event contracts, with positive fixtures and JSON Schema meta-validation; cross-element semantic validation remains pending.
