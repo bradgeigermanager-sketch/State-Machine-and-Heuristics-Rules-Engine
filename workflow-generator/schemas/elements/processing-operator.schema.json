@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/processing-operator.schema.json",
+  "title": "Processing Operator",
+  "description": "A typed computational component with declared ports, effects, execution, failure, and security contracts. No implementation or side-effect authority is implied.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "ProcessingOperator"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "operator_type",
+            "inputs",
+            "outputs",
+            "execution"
+          ],
+          "properties": {
+            "operator_type": {
+              "enum": [
+                "ingest",
+                "decode",
+                "validate",
+                "transform",
+                "filter",
+                "enrich",
+                "redact",
+                "deduplicate",
+                "join",
+                "split",
+                "aggregate",
+                "correlate",
+                "compute",
+                "simulate",
+                "optimize",
+                "infer",
+                "route",
+                "partition",
+                "publish",
+                "persist",
+                "index",
+                "archive",
+                "custom"
+              ]
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/port"
+              }
+            },
+            "outputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/port"
+              }
+            },
+            "execution": {
+              "type": "object",
+              "required": [
+                "mode",
+                "effect_profile"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "sync",
+                    "async",
+                    "batch",
+                    "stream",
+                    "event_driven",
+                    "human_assisted",
+                    "external_service"
+                  ]
+                },
+                "effect_profile": {
+                  "enum": [
+                    "pure",
+                    "read_only",
+                    "reversible",
+                    "compensatable",
+                    "irreversible",
+                    "externally_side_effecting"
+                  ]
+                },
+                "deterministic": {
+                  "type": "boolean"
+                },
+                "idempotent": {
+                  "type": "boolean"
+                },
+                "retry_safe": {
+                  "type": "boolean"
+                },
+                "timeout_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "resource_profile": {
+                  "type": "object"
+                },
+                "implementation_ref": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            },
+            "failure": {
+              "type": "object",
+              "properties": {
+                "retryable": {
+                  "type": "boolean"
+                },
+                "error_contract_ref": {
+                  "type": "string"
+                },
+                "compensation_ref": {
+                  "type": "string"
+                },
+                "dead_letter_policy_ref": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            },
+            "security": {
+              "type": "object",
+              "properties": {
+                "required_capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "data_access_scope": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true
+            },
+            "observability": {
+              "type": "object",
+              "properties": {
+                "emits_metrics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "trace_required": {
+                  "type": "boolean"
+                },
+                "audit_required": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "port": {
+      "type": "object",
+      "required": [
+        "name",
+        "schema_ref"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "schema_ref": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "optional",
+            "many",
+            "stream"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
