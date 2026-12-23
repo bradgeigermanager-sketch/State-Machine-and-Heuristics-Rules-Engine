@@ -1,0 +1,311 @@
+{
+  "apiVersion": "framework-ontology/v1alpha1",
+  "kind": "ElementCatalog",
+  "status": "proposed",
+  "version": "0.1.0",
+  "description": "Initial typed taxonomy for the workflow, state-machine, heuristics, rules, processing, and registry framework.",
+  "families": [
+    {
+      "id": "identity_metadata",
+      "label": "Identity and metadata",
+      "elements": [
+        "element_identity",
+        "element_version",
+        "namespace",
+        "provenance",
+        "compatibility_declaration"
+      ]
+    },
+    {
+      "id": "requirements_intent",
+      "label": "Requirements and intent",
+      "elements": [
+        "goal",
+        "requirement",
+        "constraint",
+        "assumption",
+        "open_question",
+        "acceptance_criterion",
+        "rationale"
+      ]
+    },
+    {
+      "id": "actors_authority",
+      "label": "Actors and authority",
+      "elements": [
+        "actor",
+        "role",
+        "capability",
+        "authority_grant",
+        "responsibility"
+      ]
+    },
+    {
+      "id": "process_workflow",
+      "label": "Process and workflow",
+      "elements": [
+        "process",
+        "workflow_definition",
+        "workflow_instance",
+        "activity",
+        "task",
+        "subprocess",
+        "milestone"
+      ]
+    },
+    {
+      "id": "state_transition",
+      "label": "State and transition",
+      "elements": [
+        "state_model",
+        "state",
+        "transition",
+        "guard",
+        "transition_action",
+        "invariant",
+        "entry_action",
+        "exit_action",
+        "history_state"
+      ]
+    },
+    {
+      "id": "decision_reasoning",
+      "label": "Decision and reasoning",
+      "elements": [
+        "decision",
+        "rule",
+        "rule_set",
+        "heuristic",
+        "strategy",
+        "policy",
+        "evaluator",
+        "recommendation"
+      ]
+    },
+    {
+      "id": "data_information",
+      "label": "Data and information",
+      "elements": [
+        "data_entity",
+        "record",
+        "data_schema",
+        "data_contract",
+        "event",
+        "message",
+        "artifact",
+        "evidence_item"
+      ]
+    },
+    {
+      "id": "processing_computation",
+      "label": "Processing and computation",
+      "elements": [
+        "operator",
+        "function",
+        "pipeline",
+        "stage",
+        "model",
+        "adapter"
+      ]
+    },
+    {
+      "id": "structure_topology",
+      "label": "Structure and topology",
+      "elements": [
+        "graph",
+        "node",
+        "edge",
+        "dependency",
+        "port",
+        "interface",
+        "composition"
+      ]
+    },
+    {
+      "id": "control_coordination",
+      "label": "Control and coordination",
+      "elements": [
+        "trigger",
+        "scheduler",
+        "queue",
+        "dispatcher",
+        "join",
+        "checkpoint",
+        "lease"
+      ]
+    },
+    {
+      "id": "failure_recovery",
+      "label": "Failure and recovery",
+      "elements": [
+        "fault",
+        "error",
+        "exception",
+        "retry",
+        "timeout",
+        "compensation",
+        "escalation"
+      ]
+    },
+    {
+      "id": "evidence_provenance",
+      "label": "Evidence and provenance",
+      "elements": [
+        "source",
+        "citation",
+        "observation",
+        "derivation",
+        "lineage"
+      ]
+    },
+    {
+      "id": "validation_assurance",
+      "label": "Validation and assurance",
+      "elements": [
+        "validator",
+        "test",
+        "assertion",
+        "simulation",
+        "invariant_check",
+        "audit"
+      ]
+    },
+    {
+      "id": "governance_lifecycle",
+      "label": "Governance and lifecycle",
+      "elements": [
+        "lifecycle_status",
+        "review",
+        "approval",
+        "registration",
+        "deprecation",
+        "retirement",
+        "change_record"
+      ]
+    },
+    {
+      "id": "runtime_operations",
+      "label": "Runtime and operations",
+      "elements": [
+        "run",
+        "session",
+        "execution_event",
+        "resource",
+        "metric",
+        "trace",
+        "log"
+      ]
+    },
+    {
+      "id": "presentation_interaction",
+      "label": "Presentation and interaction",
+      "elements": [
+        "view",
+        "projection",
+        "dashboard",
+        "form",
+        "editor",
+        "report"
+      ]
+    },
+    {
+      "id": "reuse_composition",
+      "label": "Reuse and composition",
+      "elements": [
+        "component",
+        "template",
+        "module",
+        "package",
+        "component_dependency",
+        "lockfile"
+      ]
+    }
+  ],
+  "componentKinds": [
+    "workflow_template",
+    "subprocess",
+    "state_model",
+    "transition_model",
+    "rule",
+    "rule_set",
+    "heuristic",
+    "strategy",
+    "policy",
+    "processing_operator",
+    "data_schema",
+    "data_contract",
+    "event_contract",
+    "adapter",
+    "validator",
+    "test_suite",
+    "simulation_model",
+    "view_definition",
+    "requirements_register",
+    "evidence_bundle"
+  ],
+  "crossCuttingDimensions": {
+    "certainty": [
+      "known",
+      "observed",
+      "inferred",
+      "estimated",
+      "assumed",
+      "disputed",
+      "unknown"
+    ],
+    "effectProfile": [
+      "pure",
+      "read_only",
+      "reversible",
+      "compensatable",
+      "irreversible",
+      "externally_side_effecting"
+    ],
+    "lifecycle": [
+      "proposed",
+      "draft",
+      "review",
+      "approved",
+      "registered",
+      "active",
+      "deprecated",
+      "retired",
+      "rejected",
+      "withdrawn"
+    ],
+    "executionMode": [
+      "sequential",
+      "parallel",
+      "concurrent",
+      "event_driven",
+      "streaming",
+      "batch",
+      "incremental",
+      "adaptive",
+      "distributed",
+      "hybrid"
+    ]
+  },
+  "relationships": [
+    "contains",
+    "specializes",
+    "depends_on",
+    "invokes",
+    "transitions_to",
+    "routes_to",
+    "transfers_to",
+    "emits",
+    "consumes",
+    "constrained_by",
+    "governed_by",
+    "evaluated_by",
+    "validated_by",
+    "supported_by",
+    "derived_from",
+    "approved_by",
+    "registered_as",
+    "supersedes",
+    "instantiates",
+    "projects_to"
+  ]
+}
