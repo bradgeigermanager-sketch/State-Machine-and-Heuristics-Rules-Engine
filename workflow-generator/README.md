@@ -48,6 +48,7 @@ This release establishes the formal contract, intake, generator procedure, templ
 A dependency-light Python reference package now implements the first design-time slice:
 
 - source text intake and provenance-preserving requirement normalization;
+- structured process-model generation, including explicit dependencies, branches, parallel roots/sinks, actors, and processing operators;
 - conservative draft workflow generation;
 - structural graph and requirement-reference validation;
 - bounded topology-only path enumeration;
@@ -61,6 +62,8 @@ python -m pip install -e ".[test]"
 python -m pytest
 workflow-generator intake requirements.md -o requirements.json
 workflow-generator generate requirements.json -o workflow.json --name "Example"
+# Or generate from a structured register:
+workflow-generator generate examples/structured-process-register.json -o workflow.json
 workflow-generator validate workflow.json
 workflow-generator simulate workflow.json
 workflow-generator tracker workflow.json
