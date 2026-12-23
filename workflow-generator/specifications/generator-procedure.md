@@ -232,3 +232,8 @@ Do not automatically promote a heuristic from one successful or failed run into 
 A generated workflow package is complete for design review when requirements, graph, traceability, assumptions, validation report, scenarios, and view specifications exist.
 
 It is eligible for approval only when blocking gaps are resolved or explicitly accepted by an authorized reviewer. It is eligible for execution only when approved, registered, configured, and activated under the runtime's authorization and safety controls.
+
+
+## 15. Framework-wide operating controls
+
+This generator procedure is the specialized design-time workflow for producing definitions. It is governed by the broader [Framework Operating Procedures](framework-operating-procedures.md), which additionally define registration, authorization, runtime, event handling, recovery, and retirement. Where a generated workflow includes rule sets, statecharts, Petri nets, or event-driven components, apply the corresponding paradigm-specific procedures in that document.
