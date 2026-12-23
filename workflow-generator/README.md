@@ -21,8 +21,10 @@ A generated definition is reusable; each use creates a separate workflow instanc
 - `specifications/framework-operating-procedures.md` — end-to-end procedures for intake, composition, validation, approval, release, authorization, runtime operation, recovery, change, and retirement.
 - `templates/procedure-execution-record.yaml` — reusable record for an individual procedure invocation.
 - `schemas/procedure-definition.schema.json` — machine-readable declarative procedure contract.
-- `src/workflow_generator/procedure_engine.py` — in-memory procedure-run tracker with ordered steps, checks, evidence gates, and event history.
+- `src/workflow_generator/procedure_engine.py` — procedure-run tracker with ordered steps, checks, evidence gates, and event history.
+- `src/workflow_generator/procedure_store.py` — durable local store with immutable snapshots, revision checks, and a hash-linked journal.
 - `specifications/procedure-engine.md` — engine behavior and implementation boundaries.
+- `specifications/procedure-store.md` — persistence, integrity, concurrency, and recovery boundaries.
 
 - `schemas/workflow-definition.schema.json` — JSON Schema contract for workflow definitions.
 - `templates/workflow-template.yaml` — blank reusable workflow definition.
