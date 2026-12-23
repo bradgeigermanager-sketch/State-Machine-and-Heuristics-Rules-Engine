@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/data-contract.schema.json",
+  "title": "Data Contract",
+  "description": "A boundary agreement covering data shape, meaning, quality, privacy, and compatibility—not just schema structure.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "DataContract"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "contract_type",
+            "schema_ref",
+            "direction"
+          ],
+          "properties": {
+            "contract_type": {
+              "enum": [
+                "input",
+                "output",
+                "message",
+                "event",
+                "storage",
+                "api",
+                "stream",
+                "file",
+                "custom"
+              ]
+            },
+            "schema_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "direction": {
+              "enum": [
+                "inbound",
+                "outbound",
+                "bidirectional",
+                "internal"
+              ]
+            },
+            "semantics": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "units": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                },
+                "null_semantics": {
+                  "type": "string"
+                },
+                "ordering": {
+                  "type": "string"
+                },
+                "identity_keys": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true
+            },
+            "quality_constraints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "assertion"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "assertion": {
+                    "$ref": "#/$defs/condition"
+                  },
+                  "severity": {
+                    "enum": [
+                      "error",
+                      "warning",
+                      "informational"
+                    ]
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "privacy": {
+              "type": "object",
+              "properties": {
+                "classification": {
+                  "enum": [
+                    "public",
+                    "internal",
+                    "confidential",
+                    "restricted",
+                    "sensitive",
+                    "unknown"
+                  ]
+                },
+                "personal_data": {
+                  "type": "boolean"
+                },
+                "handling_requirements": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true
+            },
+            "compatibility": {
+              "type": "object",
+              "properties": {
+                "backward_compatible_with": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "breaking_change_rules": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true
+            },
+            "retention": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "type": "string"
+                },
+                "disposal_policy_ref": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "port": {
+      "type": "object",
+      "required": [
+        "name",
+        "schema_ref"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "schema_ref": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "optional",
+            "many",
+            "stream"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
