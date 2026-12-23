@@ -5,7 +5,7 @@
 - [x] Text-source intake and provenance-preserving requirement normalization.
 - [x] Conservative draft workflow generation in canonical JSON form.
 - [x] Stable generated IDs and requirement references.
-- [x] Structural graph checks: IDs, edge endpoints, start/end reachability, dangling requirements, decision branch warnings.
+- [x] Structural graph checks: IDs, edge endpoints, start/end reachability, dangling requirements, decision branch warnings.\n- [x] Full JSON Schema validation when the optional `schema` extra is installed.
 - [x] Processing-operator baseline checks, including external side-effect/idempotency warning.
 - [x] Explicit rejection of activation requests by the reference validator.
 - [x] Topology-only path enumeration with bounded depth/path count.
@@ -29,11 +29,11 @@
 Run:
 
 ```bash
-python -m pip install -e ".[test]"
+python -m pip install -e ".[test,schema]"
 python -m pytest
 ```
 
-The CLI can be run from this directory after installation:
+The baseline CI job installs the schema extra and runs the full schema checks. The CLI can be run from this directory after installation:
 
 ```bash
 workflow-generator intake requirements.md -o requirements.json
