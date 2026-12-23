@@ -1,0 +1,213 @@
+apiVersion: workflow-engine/v1alpha1
+kind: WorkflowDefinition
+metadata:
+  id: system.workflow-generator
+  name: Requirements-to-Workflow Generator
+  version: 0.1.0
+  status: draft
+  domain: workflow-engine
+  description: Formalizes supplied process requirements into a validated reusable workflow package.
+  tags: [meta-workflow, generation, requirements, validation]
+  provenance:
+    generation_id: GEN-SELF-001
+    source_refs:
+      - workflow-generator/specifications/generator-procedure.md
+      - workflow-generator/templates/requirements-intake.md
+      - workflow-generator/templates/workflow-template.yaml
+    generator_version: 0.1.0
+  compatibility:
+    migration_policy: pin_existing_runs
+spec:
+  purpose: Convert source requirements into a traceable, validated, reusable workflow definition and related processing artifacts.
+  scope:
+    included: [intake, normalization, analysis, gap-management, modeling, validation, simulation-planning, packaging, registration-preparation]
+    excluded: [automatic legal interpretation, unapproved external actions, production runtime execution]
+  triggers:
+    - id: trigger.request
+      type: manual
+  work_item:
+    entity_type: workflow-generation-request
+    identity:
+      strategy: stable_unique_id
+      fields: [generation_id]
+    cardinality: one
+  outcomes:
+    success: [validated-workflow-package-ready-for-approval]
+    partial: [draft-package-with-open-questions]
+    failure: [invalid-or-untraceable-definition]
+    cancelled: [request-withdrawn]
+  requirements:
+    - id: REQ-001
+      statement: Preserve source requirements and provenance.
+      source_refs: [workflow-generator/specifications/generator-procedure.md]
+      rationale: Enables audit and prevents invented requirements.
+      priority: critical
+      status: confirmed
+      acceptance_criteria: [Every normalized requirement links to at least one source or is explicitly marked proposed.]
+    - id: REQ-002
+      statement: Distinguish confirmed facts, inferences, assumptions, conflicts, and unknowns.
+      source_refs: [workflow-generator/specifications/generator-procedure.md]
+      rationale: Prevents uncertainty from being silently converted into fact.
+      priority: critical
+      status: confirmed
+      acceptance_criteria: [Unresolved material gaps block approval or receive authorized disposition.]
+    - id: REQ-003
+      statement: Produce a versioned workflow definition with requirement traceability.
+      source_refs: [workflow-generator/templates/workflow-template.yaml]
+      rationale: Supports repeatable reuse and controlled change.
+      priority: high
+      status: confirmed
+      acceptance_criteria: [Definition has stable IDs, version, provenance, graph, and validation status.]
+  actors:
+    - id: actor.requester
+      type: role
+      name: Requester
+      responsibilities: [provide-requirements, clarify-scope]
+    - id: actor.generator
+      type: service
+      name: Workflow Generator
+      responsibilities: [normalize, analyze, model, validate, package]
+    - id: actor.reviewer
+      type: role
+      name: Domain Reviewer
+      responsibilities: [review-correctness, resolve-domain-gaps]
+    - id: actor.approver
+      type: role
+      name: Authorized Approver
+      responsibilities: [approve-exact-definition-version]
+  policies:
+    - id: policy.no-invented-requirements
+      statement: Missing facts, authorities, thresholds, or evidence must remain unknown or proposed.
+      effect: deny-approval-if-material
+  data_contracts:
+    - id: contract.requirements
+      format: normalized-requirements-register
+      required_fields: [requirement_id, statement, source_refs, status, acceptance_criteria]
+    - id: contract.workflow-definition
+      format: workflow-engine/v1alpha1
+      schema_ref: workflow-generator/schemas/workflow-definition.schema.json
+  artifacts:
+    - id: artifact.source-bundle
+      type: source-material
+    - id: artifact.requirements-register
+      type: requirements-register
+    - id: artifact.gap-register
+      type: uncertainty-register
+    - id: artifact.workflow-definition
+      type: canonical-workflow-definition
+    - id: artifact.validation-report
+      type: validation-report
+    - id: artifact.generation-package
+      type: reusable-workflow-package
+  graph:
+    start_nodes: [node.intake]
+    end_nodes: [node.registered, node.draft-blocked]
+    nodes:
+      - id: node.intake
+        type: TASK
+        name: Capture source requirements
+        requirement_refs: [REQ-001]
+        assignment: {role: Workflow Analyst, accountable_actor: actor.generator}
+        outputs: [artifact.source-bundle]
+        evidence: [source references and generation ID]
+      - id: node.normalize
+        type: TRANSFORM
+        name: Normalize atomic requirements
+        requirement_refs: [REQ-001, REQ-002]
+        inputs: [artifact.source-bundle]
+        outputs: [artifact.requirements-register]
+      - id: node.analyze
+        type: TASK
+        name: Analyze actors, outcomes, dependencies, and constraints
+        requirement_refs: [REQ-002]
+        inputs: [artifact.requirements-register]
+        outputs: [artifact.gap-register]
+      - id: node.gap-gate
+        type: DECISION
+        name: Determine whether material gaps prevent modeling or approval
+        requirement_refs: [REQ-002]
+        outputs: [gap-disposition]
+      - id: node.model
+        type: TRANSFORM
+        name: Construct canonical workflow graph and contracts
+        requirement_refs: [REQ-003]
+        inputs: [artifact.requirements-register, artifact.gap-register]
+        outputs: [artifact.workflow-definition]
+      - id: node.validate
+        type: VALIDATE
+        name: Validate schema, graph, traceability, policy, and security
+        inputs: [artifact.workflow-definition]
+        outputs: [artifact.validation-report]
+      - id: node.simulation-plan
+        type: TASK
+        name: Generate representative simulation scenarios
+        inputs: [artifact.workflow-definition, artifact.validation-report]
+        outputs: [simulation-scenario-set]
+      - id: node.review
+        type: HUMAN_REVIEW
+        name: Domain and specialist review
+        assignment: {role: Domain Reviewer, accountable_actor: actor.reviewer}
+        evidence: [review findings and dispositions]
+      - id: node.approval
+        type: APPROVAL
+        name: Approve exact workflow definition version
+        assignment: {role: Authorized Approver, accountable_actor: actor.approver}
+        evidence: [approval identity, timestamp, definition digest]
+      - id: node.package
+        type: TASK
+        name: Package template, reports, views, and provenance
+        outputs: [artifact.generation-package]
+      - id: node.registered
+        type: END
+        name: Registered and approved definition ready for controlled instantiation
+      - id: node.draft-blocked
+        type: END
+        name: Draft package retained with unresolved questions or validation failures
+    edges:
+      - {id: e01, type: control, from: node.intake, to: node.normalize}
+      - {id: e02, type: control, from: node.normalize, to: node.analyze}
+      - {id: e03, type: control, from: node.analyze, to: node.gap-gate}
+      - {id: e04, type: conditional, from: node.gap-gate, to: node.model, condition: gaps_resolved_or_nonblocking}
+      - {id: e05, type: conditional, from: node.gap-gate, to: node.draft-blocked, condition: material_gaps_unresolved}
+      - {id: e06, type: control, from: node.model, to: node.validate}
+      - {id: e07, type: control, from: node.validate, to: node.simulation-plan}
+      - {id: e08, type: control, from: node.simulation-plan, to: node.review}
+      - {id: e09, type: conditional, from: node.review, to: node.approval, condition: review_accepts}
+      - {id: e10, type: conditional, from: node.review, to: node.draft-blocked, condition: review_rejects_or_requires_revision}
+      - {id: e11, type: control, from: node.approval, to: node.package}
+      - {id: e12, type: control, from: node.package, to: node.registered}
+  processing:
+    mode: none
+    operators: []
+    delivery_semantics: not_applicable
+    lineage_required: true
+  runtime:
+    concurrency: {max_active_tasks: 2, fairness_policy: FIFO-with-priority-aging}
+    scheduling: {deadlines: [], timers: []}
+    retries: {max_attempts: 2, backoff: exponential-with-jitter}
+    checkpointing: {enabled: true}
+    cancellation: {policy: stop-new-work-preserve-generated-artifacts}
+    compensation: []
+  observability:
+    events: [generation.received, requirements.normalized, gaps.detected, workflow.modeled, validation.completed, review.completed, definition.approved, package.registered]
+    metrics: [generation_cycle_time, unresolved_requirement_count, validation_failure_count, revision_count]
+    audit_requirements: [source-to-requirement-traceability, definition-version-digest, approval-record]
+  generated_views:
+    master_tracker: true
+    task_queue: true
+    kanban: true
+    hold_register: true
+    batch_view: false
+    lineage_view: true
+    exception_view: true
+  validation:
+    required_checks: [schema, graph, requirement_traceability, policy, security, failure_paths]
+    unresolved_questions: []
+    assumptions: []
+    warnings: [This is a design-time definition and not an implemented runtime.]
+    approval_required: true
+  activation:
+    enabled: false
+    approved_definition_digest: null
+    approved_by: null
+    approved_at: null
