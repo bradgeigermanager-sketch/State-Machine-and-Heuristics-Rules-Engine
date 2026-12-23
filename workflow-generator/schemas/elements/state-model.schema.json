@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/state-model.schema.json",
+  "title": "State Model",
+  "description": "Explicit states, transitions, triggers, guards, and invariants. This is a design-time model, not an execution engine.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "StateModel"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "model_type",
+            "initial_states",
+            "states",
+            "transitions"
+          ],
+          "properties": {
+            "model_type": {
+              "enum": [
+                "finite_state_machine",
+                "statechart",
+                "extended_state_machine",
+                "event_sourced",
+                "petri_net_profile",
+                "custom"
+              ]
+            },
+            "initial_states": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            },
+            "states": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "kind"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/ref"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "atomic",
+                      "composite",
+                      "final",
+                      "history_shallow",
+                      "history_deep",
+                      "place"
+                    ]
+                  },
+                  "parent": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "entry_actions": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/ref"
+                    }
+                  },
+                  "exit_actions": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/ref"
+                    }
+                  },
+                  "invariants": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/ref"
+                    }
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "transitions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "from",
+                  "to",
+                  "trigger"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/ref"
+                  },
+                  "from": {
+                    "$ref": "#/$defs/ref"
+                  },
+                  "to": {
+                    "$ref": "#/$defs/ref"
+                  },
+                  "trigger": {
+                    "type": "object",
+                    "required": [
+                      "type"
+                    ],
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "event",
+                          "completion",
+                          "timer",
+                          "condition",
+                          "manual",
+                          "message"
+                        ]
+                      },
+                      "ref": {
+                        "type": "string"
+                      },
+                      "expression": {
+                        "type": [
+                          "string",
+                          "object"
+                        ]
+                      }
+                    },
+                    "additionalProperties": true
+                  },
+                  "guard": {
+                    "$ref": "#/$defs/condition"
+                  },
+                  "actions": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/ref"
+                    }
+                  },
+                  "priority": {
+                    "type": "integer"
+                  },
+                  "effect_profile": {
+                    "enum": [
+                      "pure",
+                      "read_only",
+                      "reversible",
+                      "compensatable",
+                      "irreversible",
+                      "externally_side_effecting"
+                    ]
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "variables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "schema_ref"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "schema_ref": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "invariants": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "expression"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "expression": {
+                    "$ref": "#/$defs/condition"
+                  },
+                  "severity": {
+                    "enum": [
+                      "error",
+                      "warning",
+                      "informational"
+                    ]
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "completion_states": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "port": {
+      "type": "object",
+      "required": [
+        "name",
+        "schema_ref"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "schema_ref": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "optional",
+            "many",
+            "stream"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
