@@ -99,7 +99,7 @@ def build_definition(
     warnings = ["Generated draft only; no execution authorization is implied."]
     if not process.get("steps"):
         warnings.append("No structured process steps were supplied; placeholder analysis/review steps were generated.")
-    if len(graph["nodes"]) > 3 and not process.get("edges") and not any(s.get("depends_on") for s in process.get("steps", [])):
+    if process.get("steps") and len(graph["nodes"]) > 3 and not process.get("edges") and not any(s.get("depends_on") for s in process.get("steps", [])):
         warnings.append("No dependencies were supplied; steps are modeled as independent branches rather than inventing an order.")
     return {
         "apiVersion": "workflow-engine/v1alpha1",
