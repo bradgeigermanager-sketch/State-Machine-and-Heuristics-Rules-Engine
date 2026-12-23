@@ -4,6 +4,8 @@ A generalized architecture for stateful decision-making, workflow orchestration,
 
 ## Start here
 
+- [Workflow & Template Library Portal](docs/portal/index.html) — browser-based catalog for templates, examples, specifications, schemas, and ontology resources. The deployed site requires GitHub Pages to be enabled and changes merged to `main`.
+
 - [Workflow Generator and Processing System](workflow-generator/README.md) — convert requirements and existing procedures into formal, reusable workflow definitions.
 - [Workflow generation procedure](workflow-generator/specifications/generator-procedure.md)
 - [Framework operating procedures](workflow-generator/specifications/framework-operating-procedures.md)
@@ -25,6 +27,6 @@ A generalized architecture for stateful decision-making, workflow orchestration,
 
 ## Development status
 
-The workflow generator currently has a formal design-time procedure, intake template, canonical YAML template, JSON Schema contract, and a self-hosting workflow example. These artifacts are specifications and templates; they are not yet a production execution engine. Runtime, parser, validator, simulator, tracker generation, and processing execution are planned implementation milestones.
+The workflow generator includes workflow construction, validation, simulation, tracker projection, framework and registry interfaces, a design-time procedure engine, durable local procedure-run storage, templates, schemas, examples, and operating specifications. External side-effect execution, distributed coordination, and production authorization remain outside the current implementation. The GitHub Pages portal is a read-only browser for repository resources; it does not execute workflows.
 
 All development additions on the current work branch are proposals until reviewed and integrated.
