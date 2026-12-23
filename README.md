@@ -21,6 +21,7 @@ A generalized architecture for stateful decision-making, workflow orchestration,
 - [Canonical contracts proposal](docs/architecture/canonical-contracts-proposal.md)
 - [Workflow and processing test matrix](docs/testing/workflow-processing-test-matrix.md)
 - [Recent paradigm test matrix](docs/testing/recent-paradigm-test-matrix.md)
+- [Framework operating-procedure test matrix](docs/testing/framework-operating-procedure-test-matrix.md)
 
 ## Development status
 
