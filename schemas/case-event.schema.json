@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/schemas/case-event.schema.json",
+  "title": "Decision Case Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "case_id", "event_type", "actor_id", "expected_version", "sequence_number", "occurred_at", "recorded_at", "policy_version", "payload"],
+  "properties": {
+    "event_id": {"type": "string", "format": "uuid"},
+    "case_id": {"type": "string", "format": "uuid"},
+    "event_type": {"enum": ["CASE_CREATED", "START_INTAKE", "SUBMIT_INTAKE", "REQUEST_REVIEW", "APPROVE", "REJECT", "BLOCK", "RESUME", "ARCHIVE", "CORRECT"]},
+    "actor_id": {"type": "string", "minLength": 1},
+    "expected_version": {"type": "integer", "minimum": 0},
+    "sequence_number": {"type": "integer", "minimum": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "reason": {"type": ["string", "null"]},
+    "payload": {"type": "object"},
+    "policy_version": {"type": "string", "minLength": 1},
+    "rule_ids": {"type": "array", "items": {"type": "string"}},
+    "input_version_ids": {"type": "array", "items": {"type": "string"}},
+    "correlation_id": {"type": ["string", "null"]},
+    "idempotency_key": {"type": ["string", "null"]},
+    "correction_of": {"type": ["string", "null"], "format": "uuid"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"event_type": {"const": "CORRECT"}}, "required": ["event_type"]},
+      "then": {"properties": {"correction_of": {"type": "string", "format": "uuid"}}}
+    },
+    {
+      "if": {"properties": {"event_type": {"not": {"const": "CORRECT"}}}, "required": ["event_type"]},
+      "then": {"properties": {"correction_of": {"type": "null"}}}
+    }
+  ]
+}

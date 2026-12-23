@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decision-state-machine"
+version = "0.1.0"
+description = "A typed, auditable state-machine core for governed decision workflows."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "State Machine and Heuristics Rules Engine contributors" }]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "hypothesis>=6.100"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
