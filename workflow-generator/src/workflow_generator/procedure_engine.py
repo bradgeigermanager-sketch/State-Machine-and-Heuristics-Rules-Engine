@@ -73,6 +73,8 @@ def _definition_step(definition: dict[str, Any], step_id: str) -> dict[str, Any]
 def start_step(definition: dict[str, Any], run: dict[str, Any], step_id: str) -> dict[str, Any]:
     if run["status"] != "IN_PROGRESS":
         raise ProcedureError("Run is not in progress.")
+    if run.get("current_step_id") is not None:
+        raise ProcedureError("Another procedure step is already in progress.")
     step, state = _definition_step(definition, step_id), run["steps"][step_id]
     if state["status"] != "PENDING":
         raise ProcedureError("Only pending steps can be started.")
