@@ -1,0 +1,81 @@
+{
+  "apiVersion": "framework-procedures/v1alpha1",
+  "kind": "ProcedureDefinition",
+  "metadata": {
+    "id": "framework.release-readiness",
+    "name": "Release Readiness Review",
+    "version": "1.0.0",
+    "status": "approved",
+    "provenance": [
+      "workflow-generator/specifications/framework-operating-procedures.md"
+    ]
+  },
+  "spec": {
+    "purpose": "Demonstrate a gated release review without performing a release.",
+    "entry_conditions": [
+      "A candidate artifact and immutable version are available."
+    ],
+    "steps": [
+      {
+        "id": "validate",
+        "title": "Validate candidate",
+        "order": 1,
+        "required": true,
+        "required_checks": [
+          "schema",
+          "semantic",
+          "security"
+        ],
+        "required_evidence": [
+          "validation-report"
+        ],
+        "gate": "all_required_checks_pass",
+        "failure_route": "halt"
+      },
+      {
+        "id": "review",
+        "title": "Review findings",
+        "order": 2,
+        "required": true,
+        "depends_on": [
+          "validate"
+        ],
+        "required_checks": [
+          "reviewer-disposition"
+        ],
+        "required_evidence": [
+          "review-record"
+        ],
+        "gate": "all_required_checks_pass",
+        "failure_route": "hold"
+      },
+      {
+        "id": "approve",
+        "title": "Record approval",
+        "order": 3,
+        "required": true,
+        "depends_on": [
+          "review"
+        ],
+        "required_checks": [
+          "authority",
+          "digest-match"
+        ],
+        "required_evidence": [
+          "approval-record"
+        ],
+        "gate": "all_required_checks_pass",
+        "failure_route": "halt"
+      }
+    ],
+    "completion_conditions": [
+      "All required steps are complete.",
+      "No unresolved blocking finding remains."
+    ],
+    "failure_policy": "halt",
+    "record_policy": {
+      "retain_event_history": true,
+      "record_evidence_refs": true
+    }
+  }
+}
