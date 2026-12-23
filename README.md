@@ -6,6 +6,8 @@ A generalized architecture for stateful decision-making, workflow orchestration,
 
 - [Workflow Generator and Processing System](workflow-generator/README.md) — convert requirements and existing procedures into formal, reusable workflow definitions.
 - [Workflow generation procedure](workflow-generator/specifications/generator-procedure.md)
+- [Framework operating procedures](workflow-generator/specifications/framework-operating-procedures.md)
+- [Procedure execution record template](workflow-generator/templates/procedure-execution-record.yaml)
 - [Requirements intake template](workflow-generator/templates/requirements-intake.md)
 - [Canonical workflow definition template](workflow-generator/templates/workflow-template.yaml)
 - [Workflow definition JSON Schema](workflow-generator/schemas/workflow-definition.schema.json)
