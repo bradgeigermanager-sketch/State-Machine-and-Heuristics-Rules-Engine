@@ -81,7 +81,7 @@ class ProcedureRunStore:
         payload["entry_hash"] = _sha256(canonical_json(record))
         fd = os.open(self.journal, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
         try:
-            os.write(fd, canonical_json(payload) + b"\\n")
+            os.write(fd, canonical_json(payload) + b"\n")
             os.fsync(fd)
         finally:
             os.close(fd)
@@ -163,6 +163,9 @@ class ProcedureRunStore:
 
     def get(self, run_id: str) -> dict[str, Any]:
         run_id = _safe_id(run_id)
+        integrity = self.verify()
+        if integrity["overall"] != "PASS":
+            raise ProcedureStoreError("Store integrity verification failed: " + "; ".join(integrity["errors"]))
         records = self._records()
         head = self._head(run_id, records)
         if head is None:
