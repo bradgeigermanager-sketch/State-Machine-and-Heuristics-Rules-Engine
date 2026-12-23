@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/petrinet.schema.json",
+  "title": "PetriNet",
+  "description": "Design-time contract for PetriNet; does not itself execute or authorize runtime behavior.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "PetriNet"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "net_type",
+            "places",
+            "transitions",
+            "arcs",
+            "firing_policy"
+          ],
+          "properties": {
+            "net_type": {
+              "enum": [
+                "place_transition",
+                "colored",
+                "timed",
+                "stochastic",
+                "inhibitor",
+                "reset",
+                "read_arc",
+                "custom"
+              ]
+            },
+            "places": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "capacity": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "initial_tokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "token_schema_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "transitions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "guard": {
+                    "type": [
+                      "string",
+                      "object",
+                      "boolean"
+                    ]
+                  },
+                  "priority": {
+                    "type": "integer"
+                  },
+                  "delay": {
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "arcs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "from",
+                  "to",
+                  "kind",
+                  "weight"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "from": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "to": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "input",
+                      "output",
+                      "inhibitor",
+                      "read",
+                      "reset"
+                    ]
+                  },
+                  "weight": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "firing_policy": {
+              "enum": [
+                "interleaving",
+                "maximal_step",
+                "priority",
+                "nondeterministic",
+                "explicit"
+              ]
+            },
+            "deadlock_policy": {
+              "enum": [
+                "report",
+                "halt",
+                "recover",
+                "external_resolution"
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ]
+}
