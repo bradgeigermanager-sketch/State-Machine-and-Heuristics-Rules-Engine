@@ -177,9 +177,33 @@ spec:
       - {id: e11, type: control, from: node.approval, to: node.package}
       - {id: e12, type: control, from: node.package, to: node.registered}
   processing:
-    mode: none
-    operators: []
-    delivery_semantics: not_applicable
+    mode: request_response
+    operators:
+      - id: op.source-normalization
+        type: TRANSFORM
+        version: 1.0.0
+        inputs: [{id: source_bundle, contract_ref: contract.source-bundle, cardinality: many}]
+        outputs: [{id: normalized_requirements, contract_ref: contract.requirements, cardinality: many}]
+        execution: {deterministic: true, side_effects: none, idempotent: true, retry_safe: true, ordering_sensitive: false}
+      - id: op.workflow-modeling
+        type: TRANSFORM
+        version: 1.0.0
+        inputs: [{id: requirements, contract_ref: contract.requirements, cardinality: many}]
+        outputs: [{id: workflow_definition, contract_ref: contract.workflow-definition, cardinality: one}]
+        execution: {deterministic: true, side_effects: none, idempotent: true, retry_safe: true, ordering_sensitive: false}
+      - id: op.definition-validation
+        type: VALIDATE
+        version: 1.0.0
+        inputs: [{id: definition, contract_ref: contract.workflow-definition, cardinality: one}]
+        outputs: [{id: validation_report, contract_ref: contract.validation-report, cardinality: one}]
+        execution: {deterministic: true, side_effects: none, idempotent: true, retry_safe: true, ordering_sensitive: false}
+      - id: op.package-generation
+        type: PUBLISH
+        version: 1.0.0
+        inputs: [{id: validated_definition, contract_ref: contract.workflow-definition, cardinality: one}]
+        outputs: [{id: package, contract_ref: contract.generation-package, cardinality: one}]
+        execution: {deterministic: true, side_effects: local, idempotent: true, retry_safe: true, ordering_sensitive: false}
+    delivery_semantics: effectively_once
     lineage_required: true
   runtime:
     concurrency: {max_active_tasks: 2, fairness_policy: FIFO-with-priority-aging}
