@@ -33,3 +33,20 @@ def test_finished_run_rejects_more_steps():
     record_check(definition,run,"validate","schema","PASS"); record_check(definition,run,"validate","semantic","PASS"); add_evidence(definition,run,"validate","report"); complete_step(definition,run,"validate")
     start_step(definition,run,"approve"); record_check(definition,run,"approve","authority","PASS"); add_evidence(definition,run,"approve","approval"); complete_step(definition,run,"approve"); finish_run(definition,run)
     with pytest.raises(ProcedureError,match="not in progress"): start_step(definition,run,"notify")
+
+
+def test_only_one_step_can_be_active_at_a_time():
+    definition=sample(); run=create_run(definition,initiated_by="reviewer")
+    start_step(definition,run,"validate")
+    with pytest.raises(ProcedureError,match="already in progress"):
+        start_step(definition,run,"notify")
+
+
+def test_procedure_definition_schema_is_valid_and_accepts_fixture():
+    import json
+    from pathlib import Path
+    from jsonschema import Draft202012Validator
+    root=Path(__file__).resolve().parents[1]
+    schema=json.loads((root/"schemas"/"procedure-definition.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema).validate(sample())
