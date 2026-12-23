@@ -20,7 +20,7 @@ A generated definition is reusable; each use creates a separate workflow instanc
 
 - `schemas/workflow-definition.schema.json` — JSON Schema contract for workflow definitions.
 - `templates/workflow-template.yaml` — blank reusable workflow definition.
-- `templates/requirements-intake.md` — requirements capture and ambiguity register.
+- `templates/requirements-intake.md` — requirements capture and ambiguity register.\n- `examples/structured-process-register.json` — structured input example with conditional routing and a processing operator.
 - `specifications/generator-procedure.md` — generation algorithm, validation, simulation, packaging, and reuse rules.
 - `examples/workflow-generator-self-hosting.yaml` — the generator's own process expressed using the template.
 
