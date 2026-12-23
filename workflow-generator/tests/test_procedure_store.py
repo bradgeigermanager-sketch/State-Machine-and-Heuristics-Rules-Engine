@@ -63,7 +63,7 @@ def test_journal_tampering_detected(tmp_path):
     report = store.verify()
     assert report["overall"] == "FAIL"
     assert any("hash mismatch" in item for item in report["errors"])
-    with pytest.raises(ProcedureStoreError, match="digest mismatch"):
+    with pytest.raises(ProcedureStoreError, match="integrity verification failed"):
         store.get(run["id"])
 
 
