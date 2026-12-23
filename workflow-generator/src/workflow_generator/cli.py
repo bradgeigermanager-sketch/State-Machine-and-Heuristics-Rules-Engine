@@ -19,7 +19,7 @@ def _read_json(path: str) -> dict[str, Any]:
 
 
 def _write(value: Any, path: str | None) -> None:
-    rendered = json.dumps(value, indent=2, ensure_ascii=False) + "\\n"
+    rendered = json.dumps(value, indent=2, ensure_ascii=False) + chr(10)
     if path:
         Path(path).write_text(rendered, encoding="utf-8")
     else:
