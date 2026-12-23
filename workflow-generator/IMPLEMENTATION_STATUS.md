@@ -3,7 +3,7 @@
 ## Implemented
 
 - [x] Text-source intake and provenance-preserving requirement normalization.
-- [x] Conservative draft workflow generation in canonical JSON form.
+- [x] Conservative draft workflow generation in canonical JSON form.\n- [x] Structured process-model graph generation with explicit edges, dependencies, parallel roots/sinks, actors, and processing operators.
 - [x] Stable generated IDs and requirement references.
 - [x] Structural graph checks: IDs, edge endpoints, start/end reachability, dangling requirements, decision branch warnings.
 - [x] Full JSON Schema validation when the optional `schema` extra is installed.
@@ -12,7 +12,7 @@
 - [x] Topology-only path enumeration with bounded depth/path count.
 - [x] Read-only tracker projection.
 - [x] CLI commands for intake, generate, validate, simulate, and tracker.
-- [x] Unit tests and GitHub Actions CI.
+- [x] Unit tests and GitHub Actions CI (including JSON Schema validation).
 
 ## Deliberately not implemented yet
 
