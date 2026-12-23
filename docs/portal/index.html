@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow & Template Library</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:Canvas;color:CanvasText}
+header{padding:2rem max(1rem,calc((100vw - 1200px)/2));background:color-mix(in srgb,CanvasText 6%,Canvas)}
+header p{max-width:70ch;opacity:.8}main{max-width:1200px;margin:auto;padding:1.25rem;display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:1.25rem}
+aside,article{border:1px solid color-mix(in srgb,CanvasText 20%,transparent);border-radius:12px;padding:1rem;min-width:0}
+input{width:100%;padding:.7rem;border:1px solid gray;border-radius:8px;background:Canvas;color:CanvasText}
+#items{display:grid;gap:.4rem;margin-top:1rem}button,.link{font:inherit;text-align:left;padding:.65rem;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+button:hover,button[aria-current=true]{background:color-mix(in srgb,Highlight 16%,Canvas);border-color:Highlight}
+.meta{opacity:.7;font-size:.85rem}.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+a{color:LinkText}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:color-mix(in srgb,CanvasText 5%,Canvas);padding:1rem;border-radius:8px;max-height:65vh;overflow:auto}
+#content{line-height:1.55}#status{min-height:1.5rem}.pill{display:inline-block;border:1px solid gray;border-radius:99px;padding:.1rem .55rem;font-size:.8rem}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>Workflow & Template Library</h1>
+<p>Browse the framework's workflow definitions, reusable templates, procedure specifications, schemas, examples, and ontology catalogs. Select an item to inspect it or download the original source.</p>
+<div class="meta">Source repository: <a href="https://github.com/bradgeigermanager-sketch/State-Machine-and-Heuristics-Rules-Engine">State Machine and Heuristics Rules Engine</a></div>
+</header>
+<main>
+<aside><label for="search"><strong>Find a resource</strong></label><p><input id="search" type="search" placeholder="Filter by name or category"></p>
+<div id="status" role="status">Loading library…</div><div id="items"></div></aside>
+<article><div id="detail"><h2>Explore the library</h2><p>Choose a resource from the list. The portal reads public source files from the repository and does not execute workflow definitions.</p></div></article>
+</main>
+<script>
+(() => {
+ const owner="bradgeigermanager-sketch", repo="State-Machine-and-Heuristics-Rules-Engine";
+ const branch="main";
+ const groups=[
+  ["Workflow templates","workflow-generator/templates"],
+  ["Workflow examples","workflow-generator/examples"],
+  ["Procedure specifications","workflow-generator/specifications"],
+  ["JSON schemas","workflow-generator/schemas"],
+  ["Ontology and element models","workflow-generator/ontology"]
+ ];
+ const state={items:[],selected:null};
+ const status=document.getElementById("status"),list=document.getElementById("items"),detail=document.getElementById("detail"),search=document.getElementById("search");
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function renderList(){
+  const q=search.value.trim().toLowerCase();list.replaceChildren();
+  const filtered=state.items.filter(x=>(x.name+" "+x.group+" "+x.path).toLowerCase().includes(q));
+  for(const item of filtered){const b=document.createElement("button");b.textContent=item.name;b.title=item.path;b.setAttribute("aria-current",state.selected===item.path?"true":"false");b.onclick=()=>openItem(item);list.append(b)}
+  status.textContent=filtered.length+" resources · "+groups.length+" collections";
+ }
+ async function openItem(item){
+  state.selected=item.path;renderList();detail.innerHTML="<h2>"+esc(item.name)+"</h2><p>Loading source…</p>";
+  const raw="https://raw.githubusercontent.com/"+owner+"/"+repo+"/"+branch+"/"+item.path;
+  const actions=document.createElement("div");actions.className="actions";
+  const source=document.createElement("a");source.href=raw;source.target="_blank";source.rel="noopener";source.textContent="Open raw source";actions.append(source);
+  const download=document.createElement("a");download.href=raw;download.download=item.name;download.textContent="Download";actions.append(download);
+  const heading=document.createElement("div");heading.innerHTML="<span class='pill'>"+esc(item.group)+"</span> <span class='meta'>"+esc(item.path)+"</span>";
+  detail.replaceChildren();const h=document.createElement("h2");h.textContent=item.name;detail.append(h,heading,actions);
+  try{const response=await fetch(raw);if(!response.ok)throw new Error("HTTP "+response.status);const body=await response.text();const pre=document.createElement("pre");pre.textContent=body;detail.append(pre)}
+  catch(e){const p=document.createElement("p");p.textContent="Could not load source: "+e.message;detail.append(p)}
+ }
+ async function load(){
+  try{
+   for(const [group,path] of groups){
+    const url="https://api.github.com/repos/"+owner+"/"+repo+"/contents/"+path+"?ref="+branch;
+    const response=await fetch(url);if(!response.ok)throw new Error("GitHub API "+response.status+" while loading "+path);
+    const entries=await response.json();
+    for(const entry of entries.filter(x=>x.type==="file"))state.items.push({name:entry.name,path:entry.path,group,url:entry.download_url});
+   }
+   state.items.sort((a,b)=>a.group.localeCompare(b.group)||a.name.localeCompare(b.name));
+   renderList();status.textContent=state.items.length+" resources loaded";
+  }catch(e){status.textContent="Library loading error: "+e.message+" · Try again later or browse the repository directly."}
+ }
+ search.addEventListener("input",renderList);load();
+})();
+</script></body></html>
