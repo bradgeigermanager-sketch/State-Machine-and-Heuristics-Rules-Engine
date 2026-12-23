@@ -123,3 +123,11 @@ def test_structured_decision_requires_explicit_conditional_routes():
     }
     definition = build_definition(register)
     assert validate_definition(definition)["overall"] == "PASS"
+
+
+def test_published_structured_process_example_generates_valid_definition():
+    example_path = Path(__file__).resolve().parents[1] / "examples" / "structured-process-register.json"
+    register = json.loads(example_path.read_text(encoding="utf-8"))
+    definition = build_definition(register)
+    assert definition["metadata"]["name"] == "Evidence Intake and Review"
+    assert validate_definition(definition)["overall"] == "PASS"
