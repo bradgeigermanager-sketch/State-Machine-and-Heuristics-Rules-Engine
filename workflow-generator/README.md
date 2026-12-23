@@ -70,6 +70,6 @@ workflow-generator simulate workflow.json
 workflow-generator tracker workflow.json
 ```
 
-See [implementation status](IMPLEMENTATION_STATUS.md). CI is defined in `.github/workflows/workflow-generator-tests.yml`.
+See [implementation status](IMPLEMENTATION_STATUS.md), the [framework and immutable registry design](REGISTRY_AND_FRAMEWORK.md), and [approval-record schema](schemas/approval-record.schema.json). CI is defined in `.github/workflows/workflow-generator-tests.yml`.
 
 This is an initial reference implementation, not a production orchestration service. In particular, simulation explores graph topology without evaluating conditions, executing operators, predicting timing, or touching external systems. Generated definitions remain inactive drafts.
