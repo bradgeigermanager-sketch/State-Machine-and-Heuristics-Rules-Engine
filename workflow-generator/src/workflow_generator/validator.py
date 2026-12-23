@@ -2,10 +2,11 @@
 from __future__ import annotations
 
 from collections import defaultdict, deque
+from pathlib import Path
 from typing import Any
 
 
-def validate_definition(definition: dict[str, Any]) -> dict[str, Any]:
+def validate_definition(definition: dict[str, Any], schema_path: str | None = None) -> dict[str, Any]:
     findings: list[dict[str, str]] = []
 
     def add(code: str, status: str, message: str) -> None:
@@ -15,6 +16,22 @@ def validate_definition(definition: dict[str, Any]) -> dict[str, Any]:
         add("schema.api-version", "FAIL", "Unsupported or missing apiVersion.")
     if definition.get("kind") != "WorkflowDefinition":
         add("schema.kind", "FAIL", "kind must be WorkflowDefinition.")
+
+    # Full JSON Schema validation is enabled when the optional jsonschema extra is installed.
+    try:
+        from jsonschema import Draft202012Validator
+        selected_schema = Path(schema_path) if schema_path else Path(__file__).resolve().parents[2] / "schemas" / "workflow-definition.schema.json"
+        if selected_schema.exists():
+            import json
+            schema = json.loads(selected_schema.read_text(encoding="utf-8"))
+            errors = sorted(Draft202012Validator(schema).iter_errors(definition), key=lambda e: list(map(str, e.absolute_path)))
+            for error in errors:
+                location = ".".join(str(part) for part in error.absolute_path) or "$"
+                add("schema.json-schema", "FAIL", f"{location}: {error.message}")
+        else:
+            add("schema.json-schema", "WARNING", f"JSON Schema file not found: {selected_schema}")
+    except ImportError:
+        add("schema.json-schema", "WARNING", "Optional jsonschema dependency is not installed; only baseline structural checks ran.")
 
     spec = definition.get("spec", {})
     graph = spec.get("graph", {})
