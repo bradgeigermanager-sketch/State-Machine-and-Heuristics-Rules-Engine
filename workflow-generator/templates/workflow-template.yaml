@@ -1,0 +1,163 @@
+# Canonical workflow definition template
+# Copy and version this file for each new workflow.
+# Replace TODO values; do not treat placeholders as executable defaults.
+apiVersion: workflow-engine/v1alpha1
+kind: WorkflowDefinition
+metadata:
+  id: TODO-stable-workflow-id
+  name: TODO-human-readable-name
+  version: 0.1.0
+  status: draft
+  domain: TODO-domain
+  description: TODO-purpose-and-outcome
+  tags: []
+  provenance:
+    generation_id: TODO-generation-id
+    source_refs: []
+    generated_at: TODO-ISO-8601
+    generator_version: 0.1.0
+  compatibility:
+    supersedes: null
+    migration_policy: pin_existing_runs
+
+spec:
+  purpose: TODO-why-this-workflow-exists
+  scope:
+    included: []
+    excluded: []
+    operating_context: TODO-context
+  triggers:
+    - id: trigger.manual
+      type: manual
+      condition: TODO-trigger-condition
+  work_item:
+    entity_type: TODO-work-item-type
+    identity:
+      strategy: stable_unique_id
+      fields: [TODO-id-field]
+    cardinality: one
+  outcomes:
+    success: []
+    partial: []
+    failure: []
+    cancelled: []
+
+  requirements:
+    - id: REQ-001
+      statement: TODO-testable-requirement
+      source_refs: []
+      rationale: TODO-why
+      priority: high
+      status: confirmed
+      acceptance_criteria: []
+
+  actors:
+    - id: actor.owner
+      type: role
+      name: TODO-accountable-role
+      responsibilities: [accountability]
+      authority_refs: []
+
+  policies: []
+  data_contracts: []
+  artifacts: []
+
+  graph:
+    start_nodes: [node.start]
+    end_nodes: [node.end]
+    nodes:
+      - id: node.start
+        type: START
+        name: Start
+      - id: node.intake
+        type: TASK
+        name: TODO-intake-task
+        requirement_refs: [REQ-001]
+        inputs: []
+        outputs: []
+        assignment:
+          role: TODO-role
+          accountable_actor: actor.owner
+        preconditions: []
+        postconditions: []
+        evidence: []
+        execution:
+          idempotent: true
+          side_effects: none
+          timeout: null
+          retry_policy: null
+        failure_routes: []
+      - id: node.validate
+        type: VALIDATE
+        name: TODO-validation
+        requirement_refs: [REQ-001]
+        inputs: []
+        outputs: []
+        validation_profile: TODO-validation-profile
+        failure_routes: []
+      - id: node.end
+        type: END
+        name: End
+    edges:
+      - id: edge.start-intake
+        type: control
+        from: node.start
+        to: node.intake
+      - id: edge.intake-validate
+        type: control
+        from: node.intake
+        to: node.validate
+      - id: edge.validate-end
+        type: conditional
+        from: node.validate
+        to: node.end
+        condition: TODO-explicit-pass-condition
+
+  processing:
+    mode: none
+    operators: []
+    delivery_semantics: not_applicable
+    lineage_required: false
+
+  runtime:
+    concurrency:
+      max_active_tasks: 1
+      fairness_policy: TODO-policy
+    scheduling:
+      deadlines: []
+      timers: []
+    retries:
+      max_attempts: 0
+      backoff: none
+    checkpointing:
+      enabled: false
+    cancellation:
+      policy: TODO-cancellation-policy
+    compensation: []
+
+  observability:
+    events: [run.created, task.started, task.completed, run.completed]
+    metrics: []
+    audit_requirements: []
+
+  generated_views:
+    master_tracker: true
+    task_queue: true
+    kanban: false
+    hold_register: false
+    batch_view: false
+    lineage_view: false
+    exception_view: true
+
+  validation:
+    required_checks: [schema, graph, requirement_traceability, policy, security, failure_paths]
+    unresolved_questions: []
+    assumptions: []
+    warnings: []
+    approval_required: true
+
+  activation:
+    enabled: false
+    approved_definition_digest: null
+    approved_by: null
+    approved_at: null
