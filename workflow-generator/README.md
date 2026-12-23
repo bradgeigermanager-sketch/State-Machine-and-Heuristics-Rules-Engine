@@ -18,6 +18,9 @@ A generated definition is reusable; each use creates a separate workflow instanc
 
 ## Files
 
+- `specifications/framework-operating-procedures.md` — end-to-end procedures for intake, composition, validation, approval, release, authorization, runtime operation, recovery, change, and retirement.
+- `templates/procedure-execution-record.yaml` — reusable record for an individual procedure invocation.
+
 - `schemas/workflow-definition.schema.json` — JSON Schema contract for workflow definitions.
 - `templates/workflow-template.yaml` — blank reusable workflow definition.
 - `templates/requirements-intake.md` — requirements capture and ambiguity register.
