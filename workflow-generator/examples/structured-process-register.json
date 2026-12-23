@@ -1,0 +1,194 @@
+{
+  "generation_id": "GEN-EXAMPLE-001",
+  "source": {
+    "ref": "example-process-description.md",
+    "sha256": "replace-with-source-sha256"
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Preserve source provenance for every processed item.",
+      "category": "data",
+      "source_refs": [
+        "example-process-description.md#L1"
+      ],
+      "rationale": "Enable audit and traceability.",
+      "priority": "high",
+      "status": "confirmed",
+      "acceptance_criteria": [
+        "Every output links to source identity and version."
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Require human review when validation is inconclusive.",
+      "category": "functional",
+      "source_refs": [
+        "example-process-description.md#L2"
+      ],
+      "rationale": "Prevent uncertain data from being silently accepted.",
+      "priority": "critical",
+      "status": "confirmed",
+      "acceptance_criteria": [
+        "UNKNOWN validation outcome routes to review."
+      ]
+    }
+  ],
+  "assumptions": [],
+  "open_questions": [],
+  "conflicts": [],
+  "process": {
+    "name": "Evidence Intake and Review",
+    "description": "Example structured process showing parallel processing and a conditional review gate.",
+    "purpose": "Validate incoming evidence and route uncertain results for human review.",
+    "scope": {
+      "included": [
+        "intake",
+        "validation",
+        "human review"
+      ],
+      "excluded": [
+        "external publication"
+      ]
+    },
+    "triggers": [
+      {
+        "id": "trigger.new-evidence",
+        "type": "event",
+        "event_type": "evidence.received"
+      }
+    ],
+    "work_item": {
+      "entity_type": "evidence-record",
+      "identity": {
+        "strategy": "stable_unique_id",
+        "fields": [
+          "evidence_id"
+        ]
+      },
+      "cardinality": "one"
+    },
+    "outcomes": {
+      "success": [
+        "validated"
+      ],
+      "partial": [
+        "review-pending"
+      ],
+      "failure": [
+        "rejected"
+      ],
+      "cancelled": [
+        "withdrawn"
+      ]
+    },
+    "actors": [
+      {
+        "id": "actor.reviewer",
+        "type": "role",
+        "name": "Evidence Reviewer"
+      }
+    ],
+    "steps": [
+      {
+        "id": "capture",
+        "name": "Capture source and provenance",
+        "type": "TASK",
+        "requirement_refs": [
+          "REQ-001"
+        ],
+        "role": "Intake Service",
+        "outputs": [
+          "source-record"
+        ]
+      },
+      {
+        "id": "validate",
+        "name": "Validate schema and evidence quality",
+        "type": "VALIDATE",
+        "requirement_refs": [
+          "REQ-001"
+        ],
+        "depends_on": [
+          "capture"
+        ],
+        "outputs": [
+          "validation-result"
+        ]
+      },
+      {
+        "id": "review",
+        "name": "Review inconclusive validation",
+        "type": "HUMAN_REVIEW",
+        "requirement_refs": [
+          "REQ-002"
+        ],
+        "role": "Evidence Reviewer"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-start-capture",
+        "type": "control",
+        "from": "$start",
+        "to": "capture"
+      },
+      {
+        "id": "e-capture-validate",
+        "type": "control",
+        "from": "capture",
+        "to": "validate"
+      },
+      {
+        "id": "e-validate-review",
+        "type": "conditional",
+        "from": "validate",
+        "to": "review",
+        "condition": "validation_outcome == UNKNOWN"
+      },
+      {
+        "id": "e-validate-end",
+        "type": "conditional",
+        "from": "validate",
+        "to": "$end",
+        "condition": "validation_outcome == PASS"
+      },
+      {
+        "id": "e-review-end",
+        "type": "control",
+        "from": "review",
+        "to": "$end"
+      }
+    ],
+    "processing": {
+      "mode": "batch",
+      "operators": [
+        {
+          "id": "op-validate-schema",
+          "type": "VALIDATE",
+          "version": "1.0.0",
+          "inputs": [
+            {
+              "id": "raw",
+              "contract_ref": "contract.evidence"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "validated",
+              "contract_ref": "contract.validation-result"
+            }
+          ],
+          "execution": {
+            "deterministic": true,
+            "side_effects": "none",
+            "idempotent": true,
+            "retry_safe": true
+          }
+        }
+      ],
+      "delivery_semantics": "at_least_once",
+      "lineage_required": true
+    }
+  }
+}
