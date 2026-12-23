@@ -65,7 +65,11 @@
         "invariant",
         "entry_action",
         "exit_action",
-        "history_state"
+        "history_state",
+        "statechart",
+        "orthogonal_region",
+        "state_history",
+        "completion_event"
       ]
     },
     {
@@ -79,7 +83,11 @@
         "strategy",
         "policy",
         "evaluator",
-        "recommendation"
+        "recommendation",
+        "rule_evaluation_profile",
+        "conflict_resolution",
+        "agenda",
+        "decision_table"
       ]
     },
     {
@@ -93,7 +101,11 @@
         "event",
         "message",
         "artifact",
-        "evidence_item"
+        "evidence_item",
+        "event_contract",
+        "event_identity",
+        "correlation_identifier",
+        "causation_identifier"
       ]
     },
     {
@@ -118,7 +130,11 @@
         "dependency",
         "port",
         "interface",
-        "composition"
+        "composition",
+        "petri_net",
+        "place",
+        "token",
+        "petri_arc"
       ]
     },
     {
@@ -241,7 +257,10 @@
     "simulation_model",
     "view_definition",
     "requirements_register",
-    "evidence_bundle"
+    "evidence_bundle",
+    "rule_evaluation_profile",
+    "statechart_profile",
+    "petri_net"
   ],
   "crossCuttingDimensions": {
     "certainty": [
