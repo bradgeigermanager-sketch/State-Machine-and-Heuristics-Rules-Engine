@@ -31,6 +31,9 @@ def test_generator_creates_inactive_draft_with_traceability():
     assert definition["spec"]["activation"]["enabled"] is False
     assert len(definition["spec"]["requirements"]) == 2
     assert validate_definition(definition)["overall"] == "PASS"
+    edges = definition["spec"]["graph"]["edges"]
+    assert any(e["from"] == "node.capture" and e["to"] == "node.validate" for e in edges)
+    assert any(e["from"] == "node.validate" and e["to"] == "node.review" for e in edges)
 
 
 def test_validator_detects_dangling_edge_and_unknown_requirement():
