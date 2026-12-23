@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/policy.schema.json",
+  "title": "Policy",
+  "description": "A normative statement that permits, prohibits, requires, or constrains behavior. Declaration alone does not enforce it.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "Policy"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "policy_type",
+            "statement",
+            "scope",
+            "effect"
+          ],
+          "properties": {
+            "policy_type": {
+              "enum": [
+                "permission",
+                "prohibition",
+                "obligation",
+                "governance",
+                "safety",
+                "privacy",
+                "retention",
+                "quality",
+                "custom"
+              ]
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "object",
+              "required": [
+                "applies_to"
+              ],
+              "properties": {
+                "applies_to": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "jurisdictions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "environments": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true
+            },
+            "effect": {
+              "enum": [
+                "allow",
+                "deny",
+                "require",
+                "constrain",
+                "inform"
+              ]
+            },
+            "conditions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            },
+            "priority": {
+              "type": "integer"
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "condition",
+                  "authority_ref"
+                ],
+                "properties": {
+                  "condition": {
+                    "$ref": "#/$defs/condition"
+                  },
+                  "authority_ref": {
+                    "type": "string"
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "enforcement": {
+              "enum": [
+                "preventive",
+                "detective",
+                "advisory",
+                "manual_review"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "port": {
+      "type": "object",
+      "required": [
+        "name",
+        "schema_ref"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "schema_ref": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "optional",
+            "many",
+            "stream"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
