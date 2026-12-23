@@ -25,6 +25,7 @@
 - Full simulation of timing, concurrency, resource use, policy semantics, or data values.
 - Human identity, authentication, approval signing, or production activation.
 - Tracker persistence or live synchronization.
+- Automated enforcement of the framework-wide operating procedures, including production review/approval identity, activation authorization, durable run/event records, runtime policy rechecks, recovery orchestration, and operational conformance evidence. The procedures and test matrix are specifications, not implemented runtime controls.
 
 ## Verification
 
