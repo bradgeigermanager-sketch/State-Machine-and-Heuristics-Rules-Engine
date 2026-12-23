@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/workflow-generator/schemas/elements/heuristic.schema.json",
+  "title": "Heuristic",
+  "description": "A defeasible method for guiding search, ranking, approximation, or choice. It must not silently override constraints or authorization.",
+  "allOf": [
+    {
+      "$ref": "../../ontology/element-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "const": "framework-elements/v1alpha1"
+        },
+        "kind": {
+          "const": "Heuristic"
+        },
+        "spec": {
+          "type": "object",
+          "required": [
+            "heuristic_type",
+            "purpose",
+            "method",
+            "applicability"
+          ],
+          "properties": {
+            "heuristic_type": {
+              "enum": [
+                "scoring",
+                "ranking",
+                "search_guidance",
+                "approximation",
+                "default_preference",
+                "pruning",
+                "anomaly_signal",
+                "resource_allocation",
+                "custom"
+              ]
+            },
+            "purpose": {
+              "type": "string",
+              "minLength": 1
+            },
+            "method": {
+              "type": "object",
+              "required": [
+                "description"
+              ],
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "expression": {
+                  "type": [
+                    "string",
+                    "object"
+                  ]
+                },
+                "algorithm_ref": {
+                  "type": "string"
+                },
+                "parameters": {
+                  "type": "object"
+                }
+              },
+              "additionalProperties": true
+            },
+            "applicability": {
+              "type": "object",
+              "required": [
+                "conditions"
+              ],
+              "properties": {
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/condition"
+                  }
+                },
+                "domains": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "exclusions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true
+            },
+            "quality": {
+              "type": "object",
+              "properties": {
+                "expected_benefit": {
+                  "type": "string"
+                },
+                "known_failure_modes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "evaluation_metrics": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "empirical_basis_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": true
+            },
+            "strength": {
+              "enum": [
+                "weak_preference",
+                "preference",
+                "strong_preference",
+                "advisory_signal"
+              ]
+            },
+            "fallback": {
+              "type": "string"
+            },
+            "must_not_override": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "port": {
+      "type": "object",
+      "required": [
+        "name",
+        "schema_ref"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "schema_ref": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "optional",
+            "many",
+            "stream"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
