@@ -3,7 +3,8 @@
 ## Implemented
 
 - [x] Text-source intake and provenance-preserving requirement normalization.
-- [x] Conservative draft workflow generation in canonical JSON form.\n- [x] Structured process-model graph generation with explicit edges, dependencies, parallel roots/sinks, actors, and processing operators.
+- [x] Conservative draft workflow generation in canonical JSON form.
+- [x] Structured process-model graph generation with explicit edges, dependencies, parallel roots/sinks, actors, and processing operators.
 - [x] Stable generated IDs and requirement references.
 - [x] Structural graph checks: IDs, edge endpoints, start/end reachability, dangling requirements, decision branch warnings.
 - [x] Full JSON Schema validation when the optional `schema` extra is installed.
