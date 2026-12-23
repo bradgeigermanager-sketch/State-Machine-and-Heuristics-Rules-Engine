@@ -1,0 +1,55 @@
+# Procedure Execution Record
+
+> One record per material procedure invocation. This is a template, not an authorization token.
+
+apiVersion: framework-procedures/v1alpha1
+kind: ProcedureExecution
+metadata:
+  id: TODO-procedure-run-id
+  procedure_id: TODO-procedure-id
+  procedure_version: 0.1.0
+  status: draft
+  started_at: null
+  completed_at: null
+  initiated_by: TODO-actor-reference
+  correlation_id: null
+  source_refs: []
+
+spec:
+  target:
+    element_refs: []
+    definition_digest: null
+    environment: TODO-environment
+    scope: TODO-scope
+
+  purpose: TODO-intended-outcome
+  preconditions:
+    - id: PRE-001
+      description: TODO-precondition
+      result: UNKNOWN
+      evidence_refs: []
+  steps:
+    - id: STEP-001
+      action: TODO-procedure-step
+      responsible_actor: TODO-actor
+      authority_ref: null
+      input_refs: []
+      output_refs: []
+      result: NOT_STARTED
+      evidence_refs: []
+      started_at: null
+      completed_at: null
+      notes: null
+
+  decisions: []
+  findings: []
+  exceptions: []
+  approvals: []
+  resulting_state:
+    status: UNKNOWN
+    version: null
+    digest: null
+  postconditions: []
+  outcome: UNKNOWN
+  limitations: []
+  follow_up_actions: []
