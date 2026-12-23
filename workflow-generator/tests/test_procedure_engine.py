@@ -13,7 +13,7 @@ def test_definition_rejects_dangling_dependency():
     assert "procedure.dangling_dependency" in {x["code"] for x in validate_procedure(definition)}
 def test_order_and_gate_enforcement():
     definition=sample(); run=create_run(definition,initiated_by="reviewer")
-    with pytest.raises(ProcedureError,match="Required prior"): start_step(definition,run,"approve")
+    with pytest.raises(ProcedureError,match="Dependency validate is not complete"): start_step(definition,run,"approve")
     start_step(definition,run,"validate")
     with pytest.raises(ProcedureError,match="Gate blocked"): complete_step(definition,run,"validate")
     record_check(definition,run,"validate","schema","PASS"); record_check(definition,run,"validate","semantic","UNKNOWN"); add_evidence(definition,run,"validate","report")
