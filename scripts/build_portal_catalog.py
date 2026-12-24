@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import posixpath
 from pathlib import Path
 
 COLLECTIONS = {
@@ -100,7 +101,7 @@ def build_catalog(root: Path, repository: str, commit: str) -> dict:
             except json.JSONDecodeError:
                 pass
         for target in sorted(candidates):
-            normalized = (path.parent / target).as_posix() if not target.startswith("workflow-generator/") else target
+            normalized = posixpath.normpath((Path(rel).parent / target).as_posix()) if not target.startswith("workflow-generator/") else target
             if "://" not in target and normalized in known_paths and normalized != rel:
                 relationships.append({
                     "source_path": rel,
