@@ -134,7 +134,7 @@ def main():
     args = parser.parse_args()
     data = build_catalog(args.root.resolve(), args.repository, args.commit)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {data['resource_count']} resources and {data['relationship_count']} relationships to {args.output}")
 
 
