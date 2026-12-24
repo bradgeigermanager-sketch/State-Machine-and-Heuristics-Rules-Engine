@@ -1,35 +1,107 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Browse versioned workflow templates, examples, procedures, schemas, and ontology resources."><title>Workflow &amp; Template Library</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore version-pinned workflow templates, procedures, schemas, and ontology resources.">
+<title>Workflow &amp; Template Library</title>
 <style>
 :root{color-scheme:light dark;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:Canvas;color:CanvasText}
-header{padding:2rem max(1rem,calc((100vw - 1200px)/2));background:color-mix(in srgb,CanvasText 6%,Canvas)}header p{max-width:72ch;opacity:.82}
-main{max-width:1200px;margin:auto;padding:1.25rem;display:grid;grid-template-columns:minmax(230px,310px) 1fr;gap:1.25rem}
+header{padding:2rem max(1rem,calc((100vw - 1280px)/2));background:color-mix(in srgb,CanvasText 6%,Canvas)}header p{max-width:78ch;opacity:.84}
+main{max-width:1280px;margin:auto;padding:1.25rem;display:grid;grid-template-columns:minmax(250px,340px) 1fr;gap:1.25rem}
 aside,article{border:1px solid color-mix(in srgb,CanvasText 20%,transparent);border-radius:12px;padding:1rem;min-width:0}
-input{width:100%;padding:.7rem;border:1px solid gray;border-radius:8px;background:Canvas;color:CanvasText}
-#items{display:grid;gap:.35rem;margin-top:1rem}button{font:inherit;text-align:left;padding:.65rem;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
-button:hover,button[aria-current=true]{background:color-mix(in srgb,Highlight 16%,Canvas);border-color:Highlight}
-.meta{opacity:.72;font-size:.85rem}.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:.8rem 0}a{color:LinkText}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:color-mix(in srgb,CanvasText 5%,Canvas);padding:1rem;border-radius:8px;max-height:65vh;overflow:auto}
-#detail{line-height:1.55}#status{min-height:1.5rem}.pill{display:inline-block;border:1px solid gray;border-radius:99px;padding:.1rem .55rem;font-size:.8rem;margin-right:.3rem}
-@media(max-width:760px){main{grid-template-columns:1fr}}
-</style></head><body>
-<header><h1>Workflow &amp; Template Library</h1>
-<p>A version-pinned catalogue of workflow definitions, reusable templates, procedure specifications, schemas, examples, and ontology models. Inspect source, download files, and follow repository links. This portal is read-only: it does not execute workflows or grant authorization.</p>
-<div class="meta">Repository: <a id="repository-link" href="https://github.com/bradgeigermanager-sketch/State-Machine-and-Heuristics-Rules-Engine">State Machine and Heuristics Rules Engine</a> · <a href="https://github.com/bradgeigermanager-sketch/State-Machine-and-Heuristics-Rules-Engine">Browse repository</a></div></header>
-<main><aside><label for="search"><strong>Find a resource</strong></label><p><input id="search" type="search" placeholder="Filter by name, path, or collection"></p>
-<div id="status" role="status" aria-live="polite">Loading catalogue…</div><div id="items"></div></aside>
-<article><div id="detail"><h2>Explore the library</h2><p>Choose a resource to inspect its source and version information.</p></div></article></main>
+input,select{width:100%;padding:.7rem;border:1px solid gray;border-radius:8px;background:Canvas;color:CanvasText;margin:.35rem 0 .8rem}
+#items{display:grid;gap:.35rem;margin-top:1rem;max-height:70vh;overflow:auto}
+button.resource{font:inherit;text-align:left;padding:.65rem;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+button.resource:hover,button.resource[aria-current=true]{background:color-mix(in srgb,Highlight 16%,Canvas);border-color:Highlight}
+.meta{opacity:.72;font-size:.85rem}.actions,.relations{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+a{color:LinkText}.pill{display:inline-block;border:1px solid gray;border-radius:99px;padding:.1rem .55rem;font-size:.8rem;margin:0 .25rem .25rem 0}
+section{border-top:1px solid color-mix(in srgb,CanvasText 18%,transparent);margin-top:1rem;padding-top:.8rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:color-mix(in srgb,CanvasText 5%,Canvas);padding:1rem;border-radius:8px;max-height:55vh;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{text-align:left;vertical-align:top;padding:.5rem;border-bottom:1px solid color-mix(in srgb,CanvasText 18%,transparent)}
+#detail{line-height:1.5}#status{min-height:1.5rem}.muted{opacity:.75}.resource-link{border:1px solid color-mix(in srgb,CanvasText 20%,transparent);border-radius:8px;padding:.4rem .65rem;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:800px){main{grid-template-columns:1fr}#items{max-height:38vh}}
+</style>
+</head>
+<body>
+<header>
+<h1>Workflow &amp; Template Library</h1>
+<p>Explore reusable workflow definitions, procedure specifications, schemas, examples, and ontology models. Inspect source, schema structure, and repository-evidenced relationships. This portal is read-only: it does not execute workflows or grant authorization.</p>
+<div class="meta">Repository: <a id="repository-link" href="https://github.com/bradgeigermanager-sketch/State-Machine-and-Heuristics-Rules-Engine">State Machine and Heuristics Rules Engine</a> · <a id="browse-link" href="https://github.com/bradgeigermanager-sketch/State-Machine-and-Heuristics-Rules-Engine">Browse repository</a></div>
+</header>
+<main>
+<aside>
+<label for="search"><strong>Find a resource</strong></label>
+<input id="search" type="search" placeholder="Search name, path, or collection">
+<label for="category"><strong>Collection</strong></label>
+<select id="category"><option value="">All collections</option></select>
+<div id="status" role="status" aria-live="polite">Loading catalogue…</div>
+<div id="items"></div>
+</aside>
+<article>
+<div id="detail"><h2>Explore the library</h2><p>Choose a resource to inspect its source, schema structure, and related resources.</p></div>
+</article>
+</main>
 <script>
-(()=>{const state={items:[],selected:null,catalog:null};const status=document.getElementById("status"),list=document.getElementById("items"),detail=document.getElementById("detail"),search=document.getElementById("search");
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function render(){const q=search.value.trim().toLowerCase();list.replaceChildren();const found=state.items.filter(x=>(x.name+" "+x.category+" "+x.path).toLowerCase().includes(q));
-for(const item of found){const b=document.createElement("button");b.textContent=item.name;b.title=item.path;b.setAttribute("aria-current",state.selected===item.path?"true":"false");b.onclick=()=>openItem(item);list.append(b)}
-status.textContent=found.length+" of "+state.items.length+" resources · "+(state.catalog?.collections.length||0)+" collections"}
-async function openItem(item){state.selected=item.path;render();detail.replaceChildren();const h=document.createElement("h2");h.textContent=item.name;const meta=document.createElement("div");meta.innerHTML="<span class='pill'>"+esc(item.category)+"</span><span class='pill'>"+esc(item.extension)+"</span><span class='meta'>"+esc(item.size_bytes)+" bytes · "+esc(item.path)+"</span>";
-const actions=document.createElement("div");actions.className="actions";for(const [label,url] of [["Open source",item.source_url],["View on GitHub",item.github_url]]){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;actions.append(a)}
-const download=document.createElement("a");download.href=item.source_url;download.textContent="Download source";download.setAttribute("download",item.name);actions.append(download);detail.append(h,meta,actions);
-try{const r=await fetch(item.source_url);if(!r.ok)throw new Error("HTTP "+r.status);const pre=document.createElement("pre");pre.textContent=await r.text();detail.append(pre)}catch(e){const p=document.createElement("p");p.textContent="Preview unavailable ("+e.message+"). Use the source link above.";detail.append(p)}}
-async function load(){try{const r=await fetch("./catalog.json",{cache:"no-store"});if(!r.ok)throw new Error("catalog.json returned HTTP "+r.status);const c=await r.json();if(c.schema_version!==1||!Array.isArray(c.items))throw new Error("Unsupported catalogue format");state.catalog=c;state.items=c.items;document.getElementById("repository-link").href="https://github.com/"+c.repository;render();status.textContent=state.items.length+" resources · revision "+c.commit.slice(0,12);if(!state.items.length)detail.textContent="No resources were found in the configured collections at this revision."}catch(e){status.textContent="Could not load catalogue: "+e.message+" · Browse the repository directly."}}
-search.addEventListener("input",render);load()})();
-</script></body></html>
+(()=> {
+"use strict";
+const state={items:[],selected:null,catalog:null};
+const status=document.getElementById("status"),list=document.getElementById("items"),detail=document.getElementById("detail"),search=document.getElementById("search"),category=document.getElementById("category");
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;};
+const itemByPath=path=>state.items.find(x=>x.path===path);
+function renderList(){
+ const q=search.value.trim().toLowerCase(),cat=category.value;list.replaceChildren();
+ const found=state.items.filter(x=>(!cat||x.category===cat)&&(x.name+" "+x.category+" "+x.path).toLowerCase().includes(q));
+ for(const item of found){const b=el("button","resource",item.name);b.title=item.path;b.setAttribute("aria-current",state.selected===item.path?"true":"false");b.addEventListener("click",()=>openItem(item));list.append(b);}
+ status.textContent=found.length+" of "+state.items.length+" resources · "+(state.catalog?.relationship_count||0)+" evidenced links";
+}
+function addLink(parent,label,url){const a=el("a","",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";parent.append(a);}
+function showSchema(item){
+ const s=item.schema_summary;if(!s)return;
+ const section=el("section");section.append(el("h3","", "Schema structure"));
+ section.append(el("p","muted",s.description||"No schema description supplied."));
+ section.append(el("p","meta","Type: "+s.type+" · "+s.property_count+" top-level properties"));
+ if(s.properties.length){
+  const table=el("table"),head=el("tr");["Property","Type","Requirement","Description"].forEach(x=>head.append(el("th","",x)));table.append(head);
+  for(const p of s.properties){const row=el("tr");row.append(el("td","",p.name),el("td","",p.type),el("td","",p.required?"Required":"Optional"),el("td","",p.description||"—"));table.append(row);}
+  section.append(table);
+ }
+ detail.append(section);
+}
+function showRelationships(item){
+ const related=(state.catalog.relationships||[]).filter(r=>r.source_path===item.path||r.target_path===item.path);
+ const section=el("section");section.append(el("h3","","Related resources"));
+ if(!related.length){section.append(el("p","muted","No explicit in-catalogue references were detected for this resource."));detail.append(section);return;}
+ const wrap=el("div","relations");
+ for(const edge of related){const outgoing=edge.source_path===item.path;const target=outgoing?edge.target_path:edge.source_path;const targetItem=itemByPath(target);if(!targetItem)continue;
+  const b=el("button","resource-link",(outgoing?"References → ":"Referenced by ← ")+targetItem.name);b.title=target;b.addEventListener("click",()=>openItem(targetItem));wrap.append(b);
+ }
+ section.append(wrap,el("p","meta","Links are generated only when a repository path or JSON Schema $ref resolves to a file included in this catalogue. They are navigational evidence, not a claim of semantic equivalence."));
+ detail.append(section);
+}
+async function openItem(item){
+ state.selected=item.path;renderList();detail.replaceChildren();
+ detail.append(el("h2","",item.name));
+ const meta=el("div");meta.append(el("span","pill",item.category),el("span","pill",item.extension),el("span","meta",item.size_bytes+" bytes · "+item.path));detail.append(meta);
+ const actions=el("div","actions");addLink(actions,"Open source",item.source_url);addLink(actions,"View on GitHub",item.github_url);addLink(actions,"Download source",item.source_url);detail.append(actions);
+ showSchema(item);showRelationships(item);
+ const section=el("section");section.append(el("h3","","Source preview"));const loading=el("p","muted","Loading commit-pinned source…");section.append(loading);detail.append(section);
+ try{const response=await fetch(item.source_url);if(!response.ok)throw new Error("HTTP "+response.status);const source=await response.text();loading.remove();const pre=el("pre");pre.textContent=source;section.append(pre);}
+ catch(error){loading.textContent="Preview unavailable ("+error.message+"). Use the source link above.";}
+}
+async function load(){
+ try{
+  const response=await fetch("./catalog.json",{cache:"no-store"});if(!response.ok)throw new Error("catalog.json returned HTTP "+response.status);
+  const catalog=await response.json();if(![1,2].includes(catalog.schema_version)||!Array.isArray(catalog.items))throw new Error("Unsupported catalogue format");
+  catalog.relationships=Array.isArray(catalog.relationships)?catalog.relationships:[];
+  state.catalog=catalog;state.items=catalog.items;
+  const repoUrl="https://github.com/"+catalog.repository;document.getElementById("repository-link").href=repoUrl;document.getElementById("browse-link").href=repoUrl;
+  for(const name of catalog.collections||[]){const option=el("option","",name);option.value=name;category.append(option);}
+  renderList();status.textContent=state.items.length+" resources · "+catalog.relationships.length+" links · revision "+String(catalog.commit).slice(0,12);
+  if(!state.items.length)detail.textContent="No resources were found in the configured collections at this revision.";
+ }catch(error){status.textContent="Could not load catalogue: "+error.message+" · Browse the repository directly.";}
+}
+search.addEventListener("input",renderList);category.addEventListener("change",renderList);load();
+})();
+</script>
+</body>
+</html>
