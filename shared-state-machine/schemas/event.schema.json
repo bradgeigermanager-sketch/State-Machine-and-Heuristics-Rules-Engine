@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/event.schema.json",
+  "title": "USMS Event",
+  "description": "An immutable occurrence delivered to a machine instance.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "occurred_at",
+    "producer",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "event_type": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "occurred_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "received_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "producer": {
+      "$ref": "common.schema.json#/$defs/actor"
+    },
+    "sequence_number": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "causation_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "provenance_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/reference"
+      }
+    }
+  },
+  "additionalProperties": false
+}
