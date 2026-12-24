@@ -1,30 +1,28 @@
 # Workflow & Template Library Portal
 
-A static, read-only browser for public framework resources.
+The portal is a static, read-only browser for reusable workflow resources.
 
 ## Collections
+- Workflow templates — `workflow-generator/templates/`
+- Workflow examples — `workflow-generator/examples/`
+- Procedure specifications — `workflow-generator/specifications/`
+- JSON schemas — `workflow-generator/schemas/`
+- Ontology and element models — `workflow-generator/ontology/`
 
-The portal indexes files from these repository directories at runtime:
+## Catalogue and previews
 
-- `workflow-generator/templates/`
-- `workflow-generator/examples/`
-- `workflow-generator/specifications/`
-- `workflow-generator/schemas/`
-- `workflow-generator/ontology/`
+`scripts/build_portal_catalog.py` walks the configured collections and creates a deterministic JSON catalogue. Each entry includes its category, path, extension, byte size, and source links pinned to the exact commit used for the build. The browser loads this local catalogue rather than calling the GitHub Contents API at runtime. This avoids API rate limits and prevents the catalogue from silently drifting to a different branch revision.
 
-It uses the GitHub Contents API to list files and raw.githubusercontent.com to display source. No workflow or procedure is executed in the browser. The portal is a source browser, not an execution console.
+The portal fetches source text from the commit-pinned raw URL and inserts it as text; it does not interpret or execute repository content. If a browser blocks the preview, the direct source link remains available.
 
-## Local preview
+## Validation and publication
 
-Serve this directory with any static HTTP server. Opening the HTML file directly may prevent API fetches due to browser origin restrictions.
+- `.github/workflows/portal-preview.yml` builds and validates a preview artifact on the development branch. It does **not** deploy to the public Pages environment.
+- `.github/workflows/pages.yml` builds the same catalogue and deploys the site from `main`.
+- The public site is published only from `main`, after reviewed changes are integrated and GitHub Pages is configured to use GitHub Actions.
 
-## Deployment
+The preview artifact is available from the successful GitHub Actions run for 14 days. It is a build artifact, not a public preview URL.
 
-The Pages workflow deploys on pushes to `main` that change portal or catalog source files. Configure repository Settings → Pages → Build and deployment → Source: GitHub Actions. The repository currently reports Pages as disabled; a repository administrator must enable this setting. The deployment workflow does not publish this draft branch automatically.
+## Scope and safety
 
-## Security and scope
-
-- The portal is read-only and uses public repository content.
-- It does not request tokens, write to GitHub, or invoke workflow actions.
-- Content is rendered as text, not interpreted as HTML or executed.
-- Resource availability follows the `main` branch after changes are merged.
+The portal is a read-only documentation and resource browser. It does not instantiate, validate, approve, authorize, schedule, or execute workflows. Those capabilities remain separate framework responsibilities. A displayed template is not permission to run it.
