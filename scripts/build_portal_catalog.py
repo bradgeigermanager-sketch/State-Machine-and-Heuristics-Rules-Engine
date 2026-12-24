@@ -61,7 +61,7 @@ def _json_refs(value, found: set[str]) -> None:
 
 
 def build_catalog(root: Path, repository: str, commit: str) -> dict:
-    if not repository or not re.fullmatch(r"[^/\\s]+/[^/\\s]+", repository):
+    if not repository or not re.fullmatch(r"[^/\s]+/[^/\s]+", repository):
         raise ValueError("repository must be owner/name")
     if not re.fullmatch(r"[0-9a-fA-F]{40,64}", commit or ""):
         raise ValueError("commit must be a 40- or 64-character hexadecimal Git SHA")
