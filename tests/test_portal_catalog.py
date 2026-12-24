@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -67,6 +69,24 @@ class PortalCatalogTests(unittest.TestCase):
             self.assertIn(("workflow-generator/schemas/elements/child.schema.json", "workflow-generator/schemas/elements/base.schema.json"), edges)
             self.assertIn(("workflow-generator/schemas/elements/notes.md", "workflow-generator/schemas/elements/base.schema.json"), edges)
             self.assertEqual(len(edges), 2)
+
+    def test_cli_writes_valid_newline_terminated_json(self):
+        project = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "catalog.json"
+            subprocess.run([
+                sys.executable,
+                str(project / "scripts" / "build_portal_catalog.py"),
+                "--root", str(project),
+                "--repository", "bradgeigermanager-sketch/State-Machine-and-Heuristics-Rules-Engine",
+                "--commit", "e" * 40,
+                "--output", str(output),
+            ], check=True, capture_output=True, text=True)
+            raw = output.read_text(encoding="utf-8")
+            self.assertTrue(raw.endswith("\n"))
+            data = json.loads(raw)
+            self.assertEqual(data["resource_count"], len(data["items"]))
+            self.assertEqual(data["relationship_count"], len(data["relationships"]))
 
 
 if __name__ == "__main__":
