@@ -35,7 +35,24 @@ jobs:
             --output _site/catalog.json
           cp docs/portal/index.html _site/index.html
           test -s _site/catalog.json
-          python -c "import json; d=json.load(open('_site/catalog.json')); assert d['resource_count']==len(d['items']); assert all(x['source_url'].startswith('https://raw.githubusercontent.com/') for x in d['items']); print('Validated', d['resource_count'], 'catalogued resources')"
+          python - <<'PY'
+          import json
+          from pathlib import PurePosixPath
+          data = json.load(open("_site/catalog.json", encoding="utf-8"))
+          paths = {item["path"] for item in data["items"]}
+          assert data["resource_count"] == len(data["items"])
+          assert data["relationship_count"] == len(data["relationships"])
+          for edge in data["relationships"]:
+              assert edge["source_path"] in paths
+              assert edge["target_path"] in paths
+          for item in data["items"]:
+              assert item["source_url"].startswith("https://raw.githubusercontent.com/")
+              if "schema_summary" in item:
+                  summary = item["schema_summary"]
+                  assert summary["property_count"] == len(summary["properties"])
+          print("Validated", data["resource_count"], "resources,", data["relationship_count"], "relationships, and",
+                sum("schema_summary" in item for item in data["items"]), "schema summaries")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: workflow-portal-preview
