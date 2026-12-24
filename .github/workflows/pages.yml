@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/portal/**"
+      - "scripts/build_portal_catalog.py"
       - "workflow-generator/templates/**"
       - "workflow-generator/examples/**"
       - "workflow-generator/specifications/**"
@@ -20,27 +21,28 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Assemble static portal
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build version-pinned catalogue
+        run: |
+          python scripts/build_portal_catalog.py \
+            --repository "${GITHUB_REPOSITORY}" \
+            --commit "${GITHUB_SHA}" \
+            --output docs/portal/catalog.json
+      - name: Assemble site
         run: |
           test -s docs/portal/index.html
+          test -s docs/portal/catalog.json
           mkdir -p _site
           cp -R docs/portal/. _site/
-          cat > _site/README.txt <<'EOF'
-          Workflow & Template Library portal.
-          Source content remains in the repository under workflow-generator/.
-          EOF
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+          printf '%s\n' "Workflow & Template Library portal" > _site/README.txt
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
   deploy:
