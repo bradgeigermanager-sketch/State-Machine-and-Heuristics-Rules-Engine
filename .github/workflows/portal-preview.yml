@@ -1,0 +1,44 @@
+name: Validate Workflow Portal Preview
+
+on:
+  push:
+    branches:
+      - work/recent-paradigm-integration-2026-12-23
+    paths:
+      - "docs/portal/**"
+      - "scripts/build_portal_catalog.py"
+      - "tests/test_portal_catalog.py"
+      - "workflow-generator/templates/**"
+      - "workflow-generator/examples/**"
+      - "workflow-generator/specifications/**"
+      - "workflow-generator/schemas/**"
+      - "workflow-generator/ontology/**"
+      - ".github/workflows/portal-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test catalogue generator
+        run: python -m unittest discover -s tests -p 'test_portal_catalog.py' -v
+      - name: Build preview site
+        run: |
+          mkdir -p _site
+          python scripts/build_portal_catalog.py \
+            --repository "${GITHUB_REPOSITORY}" \
+            --commit "${GITHUB_SHA}" \
+            --output _site/catalog.json
+          cp docs/portal/index.html _site/index.html
+          test -s _site/catalog.json
+          python -c "import json; d=json.load(open('_site/catalog.json')); assert d['resource_count']==len(d['items']); assert all(x['source_url'].startswith('https://raw.githubusercontent.com/') for x in d['items']); print('Validated', d['resource_count'], 'catalogued resources')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workflow-portal-preview
+          path: _site/
+          if-no-files-found: error
+          retention-days: 14
