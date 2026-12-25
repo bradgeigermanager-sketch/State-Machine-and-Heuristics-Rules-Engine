@@ -1,0 +1,720 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-form-version="1.0-batch">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tool Library (Batch) — [Your Domain Here]</title>
+<style>
+  :root{--line:#111;--ok:#0a7a42;--warn:#b00020;--mut:#555;--hl:#fff3cd}
+  body{font-family:system-ui,Arial,sans-serif;max-width:1080px;margin:0 auto;padding:16px;line-height:1.5}
+  h1{font-size:22px} h2{font-size:17px;margin:0 0 6px} h3{font-size:15px;margin:0 0 6px}
+  .tool{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;scroll-margin-top:70px}
+  .tool.done{border-color:var(--ok)} .tool.blocked{border-color:var(--warn);background:#fff5f5}
+  .tool.next{outline:3px solid #111;outline-offset:2px;background:#f0f8ff}
+  .badge{display:inline-block;background:#111;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;margin-left:6px}
+  .badge.status{background:var(--mut)}
+  label{display:block;margin:8px 0 4px;font-weight:600;font-size:13px}
+  input,select,textarea{width:100%;padding:8px;border:1px solid #999;border-radius:6px;box-sizing:border-box;font-size:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:150px}
+  .help{font-size:12px;color:var(--mut)}
+  .comment{font-size:12px;color:#333;background:var(--hl);border:1px solid #ffca2a;padding:8px;border-radius:6px;margin:8px 0;white-space:pre-wrap;font-family:ui-monospace,monospace}
+  .example{background:#e8f5e9;border:1px solid #a5d6a7;padding:10px;border-radius:6px;margin:10px 0;font-size:13px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  button{padding:10px 14px;border-radius:6px;cursor:pointer}
+  .primary{background:#111;color:#fff} .danger{background:var(--warn);color:#fff}
+  pre{white-space:pre-wrap;background:#fff;border:1px solid #ddd;padding:10px;border-radius:6px;font-size:12px;overflow:auto}
+  #chainBar{position:sticky;top:0;background:#111;color:#fff;padding:10px 12px;border-radius:8px;font-size:13px;z-index:10;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  #chainBar button{background:#fff;color:#111;border:0}
+  .tool-errors{font-size:13px;color:var(--warn);white-space:pre-wrap;margin-top:8px}
+  .tool-result{font-size:13px;color:var(--ok);white-space:pre-wrap;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  th,td{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}
+  th{background:#eee} td input,td select{padding:6px;font-size:13px}
+  tr.active{outline:2px solid #111;background:#f0f8ff} tr.blocked td{border-color:var(--warn)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;background:#eee}
+  .pill.done{background:#d4edda} .pill.blocked{background:#f8d7da} .pill.stopped{background:#fff3cd}
+  #batchTable td.override{background:#fffbe6}
+  #batchTable select.override,#batchTable input.override{border:1px dashed #999;background:#fffbe6}
+  #batchTable .ov-row{display:flex;gap:4px;align-items:center}
+  #batchTable .ov-row select,#batchTable .ov-row input{flex:1;min-width:52px}
+  .lookups{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .lookups a{display:inline-block;padding:6px 10px;border:1px solid #111;border-radius:20px;font-size:12px;text-decoration:none;color:#111;background:#fff}
+  .lookups a:hover{background:#111;color:#fff}
+  .lookups small{width:100%;color:var(--mut);font-size:11px}
+  #presetPreview{background:#f6f6f6;border:1px solid #ddd;padding:10px;border-radius:6px;font-size:12px;white-space:pre-wrap}
+  #shareLinkOut{background:#f6f6f6;font-size:12px}
+  #presetImportBox{font-family:ui-monospace,monospace;font-size:12px}
+  @media print{#chainBar,.actions,.no-print{display:none}}
+</style>
+<!--
+LLM-TOOL-LIBRARY-INSTRUCTIONS (read first):
+1. This file is a TOOL LIBRARY, not a form. Call tools in chain order.
+2. Each <section data-tool="..."> is one tool. Read its <!-- TOOL: ... --> comment for INPUT/OUTPUT/VALIDATE/STOP/NEXT/LOOKUP.
+3. Chain: identify_item -> check_source -> validate_item -> export_save
+4. STOP if check_source found=true AND match=true -> export_save.
+5. STOP if validate_item valid=false -> do NOT proceed.
+6. One Tool Call = One Item. Do NOT mix two items in one call.
+7. Batch: items[] share one batch_id. Per-item overrides in item.overrides win over form.
+8. Presets: see <script id="preset-spec">. Apply preset -> overrides for all items -> tweak exceptions per row.
+9. Never guess. Use null / NOT_FOUND. Never invent IDs / prices / dates.
+10. JSON in export_save is single source of truth. HTML Y/N -> JSON true/false.
+11. Before "Done", call export_save and output JSON + SELF-CHECK.
+12. [YOUR DOMAIN RULE — e.g. "Do NOT press Buy / Borrow / Submit to preview. Read only."]
+-->
+<!--
+TOOL INDEX:
+1. identify_item — find the correct item
+2. check_source — check the primary source
+3. validate_item — validator, must pass before proceeding
+4. export_save — save / export / import, JSON + SELF-CHECK
+-->
+<!--
+HOW TO CUSTOMIZE THIS TEMPLATE (delete this comment in your copy):
+1. Rename tools: data-tool + TOOL: + NEXT: + head chain. Keep export_save last.
+2. Edit OVERRIDE_CONFIG in <script> — it defines which override columns appear in the batch table.
+   Format: [{tool:'check_source', key:'found', label:'Found', kind:'bool'}, ...]
+3. Edit VALIDATORS — replace CHECK_A_FAILED / CHECK_B_FAILED / PRICE_TOO_HIGH with your codes.
+4. Edit LOOKUPS — replace search_web / search_catalog / source_site with your URL builders.
+5. Edit doExport() — replace SELF-CHECK rules with your domain rules.
+6. Edit PRESET-SPEC below — replace example presets with your domain presets.
+7. Edit batch table <thead> — it must match OVERRIDE_CONFIG + item fields (see BATCH_COLUMNS in <script>).
+-->
+<script id="preset-spec" type="application/json">
+{"presets":[
+{"id":"default","label":"Default — Check then Validate","desc":"Normal flow. Check source, then validate.","profile":{"use":"Personal","goal":"Keep"},"overrides":{"check_source":{"found":false,"match":false}},"skip_tools":[],"note":"Starting points only. Change exceptions per row."},
+{"id":"check-only","label":"Check Only — No Validate","desc":"Check only, skip validation.","profile":{"use":"Personal","goal":"Check once"},"overrides":{"check_source":{"found":false,"match":false}},"skip_tools":["validate_item"],"note":"If found, STOP at check_source."},
+{"id":"strict","label":"Strict — Validate Everything","desc":"Validation required, no shortcuts.","profile":{"use":"Work","goal":"Keep"},"overrides":{"check_source":{"found":false,"match":false}},"skip_tools":[],"require_tools":["validate_item"],"note":"validate_item is forced even if check_source stops."}
+]}
+</script>
+</head>
+<body>
+<h1>Tool Library (Batch) — [Your Domain Here]</h1>
+<p class="help">Human: pick a preset, add items, run tools. LLM: read instructions in &lt;head&gt;, call tools in chain, finish with export_save + SELF-CHECK.</p>
+
+<div id="chainBar" aria-live="polite">
+  <strong id="chainStatus">Ready — start at Tool 1</strong>
+  <button onclick="goToNext()">Go to next tool →</button>
+  <button onclick="runTool('export_save')">Export / Save</button>
+  <span id="batchInfo"></span>
+</div>
+
+<!-- PROFILE -->
+<section class="tool" id="profileBox">
+  <h2>Profile <span class="badge">Fill once</span></h2>
+  <div class="row">
+    <div><label>Your name / org</label><input data-profile-field="user" value=""></div>
+    <div><label>Region / Location</label><input data-profile-field="region" value=""></div>
+    <div><label>Use</label><select data-profile-field="use"><option>Personal</option><option>Work</option><option>Public</option></select></div>
+    <div><label>Goal</label><select data-profile-field="goal"><option>Check once</option><option selected>Keep</option><option>Share</option></select></div>
+    <div><label>Batch ID</label><input data-profile-field="batch_id" value="batch-001"></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="saveProfile()">Save Profile</button><span id="profileStatus" class="help"></span></div>
+</section>
+
+<!-- PRESETS -->
+<section class="tool" id="presetBox">
+  <h2>Presets <span class="badge" id="activePresetBadge">No preset</span></h2>
+  <p class="help">Pick a preset → preview → Apply. Sets Profile + overrides for <b>all</b> items. Tweak exceptions per row in Batch table.</p>
+  <div class="row">
+    <div><label>Built-in / saved preset</label><select id="presetSelect"></select></div>
+    <div><label>Save current setup as custom preset</label><input id="presetName" placeholder="e.g. My team batch"></div>
+  </div>
+  <div class="actions">
+    <button class="primary" onclick="applyPreset()">Apply Preset to ALL Items</button>
+    <button onclick="saveCustomPreset()">Save Current as Custom Preset</button>
+    <button onclick="deleteCustomPreset()">Delete Selected Custom Preset</button>
+    <button onclick="clearPreset()">Clear Preset (keep items)</button>
+  </div>
+  <label>Preset preview</label><pre id="presetPreview">Select a preset to preview.</pre>
+  <div id="presetLog" class="help" style="white-space:pre-wrap"></div>
+  <div style="border-top:1px solid #ddd;margin-top:14px;padding-top:12px">
+    <h3>Share this preset</h3>
+    <div class="actions">
+      <button class="primary" onclick="exportPresetJSON()">Export Selected Preset — Copy JSON</button>
+      <button onclick="downloadPresetJSON()">Download Preset .json</button>
+      <button onclick="makeShareLink()">Make Share Link</button>
+      <button onclick="copyShareLink()">Copy Share Link</button>
+    </div>
+    <label>Share link</label><input id="shareLinkOut" readonly placeholder="Click “Make Share Link”">
+    <label>Import preset JSON</label><textarea id="presetImportBox" rows="5" placeholder='{"id":"my-preset","label":"My Preset","profile":{...},"overrides":{...}}'></textarea>
+    <div class="actions">
+      <button class="primary" onclick="importPresetJSON()">Import Preset JSON</button>
+      <button onclick="importPresetFromLink()">Import from Share Link</button>
+      <button onclick="clearPresetImport()">Clear</button>
+    </div>
+    <div id="presetShareLog" class="help" style="white-space:pre-wrap"></div>
+  </div>
+</section>
+
+<!-- BATCH -->
+<section class="tool" id="batchBox">
+  <h2>Batch — Items <span class="badge" id="batchCount">1 item</span></h2>
+  <p class="help">One row = one item. <b>Overrides</b> are per-item. Batch uses <b>override → form → item field</b>. Blank override = use form. Click a row to edit it below.</p>
+  <p class="help">To change override columns, edit <code>OVERRIDE_CONFIG</code> in &lt;script&gt; — the table is generated from it. The <code>&lt;thead&gt;</code> below is a fallback; JS rebuilds it on load.</p>
+  <div class="actions">
+    <button class="primary" onclick="addItem()">+ Add Item</button>
+    <button onclick="duplicateItem()">Duplicate Selected</button>
+    <button class="danger" onclick="removeSelected()">Remove Selected</button>
+    <button onclick="clearBatchResults()">Clear Results (keep items)</button>
+  </div>
+  <div class="actions" style="background:#f6f6f6;padding:10px;border-radius:8px">
+    <strong>Bulk fill overrides:</strong>
+    <span id="bulkFillControls"></span>
+    <button class="primary" onclick="bulkFillOverrides()">Apply to ALL Items</button>
+    <button onclick="clearAllOverrides()">Clear ALL Overrides</button>
+  </div>
+  <div style="overflow:auto">
+    <table id="batchTable">
+      <thead id="batchHead"><tr><th>✓</th><th>ID</th><th>Item name</th><th>Detail</th><th>Year</th><th>Overrides</th><th>Result</th><th>Status</th><th>Where</th></tr></thead>
+      <tbody id="batchBody"></tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <label style="flex:1">Batch action: <select id="batchToolSelect"></select></label>
+    <button class="primary" onclick="runBatchTool()">Run Selected Tool for ALL Items →</button>
+    <button onclick="runBatchChain()">Run Full Chain for ALL Items</button>
+  </div>
+  <div id="batchLog" class="help" style="white-space:pre-wrap;margin-top:8px"></div>
+</section>
+
+<!-- TOOL 1 -->
+<section class="tool" data-tool="identify_item" data-chain-order="1">
+  <h2>Tool 1: identify_item <span class="badge">INPUT → OUTPUT</span> <span class="badge status" id="st-identify_item">idle</span></h2>
+  <div class="comment"><!--
+TOOL: identify_item
+INPUT: item_name, item_detail, year, note
+OUTPUT: item_name, item_detail, year, note, error
+VALIDATE: REQUIRED
+LOOKUP: search_web, search_catalog
+NEXT: check_source
+EXAMPLE: identify_item("Example Item") -> {item_name:"Example Item", year:2024}
+TEST: identify_item("Ambiguous Name") -> ask for item_detail / year, do NOT guess
+--></div>
+  <div class="row">
+    <div><label>Item name</label><input name="item_name" data-type="text" data-bind="item_name" value="Example Item"></div>
+    <div><label>Detail</label><input name="item_detail" data-type="text" data-bind="item_detail" value=""></div>
+    <div><label>Year</label><input name="year" data-type="number" type="number" data-bind="year" value="2024"></div>
+  </div>
+  <label>Note</label><input name="note" data-type="text" data-bind="note" placeholder="Anything that helps identify it">
+  <label>Error</label><input name="error" data-type="text" placeholder="e.g. MISMATCH: Source A says 2024, Source B says 2025">
+  <div class="lookups" data-lookups></div>
+  <div class="actions"><button class="primary" data-run>Run Tool 1</button><button onclick="runBatchTool('identify_item')">Run Tool 1 for ALL Items</button></div>
+  <div class="tool-errors" id="err-identify_item"></div><div class="tool-result" id="out-identify_item"></div>
+</section>
+
+<!-- TOOL 2 -->
+<section class="tool" data-tool="check_source" data-chain-order="2">
+  <h2>Tool 2: check_source <span class="badge">INPUT → OUTPUT</span> <span class="badge status" id="st-check_source">idle</span></h2>
+  <div class="comment"><!--
+TOOL: check_source
+INPUT: found, match, url
+OUTPUT: found, match, url
+STOP: found=true AND match=true
+LOOKUP: search_web, source_site
+DO-NOT: Do NOT click through / submit / buy / borrow to preview. Read page only.
+NEXT: validate_item
+EXAMPLE: check_source("Example Item") -> {found:true, match:true} -> STOP, export_save
+--></div>
+  <div class="row">
+    <div><label>Found?</label><select name="found" data-type="bool"><option value="N">N</option><option value="Y">Y</option></select></div>
+    <div><label>Match? (right item, right version)</label><select name="match" data-type="bool"><option value="N">N</option><option value="Y">Y</option></select></div>
+    <div><label>URL</label><input name="url" data-type="url" placeholder="https://..."></div>
+  </div>
+  <div class="lookups" data-lookups></div>
+  <div class="actions"><button class="primary" data-run>Run Tool 2</button><button onclick="runBatchTool('check_source')">Run Tool 2 for ALL Items</button></div>
+  <div class="tool-errors" id="err-check_source"></div><div class="tool-result" id="out-check_source"></div>
+</section>
+
+<!-- TOOL 3 -->
+<section class="tool" data-tool="validate_item" data-chain-order="3" style="border:2px solid #b00020">
+  <h2>Tool 3: validate_item <span class="badge">VALIDATOR — MUST PASS BEFORE PROCEEDING</span> <span class="badge status" id="st-validate_item">idle</span></h2>
+  <div class="comment"><!--
+TOOL: validate_item
+INPUT: check_a, check_b, price, official_price
+OUTPUT: valid, errors, warnings
+VALIDATE: CHECK_A_FAILED, CHECK_B_FAILED, PRICE_TOO_HIGH
+BLOCK-IF-INVALID: true
+LOOKUP: search_web
+NEXT: export_save
+EXAMPLE VALID: validate_item(check_a=Y, check_b=Y, price=10, official=10) -> {valid:true}
+EXAMPLE INVALID: validate_item(price=100, official=10) -> {valid:false, errors:[PRICE_TOO_HIGH]}
+--></div>
+  <div class="row">
+    <div><label>Check A passes?</label><select name="check_a" data-type="bool"><option value="Y">Y</option><option value="N">N</option></select></div>
+    <div><label>Check B passes?</label><select name="check_b" data-type="bool"><option value="Y">Y</option><option value="N">N</option></select></div>
+    <div><label>Price</label><input name="price" data-type="number" type="number" step="0.01" value="10"></div>
+    <div><label>Official price</label><input name="official_price" data-type="number" type="number" step="0.01" value="10"></div>
+  </div>
+  <div class="row">
+    <div><label>Valid? (Y/N)</label><input name="valid" data-type="bool" readonly></div>
+    <div><label>Errors / Warnings</label><input name="errors" data-type="text" readonly></div>
+  </div>
+  <div class="lookups" data-lookups></div>
+  <div class="actions"><button class="primary" data-run>Run Tool 3 — Validate</button><button onclick="runBatchTool('validate_item')">Validate ALL Items</button></div>
+  <div class="tool-errors" id="err-validate_item"></div><div class="tool-result" id="out-validate_item"></div>
+</section>
+
+<!-- TOOL 4 — export_save: ALWAYS LAST -->
+<section class="tool" data-tool="export_save" data-chain-order="99" style="border:2px solid #111;background:#f6f6f6">
+  <h2>Tool 4: export_save <span class="badge">SAVE / EXPORT / IMPORT</span> <span class="badge status" id="st-export_save">idle</span></h2>
+  <div class="comment"><!--
+TOOL: export_save
+INPUT: result, items_count
+OUTPUT: json, csv, self_check
+VALIDATE: EXPORT_COMPLETE
+DO-NOT: Do NOT output prose only. Always output JSON.
+NEXT: (end)
+--></div>
+  <div class="row">
+    <div><label>Result (selected item)</label><select name="result" data-type="text" data-bind="result"><option>Done</option><option>Not Found</option><option>Don't Proceed</option><option>Needs Review</option></select></div>
+    <div><label>Items Count</label><input name="items_count" data-type="number" type="number" value="1" readonly></div>
+  </div>
+  <label>SELF-CHECK</label><pre id="selfcheck">Not run yet.</pre>
+  <label>JSON (single source of truth)</label><pre id="jsonOut">{}</pre>
+  <label>CSV preview</label><pre id="csvOut"></pre>
+  <div class="actions">
+    <button class="primary" data-run>Run Tool 4 — Save / Export</button>
+    <button onclick="copyText('jsonOut')">Copy JSON</button>
+    <button onclick="downloadJSON()">Download JSON</button>
+    <button onclick="downloadCSV()">Download CSV</button>
+    <button onclick="window.print()">Print / PDF</button>
+  </div>
+  <label>Import JSON</label><textarea id="importBox" rows="4" placeholder='{"version":"1.0",...}'></textarea>
+  <div class="actions"><button onclick="importJSON()">Import JSON</button><button class="danger" onclick="resetAll()">Reset All</button></div>
+  <div class="tool-errors" id="err-export_save"></div><div class="tool-result" id="out-export_save"></div>
+</section>
+
+<script>
+/* ============================================================
+   GENERIC BATCH ENGINE — DOM is spec.
+   CUSTOMIZE ONLY:
+     1. OVERRIDE_CONFIG + BATCH_COLUMNS (below)
+     2. VALIDATORS
+     3. LOOKUPS
+     4. doExport() checks
+     5. preset-spec in <head>
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const KEY='tool-library-template-batch-1-0';
+const PRESET_KEY='tool-library-template-batch-presets-1-0';
+const esc=s=>encodeURIComponent(String(s??'').trim());
+
+/* ---------- EDIT THIS: Batch columns + override columns ---------- */
+/* BATCH_COLUMNS: columns shown for item fields (editable in table). */
+/* Each entry: {key, label, kind: 'text'|'number'|'select', options?: []} */
+const BATCH_COLUMNS=[
+  {key:'item_name', label:'Item name', kind:'text'},
+  {key:'item_detail', label:'Detail', kind:'text'},
+  {key:'year', label:'Year', kind:'number'},
+];
+/* OVERRIDE_CONFIG: override columns. One group per tool. */
+/* kind: 'bool' = Y/N/— select, 'number' = number input, 'text' = text input */
+const OVERRIDE_CONFIG=[
+  {tool:'check_source', label:'Check Source', fields:[
+    {key:'found', label:'Found', kind:'bool'},
+    {key:'match', label:'Match', kind:'bool'},
+  ]},
+  {tool:'validate_item', label:'Validate', fields:[
+    {key:'price', label:'Price', kind:'number', placeholder:'10'},
+    {key:'check_a', label:'Check A', kind:'bool'},
+  ]},
+];
+
+/* ---------- Parse DOM ---------- */
+function collectProfile(){const p={};document.querySelectorAll('[data-profile-field]').forEach(el=>p[el.dataset.profileField]=el.value.trim());return p;}
+function parseComment(sec){
+  const w=document.createTreeWalker(sec,NodeFilter.SHOW_COMMENT);let n,txt='';
+  while(n=w.nextNode()){if(n.data.includes('TOOL:')){txt=n.data;break;}}
+  const get=k=>{const m=txt.match(new RegExp(k+':\\s*(.+)','i'));return m?m[1].trim():'';};
+  const list=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+  return {raw:txt,input:list(get('INPUT')),output:list(get('OUTPUT')),validate:list(get('VALIDATE')),stop:get('STOP'),next:get('NEXT'),lookup:list(get('LOOKUP')),block:/BLOCK-IF-INVALID:\s*true/i.test(txt)};
+}
+function parseFields(sec){return [...sec.querySelectorAll('input[name],select[name],textarea[name]')].map(el=>({el,key:el.name,type:el.dataset.type||el.type||'text',bind:el.dataset.bind||null}));}
+const TOOLS=[...document.querySelectorAll('section[data-tool]:not(#profileBox):not(#presetBox):not(#batchBox)')].map(s=>({...parseComment(s),id:s.dataset.tool,order:+s.dataset.chainOrder||99,section:s,fields:parseFields(s)})).sort((a,b)=>a.order-b.order);
+const TOOL_BY_ID=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
+
+/* ---------- EDIT THIS: Lookups ---------- */
+const LOOKUPS={
+  search_web:t=>({label:'Web search',url:`https://www.google.com/search?q=${esc(t.item_name+' '+t.year)}`}),
+  search_catalog:t=>({label:'Catalog search',url:`https://www.google.com/search?q=${esc(t.item_name+' catalog')}`}),
+  source_site:t=>({label:'Source site search',url:`https://www.google.com/search?q=${esc('site:example.com '+t.item_name)}`}),
+};
+function renderLookups(){
+  const t=currentItem();
+  for(const tool of TOOLS){
+    const box=tool.section.querySelector('[data-lookups]'); if(!box) continue;
+    if(!tool.lookup.length){box.innerHTML='';continue;}
+    box.innerHTML=tool.lookup.map(k=>{const L=LOOKUPS[k]; if(!L) return ''; const {label,url}=L(t); return `<a href="${url}" target="_blank" rel="noopener">${label} ↗</a>`;}).join('')+`<small>Read-only links for “${t.item_name||'—'}”.</small>`;
+  }
+}
+
+/* ---------- State ---------- */
+let state; try{state=JSON.parse(localStorage.getItem(KEY))||null;}catch{state=null;}
+state=state||{version:'1.0-batch',profile:collectProfile(),items:[{id:'item-1',item_name:'Example Item',item_detail:'',year:2024,result:'Done'}],tool_calls:[],stopped:null,batch_id:'',active_preset:null,preset_skip_tools:[],preset_require_tools:[]};
+if(!state.items.length) state.items=[{id:'item-1'}];
+let selectedIdx=0;
+function currentItem(){return state.items[selectedIdx]||state.items[0]||{};}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}
+function coerce(f,raw){
+  if(f.type==='bool'){if(typeof raw==='string'){const v=raw.trim().toUpperCase(); if(v==='Y'||v==='TRUE')return true; if(v==='N'||v==='FALSE')return false;} return !!raw;}
+  if(f.type==='number') return raw===''||raw==null?null:+raw;
+  return typeof raw==='string'?raw.trim():raw;
+}
+function collect(tool){const d={}; for(const f of tool.fields) d[f.key]=coerce(f,f.el.value); return d;}
+function syncFormFromTitle(){
+  const t=currentItem();
+  for(const tool of TOOLS){ for(const f of tool.fields){ if(!f.bind) continue; const v=t[f.bind]; if(v==null) continue; f.el.value=f.type==='bool'?(v?'Y':'N'):v; } }
+  const r=TOOL_BY_ID['export_save']?.fields.find(f=>f.key==='result'); if(r&&t.result) r.el.value=t.result;
+  renderLookups();
+}
+function syncTitleFromForm(){
+  const t=currentItem();
+  for(const tool of TOOLS){ for(const f of tool.fields){ if(!f.bind) continue; t[f.bind]=coerce(f,f.el.value); } }
+  const r=TOOL_BY_ID['export_save']?.fields.find(f=>f.key==='result'); if(r) t.result=r.el.value;
+}
+
+/* ---------- EDIT THIS: Validators ---------- */
+const VALIDATORS={
+  REQUIRED:(d,s,tool)=>tool.fields.filter(f=>!['error','errors','warnings'].includes(f.key)&&f.el.hasAttribute('required')&&!d[f.key]).map(f=>'MISSING: '+f.key),
+  CHECK_A_FAILED:d=> d.check_a===false ? ['CHECK_A_FAILED'] : [],
+  CHECK_B_FAILED:d=> d.check_b===false ? ['CHECK_B_FAILED'] : [],
+  PRICE_TOO_HIGH:d=> d.official_price && d.price>3*d.official_price ? [`PRICE_TOO_HIGH: ${d.price} > 3x official ${d.official_price}`] : [],
+  EXPORT_COMPLETE:(d,s)=>{const miss=[]; for(const it of s.items){ if(!(it.item_name&&it.year)) miss.push(`${it.item_name||it.id}: missing item_name/year`); if(it.result==='Done'&&!s.tool_calls.some(c=>c.tool==='validate_item'&&c.item_id===it.id)) miss.push(`${it.item_name||it.id}: validate_item not called before Done`);} return miss.map(m=>'EXPORT: '+m);},
+};
+function runValidators(tool,data){
+  const errs=[],warns=[];
+  for(const code of tool.validate){const fn=VALIDATORS[code]; if(!fn) continue; for(const e of fn(data,state,tool)||[]){ if(String(e).startsWith('WARNING:')) warns.push(String(e).replace('WARNING:','')); else errs.push(e);} }
+  return {errs,warns};
+}
+function evalStop(rule,data){
+  if(!rule) return false;
+  return rule.split(/\s+AND\s+/i).every(cl=>{const m=cl.trim().match(/^([\w]+)\s*=\s*(true|false|[\w-]+)$/i); if(!m) return false; const exp=m[2]==='true'?true:m[2]==='false'?false:m[2]; return data[m[1]]===exp;});
+}
+
+/* ---------- Batch + overrides (generic, driven by OVERRIDE_CONFIG) ---------- */
+function getOverrides(t){return t.overrides||(t.overrides={});}
+function overrideControl(tool,key,kind,i,value,placeholder){
+  const common=`onchange="setOverride(${i},'${tool}','${key}',this.value==='' ? null : ${kind==='bool' ? "this.value==='true'" : kind==='number' ? '+this.value' : 'this.value'})"`;
+  if(kind==='bool'){
+    const v=value==null?'':String(value);
+    return `<select class="override" ${common}><option value="" ${v===''?'selected':''}>— form</option><option value="false" ${v==='false'?'selected':''}>N</option><option value="true" ${v==='true'?'selected':''}>Y</option></select>`;
+  }
+  if(kind==='number') return `<input class="override" type="number" step="0.01" placeholder="${placeholder||''}" value="${value??''}" ${common}>`;
+  return `<input class="override" placeholder="${placeholder||''}" value="${value??''}" ${common}>`;
+}
+function setOverride(i,tool,key,value){
+  const t=state.items[i]; const o=getOverrides(t); if(!o[tool]) o[tool]={};
+  if(value==null) delete o[tool][key]; else o[tool][key]=value;
+  if(Object.keys(o[tool]).length===0) delete o[tool];
+  persist(); renderBatch(); renderExport(); if(i===selectedIdx) syncFormFromTitle();
+}
+function renderBulkFill(){
+  // One bulk control per override field, generated from OVERRIDE_CONFIG
+  $('bulkFillControls').innerHTML = OVERRIDE_CONFIG.flatMap(g => g.fields.map(f => {
+    const id = `bulk_${g.tool}_${f.key}`;
+    if(f.kind === 'bool') return `<label>${g.label} ${f.label}? <select id="${id}"><option value="">—</option><option value="false">N</option><option value="true">Y</option></select></label>`;
+    return `<label>${g.label} ${f.label} <input id="${id}" type="${f.kind==='number'?'number':'text'}" placeholder="${f.placeholder||''}" style="width:100px"></label>`;
+  })).join('');
+}
+function bulkFillOverrides(){
+  for(const g of OVERRIDE_CONFIG){
+    for(const f of g.fields){
+      const el = $(`bulk_${g.tool}_${f.key}`); if(!el || el.value === '') continue;
+      const val = f.kind === 'bool' ? (el.value === 'true') : f.kind === 'number' ? +el.value : el.value;
+      state.items.forEach(t => { const o = getOverrides(t); (o[g.tool] ??= {})[f.key] = val; });
+    }
+  }
+  persist(); renderBatch(); renderExport();
+  $('batchLog').textContent = `Bulk fill applied to ${state.items.length} items. Tweak exceptions per row.`;
+}
+function clearAllOverrides(){ if(!confirm('Clear ALL per-item overrides?')) return; state.items.forEach(t => delete t.overrides); persist(); renderBatch(); renderExport(); }
+function renderBatch(){
+  // Rebuild <thead> from BATCH_COLUMNS + OVERRIDE_CONFIG so it always matches config
+  $('batchHead').innerHTML = `<tr><th>✓</th><th>ID</th>${BATCH_COLUMNS.map(c => `<th>${c.label}</th>`).join('')}${OVERRIDE_CONFIG.map(g => `<th>${g.label}<br>${g.fields.map(f => f.label).join(' / ')}</th>`).join('')}<th>Result</th><th>Status</th><th>Where</th></tr>`;
+  const body = $('batchBody'); body.innerHTML = '';
+  state.items.forEach((t, i) => {
+    const o = getOverrides(t);
+    const tr = document.createElement('tr');
+    tr.className = (i === selectedIdx ? 'active ' : '') + (t._status === 'blocked' ? 'blocked' : '');
+    let html = `<td><input type="radio" name="sel" ${i===selectedIdx?'checked':''} onclick="selectTitle(${i})"></td><td>${t.id||''}</td>`;
+    for(const c of BATCH_COLUMNS){
+      if(c.kind === 'select') html += `<td><select onchange="editTitle(${i},'${c.key}',this.value)">${(c.options||[]).map(opt => `<option ${t[c.key]===opt?'selected':''}>${opt}</option>`).join('')}</select></td>`;
+      else if(c.kind === 'number') html += `<td><input type="number" value="${t[c.key]??''}" onchange="editTitle(${i},'${c.key}',this.value==='' ? null : +this.value)"></td>`;
+      else html += `<td><input value="${t[c.key]||''}" onchange="editTitle(${i},'${c.key}',this.value)"></td>`;
+    }
+    for(const g of OVERRIDE_CONFIG){
+      const og = o[g.tool] || {};
+      html += `<td class="override">${g.fields.map(f => `<div class="ov-row"><label>${f.label}</label>${overrideControl(g.tool, f.key, f.kind, i, og[f.key], f.placeholder)}</div>`).join('')}</td>`;
+    }
+    html += `<td><select onchange="editTitle(${i},'result',this.value)"><option>Done</option><option>Not Found</option><option>Don't Proceed</option><option>Needs Review</option></select></td><td><span class="pill ${t._status||''}">${t._status||'idle'}</span></td><td>${t._where||''}</td>`;
+    tr.innerHTML = html;
+    // Set result select value (position: after overrides)
+    const selects = tr.querySelectorAll('select');
+    selects[selects.length - 1].value = t.result || 'Done';
+    tr.addEventListener('click', e => { if(e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') selectTitle(i); });
+    body.appendChild(tr);
+  });
+  $('batchCount').textContent = `${state.items.length} item(s)`;
+  $('batchInfo').textContent = state.batch_id ? `Batch: ${state.batch_id} · ${state.items.length} item(s) · Selected: ${currentItem().item_name||''}` : '';
+  const sel = $('batchToolSelect'); if(sel && !sel.options.length) sel.innerHTML = TOOLS.map(t => `<option value="${t.id}">${t.id}</option>`).join('');
+  const cnt = TOOL_BY_ID['export_save']?.fields.find(f => f.key === 'items_count'); if(cnt) cnt.el.value = state.items.length;
+}
+function editTitle(i,key,val){ state.items[i][key]=val; if(i===selectedIdx) syncFormFromTitle(); persist(); renderBatch(); renderExport(); }
+function selectTitle(i){ syncTitleFromForm(); selectedIdx=i; syncFormFromTitle(); renderBatch(); }
+function addItem(){
+  const n = state.items.length + 1;
+  state.items.push({ id:`item-${n}`, item_name:'', item_detail:'', year:'', result:'Done' });
+  selectedIdx = state.items.length - 1; persist(); renderBatch(); syncFormFromTitle(); renderExport();
+}
+function duplicateItem(){ const c = structuredClone(currentItem()); c.id = `item-${state.items.length+1}`; c._status='idle'; state.items.push(c); selectedIdx = state.items.length - 1; persist(); renderBatch(); syncFormFromTitle(); }
+function removeSelected(){ if(state.items.length <= 1) return alert('Keep at least 1 item.'); state.items.splice(selectedIdx, 1); selectedIdx = Math.max(0, selectedIdx-1); persist(); renderBatch(); syncFormFromTitle(); renderExport(); }
+function clearBatchResults(){ state.items.forEach(t => { delete t._status; delete t._where; t.result='Done'; }); state.tool_calls=[]; persist(); renderBatch(); renderExport(); }
+
+/* ---------- Runner ---------- */
+let currentToolId = TOOLS[0]?.id;
+function setChain(msg,nextId){ $('chainStatus').textContent=msg; TOOLS.forEach(t=>t.section.classList.toggle('next',t.id===nextId)); if(nextId) currentToolId=nextId; }
+function goToNext(){ TOOL_BY_ID[currentToolId]?.section.scrollIntoView({behavior:'smooth',block:'start'}); }
+function mark(tool,errs){ const b=$('st-'+tool.id); if(b) b.textContent=errs.length?'BLOCKED':'DONE'; tool.section.classList.toggle('done',!errs.length); tool.section.classList.toggle('blocked',!!errs.length); $('err-'+tool.id).textContent=errs.length?errs.join('\n'):''; $('out-'+tool.id).textContent=errs.length?'':'OK — saved to state.'; }
+function runToolForTitle(toolId, titleIdx, opts={}){
+  const tool = TOOL_BY_ID[toolId]; if(!tool) return {errs:['Unknown tool']};
+  const prev = selectedIdx; selectedIdx = titleIdx; syncFormFromTitle();
+  const t = state.items[titleIdx];
+  const data = collect(tool);
+  for(const f of tool.fields){ if(f.bind && t[f.bind] != null) data[f.bind] = t[f.bind]; }
+  if(opts.useOverrides !== false){
+    const ov = (t.overrides || {})[toolId] || {};
+    for(const [k,v] of Object.entries(ov)){ if(v != null) data[k] = v; }
+    if(Object.keys(ov).length) data._override_used = true;
+  }
+  const {errs,warns} = runValidators(tool, data);
+  if(tool.output.includes('valid')){ data.valid = errs.length===0; data.warnings = warns; }
+  if(tool.output.includes('errors')) data.errors = errs;
+  if(toolId === 'export_save') data.result = t.result;
+  Object.assign(t, data); t.batch_id = state.batch_id || state.profile.batch_id || '';
+  t._status = errs.length ? 'blocked' : (evalStop(tool.stop, data) ? 'stopped' : 'done');
+  if(data.found && data.match) t._where = toolId.replace('check_','');
+  state.tool_calls.push({ tool: toolId, item_id: t.id, input: data, errors: errs, warnings: warns, at: today(), batch_id: t.batch_id, overrides_used: !!data._override_used });
+  selectedIdx = prev; syncFormFromTitle();
+  return { errs, warns, data, stop: evalStop(tool.stop, data), blocked: tool.block && errs.length > 0 };
+}
+function runTool(toolId){
+  state.profile = collectProfile(); state.batch_id = state.profile.batch_id || ''; syncTitleFromForm();
+  const res = runToolForTitle(toolId, selectedIdx, {useOverrides:false});
+  const tool = TOOL_BY_ID[toolId]; mark(tool, res.errs);
+  if(toolId === 'export_save') doExport();
+  if(res.stop) setChain(`STOP RULE: ${toolId} — ${tool.stop} → export_save.`, 'export_save');
+  else if(res.blocked) setChain(`BLOCKED: ${toolId} — ${res.errs.join('; ')}`, 'export_save');
+  else if(tool.next && TOOL_BY_ID[tool.next]) setChain(`✓ ${toolId} done → Next: ${tool.next}`, tool.next);
+  persist(); renderBatch(); renderExport();
+}
+function runBatchTool(toolId){
+  const id = toolId || $('batchToolSelect').value; if(!id) return;
+  state.profile = collectProfile(); state.batch_id = state.profile.batch_id || `batch-${today()}-${id}`; syncTitleFromForm();
+  const log = []; let stopped=[], blocked=[];
+  state.items.forEach((t,i)=>{
+    const r = runToolForTitle(id, i, {useOverrides:true});
+    const ovMark = (t.overrides?.[id] && Object.keys(t.overrides[id]).length) ? ' [override]' : '';
+    log.push(`${t.item_name||t.id}: ${r.errs.length ? 'BLOCKED '+r.errs.join('; ') : r.stop ? 'STOPPED (found)' : 'DONE'}${ovMark}`);
+    if(r.stop) stopped.push(t.item_name||t.id); if(r.blocked) blocked.push(t.item_name||t.id);
+  });
+  const tool = TOOL_BY_ID[id]; mark(tool, blocked.length ? [`Blocked for: ${blocked.join(', ')}`] : []);
+  $('batchLog').textContent = `Batch run: ${id} · batch_id=${state.batch_id}\n` + log.join('\n');
+  if(stopped.length) setChain(`STOP: ${id} found for ${stopped.join(', ')} → export_save.`, 'export_save');
+  else if(blocked.length) setChain(`BLOCKED: ${id} for ${blocked.join(', ')}`, 'export_save');
+  else if(tool.next) setChain(`Batch ✓ ${id} for ${state.items.length} items → Next: ${tool.next}`, tool.next);
+  if(id === 'export_save') doExport();
+  persist(); renderBatch(); renderExport();
+}
+function runBatchChain(){
+  const skip = new Set(state.preset_skip_tools || []);
+  const chain = TOOLS.filter(t => t.id !== 'export_save' && !skip.has(t.id)).map(t => t.id);
+  for(const id of chain){ state.items.forEach((t,i) => { if(t._status !== 'stopped' && t._status !== 'blocked') runToolForTitle(id, i, {useOverrides:true}); }); }
+  for(const id of (state.preset_require_tools || [])){ if(skip.has(id)) continue; state.items.forEach((t,i) => { if(t._status !== 'blocked') runToolForTitle(id, i, {useOverrides:true}); }); }
+  runBatchTool('export_save');
+  $('batchLog').textContent += `\n\nPreset: ${state.active_preset||'none'} · Skipped: ${[...skip].join(', ')||'none'} · Required: ${(state.preset_require_tools||[]).join(', ')||'none'}`;
+}
+
+/* ---------- Export ---------- */
+function doExport(){
+  const checks=[];
+  for(const t of state.items){
+    checks.push([`${t.item_name||t.id}: Item name + Year`, !!(t.item_name && t.year)]);
+    checks.push([`${t.item_name||t.id}: Result set`, !!t.result]);
+    checks.push([`${t.item_name||t.id}: validate_item before Done`, !(t.result === 'Done' && !state.tool_calls.some(c => c.tool === 'validate_item' && c.item_id === t.id))]);
+  }
+  const fail = checks.filter(c => !c[1]).map(c => c[0]);
+  $('selfcheck').textContent = (fail.length ? 'SELF-CHECK: FAIL\n' : 'SELF-CHECK: Pass\n') + checks.map(c => (c[1] ? '✓ ' : '✗ ') + c[0]).join('\n') + (fail.length ? `\n\nIncomplete: ${fail.join(', ')}` : '');
+  $('out-export_save').textContent = fail.length ? ('Incomplete: ' + fail.join(', ')) : 'Saved ✓ — JSON is the record.';
+}
+function renderExport(){
+  $('jsonOut').textContent = JSON.stringify(state, null, 2);
+  const h = ['Item','Detail','Year','Result','Price','Where Found','Notes'];
+  const rows = state.items.map(t => [t.item_name, t.item_detail, t.year, t.result, t.price ?? '', t._where || '', [(t.errors||[]).join('; '), t.overrides ? `overrides=${JSON.stringify(t.overrides)}` : ''].filter(Boolean).join(' | ')]);
+  $('csvOut').textContent = h.join(',') + '\n' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+}
+function saveProfile(){ state.profile = collectProfile(); state.batch_id = state.profile.batch_id || ''; persist(); $('profileStatus').textContent = 'Saved ✓ ' + today(); renderBatch(); }
+function copyText(id){ const el = $(id) || document.querySelector(`[name="${id}"]`); navigator.clipboard.writeText(el?.value || el?.textContent || '').then(() => alert('Copied')); }
+function dl(b,n){ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=n; a.click(); }
+function downloadJSON(){ dl(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}), 'tool-library-export.json'); }
+function downloadCSV(){ dl(new Blob([$('csvOut').textContent],{type:'text/csv'}), 'tool-library-export.csv'); }
+function importJSON(){ try{ const s=JSON.parse($('importBox').value); state=s; if(!state.items?.length) state.items=[{}]; selectedIdx=0; document.querySelectorAll('[data-profile-field]').forEach(el=>{if(state.profile?.[el.dataset.profileField]!=null) el.value=state.profile[el.dataset.profileField];}); persist(); renderBatch(); syncFormFromTitle(); renderExport(); alert('Imported ✓'); }catch(e){ alert('Invalid JSON: '+e.message); } }
+function resetAll(){ if(confirm('Reset all?')){ localStorage.removeItem(KEY); location.reload(); } }
+
+/* ---------- Presets (generic — same shape for every domain) ---------- */
+function loadPresetSpec(){ try{ return JSON.parse(document.getElementById('preset-spec').textContent); }catch{ return {presets:[]}; } }
+function loadCustomPresets(){ try{ return JSON.parse(localStorage.getItem(PRESET_KEY)) || []; }catch{ return []; } }
+function allPresets(){ return [...loadPresetSpec().presets, ...loadCustomPresets().map(p => ({...p, _custom:true}))]; }
+function renderPresetSelect(){ const sel=$('presetSelect'); if(!sel) return; sel.innerHTML=allPresets().map(p=>`<option value="${p.id}">${p._custom?'★ ':''}${p.label}${p._custom?' (custom)':''}</option>`).join(''); renderPresetPreview(); }
+function getSelectedPreset(){ return allPresets().find(p => p.id === $('presetSelect').value); }
+function renderPresetPreview(){
+  const p=getSelectedPreset(); if(!p){ $('presetPreview').textContent='No preset.'; return; }
+  const lines=[`${p.label}${p._custom?' (custom)':''}`, p.desc||'', '', 'Profile to set:', JSON.stringify(p.profile||{},null,2), '', 'Overrides to set for ALL items:', JSON.stringify(p.overrides||{},null,2)];
+  if(p.skip_tools?.length) lines.push(`\nSkip tools: ${p.skip_tools.join(', ')}`);
+  if(p.require_tools?.length) lines.push(`Require tools: ${p.require_tools.join(', ')}`);
+  if(p.note) lines.push(`\nNote: ${p.note}`);
+  $('presetPreview').textContent=lines.join('\n');
+}
+function applyPreset(){
+  const p=getSelectedPreset(); if(!p) return alert('No preset selected.');
+  if(!confirm(`Apply preset "${p.label}"?\n\nSets Profile + overrides for ALL ${state.items.length} item(s). You can still tweak per-row exceptions after.`)) return;
+  if(p.profile){ state.profile={...state.profile,...p.profile}; document.querySelectorAll('[data-profile-field]').forEach(el=>{if(p.profile[el.dataset.profileField]!=null) el.value=p.profile[el.dataset.profileField];}); state.batch_id=state.profile.batch_id||state.batch_id; }
+  state.items.forEach(t=>{ t.overrides=t.overrides||{}; for(const [tool,fields] of Object.entries(p.overrides||{})){ t.overrides[tool]={...(t.overrides[tool]||{}),...structuredClone(fields)}; } t._status='idle'; delete t._where; });
+  state.active_preset=p.id; state.preset_skip_tools=p.skip_tools||[]; state.preset_require_tools=p.require_tools||[];
+  $('activePresetBadge').textContent=`Active: ${p.label}`;
+  $('presetLog').textContent=`Applied "${p.label}" to ${state.items.length} item(s).\nProfile: ${JSON.stringify(p.profile||{})}\nOverrides: ${JSON.stringify(p.overrides||{})}`;
+  persist(); renderBatch(); syncFormFromTitle(); renderExport();
+}
+function saveCustomPreset(){
+  const name=$('presetName').value.trim(); if(!name) return alert('Enter a name for the custom preset first.');
+  const custom={id:'custom-'+Date.now(),label:name,desc:`Saved from current setup on ${today()}.`,profile:{...collectProfile()},overrides:structuredClone(currentItem().overrides||{}),skip_tools:[...(state.preset_skip_tools||[])],require_tools:[...(state.preset_require_tools||[])],note:'Custom preset — saved in this browser.',_custom:true};
+  const list=loadCustomPresets(); list.push(custom); localStorage.setItem(PRESET_KEY,JSON.stringify(list));
+  renderPresetSelect(); $('presetSelect').value=custom.id; renderPresetPreview();
+  $('presetLog').textContent=`Saved custom preset "${name}". It appears with ★.`;
+}
+function deleteCustomPreset(){
+  const p=getSelectedPreset(); if(!p) return; if(!p._custom) return alert('Built-in presets cannot be deleted.');
+  if(!confirm(`Delete custom preset "${p.label}"?`)) return;
+  localStorage.setItem(PRESET_KEY,JSON.stringify(loadCustomPresets().filter(x=>x.id!==p.id))); renderPresetSelect(); $('presetLog').textContent=`Deleted "${p.label}".`;
+}
+function clearPreset(){
+  state.active_preset=null; state.preset_skip_tools=[]; state.preset_require_tools=[]; state.items.forEach(t=>delete t.overrides);
+  $('activePresetBadge').textContent='No preset'; $('presetLog').textContent='Preset cleared. Overrides cleared. Items kept.';
+  persist(); renderBatch(); renderExport();
+}
+
+/* ---------- Preset sharing (generic) ---------- */
+function validToolIds(){ return new Set(TOOLS.map(t=>t.id)); }
+function validProfileKeys(){ return new Set([...document.querySelectorAll('[data-profile-field]')].map(el=>el.dataset.profileField)); }
+function validatePreset(p){
+  const errs=[]; if(!p||typeof p!=='object') return ['Preset must be a JSON object.'];
+  if(!p.id||typeof p.id!=='string') errs.push('Missing "id" (string).');
+  if(!p.label||typeof p.label!=='string') errs.push('Missing "label" (string).');
+  if(p.profile&&typeof p.profile!=='object') errs.push('"profile" must be an object.');
+  if(p.profile){ const valid=validProfileKeys(); for(const k of Object.keys(p.profile)){ if(!valid.has(k)) errs.push(`Unknown profile key: "${k}".`); } }
+  if(p.overrides&&typeof p.overrides!=='object') errs.push('"overrides" must be an object keyed by tool id.');
+  if(p.overrides){ const vt=validToolIds(); for(const [tool,fields] of Object.entries(p.overrides)){ if(!vt.has(tool)) errs.push(`Unknown tool in overrides: "${tool}".`); if(!fields||typeof fields!=='object') errs.push(`overrides.${tool} must be an object.`); } }
+  for(const key of ['skip_tools','require_tools']){ if(p[key]!=null){ if(!Array.isArray(p[key])) errs.push(`"${key}" must be an array.`); else for(const t of p[key]) if(!validToolIds().has(t)) errs.push(`Unknown tool in ${key}: "${t}".`); } }
+  return errs;
+}
+function cleanPreset(p){ return {id:String(p.id).trim(),label:String(p.label).trim(),desc:p.desc||'',profile:p.profile||{},overrides:p.overrides||{},skip_tools:p.skip_tools||[],require_tools:p.require_tools||[],note:p.note||'',_custom:true}; }
+function selectedPresetJSON(){ const p=getSelectedPreset(); if(!p) return null; const {_custom,...rest}=p; return rest; }
+function exportPresetJSON(){
+  const p=selectedPresetJSON(); if(!p) return alert('No preset selected.');
+  const json=JSON.stringify(p,null,2);
+  navigator.clipboard.writeText(json).then(()=>$('presetShareLog').textContent=`Copied preset "${p.label}" JSON to clipboard.`,()=>{$('presetImportBox').value=json; $('presetShareLog').textContent='Clipboard blocked — JSON placed in Import box.';});
+}
+function downloadPresetJSON(){
+  const p=selectedPresetJSON(); if(!p) return alert('No preset selected.');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})); a.download=`preset-${p.id}.json`; a.click();
+  $('presetShareLog').textContent=`Downloaded preset-${p.id}.json`;
+}
+function encodePresetToHash(p){ return '#preset='+btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function decodePresetFromHash(hash){
+  const m=(hash||'').match(/#preset=([A-Za-z0-9_-]+)/); if(!m) return null;
+  try{ return JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ return {__error:'Could not decode preset from link: '+e.message}; }
+}
+function makeShareLink(){
+  const p=selectedPresetJSON(); if(!p) return alert('No preset selected.');
+  const url=location.origin+location.pathname+encodePresetToHash(p);
+  $('shareLinkOut').value=url; $('presetShareLog').textContent=`Share link made for "${p.label}".\n\nSend this link — opening it auto-loads the preset.`;
+  history.replaceState(null,'',encodePresetToHash(p));
+}
+function copyShareLink(){ if(!$('shareLinkOut').value) makeShareLink(); navigator.clipboard.writeText($('shareLinkOut').value).then(()=>$('presetShareLog').textContent='Share link copied ✓',()=>alert('Copy blocked — select link manually.')); }
+function importPresetJSON(){
+  const raw=$('presetImportBox').value.trim(); if(!raw) return alert('Paste preset JSON first.');
+  let p; try{ p=JSON.parse(raw); }catch(e){ return alert('Invalid JSON: '+e.message); }
+  const errs=validatePreset(p); if(errs.length) return alert('Preset invalid:\n\n'+errs.join('\n'));
+  const cleaned=cleanPreset(p);
+  const builtIn=new Set(loadPresetSpec().presets.map(x=>x.id));
+  if(builtIn.has(cleaned.id)){ cleaned.id=cleaned.id+'-'+Date.now(); cleaned.label=cleaned.label+' (imported)'; }
+  const list=loadCustomPresets().filter(x=>x.id!==cleaned.id); list.push(cleaned); localStorage.setItem(PRESET_KEY,JSON.stringify(list));
+  renderPresetSelect(); $('presetSelect').value=cleaned.id; renderPresetPreview();
+  $('presetShareLog').textContent=`Imported preset "${cleaned.label}" ✓ — appears as ★. Click “Apply Preset” to use it.`;
+}
+function importPresetFromLink(){
+  const src=$('shareLinkOut').value.trim()||$('presetImportBox').value.trim(); if(!src) return alert('Paste a share link first.');
+  const decoded=decodePresetFromHash(src.includes('#preset=')?src.slice(src.indexOf('#preset=')):src);
+  if(!decoded) return alert('No #preset= found.'); if(decoded.__error) return alert(decoded.__error);
+  $('presetImportBox').value=JSON.stringify(decoded,null,2); importPresetJSON();
+}
+function clearPresetImport(){ $('presetImportBox').value=''; $('shareLinkOut').value=''; $('presetShareLog').textContent=''; }
+(function autoLoadPresetFromURL(){
+  const decoded=decodePresetFromHash(location.hash); if(!decoded) return; if(decoded.__error){ console.warn(decoded.__error); return; }
+  const errs=validatePreset(decoded); if(errs.length){ console.warn('Preset in link invalid:', errs); return; }
+  const cleaned=cleanPreset(decoded); const list=loadCustomPresets();
+  if(!list.some(x=>x.id===cleaned.id)){ list.push(cleaned); localStorage.setItem(PRESET_KEY,JSON.stringify(list)); }
+  setTimeout(()=>{ renderPresetSelect(); $('presetSelect').value=cleaned.id; renderPresetPreview(); $('presetShareLog').textContent=`Loaded preset "${cleaned.label}" from share link ✓\n\nClick “Apply Preset” to use it.`; history.replaceState(null,'',location.pathname); },0);
+})();
+
+/* ---------- Wire + init ---------- */
+document.querySelectorAll('section[data-tool]').forEach(sec=>sec.querySelectorAll('[data-run]').forEach(b=>b.addEventListener('click',()=>runTool(sec.dataset.tool))));
+document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>{ syncTitleFromForm(); renderLookups(); }));
+$('presetSelect')?.addEventListener('change',renderPresetPreview);
+state.profile=collectProfile(); renderBulkFill(); renderPresetSelect(); if(state.active_preset) $('activePresetBadge').textContent=`Active: ${state.active_preset}`;
+renderBatch(); syncFormFromTitle(); renderExport(); setChain('Ready — start at Tool 1: identify_item','identify_item');
+</script>
+</body>
+</html>
+```
+
+### What’s different from `template.html` (single-item)
+
+| Feature | `template.html` | `template-batch.html` |
+| --- | --- | --- |
+| State | `state.item` (one) | `state.items[]` (many) |
+| Batch table | — | Yes, generated from `BATCH_COLUMNS` + `OVERRIDE_CONFIG` |
+| Overrides | — | Yes, per-item, `override → form → item` |
+| Bulk fill | — | Yes, generated from `OVERRIDE_CONFIG` |
+| Presets | — | Yes, built-in + custom + sharing |
+| Preset sharing | — | Yes, Export / Download / Share Link / Import |
+| CSV | — | Yes, one row per item |
+| SELF-CHECK | Per item (1) | Per item (N) |
+| `runBatchTool` / `runBatchChain` | — | Yes, respects STOP / BLOCKED per item |
+
+### How to customize this one for your next domain
+
+**Only 5 edits:**
+
+1. **Rename tools** — `data-tool` + `TOOL:` + `NEXT:` + head chain
+2. **`BATCH_COLUMNS`** — item fields shown in the table:
+
+```js
+   const BATCH_COLUMNS = [
+     {key:'item_name', label:'Item name', kind:'text'},
+     {key:'year', label:'Year', kind:'number'},
+     {key:'format', label:'Format', kind:'select', options:['DVD','Blu-ray']},
+   ];
+```
+
+3. **`OVERRIDE_CONFIG`** — override columns, grouped by tool:
+
+```js
+   const OVERRIDE_CONFIG = [
+     {tool:'check_source', label:'Check', fields:[
+       {key:'found', label:'Found', kind:'bool'},
+       {key:'price', label:'Price', kind:'number'},
+     ]},
+   ];
+```
