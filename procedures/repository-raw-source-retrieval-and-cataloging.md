@@ -49,3 +49,9 @@ Do not paste access tokens into the page, export secrets, or expose private repo
 
 ## Completion criteria
 An audit may be called complete only when the selected ref resolves, the recursive tree is not truncated or a documented fallback reconciles it, all blob paths are inventoried, every record has a blob SHA and source URLs, and all failures/omissions are explicitly accounted for. Raw content retrieval and historical-history coverage are separate metrics and must not be conflated with inventory completeness.
+
+## Controlled batch operation
+
+The HTML tool includes sequential batch controls for current raw files and per-path commit histories. Set a conservative batch size (default 5), run one batch, review errors and rate-limit responses, then repeat until no eligible items remain. Do not run large batches blindly. Current raw text is stored in the exported JSON catalog; each file's blob SHA can be checked against the Git tree when browser cryptography is available.
+
+History enumeration records commit-specific raw URLs for each version candidate. It does not automatically download every historical file body: historical repositories can contain many thousands of versions, so download a specific historical raw body only when it is needed, or define a separate bounded archival job with storage and rate-limit controls. This keeps "all paths inventoried", "all histories enumerated", and "all version bodies downloaded" as three distinct completion measures.
