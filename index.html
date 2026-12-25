@@ -1,16 +1,3 @@
-Here it is — **v4.6 final, one file, everything bundled.** No patching needed. Copy to `index.html` and it works standalone.
-
-### What's in this file
-
-- **12 embedded tools** — LLM-readable `<!-- TOOL: ... -->` comments, exactly as before
-- **DOM-parsed JS** — no hardcoded tool names, chain / STOP / validators derived from comments
-- **Batch table** — multi-title, one row = one edition
-- **Per-title overrides** — Kanopy / Hoopla / Library / Rent / Buy per row, override → form → title
-- **Presets** — 6 built-ins + custom presets saved in browser
-- **Preset sharing** — Export JSON / Download `.json` / Share Link (`#preset=...`) / Import JSON / Import from link
-- **Live lookup links** — generated from current title fields, read-only
-- **Export** — JSON + CSV + SELF-CHECK, Copy / Download / Import / Save to browser / Re-check
-
 ```html
 <!DOCTYPE html>
 <html lang="en" data-form-version="4.6">
@@ -869,11 +856,3 @@ renderBatch(); syncFormFromTitle(); renderExport(); setChain('Ready — start at
 </body>
 </html>
 ```
-
-### Quick test for the full bundle
-
-1. **Preset:** Select **Sheridan — Own** → **Apply** → Batch table should show Kanopy/Hoopla/Library = `N` for all rows
-2. **Override exception:** Row 2 → Kanopy Found? = `Y`, Lang? = `Y` → **Run Tool 3 for ALL Titles** → Row 2 = `STOPPED`, others = `DONE`
-3. **Lookup:** Type a new title in Tool 1 → all `↗` links update instantly
-4. **Sharing:** Select a preset → **Make Share Link** → open link in new tab → preset auto-loads as `★`
-5. **Export:** **Run Tool 12** → JSON has `titles[]` + `overrides`, CSV has one row per title, SELF-CHECK checks *each* title
