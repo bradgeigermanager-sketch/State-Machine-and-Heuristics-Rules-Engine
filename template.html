@@ -1,0 +1,445 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-form-version="1.0">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tool Library — [Your Domain Here]</title>
+<style>
+  :root{--line:#111;--ok:#0a7a42;--warn:#b00020;--mut:#555;--hl:#fff3cd}
+  body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:0 auto;padding:16px;line-height:1.5}
+  h1{font-size:22px} h2{font-size:17px;margin:0 0 6px}
+  .tool{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;scroll-margin-top:70px}
+  .tool.done{border-color:var(--ok)} .tool.blocked{border-color:var(--warn);background:#fff5f5}
+  .tool.next{outline:3px solid #111;outline-offset:2px;background:#f0f8ff}
+  .badge{display:inline-block;background:#111;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;margin-left:6px}
+  .badge.status{background:var(--mut)}
+  label{display:block;margin:8px 0 4px;font-weight:600;font-size:13px}
+  input,select,textarea{width:100%;padding:8px;border:1px solid #999;border-radius:6px;box-sizing:border-box;font-size:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:150px}
+  .help{font-size:12px;color:var(--mut)}
+  .comment{font-size:12px;color:#333;background:var(--hl);border:1px solid #ffca2a;padding:8px;border-radius:6px;margin:8px 0;white-space:pre-wrap;font-family:ui-monospace,monospace}
+  .example{background:#e8f5e9;border:1px solid #a5d6a7;padding:10px;border-radius:6px;margin:10px 0;font-size:13px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  button{padding:10px 14px;border-radius:6px;cursor:pointer}
+  .primary{background:#111;color:#fff} .danger{background:var(--warn);color:#fff}
+  pre{white-space:pre-wrap;background:#fff;border:1px solid #ddd;padding:10px;border-radius:6px;font-size:12px;overflow:auto}
+  #chainBar{position:sticky;top:0;background:#111;color:#fff;padding:10px 12px;border-radius:8px;font-size:13px;z-index:10;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  #chainBar button{background:#fff;color:#111;border:0}
+  .tool-errors{font-size:13px;color:var(--warn);white-space:pre-wrap;margin-top:8px}
+  .tool-result{font-size:13px;color:var(--ok);white-space:pre-wrap;margin-top:6px}
+  .lookups{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .lookups a{display:inline-block;padding:6px 10px;border:1px solid #111;border-radius:20px;font-size:12px;text-decoration:none;color:#111;background:#fff}
+  .lookups a:hover{background:#111;color:#fff}
+  .lookups small{width:100%;color:var(--mut);font-size:11px}
+  @media print{#chainBar,.actions,.no-print{display:none}}
+</style>
+<!--
+LLM-TOOL-LIBRARY-INSTRUCTIONS (read first):
+1. This file is a TOOL LIBRARY, not a form. Call tools in chain order.
+2. Each <section data-tool="..."> is one tool. Read its <!-- TOOL: ... --> comment for INPUT/OUTPUT/VALIDATE/STOP/NEXT/LOOKUP.
+3. Chain: identify_item -> check_source -> validate_item -> export_save
+4. STOP if check_source found=true AND match=true -> export_save.
+5. STOP if validate_item valid=false -> do NOT proceed -> suggest_alternative (if you add it).
+6. One Tool Call = One Item. Do NOT mix two items in one call.
+7. Never guess. Use null / NOT_FOUND. Never invent IDs / prices / dates.
+8. JSON in export_save is single source of truth. HTML Y/N -> JSON true/false.
+9. Before "Done", call export_save and output JSON + SELF-CHECK.
+10. [YOUR DOMAIN RULE — e.g. "Do NOT press Buy / Borrow / Submit to preview. Read only."]
+-->
+<!--
+TOOL INDEX (read only tools you need):
+1. identify_item — find the correct item, disambiguate if needed
+2. check_source — check the primary source for this item
+3. validate_item — validator, must pass before proceeding
+4. export_save — save / export / import, JSON + SELF-CHECK
+-->
+</head>
+<body>
+<h1>Tool Library — [Your Domain Here]</h1>
+<p class="help">Human: run tools top-to-bottom. LLM: read instructions in &lt;head&gt;, call tools in chain, finish with export_save + SELF-CHECK.</p>
+
+<div id="chainBar" aria-live="polite">
+  <strong id="chainStatus">Ready — start at Tool 1</strong>
+  <button onclick="goToNext()">Go to next tool →</button>
+  <button onclick="runTool('export_save')">Export / Save</button>
+</div>
+
+<!-- OPTIONAL: Profile — delete this section if your domain has no profile -->
+<section class="tool" id="profileBox">
+  <h2>Profile <span class="badge">Fill once</span></h2>
+  <p class="help">Profile fields are parsed by JS from <code>data-profile-field</code>. Validators can read them as <code>state.profile.*</code>.</p>
+  <div class="row">
+    <div><label>Your name / org</label><input data-profile-field="user" value=""></div>
+    <div><label>Region / Location</label><input data-profile-field="region" value=""></div>
+    <div><label>Use</label><select data-profile-field="use"><option>Personal</option><option>Work</option><option>Public</option></select></div>
+    <div><label>Goal</label><select data-profile-field="goal"><option>Check once</option><option selected>Keep</option><option>Share</option></select></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="saveProfile()">Save Profile</button><span id="profileStatus" class="help"></span></div>
+</section>
+
+<!-- TOOL 1 — REPLACE with your first tool -->
+<section class="tool" data-tool="identify_item" data-chain-order="1">
+  <h2>Tool 1: identify_item <span class="badge">INPUT → OUTPUT</span> <span class="badge status" id="st-identify_item">idle</span></h2>
+  <div class="comment"><!--
+TOOL: identify_item
+INPUT: item_name, item_detail, year, note
+OUTPUT: item_name, item_detail, year, note, error
+VALIDATE: REQUIRED
+LOOKUP: search_web, search_catalog
+NEXT: check_source
+EXAMPLE: identify_item("Example Item") -> {item_name:"Example Item", year:2024}
+TEST: identify_item("Ambiguous Name") -> ask for item_detail / year, do NOT guess which one
+--></div>
+  <div class="row">
+    <div><label>Item name</label><input name="item_name" data-type="text" value="Example Item"></div>
+    <div><label>Detail (to disambiguate)</label><input name="item_detail" data-type="text" value=""></div>
+    <div><label>Year</label><input name="year" data-type="number" type="number" value="2024"></div>
+  </div>
+  <label>Note</label><input name="note" data-type="text" placeholder="Anything that helps identify it">
+  <label>Error</label><input name="error" data-type="text" placeholder="e.g. MISMATCH: Source A says 2024, Source B says 2025">
+  <div class="lookups" data-lookups></div>
+  <div class="example"><b>Worked Example:</b> Example Item → 2024, no mismatch. Next: check_source.</div>
+  <div class="actions"><button class="primary" data-run>Run Tool 1</button></div>
+  <div class="tool-errors" id="err-identify_item"></div><div class="tool-result" id="out-identify_item"></div>
+</section>
+
+<!-- TOOL 2 — REPLACE with your check tool -->
+<section class="tool" data-tool="check_source" data-chain-order="2">
+  <h2>Tool 2: check_source <span class="badge">INPUT → OUTPUT</span> <span class="badge status" id="st-check_source">idle</span></h2>
+  <div class="comment"><!--
+TOOL: check_source
+INPUT: found, match, url
+OUTPUT: found, match, url
+STOP: found=true AND match=true
+LOOKUP: search_web, source_site
+DO-NOT: Do NOT click through / submit / buy / borrow to preview. Read page only.
+NEXT: validate_item
+EXAMPLE: check_source("Example Item") -> {found:false} -> continue to validate_item
+EXAMPLE: check_source("Example Item") -> {found:true, match:true} -> STOP, export_save
+--></div>
+  <div class="row">
+    <div><label>Found?</label><select name="found" data-type="bool"><option value="N">N</option><option value="Y">Y</option></select></div>
+    <div><label>Match? (right item, right version)</label><select name="match" data-type="bool"><option value="N">N</option><option value="Y">Y</option></select></div>
+    <div><label>URL</label><input name="url" data-type="url" placeholder="https://..."></div>
+  </div>
+  <div class="lookups" data-lookups></div>
+  <div class="actions"><button class="primary" data-run>Run Tool 2</button></div>
+  <div class="tool-errors" id="err-check_source"></div><div class="tool-result" id="out-check_source"></div>
+</section>
+
+<!-- TOOL 3 — REPLACE with your validator tool -->
+<section class="tool" data-tool="validate_item" data-chain-order="3" style="border:2px solid #b00020">
+  <h2>Tool 3: validate_item <span class="badge">VALIDATOR — MUST PASS BEFORE PROCEEDING</span> <span class="badge status" id="st-validate_item">idle</span></h2>
+  <div class="comment"><!--
+TOOL: validate_item
+INPUT: check_a, check_b, price, official_price
+OUTPUT: valid, errors, warnings
+VALIDATE: CHECK_A_FAILED, CHECK_B_FAILED, PRICE_TOO_HIGH
+BLOCK-IF-INVALID: true
+LOOKUP: search_web
+NEXT: export_save
+EXAMPLE VALID: validate_item(check_a=Y, check_b=Y, price=10, official=10) -> {valid:true}
+EXAMPLE INVALID: validate_item(price=100, official=10) -> {valid:false, errors:[PRICE_TOO_HIGH]}
+--></div>
+  <div class="row">
+    <div><label>Check A passes?</label><select name="check_a" data-type="bool"><option value="Y">Y</option><option value="N">N</option></select></div>
+    <div><label>Check B passes?</label><select name="check_b" data-type="bool"><option value="Y">Y</option><option value="N">N</option></select></div>
+    <div><label>Price</label><input name="price" data-type="number" type="number" step="0.01" value="10"></div>
+    <div><label>Official price</label><input name="official_price" data-type="number" type="number" step="0.01" value="10"></div>
+  </div>
+  <div class="row">
+    <div><label>Valid? (Y/N)</label><input name="valid" data-type="bool" readonly></div>
+    <div><label>Errors / Warnings</label><input name="errors" data-type="text" readonly></div>
+  </div>
+  <div class="lookups" data-lookups></div>
+  <div class="actions"><button class="primary" data-run>Run Tool 3 — Validate</button></div>
+  <div class="tool-errors" id="err-validate_item"></div><div class="tool-result" id="out-validate_item"></div>
+</section>
+
+<!-- TOOL 4 — export_save: ALWAYS LAST, keep this shape -->
+<section class="tool" data-tool="export_save" data-chain-order="99" style="border:2px solid #111;background:#f6f6f6">
+  <h2>Tool 4: export_save <span class="badge">SAVE / EXPORT / IMPORT</span> <span class="badge status" id="st-export_save">idle</span></h2>
+  <div class="comment"><!--
+TOOL: export_save
+INPUT: result
+OUTPUT: json, self_check
+VALIDATE: EXPORT_COMPLETE
+DO-NOT: Do NOT output prose only. Always output JSON.
+NEXT: (end)
+--></div>
+  <div class="row">
+    <div><label>Result</label><select name="result" data-type="text"><option>Done</option><option>Not Found</option><option>Don't Proceed</option><option>Needs Review</option></select></div>
+  </div>
+  <label>SELF-CHECK</label><pre id="selfcheck">Not run yet.</pre>
+  <label>JSON (single source of truth)</label><pre id="jsonOut">{}</pre>
+  <div class="actions">
+    <button class="primary" data-run>Run Tool 4 — Save / Export</button>
+    <button onclick="copyText('jsonOut')">Copy JSON</button>
+    <button onclick="downloadJSON()">Download JSON</button>
+    <button onclick="window.print()">Print / PDF</button>
+  </div>
+  <label>Import JSON</label><textarea id="importBox" rows="4" placeholder='{"version":"1.0",...}'></textarea>
+  <div class="actions"><button onclick="importJSON()">Import JSON</button><button class="danger" onclick="resetAll()">Reset All</button></div>
+  <div class="tool-errors" id="err-export_save"></div><div class="tool-result" id="out-export_save"></div>
+</section>
+
+<script>
+/* ============================================================
+   GENERIC ENGINE — do NOT hardcode tool names here.
+   Add a tool = add one <section data-tool>. JS parses it.
+   To customize for your domain, edit ONLY:
+     1. VALIDATORS (below) — add your validator codes
+     2. LOOKUPS (below) — add your search URL builders
+     3. doExport() checks — add your SELF-CHECK rules
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const today = () => new Date().toISOString().slice(0,10);
+const KEY = 'tool-library-template-1-0';
+const esc = s => encodeURIComponent(String(s ?? '').trim());
+
+/* ---------- Parse profile + tools from DOM ---------- */
+function collectProfile(){
+  const p = {};
+  document.querySelectorAll('[data-profile-field]').forEach(el => p[el.dataset.profileField] = el.value.trim());
+  return p;
+}
+function parseComment(section){
+  const w = document.createTreeWalker(section, NodeFilter.SHOW_COMMENT);
+  let n, txt = '';
+  while(n = w.nextNode()){ if(n.data.includes('TOOL:')){ txt = n.data; break; } }
+  const get = k => { const m = txt.match(new RegExp(k + ':\\s*(.+)', 'i')); return m ? m[1].trim() : ''; };
+  const list = s => s.split(',').map(x => x.trim()).filter(Boolean);
+  return {
+    raw: txt,
+    input: list(get('INPUT')),
+    output: list(get('OUTPUT')),
+    validate: list(get('VALIDATE')),
+    stop: get('STOP'),
+    next: get('NEXT'),
+    lookup: list(get('LOOKUP')),
+    block: /BLOCK-IF-INVALID:\s*true/i.test(txt),
+  };
+}
+function parseFields(section){
+  return [...section.querySelectorAll('input[name], select[name], textarea[name]')]
+    .map(el => ({ el, key: el.name, type: el.dataset.type || el.type || 'text' }));
+}
+const TOOLS = [...document.querySelectorAll('section[data-tool]:not(#profileBox)')]
+  .map(s => ({ ...parseComment(s), id: s.dataset.tool, order: +s.dataset.chainOrder || 99, section: s, fields: parseFields(s) }))
+  .sort((a,b) => a.order - b.order);
+const TOOL_BY_ID = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+
+/* ---------- EDIT THIS: Lookup builders — pure functions of current item ---------- */
+/* Each builder takes the current item (state.item) and returns {label, url}. */
+/* Tool's LOOKUP: decides which links appear in that tool. */
+const LOOKUPS = {
+  search_web:  t => ({ label: 'Web search', url: `https://www.google.com/search?q=${esc(t.item_name + ' ' + t.year)}` }),
+  search_catalog: t => ({ label: 'Catalog search', url: `https://www.google.com/search?q=${esc(t.item_name + ' catalog')}` }),
+  source_site: t => ({ label: 'Source site search', url: `https://www.google.com/search?q=${esc('site:example.com ' + t.item_name)}` }),
+  // Add yours: my_source: t => ({ label: 'My Source', url: `https://example.com/search?q=${esc(t.item_name)}` }),
+};
+function currentItem(){ return state.item || {}; }
+function renderLookups(){
+  const t = currentItem();
+  for(const tool of TOOLS){
+    const box = tool.section.querySelector('[data-lookups]'); if(!box) continue;
+    if(!tool.lookup.length){ box.innerHTML = ''; continue; }
+    box.innerHTML = tool.lookup.map(k => {
+      const L = LOOKUPS[k]; if(!L) return '';
+      const {label, url} = L(t);
+      return `<a href="${url}" target="_blank" rel="noopener" title="Read-only search">${label} ↗</a>`;
+    }).join('') + `<small>Read-only links for “${t.item_name || '—'}” — generated from form fields.</small>`;
+  }
+}
+
+/* ---------- State ---------- */
+let state;
+try{ state = JSON.parse(localStorage.getItem(KEY)) || null; }catch{ state = null; }
+state = state || {
+  version: '1.0',
+  profile: collectProfile(),
+  item: { item_name: 'Example Item', year: 2024 },
+  tool_calls: [],
+  stopped: null,
+};
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch{} }
+
+/* ---------- Coercion: Y/N -> bool, once, here ---------- */
+function coerce(f, raw){
+  if(f.type === 'bool'){
+    if(typeof raw === 'string'){ const v = raw.trim().toUpperCase(); if(v === 'Y' || v === 'TRUE') return true; if(v === 'N' || v === 'FALSE') return false; }
+    return !!raw;
+  }
+  if(f.type === 'number') return raw === '' || raw == null ? null : +raw;
+  return typeof raw === 'string' ? raw.trim() : raw;
+}
+function collect(tool){
+  const d = {};
+  for(const f of tool.fields) d[f.key] = coerce(f, f.el.value);
+  return d;
+}
+function writeBack(tool, data){
+  for(const f of tool.fields){
+    if(!(f.key in data)) continue;
+    const v = data[f.key];
+    if(f.el.readOnly && v != null) f.el.value = typeof v === 'boolean' ? (v ? 'Y' : 'N') : (Array.isArray(v) ? JSON.stringify(v) : v);
+  }
+}
+
+/* ---------- EDIT THIS: Validator registry — keyed by VALIDATE: codes ---------- */
+/* Each validator returns [] if OK, [error strings] if not. */
+/* Prefix with WARNING: for non-blocking warnings. */
+const VALIDATORS = {
+  REQUIRED: (data, state, tool) => tool.fields
+    .filter(f => !['error','errors','warnings'].includes(f.key) && f.el.hasAttribute('required') && !data[f.key])
+    .map(f => 'MISSING: ' + f.key),
+
+  // Replace these with your domain validators:
+  CHECK_A_FAILED: (data) => data.check_a === false ? ['CHECK_A_FAILED'] : [],
+  CHECK_B_FAILED: (data) => data.check_b === false ? ['CHECK_B_FAILED'] : [],
+  PRICE_TOO_HIGH: (data) => data.official_price && data.price > 3 * data.official_price
+    ? [`PRICE_TOO_HIGH: ${data.price} > 3x official ${data.official_price}`] : [],
+
+  // Example: profile-based validator
+  // REGION_MISMATCH: (data, state) => data.region && data.region !== state.profile.region ? [`REGION_MISMATCH: ${data.region} vs ${state.profile.region}`] : [],
+
+  EXPORT_COMPLETE: (data, state) => {
+    const miss = [];
+    const it = state.item || {};
+    if(!(it.item_name && it.year)) miss.push('Missing item_name / year');
+    if(it.result === 'Done' && !state.tool_calls.some(c => c.tool === 'validate_item')) miss.push('validate_item not called before Done');
+    return miss.map(m => 'EXPORT: ' + m);
+  },
+};
+function runValidators(tool, data){
+  const errs = [], warns = [];
+  for(const code of tool.validate){
+    const fn = VALIDATORS[code]; if(!fn) continue;
+    for(const e of fn(data, state, tool) || []){
+      if(String(e).startsWith('WARNING:')) warns.push(String(e).replace('WARNING:', ''));
+      else errs.push(e);
+    }
+  }
+  return { errs, warns };
+}
+
+/* ---------- STOP rule parser: "found=true AND match=true" ---------- */
+function evalStop(rule, data){
+  if(!rule) return false;
+  return rule.split(/\s+AND\s+/i).every(cl => {
+    const m = cl.trim().match(/^([\w]+)\s*=\s*(true|false|[\w-]+)$/i);
+    if(!m) return false;
+    const exp = m[2] === 'true' ? true : m[2] === 'false' ? false : m[2];
+    return data[m[1]] === exp;
+  });
+}
+
+/* ---------- Chain / status ---------- */
+let currentToolId = TOOLS[0]?.id;
+function setChain(msg, nextId){
+  $('chainStatus').textContent = msg;
+  TOOLS.forEach(t => t.section.classList.toggle('next', t.id === nextId));
+  if(nextId) currentToolId = nextId;
+}
+function goToNext(){ TOOL_BY_ID[currentToolId]?.section.scrollIntoView({behavior:'smooth', block:'start'}); }
+function mark(tool, errs){
+  const badge = $('st-' + tool.id); if(badge) badge.textContent = errs.length ? 'BLOCKED' : 'DONE';
+  tool.section.classList.toggle('done', !errs.length);
+  tool.section.classList.toggle('blocked', !!errs.length);
+  $('err-' + tool.id).textContent = errs.length ? errs.join('\n') : '';
+  $('out-' + tool.id).textContent = errs.length ? '' : 'OK — saved to state.';
+}
+
+/* ---------- Generic runner — works for every tool ---------- */
+function runTool(toolId){
+  const tool = TOOL_BY_ID[toolId]; if(!tool) return;
+  state.profile = collectProfile();
+  const data = collect(tool);
+  const { errs, warns } = runValidators(tool, data);
+
+  // Computed outputs from spec: if tool declares OUTPUT: valid, derive it
+  if(tool.output.includes('valid')){
+    data.valid = errs.length === 0;
+    data.warnings = warns;
+  }
+  if(tool.output.includes('errors')) data.errors = errs;
+
+  // Merge into current item — no per-tool code
+  Object.assign(state.item, data);
+  if(toolId === 'export_save') state.item.result = data.result || state.item.result;
+  state.tool_calls.push({ tool: toolId, input: data, errors: errs, warnings: warns, at: today() });
+
+  writeBack(tool, data);
+  mark(tool, errs);
+
+  // STOP / BLOCK from the comment
+  let stopMsg = null;
+  if(evalStop(tool.stop, data)) stopMsg = `STOP RULE: ${toolId} — ${tool.stop} → export_save.`;
+  if(tool.block && errs.length) stopMsg = `BLOCKED: ${toolId} — ${errs.join('; ')} → do NOT proceed.`;
+  if(stopMsg){
+    state.stopped = stopMsg;
+    setChain(stopMsg, 'export_save');
+  } else if(tool.next && TOOL_BY_ID[tool.next]){
+    setChain(`✓ ${toolId} done → Next: ${tool.next}`, tool.next);
+  } else if(toolId === 'export_save'){
+    setChain('✓ export_save done — saved.', null);
+  }
+
+  if(toolId === 'export_save') doExport();
+  persist(); renderExport();
+}
+
+/* ---------- EDIT THIS: Export / SELF-CHECK ---------- */
+function doExport(){
+  const it = state.item || {};
+  const checks = [
+    ['Item name + Year', !!(it.item_name && it.year)],
+    ['Result set', !!it.result],
+    // Add your domain checks here, e.g.:
+    // ['Validator called before Done', !(it.result === 'Done' && !state.tool_calls.some(c => c.tool === 'validate_item'))],
+    ['Validator called before Done', !(it.result === 'Done' && !state.tool_calls.some(c => c.tool === 'validate_item'))],
+  ];
+  const fail = checks.filter(c => !c[1]).map(c => c[0]);
+  $('selfcheck').textContent = (fail.length ? 'SELF-CHECK: FAIL\n' : 'SELF-CHECK: Pass\n')
+    + checks.map(c => (c[1] ? '✓ ' : '✗ ') + c[0]).join('\n')
+    + (fail.length ? `\n\nIncomplete: ${fail.join(', ')}` : '');
+  $('out-export_save').textContent = fail.length ? ('Incomplete: ' + fail.join(', ')) : 'Saved ✓ — JSON is the record.';
+}
+function renderExport(){
+  $('jsonOut').textContent = JSON.stringify(state, null, 2);
+}
+
+/* ---------- Helpers ---------- */
+function saveProfile(){ state.profile = collectProfile(); persist(); $('profileStatus').textContent = 'Saved ✓ ' + today(); }
+function copyText(id){ navigator.clipboard.writeText($(id).value || $(id).textContent).then(() => alert('Copied')); }
+function downloadJSON(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
+  a.download = 'tool-library-export.json'; a.click();
+}
+function importJSON(){
+  try{
+    const s = JSON.parse($('importBox').value);
+    state = s; if(!state.item) state.item = {};
+    document.querySelectorAll('[data-profile-field]').forEach(el => { if(state.profile?.[el.dataset.profileField] != null) el.value = state.profile[el.dataset.profileField]; });
+    persist(); renderExport(); alert('Imported ✓');
+  }catch(e){ alert('Invalid JSON: ' + e.message); }
+}
+function resetAll(){ if(confirm('Reset all?')){ localStorage.removeItem(KEY); location.reload(); } }
+
+/* ---------- Wire + init ---------- */
+document.querySelectorAll('section[data-tool]').forEach(sec =>
+  sec.querySelectorAll('[data-run]').forEach(btn => btn.addEventListener('click', () => runTool(sec.dataset.tool)))
+);
+document.querySelectorAll('input, select, textarea').forEach(el =>
+  el.addEventListener('input', () => { Object.assign(state.item, collect(TOOL_BY_ID[Object.keys(TOOL_BY_ID).find(k => TOOL_BY_ID[k].fields.some(f => f.el === el))] || TOOLS[0])); renderLookups(); })
+);
+state.profile = collectProfile();
+renderLookups();
+renderExport();
+setChain('Ready — start at Tool 1: identify_item', 'identify_item');
+</script>
+</body>
+</html>
+```
