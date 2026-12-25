@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-tool-library-version="1.0.0">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repository Raw-Source Retrieval & Cataloging Tool</title>
+<!--
+LLM-TOOL-LIBRARY-INSTRUCTIONS — READ FIRST
+PURPOSE: Reusable read-only retrieval and provenance catalog tool for GitHub repositories.
+THIS IS A TOOL LIBRARY, not a single form. Read the index, then invoke only needed tools.
+ONE SECTION = ONE TOOL. The TOOL comment is the operational contract.
+INDEX:
+1 discover_repository — normalize owner/repository/ref and establish access.
+2 enumerate_tree — retrieve recursive Git tree and enumerate every path/blob.
+3 construct_source_urls — construct canonical GitHub, raw, API, history and search URLs.
+4 retrieve_raw_content — retrieve selected text source versions, retaining exact content and SHA evidence.
+5 enumerate_history — list commits that changed a path; each is a historical version candidate.
+6 classify_and_link — group related files without declaring originals from names alone.
+7 validate_catalog — check coverage, uniqueness, URL consistency and evidence completeness.
+8 export_catalog — export JSON/CSV and self-check.
+CHAIN: discover_repository -> enumerate_tree -> construct_source_urls -> retrieve_raw_content (as needed) -> enumerate_history (as needed) -> classify_and_link -> validate_catalog -> export_catalog.
+STOP/BLOCK: dependent tools stop when prerequisites fail. Record failure and reason; never treat partial results as complete.
+DO-NOT: Never write to a repository, alter source contents, create/delete/rename files, or merge branches. This tool only reads public GitHub data and constructs URLs. Private repositories require an authorized client or manual retrieval; never paste tokens into this page.
+DO-NOT: A raw URL means unrendered content at an exact ref. It does not prove originality. Historical versions are commit-specific file states.
+DO-NOT: Never call a file original/canonical without evidence and explicit review. Similar names are discovery clues, not proof.
+DO-NOT: Inventory all blobs, but do not fetch all binaries or huge files into browser memory. Retrieve on demand or in bounded batches.
+DO-NOT: Do not infer history from the current tree. Enumerate commits by path.
+DO-NOT: Do not normalize source text. Preserve path, ref, commit SHA, blob SHA, timestamp, URL, size and status.
+FAILURE: API 403/404/429, CORS/network errors, truncation and rate limits must be recorded, never represented as empty results.
+PRIVACY: Never persist access tokens, secrets or private URLs in exports.
+SINGLE SOURCE OF TRUTH: Exported catalog JSON is the durable record; browser storage is only a convenience cache.
+-->
+<style>
+:root{color-scheme:light dark;--muted:GrayText;--panel:color-mix(in srgb,Canvas 94%,CanvasText 6%);--bad:#b42318;--good:#16803c;--warn:#9a6700}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;max-width:1200px;margin:auto;padding:16px}
+h1{font-size:1.65rem;margin:.2rem 0}h2{font-size:1.15rem;margin:.1rem 0 .5rem}
+p{margin:.35rem 0 .8rem}.muted,.help{color:var(--muted);font-size:.88rem}
+section,.panel{border:1px solid CanvasText;border-radius:10px;padding:14px;margin:14px 0;background:var(--panel)}
+label{display:block;font-weight:650;font-size:.88rem;margin:8px 0 4px}
+input,select,textarea,button{font:inherit;padding:9px;border:1px solid CanvasText;border-radius:6px;max-width:100%}
+input,select,textarea{width:100%;background:Canvas;color:CanvasText}input[type=checkbox]{width:auto}
+button{cursor:pointer;background:ButtonFace;color:ButtonText;margin:3px}button.primary{background:Highlight;color:HighlightText}
+button:disabled{opacity:.55;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.status{padding:8px 10px;border-left:4px solid var(--muted);background:var(--panel);white-space:pre-wrap}
+.status.good{border-color:var(--good)}.status.bad{border-color:var(--bad)}.status.warn{border-color:var(--warn)}
+pre{overflow-wrap:anywhere;white-space:pre-wrap;padding:10px;border:1px solid CanvasText;border-radius:6px;max-height:360px;overflow:auto;background:Canvas}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{border:1px solid CanvasText;padding:6px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:Canvas}.tablewrap{overflow:auto;max-height:440px}
+a{overflow-wrap:anywhere}.tool-spec{font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;background:color-mix(in srgb,Canvas 90%,#d69e36 10%);padding:9px;border-radius:6px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:650}
+@media print{button,.no-print{display:none!important}body{max-width:none}}
+</style>
+<script id="catalog-schema" type="application/json">
+{"schema_version":"1.0.0","required":["repository","inventory","files","audit"],"file_required":["path","blob_sha","urls","retrieval_status","versions","relationship_status"]}
+</script>
+</head>
+<body>
+<header><h1>Repository Raw-Source Retrieval & Cataloging</h1>
+<p class="muted">Read-only GitHub tool library · Inventory every tracked file, construct source URLs, retrieve selected versions, enumerate history, and export provenance.</p>
+<div class="status" id="globalStatus" role="status" aria-live="polite">Ready. Enter a public GitHub repository or load the example repository.</div></header>
+
+<section>
+<h2>Repository profile</h2>
+<div class="grid">
+<div><label for="owner">Owner</label><input id="owner" placeholder="owner or organization"></div>
+<div><label for="repo">Repository</label><input id="repo" placeholder="repository-name"></div>
+<div><label for="ref">Branch, tag, or commit ref</label><input id="ref" value="main"></div>
+<div><label for="maxBytes">Maximum text retrieval size (bytes)</label><input id="maxBytes" type="number" min="1024" step="1024" value="2000000"></div>
+</div>
+<div class="actions"><button id="exampleBtn">Load example repository</button><button id="discoverBtn" class="primary">1 · Discover repository</button><button id="treeBtn">2 · Enumerate complete tree</button></div>
+<p class="help">Public repository access only in this browser-only version. GitHub API rate limits and browser CORS/network restrictions apply. Private repositories need a secured authenticated workflow; never paste a token here.</p>
+</section>
+
+<nav class="panel"><strong>Tool index / execution chain</strong><ol>
+<li>discover_repository — resolve repository identity, visibility and ref.</li><li>enumerate_tree — retrieve recursive Git tree and all blob paths.</li><li>construct_source_urls — build browse, raw, API, history and search URLs.</li><li>retrieve_raw_content — retrieve selected text versions without modifying them.</li><li>enumerate_history — enumerate commit-specific versions for selected paths.</li><li>classify_and_link — record candidate families and relationships with evidence.</li><li>validate_catalog — run completeness and provenance checks.</li><li>export_catalog — export JSON/CSV and self-check.</li></ol></nav>
+
+<section data-tool="discover_repository" data-chain-order="1"><h2>Tool 1 · discover_repository</h2>
+<div class="tool-spec">TOOL: discover_repository
+INPUT: owner, repo, ref
+OUTPUT: repository metadata, resolved commit, visibility
+VALIDATE: OWNER_REPO_NONEMPTY, REF_RESOLVES
+STOP: API error or unresolved ref -> record failure; do not enumerate
+DO-NOT: do not infer private access from a cached result
+NEXT: enumerate_tree
+EXAMPLE: owner/name + main -> repository metadata + commit SHA</div>
+<div class="actions"><button data-action="discover">Run discover_repository</button></div></section>
+
+<section data-tool="enumerate_tree" data-chain-order="2"><h2>Tool 2 · enumerate_tree</h2>
+<div class="tool-spec">TOOL: enumerate_tree
+INPUT: resolved commit SHA
+OUTPUT: all tree entries, blob paths, modes, object SHAs, sizes
+VALIDATE: TREE_RESPONSE_VALID, TREE_NOT_TRUNCATED
+STOP: truncated=true -> inventory partial; do not claim full coverage
+DO-NOT: directories are not files; count blobs, not tree nodes
+NEXT: construct_source_urls
+EXAMPLE: recursive Git tree -> count exact returned blob entries</div>
+<div class="actions"><button data-action="tree">Run enumerate_tree</button></div></section>
+
+<section data-tool="construct_source_urls" data-chain-order="3"><h2>Tool 3 · construct_source_urls</h2>
+<div class="tool-spec">TOOL: construct_source_urls
+INPUT: owner, repo, ref, file path, blob SHA
+OUTPUT: browse URL, raw URL, contents API URL, path history URL, code search URL
+VALIDATE: URL_PATH_ENCODED, REF_ENCODED, URLS_MATCH_PATH
+DO-NOT: preserve slash separators; do not invent paths
+NEXT: retrieve_raw_content / enumerate_history
+EXAMPLE: raw.githubusercontent.com/OWNER/REPO/REF/PATH</div>
+<div class="actions"><button data-action="urls">Build URLs for all files</button></div></section>
+
+<section data-tool="retrieve_raw_content" data-chain-order="4"><h2>Tool 4 · retrieve_raw_content</h2>
+<div class="tool-spec">TOOL: retrieve_raw_content
+INPUT: selected path, immutable commit/ref, max byte limit
+OUTPUT: exact text, retrieval timestamp, byte count, status, computed Git blob SHA when available
+VALIDATE: HTTP_OK, SIZE_WITHIN_LIMIT, TEXT_CONTENT
+STOP: binary / too large / network error -> record explicit status; continue independent files
+DO-NOT: do not rewrite, trim, normalize line endings or silently omit source text
+NEXT: enumerate_history
+EXAMPLE: GET raw URL at exact commit SHA; compare computed Git blob SHA with tree blob SHA</div>
+<div class="grid"><div><label for="selectedPath">File path to retrieve</label><select id="selectedPath"><option value="">Enumerate tree first</option></select></div><div><label for="contentPreview">Retrieved content preview</label><textarea id="contentPreview" rows="4" readonly placeholder="Selected source content appears here."></textarea></div></div>
+<div class="actions"><button data-action="retrieve">Retrieve selected raw file</button><button id="downloadRawBtn" disabled>Download exact retrieved text</button></div></section>
+
+<section data-tool="enumerate_history" data-chain-order="5"><h2>Tool 5 · enumerate_history</h2>
+<div class="tool-spec">TOOL: enumerate_history
+INPUT: selected path, owner/repo
+OUTPUT: commit candidates with SHA, date, message, commit URL and raw URL at that SHA
+VALIDATE: COMMITS_RESPONSE_VALID, PAGINATION_COMPLETE
+STOP: rate limit / pagination failure -> history partial or blocked
+DO-NOT: current tree contains only current file state; commit history is needed for prior states
+NEXT: classify_and_link
+EXAMPLE: /commits?path=docs/file.md&per_page=100&page=1</div>
+<label for="historyPath">Path for history</label><select id="historyPath"><option value="">Enumerate tree first</option></select>
+<div class="actions"><button data-action="history">Enumerate history for selected path</button></div>
+<div class="tablewrap"><table><thead><tr><th>Commit</th><th>Date</th><th>Message</th><th>Raw version</th></tr></thead><tbody id="historyRows"><tr><td colspan="4">No history retrieved.</td></tr></tbody></table></div></section>
+
+<section data-tool="classify_and_link" data-chain-order="6"><h2>Tool 6 · classify_and_link</h2>
+<div class="tool-spec">TOOL: classify_and_link
+INPUT: file paths, content evidence, commit histories, user-confirmed relationships
+OUTPUT: family IDs, candidate duplicate/variant/translation/format relationships, rationale
+VALIDATE: RELATIONSHIP_HAS_EVIDENCE, ORIGINAL_STATUS_NOT_ASSUMED
+DO-NOT: filename similarity alone is not proof of common origin or duplication
+NEXT: validate_catalog
+EXAMPLE: overlapping content + commit ancestry -> candidate family; human review required</div>
+<p class="help">Assign family IDs and relationship labels. Keep uncertain relationships marked as candidates.</p>
+<div class="tablewrap"><table><thead><tr><th>Path</th><th>Family ID</th><th>Relationship status</th><th>Evidence / notes</th></tr></thead><tbody id="familyRows"><tr><td colspan="4">Enumerate the tree first.</td></tr></tbody></table></div></section>
+
+<section data-tool="validate_catalog" data-chain-order="7"><h2>Tool 7 · validate_catalog</h2>
+<div class="tool-spec">TOOL: validate_catalog
+INPUT: repository metadata, tree inventory, URLs, retrieval results, histories, relationships
+OUTPUT: self-check list, coverage counts, audit status
+VALIDATE: UNIQUE_PATHS, BLOB_SHA_PRESENT, URLS_CONSTRUCTED, FAILURES_RECORDED, NO_UNSUPPORTED_CANONICAL_CLAIMS
+STOP: failed check -> export partial/blocked; never label complete
+NEXT: export_catalog</div>
+<div class="actions"><button data-action="validate">Run validation</button></div><div id="validationOutput" class="status">Validation has not run.</div></section>
+
+<section data-tool="export_catalog" data-chain-order="8"><h2>Tool 8 · export_catalog</h2>
+<div class="tool-spec">TOOL: export_catalog
+INPUT: catalog state
+OUTPUT: JSON catalog, CSV inventory, self-check report
+VALIDATE: JSON_SERIALIZES, REQUIRED_FIELDS_PRESENT
+DO-NOT: exported catalog is durable record; browser storage is only a working cache
+NEXT: (end)</div>
+<div class="actions"><button data-action="export-json" class="primary">Export catalog JSON</button><button data-action="export-csv">Export inventory CSV</button><button data-action="export-bundle">Export JSON + CSV + audit text</button><button data-action="save-cache">Save working catalog in this browser</button><button data-action="load-cache">Load browser working catalog</button></div>
+<pre id="exportPreview">Catalog not yet built.</pre></section>
+
+<section><h2>Inventory and source records</h2><div class="grid"><div class="status" id="inventoryStats">No repository loaded.</div><div class="status" id="auditStats">Audit not run.</div></div>
+<div class="tablewrap"><table id="fileTable"><thead><tr><th>#</th><th>Path</th><th>Type</th><th>Size</th><th>Blob SHA</th><th>Source links</th><th>Raw status</th></tr></thead><tbody><tr><td colspan="7">No files yet.</td></tr></tbody></table></div></section>
+
+<section><h2>Search and URL construction templates</h2><div class="grid"><div><label for="searchTerms">Search terms</label><input id="searchTerms" placeholder="exact filename, phrase, or topic"></div><div><label for="searchPath">Optional path filter</label><input id="searchPath" placeholder="docs/ or filename.md"></div></div>
+<div class="actions"><button id="buildSearchBtn">Build search URLs</button></div><div id="searchLinks" class="status">Enter search terms to construct GitHub search URLs.</div>
+<p class="help">GitHub code search may require sign-in. Search links open GitHub; they do not bypass repository permissions.</p></section>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id),API="https://api.github.com",stamp=()=>new Date().toISOString();
+const state={repository:null,tree:null,files:[],histories:{},retrieved:{},errors:[],treeComplete:false,treeTruncated:false,validation:null,currentRaw:null,audit:{status:"partial",self_check:[]}};
+function profile(){return{owner:$("owner").value.trim(),name:$("repo").value.trim(),ref:$("ref").value.trim()||"main"};}
+function setStatus(message,kind=""){const el=$("globalStatus");el.textContent=message;el.className="status "+kind;}
+async function apiGet(url){const r=await fetch(url,{headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});if(!r.ok){const d=await r.text().catch(()=> "");throw new Error("HTTP "+r.status+" for "+url+" "+d.slice(0,240));}return r.json();}
+function encRef(ref){return encodeURIComponent(ref);}
+function urlsFor(path,sha,ref){
+ const p=path.split("/").map(encodeURIComponent).join("/"),o=encodeURIComponent(profile().owner),r=encodeURIComponent(profile().name),pq=encodeURIComponent(path);
+ return{browse:"https://github.com/"+o+"/"+r+"/blob/"+encRef(ref)+"/"+p,raw:"https://raw.githubusercontent.com/"+o+"/"+r+"/"+encRef(ref)+"/"+p,contents_api:API+"/repos/"+o+"/"+r+"/contents/"+p+"?ref="+encRef(ref),history:"https://github.com/"+o+"/"+r+"/commits/"+encRef(ref)+"/"+p,commits_api:API+"/repos/"+o+"/"+r+"/commits?path="+pq+"&per_page=100",code_search:"https://github.com/search?q="+encodeURIComponent("repo:"+profile().owner+"/"+profile().name+" path:"+path)+"&type=code"};
+}
+async function discover(){
+ const p=profile();if(!p.owner||!p.name){setStatus("Owner and repository are required.","bad");return;}
+ setStatus("Discovering repository and resolving ref…");
+ try{
+  const base=API+"/repos/"+encodeURIComponent(p.owner)+"/"+encodeURIComponent(p.name),meta=await apiGet(base),commit=await apiGet(base+"/commits/"+encRef(p.ref));
+  state.repository={owner:p.owner,name:p.name,full_name:p.owner+"/"+p.name,ref:p.ref,commit_sha:commit.sha,default_branch:meta.default_branch,visibility:meta.private?"private":"public",html_url:meta.html_url,description:meta.description||"",discovered_at:stamp()};
+  renderStats();setStatus("Resolved "+state.repository.full_name+" @ "+commit.sha+" · "+state.repository.visibility,"good");
+ }catch(e){state.errors.push({stage:"discover_repository",message:e.message,at:stamp()});setStatus("DISCOVERY FAILED — "+e.message,"bad");}
+}
+async function enumerateTree(){
+ if(!state.repository){await discover();if(!state.repository)return;}
+ setStatus("Retrieving recursive Git tree…");
+ try{
+  const u=API+"/repos/"+encodeURIComponent(state.repository.owner)+"/"+encodeURIComponent(state.repository.name)+"/git/trees/"+encodeURIComponent(state.repository.commit_sha)+"?recursive=1",data=await apiGet(u);
+  state.tree=data;state.treeTruncated=!!data.truncated;
+  state.files=(data.tree||[]).filter(x=>x.type==="blob").map(x=>({path:x.path,type:"blob",mode:x.mode,blob_sha:x.sha,size:typeof x.size==="number"?x.size:null,urls:urlsFor(x.path,x.sha,state.repository.commit_sha),retrieval_status:"not_requested",versions:[],family_id:null,relationship_status:"unreviewed",notes:""})).sort((a,b)=>a.path.localeCompare(b.path));
+  state.treeComplete=!state.treeTruncated;if(state.treeTruncated)state.errors.push({stage:"enumerate_tree",message:"GitHub marked recursive tree truncated; inventory partial.",at:stamp()});
+  populateSelects();renderFiles();renderFamilyRows();renderStats();
+  setStatus("Tree retrieved: "+state.files.length+" blobs. "+(state.treeTruncated?"WARNING: tree truncated; do not claim full coverage.":"Recursive tree not marked truncated."),state.treeTruncated?"warn":"good");
+ }catch(e){state.errors.push({stage:"enumerate_tree",message:e.message,at:stamp()});setStatus("TREE RETRIEVAL FAILED — "+e.message,"bad");}
+}
+function populateSelects(){for(const id of ["selectedPath","historyPath"]){const el=$(id);el.innerHTML='<option value="">Select a file path…</option>';for(const f of state.files){const o=document.createElement("option");o.value=f.path;o.textContent=f.path;el.append(o);}}}
+function renderFiles(){
+ const body=$("fileTable").querySelector("tbody");body.replaceChildren();
+ state.files.forEach((f,i)=>{const tr=document.createElement("tr");for(const v of [i+1,f.path,f.path.includes(".")?f.path.split(".").pop().toLowerCase():"(no extension)",f.size??"—",f.blob_sha]){const td=document.createElement("td");td.textContent=v;tr.append(td);}
+  const links=document.createElement("td");for(const [label,url] of [["Browse",f.urls.browse],["Raw",f.urls.raw],["History",f.urls.history]]){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;links.append(a,document.createTextNode(" "));}tr.append(links);
+  const status=document.createElement("td");status.textContent=f.retrieval_status;tr.append(status);body.append(tr);});
+}
+function renderStats(){$("inventoryStats").textContent=state.repository?state.repository.full_name+" · "+state.repository.ref+" · "+state.repository.commit_sha+" · "+state.files.length+" blobs"+(state.treeTruncated?" · TREE TRUNCATED":""):"No repository loaded.";$("auditStats").textContent="Tree: "+(state.treeComplete?"complete":"not confirmed complete")+" · Raw retrieved: "+Object.keys(state.retrieved).length+" · History paths: "+Object.keys(state.histories).length+" · Errors: "+state.errors.length;}
+async function retrieveSelected(){
+ const path=$("selectedPath").value;if(!path){setStatus("Select a file path first.","warn");return;}const f=state.files.find(x=>x.path===path);if(!f)return;
+ const limit=Math.max(1024,Number($("maxBytes").value)||2000000);if(f.size!==null&&f.size>limit){f.retrieval_status="too_large";renderFiles();setStatus("Skipped: "+f.size+" bytes exceeds limit "+limit+". Inventory retained.","warn");return;}
+ setStatus("Retrieving raw text for "+path+"…");
+ try{
+  const response=await fetch(f.urls.raw);if(!response.ok)throw new Error("Raw URL returned HTTP "+response.status);
+  const buffer=await response.arrayBuffer();if(buffer.byteLength>limit){f.retrieval_status="too_large";throw new Error("Downloaded bytes exceed configured limit.");}
+  const content=new TextDecoder("utf-8",{fatal:true}).decode(buffer),record={path,ref:state.repository.commit_sha,requested_ref:state.repository.ref,raw_url:f.urls.raw,retrieved_at:stamp(),byte_count:buffer.byteLength,content,git_blob_sha:null,status:"retrieved"};
+  try{const prefix=new TextEncoder().encode("blob "+buffer.byteLength+"\0"),joined=new Uint8Array(prefix.length+buffer.byteLength);joined.set(prefix);joined.set(new Uint8Array(buffer),prefix.length);const digest=await crypto.subtle.digest("SHA-1",joined);record.git_blob_sha=Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("");record.blob_sha_matches=record.git_blob_sha===f.blob_sha;}catch(_){record.blob_sha_matches=null;}
+  state.retrieved[path]=record;state.currentRaw=record;f.retrieval_status="retrieved";$("contentPreview").value=content.slice(0,12000)+(content.length>12000?"\n[Preview truncated; downloaded file contains full text.]":"");$("downloadRawBtn").disabled=false;renderFiles();renderStats();
+  setStatus("Retrieved "+path+" ("+buffer.byteLength+" bytes). Git blob SHA "+(record.blob_sha_matches===true?"matches tree.":record.blob_sha_matches===false?"MISMATCH — investigate.":"not independently computed."),"good");
+ }catch(e){f.retrieval_status=e.message.includes("UTF-8")?"binary_skipped":"failed";state.errors.push({stage:"retrieve_raw_content",path,message:e.message,at:stamp()});renderFiles();renderStats();setStatus("Retrieval failed: "+e.message,"bad");}
+}
+async function enumerateHistory(){
+ const path=$("historyPath").value;if(!path){setStatus("Select a path for history.","warn");return;}const f=state.files.find(x=>x.path===path);if(!f)return;
+ setStatus("Enumerating commits for "+path+"…");
+ try{
+  let all=[],page=1,more=true;while(more&&page<=10){const u=API+"/repos/"+encodeURIComponent(state.repository.owner)+"/"+encodeURIComponent(state.repository.name)+"/commits?path="+encodeURIComponent(path)+"&per_page=100&page="+page,batch=await apiGet(u);all=all.concat(batch);more=batch.length===100;page++;}
+  const versions=all.map(c=>({commit_sha:c.sha,date:c.commit?.committer?.date||c.commit?.author?.date||null,message:(c.commit?.message||"").split("\n")[0],commit_url:c.html_url,raw_url:urlsFor(path,f.blob_sha,c.sha).raw}));
+  state.histories[path]={retrieved_at:stamp(),versions,pagination_limited:more,status:more?"partial":"retrieved"};f.versions=versions;renderHistory(path);renderStats();setStatus("Found "+versions.length+" commit candidates for "+path+(more?" (pagination cap reached; partial).":"."),more?"warn":"good");
+ }catch(e){state.errors.push({stage:"enumerate_history",path,message:e.message,at:stamp()});state.histories[path]={retrieved_at:stamp(),versions:[],status:"failed",error:e.message};renderStats();setStatus("History lookup failed: "+e.message,"bad");}
+}
+function renderHistory(path){const rows=$("historyRows");rows.replaceChildren();const versions=state.histories[path]?.versions||[];if(!versions.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No commits returned (or lookup failed).";tr.append(td);rows.append(tr);return;}for(const v of versions){const tr=document.createElement("tr"),sha=document.createElement("td"),a=document.createElement("a");a.href=v.commit_url;a.target="_blank";a.rel="noopener";a.textContent=v.commit_sha.slice(0,12);sha.append(a);const date=document.createElement("td");date.textContent=v.date||"unknown";const msg=document.createElement("td");msg.textContent=v.message;const raw=document.createElement("td"),ra=document.createElement("a");ra.href=v.raw_url;ra.target="_blank";ra.rel="noopener";ra.textContent="Open this version";raw.append(ra);tr.append(sha,date,msg,raw);rows.append(tr);}}
+function renderFamilyRows(){const body=$("familyRows");body.replaceChildren();for(const f of state.files){const tr=document.createElement("tr"),p=document.createElement("td");p.textContent=f.path;const family=document.createElement("td"),fi=document.createElement("input");fi.value=f.family_id||"";fi.placeholder="e.g. family-001";fi.addEventListener("change",()=>f.family_id=fi.value.trim()||null);family.append(fi);const rel=document.createElement("td"),sel=document.createElement("select");["unreviewed","candidate_same_document","candidate_revision","candidate_duplicate","alternate_format","translation","derived_artifact","confirmed_related","confirmed_same_family","unrelated"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;o.selected=v===f.relationship_status;sel.append(o);});sel.addEventListener("change",()=>f.relationship_status=sel.value);rel.append(sel);const notes=document.createElement("td"),ta=document.createElement("input");ta.value=f.notes||"";ta.placeholder="Evidence and rationale";ta.addEventListener("change",()=>f.notes=ta.value);notes.append(ta);tr.append(p,family,rel,notes);body.append(tr);}}
+function buildUrls(){if(!state.repository||!state.files.length){setStatus("Discover repository and enumerate tree first.","warn");return;}for(const f of state.files)f.urls=urlsFor(f.path,f.blob_sha,state.repository.commit_sha);renderFiles();setStatus("Constructed URL records for "+state.files.length+" files.","good");}
+function csvEscape(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
+function catalogObject(){return{schema_version:"1.0.0",repository:state.repository||{owner:profile().owner,name:profile().name,full_name:profile().owner+"/"+profile().name,ref:profile().ref,commit_sha:null,visibility:"unknown"},inventory:{tree_complete:state.treeComplete,blob_count:state.files.length,retrieved_at:state.tree?stamp():null,truncated:state.treeTruncated,errors:state.errors},files:state.files.map(f=>({...f,raw_content_retrieved:!!state.retrieved[f.path],retrieved_content_metadata:state.retrieved[f.path]?{retrieved_at:state.retrieved[f.path].retrieved_at,byte_count:state.retrieved[f.path].byte_count,git_blob_sha:state.retrieved[f.path].git_blob_sha,blob_sha_matches:state.retrieved[f.path].blob_sha_matches}:null})),retrieved_sources:state.retrieved,histories:state.histories,audit:state.audit};}
+function validate(){
+ const checks=[
+ {check:"Repository metadata resolved",passed:!!state.repository,detail:state.repository?.full_name||"missing"},
+ {check:"Recursive tree retrieved",passed:!!state.tree,detail:state.tree?"tree present":"missing"},
+ {check:"Tree not marked truncated",passed:!!state.tree&&!state.treeTruncated,detail:state.treeTruncated?"GitHub marked truncated":"not truncated / unknown"},
+ {check:"Unique file paths",passed:new Set(state.files.map(f=>f.path)).size===state.files.length,detail:state.files.length+" blobs"},
+ {check:"Every file has blob SHA",passed:state.files.every(f=>!!f.blob_sha),detail:state.files.filter(f=>!f.blob_sha).length+" missing"},
+ {check:"Every file has source URLs",passed:state.files.every(f=>!!f.urls?.raw&&!!f.urls?.history),detail:state.files.filter(f=>!f.urls?.raw).length+" missing"},
+ {check:"Failures are recorded",passed:state.errors.every(e=>!!e.stage&&!!e.message),detail:state.errors.length+" errors recorded"},
+ {check:"No unsupported canonical claims",passed:state.files.every(f=>!["original","canonical"].includes(f.relationship_status)),detail:"canonical status not inferred"}
+ ];
+ const failed=checks.filter(x=>!x.passed).length,status=failed?"partial":state.treeComplete?"complete":"partial";state.audit={status,self_check:checks,validated_at:stamp()};state.validation={checks,status};
+ $("validationOutput").textContent=checks.map(c=>(c.passed?"PASS":"FAIL")+" · "+c.check+" — "+c.detail).join("\n")+"\n\nAUDIT STATUS: "+status.toUpperCase();$("validationOutput").className="status "+(failed?"bad":status==="complete"?"good":"warn");renderStats();return catalogObject();
+}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function exportJSON(){if(!state.files.length){setStatus("No inventory to export.","warn");return;}if(!state.validation)validate();const json=JSON.stringify(catalogObject(),null,2);$("exportPreview").textContent=json.slice(0,14000)+(json.length>14000?"\n[Preview truncated; download contains full JSON.]":"");download("repository-raw-source-catalog.json",json,"application/json");}
+function exportCSV(){if(!state.files.length){setStatus("No inventory to export.","warn");return;}const h=["path","type","mode","size","blob_sha","browse_url","raw_url","contents_api_url","history_url","retrieval_status","family_id","relationship_status","notes","history_version_count"],lines=[h.map(csvEscape).join(",")];for(const f of state.files)lines.push([f.path,f.type,f.mode,f.size,f.blob_sha,f.urls?.browse,f.urls?.raw,f.urls?.contents_api,f.urls?.history,f.retrieval_status,f.family_id,f.relationship_status,f.notes,f.versions?.length||0].map(csvEscape).join(","));download("repository-file-inventory.csv",lines.join("\r\n"),"text/csv;charset=utf-8");}
+function exportBundle(){if(!state.validation)validate();const obj=catalogObject(),audit=["Repository Raw-Source Catalog Audit","Repository: "+(state.repository?.full_name||"unknown"),"Status: "+state.audit.status,"Files: "+state.files.length,"Raw retrieved: "+Object.keys(state.retrieved).length,"History paths: "+Object.keys(state.histories).length,"Errors: "+state.errors.length,"",...state.audit.self_check.map(c=>(c.passed?"PASS":"FAIL")+" "+c.check+" — "+c.detail)].join("\n");download("repository-raw-source-catalog.json",JSON.stringify(obj,null,2),"application/json");exportCSV();download("repository-raw-source-audit.txt",audit,"text/plain");}
+function cacheSave(){localStorage.setItem("repository-raw-source-catalog-v1",JSON.stringify(catalogObject()));setStatus("Working catalog saved in this browser only. Export JSON for durable storage.","good");}
+function cacheLoad(){const raw=localStorage.getItem("repository-raw-source-catalog-v1");if(!raw){setStatus("No browser cache found.","warn");return;}try{const obj=JSON.parse(raw);state.repository=obj.repository;state.files=obj.files||[];state.retrieved=obj.retrieved_sources||{};state.histories=obj.histories||{};state.errors=obj.inventory?.errors||[];state.treeComplete=!!obj.inventory?.tree_complete;state.treeTruncated=!!obj.inventory?.truncated;if(state.repository){$("owner").value=state.repository.owner;$("repo").value=state.repository.name;$("ref").value=state.repository.ref;}populateSelects();renderFiles();renderFamilyRows();renderStats();setStatus("Browser catalog loaded. Confirm ref and refresh inventory before relying on it.","good");}catch(e){setStatus("Could not load cache: "+e.message,"bad");}}
+function buildSearch(){const p=profile(),q=$("searchTerms").value.trim(),path=$("searchPath").value.trim();if(!p.owner||!p.name||!q){setStatus("Owner, repository and search terms are required.","warn");return;}const base="repo:"+p.owner+"/"+p.name+" ",terms=base+(path?"path:"+path+" ":"")+q,links=[["GitHub code search","https://github.com/search?q="+encodeURIComponent(terms)+"&type=code"],["GitHub commit search","https://github.com/search?q="+encodeURIComponent(base+q)+"&type=commits"],["Issues search","https://github.com/search?q="+encodeURIComponent(base+q)+"&type=issues"],["Repository tree","https://github.com/"+encodeURIComponent(p.owner)+"/"+encodeURIComponent(p.name)+"/tree/"+encRef(p.ref)],["Repository API",API+"/repos/"+encodeURIComponent(p.owner)+"/"+encodeURIComponent(p.name)]];const box=$("searchLinks");box.replaceChildren();for(const [label,url] of links){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";box.append(a,document.createElement("br"));}}
+function downloadCurrentRaw(){if(state.currentRaw)download(state.currentRaw.path.split("/").pop(),state.currentRaw.content,"application/octet-stream");}
+document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.action;if(a==="discover")discover();if(a==="tree")enumerateTree();if(a==="urls")buildUrls();if(a==="retrieve")retrieveSelected();if(a==="history")enumerateHistory();if(a==="validate"){validate();setStatus("Validation completed: "+state.audit.status.toUpperCase(),state.audit.status==="complete"?"good":"warn");}if(a==="export-json")exportJSON();if(a==="export-csv")exportCSV();if(a==="export-bundle")exportBundle();if(a==="save-cache")cacheSave();if(a==="load-cache")cacheLoad();}));
+$("exampleBtn").addEventListener("click",()=>{$("owner").value="bradgeigermanager-sketch";$("repo").value="State-Machine-and-Heuristics-Rules-Engine";$("ref").value="main";setStatus("Example loaded. Discover it, then enumerate the tree.","good");});
+$("discoverBtn").addEventListener("click",discover);$("treeBtn").addEventListener("click",enumerateTree);$("downloadRawBtn").addEventListener("click",downloadCurrentRaw);$("buildSearchBtn").addEventListener("click",buildSearch);
+$("selectedPath").addEventListener("change",()=>{const p=$("selectedPath").value;if(p&&state.retrieved[p]){state.currentRaw=state.retrieved[p];$("contentPreview").value=state.retrieved[p].content;$("downloadRawBtn").disabled=false;}else{$("contentPreview").value="";$("downloadRawBtn").disabled=true;}});
+$("historyPath").addEventListener("change",()=>{const p=$("historyPath").value;if(p&&state.histories[p])renderHistory(p);});
+</script>
+</body></html>
