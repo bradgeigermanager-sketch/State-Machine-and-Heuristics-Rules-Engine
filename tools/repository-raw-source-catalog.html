@@ -117,7 +117,7 @@ DO-NOT: do not rewrite, trim, normalize line endings or silently omit source tex
 NEXT: enumerate_history
 EXAMPLE: GET raw URL at exact commit SHA; compare computed Git blob SHA with tree blob SHA</div>
 <div class="grid"><div><label for="selectedPath">File path to retrieve</label><select id="selectedPath"><option value="">Enumerate tree first</option></select></div><div><label for="contentPreview">Retrieved content preview</label><textarea id="contentPreview" rows="4" readonly placeholder="Selected source content appears here."></textarea></div></div>
-<div class="actions"><button data-action="retrieve">Retrieve selected raw file</button><button id="downloadRawBtn" disabled>Download exact retrieved text</button></div></section>
+<div class="grid"><div><label for="batchSize">Files per batch (keep small to respect API limits)</label><input id="batchSize" type="number" min="1" max="20" value="5"></div></div><div class="actions"><button data-action="retrieve">Retrieve selected raw file</button><button id="batchRawBtn">Retrieve next batch of current raw files</button><button id="batchHistoryBtn">Enumerate next batch of file histories</button><button id="downloadRawBtn" disabled>Download exact retrieved text</button></div><p class="help">Batch actions process a small sequential set per click. Repeat until no eligible files remain. Historical commit raw URLs are cataloged; download historical content individually from its commit-pinned raw URL to avoid unexpectedly large requests.</p></section>
 
 <section data-tool="enumerate_history" data-chain-order="5"><h2>Tool 5 · enumerate_history</h2>
 <div class="tool-spec">TOOL: enumerate_history
@@ -223,6 +223,29 @@ async function retrieveSelected(){
   setStatus("Retrieved "+path+" ("+buffer.byteLength+" bytes). Git blob SHA "+(record.blob_sha_matches===true?"matches tree.":record.blob_sha_matches===false?"MISMATCH — investigate.":"not independently computed."),"good");
  }catch(e){f.retrieval_status=e.message.includes("UTF-8")?"binary_skipped":"failed";state.errors.push({stage:"retrieve_raw_content",path,message:e.message,at:stamp()});renderFiles();renderStats();setStatus("Retrieval failed: "+e.message,"bad");}
 }
+async function runBatch(kind){
+ const limit=Math.min(20,Math.max(1,Number($("batchSize").value)||5));
+ const candidates=kind==="raw"
+  ?state.files.filter(f=>f.retrieval_status==="not_requested"&&(f.size===null||f.size<=Math.max(1024,Number($("maxBytes").value)||2000000)))
+  :state.files.filter(f=>!state.histories[f.path]);
+ const batch=candidates.slice(0,limit);
+ if(!batch.length){setStatus("No remaining "+(kind==="raw"?"eligible current raw files.":"unprocessed file histories."),"good");return;}
+ setStatus("Starting "+kind+" batch: "+batch.length+" of "+candidates.length+" remaining…");
+ for(let i=0;i<batch.length;i++){
+  const f=batch[i];
+  if(kind==="raw"){
+   $("selectedPath").value=f.path;
+   await retrieveSelected();
+  }else{
+   $("historyPath").value=f.path;
+   await enumerateHistory();
+  }
+  setStatus(kind+" batch "+(i+1)+"/"+batch.length+" · "+f.path);
+  await new Promise(resolve=>setTimeout(resolve,450));
+ }
+ renderStats();
+ setStatus(kind+" batch finished. Processed "+batch.length+"; remaining "+Math.max(0,candidates.length-batch.length)+". Repeat to continue.", "good");
+}
 async function enumerateHistory(){
  const path=$("historyPath").value;if(!path){setStatus("Select a path for history.","warn");return;}const f=state.files.find(x=>x.path===path);if(!f)return;
  setStatus("Enumerating commits for "+path+"…");
@@ -261,7 +284,7 @@ function buildSearch(){const p=profile(),q=$("searchTerms").value.trim(),path=$(
 function downloadCurrentRaw(){if(state.currentRaw)download(state.currentRaw.path.split("/").pop(),state.currentRaw.content,"application/octet-stream");}
 document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.action;if(a==="discover")discover();if(a==="tree")enumerateTree();if(a==="urls")buildUrls();if(a==="retrieve")retrieveSelected();if(a==="history")enumerateHistory();if(a==="validate"){validate();setStatus("Validation completed: "+state.audit.status.toUpperCase(),state.audit.status==="complete"?"good":"warn");}if(a==="export-json")exportJSON();if(a==="export-csv")exportCSV();if(a==="export-bundle")exportBundle();if(a==="save-cache")cacheSave();if(a==="load-cache")cacheLoad();}));
 $("exampleBtn").addEventListener("click",()=>{$("owner").value="bradgeigermanager-sketch";$("repo").value="State-Machine-and-Heuristics-Rules-Engine";$("ref").value="main";setStatus("Example loaded. Discover it, then enumerate the tree.","good");});
-$("discoverBtn").addEventListener("click",discover);$("treeBtn").addEventListener("click",enumerateTree);$("downloadRawBtn").addEventListener("click",downloadCurrentRaw);$("buildSearchBtn").addEventListener("click",buildSearch);
+$("discoverBtn").addEventListener("click",discover);$("treeBtn").addEventListener("click",enumerateTree);$("downloadRawBtn").addEventListener("click",downloadCurrentRaw);$("buildSearchBtn").addEventListener("click",buildSearch);$("batchRawBtn").addEventListener("click",()=>runBatch("raw"));$("batchHistoryBtn").addEventListener("click",()=>runBatch("history"));
 $("selectedPath").addEventListener("change",()=>{const p=$("selectedPath").value;if(p&&state.retrieved[p]){state.currentRaw=state.retrieved[p];$("contentPreview").value=state.retrieved[p].content;$("downloadRawBtn").disabled=false;}else{$("contentPreview").value="";$("downloadRawBtn").disabled=true;}});
 $("historyPath").addEventListener("change",()=>{const p=$("historyPath").value;if(p&&state.histories[p])renderHistory(p);});
 </script>
