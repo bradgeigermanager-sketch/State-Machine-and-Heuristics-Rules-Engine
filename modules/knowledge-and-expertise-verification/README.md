@@ -314,3 +314,16 @@ Run focused tests with:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_harm_liability.py' -v
 ```
+
+
+## Hindrance imposed on others and created burdens
+
+`hindrance-and-created-burdens.md` assesses obstacles, delay, duplicated work, resource costs, blocked access, disruption, lost opportunity, cumulative burdens, and unfair cost-shifting. It traces who creates, controls, benefits from, and bears each burden; tests purpose, authority, necessity, proportionality, alternatives, distribution, mitigation, notice, and review; and protects legitimate review, disagreement, reporting, and safety pauses from being mislabeled as obstruction.
+
+The evaluator is `python/hindrance_assessment.py`; regression tests are in `python/test_hindrance_assessment.py`; RDF guardrails are in `hindrance-rules.ttl`; representative cases are in `hindrance-test-vectors.json`. Legal liability is assessed separately and requires an applicable jurisdiction-specific rule and its elements.
+
+Run focused tests with:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_hindrance_assessment.py' -v
+```
