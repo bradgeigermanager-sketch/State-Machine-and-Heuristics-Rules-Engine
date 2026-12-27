@@ -1,0 +1,44 @@
+@prefix : <https://example.org/knowledge-expertise/causal-attribution#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/knowledge-expertise/causal-attribution> a owl:Ontology .
+
+:Event a owl:Class .
+:Proposition a owl:Class .
+:Evidence a owl:Class .
+:InquiryRecord a owl:Class .
+:CauseClaim a owl:Class ; rdfs:subClassOf :Proposition .
+:MotivationClaim a owl:Class ; rdfs:subClassOf :Proposition .
+:RationaleClaim a owl:Class ; rdfs:subClassOf :Proposition .
+:Association a owl:Class .
+:EpistemicStatus a owl:Class .
+
+:hasEvidence a owl:ObjectProperty .
+:aboutEvent a owl:ObjectProperty .
+:hasStatus a owl:ObjectProperty .
+:hasProposition a owl:ObjectProperty .
+:hasInquiry a owl:ObjectProperty .
+:hasPremise a owl:ObjectProperty .
+:hasAlternative a owl:ObjectProperty .
+:hasAssociation a owl:ObjectProperty .
+:statedReason a owl:DatatypeProperty .
+:searchScope a owl:DatatypeProperty .
+:searchDate a owl:DatatypeProperty .
+
+:OccurrenceDoesNotEntailCause a owl:Class ;
+  rdfs:comment "An event's occurrence or description does not by itself establish its cause." .
+:OutcomeDoesNotEntailMotivation a owl:Class ;
+  rdfs:comment "An outcome does not by itself establish subjective motivation or intent." .
+:AssociationDoesNotEntailCause a owl:Class ;
+  rdfs:comment "Role, access, proximity, affiliation, or opportunity does not entail causal responsibility." .
+:NotSoughtDoesNotEntailNotDocumented a owl:Class ;
+  rdfs:comment "A source not yet searched cannot be represented as a negative search result." .
+:StatedReasonDoesNotEntailOperativeReason a owl:Class ;
+  rdfs:comment "Evidence that a reason was stated does not alone prove actual operative rationale." .
+:MissingExplanationDoesNotEntailObstruction a owl:Class ;
+  rdfs:comment "An unexplained event or unavailable record does not alone establish concealment, obstruction, or bad faith." .
+
+# Deliberately no property chain from event, outcome, association, or missingness
+# to cause, motive, purpose, responsibility, fault, or culpability.
