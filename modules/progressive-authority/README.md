@@ -147,3 +147,8 @@ python -m unittest discover -s modules/progressive-authority/python -v
 ```
 
 A GitHub Actions workflow runs these tests when this module changes. The reference implementation enforces explicit transitions, warm-up plus evidence guards, independent qualification, explicit scoped grants, per-operation authorization checks, and optimistic revision checks. Production deployment still requires durable audit storage, authenticated identities, distributed revocation propagation, and enforcement at every protected resource.
+
+
+## Repository-wide integration
+
+See [INTEGRATION.md](INTEGRATION.md) for the mapping to the existing Event, Policy, Decision, Lifecycle, Evidence, Permission, Case, Consistency, Execution, and Audit concepts. The adapter and durable distributed enforcement are specified but not yet wired into the repository-wide runtime.
