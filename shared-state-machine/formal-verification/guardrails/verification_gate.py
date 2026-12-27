@@ -52,6 +52,10 @@ def evaluate_gate(*, profile: dict[str, Any], catalogue: dict[str, Any],
         if isinstance(item, dict) and isinstance(item.get("test_id"), str)
     }
     expected_catalogue = catalogue.get("catalogue_version")
+    if report.get("report_schema_version") != "1.0.0-draft.1":
+        errors.append("unsupported or missing report schema version")
+    if report.get("profile_id") != profile.get("id"):
+        errors.append("verification profile mismatch")
     if report.get("catalogue_version") != expected_catalogue:
         errors.append("catalogue version mismatch")
     if report.get("evaluator_version") != profile.get("evaluator_version"):
