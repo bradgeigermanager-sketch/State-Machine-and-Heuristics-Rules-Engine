@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"HL-01","case":"harm alone","expected_liability":"INSUFFICIENT_BASIS"},
+    {"id":"HL-02","case":"intent to cause harm","intent_to_cause_harm":true,"expected_conduct":"DELIBERATE_HARM"},
+    {"id":"HL-03","case":"risk awareness without conscious proceeding","awareness_of_material_risk":true,"expected_conduct":"UNKNOWN_OR_MIXED"},
+    {"id":"HL-04","case":"accident without reasonable-care evidence","accident_evidence":true,"expected_conduct":"ACCIDENTAL"},
+    {"id":"HL-05","case":"accident despite evidenced reasonable care","accident_evidence":true,"reasonable_care_taken":true,"expected_conduct":"UNAVOIDABLE_DESPITE_CARE"},
+    {"id":"HL-06","case":"non-prevention alone","did_not_prevent":true,"expected_risk_acceptance":"REFUTED"},
+    {"id":"HL-07","case":"prevention alone","preventive_action":true,"expected_admission":"REFUTED"},
+    {"id":"HL-08","case":"remediation with independent admission evidence","remedial_action":true,"independent_admission_evidence":true,"expected_admission":"SUPPORTED"},
+    {"id":"HL-09","case":"non-prevention with no established duty","specific_duty_established":false,"expected_liability":"NO_LIABILITY_BASIS_ESTABLISHED"},
+    {"id":"HL-10","case":"legal basis missing jurisdiction","legal_regime_identified":true,"jurisdiction_and_effective_rule_verified":false,"expected_liability":"INSUFFICIENT_BASIS"}
+  ]
+}
