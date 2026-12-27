@@ -23,18 +23,18 @@ def fixture_authority(tmp_path):
         executions.append({"test_id":test_id,"result":"PASS","machine_definition_version":"1.0.0",
             "catalogue_version":CAT["catalogue_version"],"evaluator_version":profile["evaluator_version"],
             "evidence_ref":item.name,"evidence_sha256":hashlib.sha256(data).hexdigest(),"evidence_size_bytes":len(data)})
+    envelope_path = evidence / "report-envelope.json"
     definition = {"machine_id":"authority.test","machine_version":"1.0.0",
-        "verification_report_envelope":str(tmp_path / "report-envelope.json")}
+        "verification_report_envelope":"report-envelope.json"}
     digest = "b" * 64
     report = {"report_schema_version":"1.0.0-draft.1","run_id":"run-authority-1",
         "profile_id":profile["id"],"machine_id":definition["machine_id"],
         "machine_definition_version":definition["machine_version"],"machine_definition_sha256":digest,
         "catalogue_version":CAT["catalogue_version"],"evaluator_version":profile["evaluator_version"],
         "generated_at":datetime.now(timezone.utc).isoformat(),"executions":executions}
-    envelope_path = Path(definition["verification_report_envelope"])
     envelope_path.write_text(json.dumps(VerificationAuthority.sign_report(report,issuer_key_id="ci-issuer",issuer_key=ISSUER_KEY)))
     authority = VerificationAuthority(catalogue=CAT,policy=POLICY,bindings=BIND,evidence_root=evidence,
-        issuer_keys={"ci-issuer":ISSUER_KEY},replay_store=InMemoryReplayStore(),
+        report_root=evidence, issuer_keys={"ci-issuer":ISSUER_KEY},replay_store=InMemoryReplayStore(),
         attestation_key_id="runtime-authority",attestation_key=ATTESTATION_KEY)
     return authority,definition,digest,report,envelope_path
 
@@ -68,6 +68,12 @@ def test_evidence_path_escape_is_rejected(tmp_path):
     report["executions"][0]["evidence_ref"]="../outside.txt"
     path.write_text(json.dumps(VerificationAuthority.sign_report(report,issuer_key_id="ci-issuer",issuer_key=ISSUER_KEY)))
     with pytest.raises(VerificationDenied,match="safe relative path"): authority(definition,"logic-evaluation",digest)
+
+def test_report_path_escape_is_rejected(tmp_path):
+    authority,definition,digest,_,_=fixture_authority(tmp_path)
+    definition["verification_report_envelope"]="../outside.json"
+    with pytest.raises(VerificationDenied,match="safe relative path"):
+        authority(definition,"logic-evaluation",digest)
 
 def test_report_replay_is_rejected(tmp_path):
     authority,definition,digest,_,_=fixture_authority(tmp_path)
