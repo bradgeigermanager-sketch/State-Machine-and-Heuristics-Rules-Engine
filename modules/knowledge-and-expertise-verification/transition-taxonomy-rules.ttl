@@ -1,0 +1,61 @@
+@prefix : <https://example.org/state-machine/transition-taxonomy#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/state-machine/transition-taxonomy> a owl:Ontology ;
+  rdfs:label "Transition Taxonomy and Invariant Ontology" ;
+  rdfs:comment "Vocabulary for transition classes, preconditions, postconditions, invariants, graph analysis, and bounded temporal properties. Operational conclusions are made by explicit code." .
+
+:Transition a owl:Class .
+:TransitionClass a owl:Class .
+:Precondition a owl:Class .
+:Postcondition a owl:Class .
+:Invariant a owl:Class .
+:Compensation a owl:Class .
+:RecoveryProcedure a owl:Class .
+:TemporalProperty a owl:Class .
+:TraceEvent a owl:Class .
+:StateGraph a owl:Class .
+:GraphAnalysis a owl:Class .
+:Observation a owl:Class .
+
+:PERMITTED a owl:NamedIndividual, :TransitionClass .
+:PROHIBITED a owl:NamedIndividual, :TransitionClass .
+:CONDITIONAL a owl:NamedIndividual, :TransitionClass .
+:REVERSIBLE a owl:NamedIndividual, :TransitionClass .
+
+:PASS a owl:NamedIndividual, :Observation .
+:FAIL a owl:NamedIndividual, :Observation .
+:UNKNOWN a owl:NamedIndividual, :Observation .
+:CONFLICTED a owl:NamedIndividual, :Observation .
+
+:ALWAYS_FORBID a owl:NamedIndividual .
+:RESPONSE_WITHIN a owl:NamedIndividual .
+:PRECEDES a owl:NamedIndividual .
+:MUTEX a owl:NamedIndividual .
+:TERMINAL_ABSORBING a owl:NamedIndividual .
+
+:hasTransitionClass a owl:ObjectProperty ; rdfs:domain :Transition ; rdfs:range :TransitionClass .
+:fromState a owl:ObjectProperty ; rdfs:domain :Transition .
+:toState a owl:ObjectProperty ; rdfs:domain :Transition .
+:requiresPrecondition a owl:ObjectProperty ; rdfs:domain :Transition ; rdfs:range :Precondition .
+:requiresInvariant a owl:ObjectProperty ; rdfs:domain :Transition ; rdfs:range :Invariant .
+:requiresPostcondition a owl:ObjectProperty ; rdfs:domain :Transition ; rdfs:range :Postcondition .
+:hasCompensation a owl:ObjectProperty ; rdfs:domain :Transition ; rdfs:range :Compensation .
+:hasRecoveryProcedure a owl:ObjectProperty ; rdfs:domain :Transition ; rdfs:range :RecoveryProcedure .
+:hasTemporalProperty a owl:ObjectProperty ; rdfs:range :TemporalProperty .
+:observedInTrace a owl:ObjectProperty ; rdfs:range :TraceEvent .
+
+:transitionId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:conditionId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:invariantId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:ruleId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:logicalTick a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger .
+:responseBound a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger .
+:isTerminal a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:traceComplete a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+
+# A taxonomy assertion does not itself grant authority or execute a transition.
+# Absence of a precondition observation is UNKNOWN, not PASS.

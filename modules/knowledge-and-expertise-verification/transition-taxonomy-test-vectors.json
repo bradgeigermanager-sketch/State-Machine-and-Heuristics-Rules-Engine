@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "semantics": {
+    "missing_observation": "UNKNOWN",
+    "contradictory_observation": "CONFLICTED",
+    "prohibited_transition": "BLOCK",
+    "conditional_transition_requires_all_named_conditions": true,
+    "evaluation_does_not_mutate_state": true
+  },
+  "cases": [
+    {"id":"TT-001","kind":"conditional","prerequisites":{"approval":"PASS"},"invariants":{"safety":"PASS"},"expected":"ALLOW"},
+    {"id":"TT-002","kind":"conditional","prerequisites":{"approval":"UNKNOWN"},"expected":"DEFER"},
+    {"id":"TT-003","kind":"conditional","prerequisites":{"approval":"FAIL"},"expected":"BLOCK"},
+    {"id":"TT-004","kind":"conditional","prerequisites":{"approval":"CONFLICTED"},"expected":"CONFLICT"},
+    {"id":"TT-005","kind":"prohibited","expected":"BLOCK"},
+    {"id":"TT-006","kind":"reversible","compensation_transition_id":null,"expected":"INVALID_DECLARATION"},
+    {"id":"TT-007","kind":"graph","reachable":["NEW","READY","DONE"],"dead_ends":[]},
+    {"id":"TT-008","kind":"graph","reachable":["NEW","STUCK"],"dead_ends":["STUCK"]},
+    {"id":"TT-009","kind":"temporal","property":"ALWAYS_FORBID","trace":["COMMIT","DOUBLE_COMMIT"],"expected":"FAIL"},
+    {"id":"TT-010","kind":"temporal","property":"RESPONSE_WITHIN","trace":["COMMIT@1","VERIFY@3"],"bound":2,"expected":"PASS"},
+    {"id":"TT-011","kind":"temporal","property":"RESPONSE_WITHIN","trace":["COMMIT@1"],"bound":3,"trace_complete":false,"expected":"UNKNOWN"},
+    {"id":"TT-012","kind":"temporal","property":"RESPONSE_WITHIN","trace":["COMMIT@1"],"bound":2,"trace_complete":true,"expected":"FAIL"},
+    {"id":"TT-013","kind":"temporal","property":"PRECEDES","trace":["COMMIT"],"required_prior":"APPROVAL","expected":"FAIL"},
+    {"id":"TT-014","kind":"temporal","property":"MUTEX","trace":["COMMIT","ABORT"],"expected":"FAIL"},
+    {"id":"TT-015","kind":"temporal","property":"TERMINAL_ABSORBING","trace":["CLOSED","REOPEN"],"expected":"FAIL"}
+  ]
+}
