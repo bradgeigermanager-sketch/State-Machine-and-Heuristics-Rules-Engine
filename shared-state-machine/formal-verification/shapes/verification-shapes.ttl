@@ -14,7 +14,10 @@
   sh:targetClass :TestExecution ;
   sh:property [ sh:path :executesTest ; sh:class :VerificationTest ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path :resultStatus ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("PASS" "FAIL" "UNKNOWN" "NOT_APPLICABLE" "ERROR" "INCONCLUSIVE") ] ;
-  sh:property [ sh:path :hasEvidence ; sh:class :EvidenceArtifact ; sh:minCount 1 ] .
+  sh:property [ sh:path :hasEvidence ; sh:class :EvidenceArtifact ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :executionEvaluatorVersion ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :evidenceDigest ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+  sh:property [ sh:path :evidenceSizeBytes ; sh:datatype xsd:nonNegativeInteger ; sh:minCount 1 ; sh:maxCount 1 ] .
 
 :RequirementShape a sh:NodeShape ;
   sh:targetClass :VerificationRequirement ;
@@ -27,7 +30,8 @@
   sh:property [ sh:path :catalogueVersion ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path :evaluatorVersion ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path :runIdentifier ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path :generatedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] .
+  sh:property [ sh:path :generatedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :hasExecution ; sh:class :TestExecution ; sh:minCount 1 ] .
 
 :FailClosedRequirementShape a sh:NodeShape ;
   sh:targetClass :VerificationRequirement ;
