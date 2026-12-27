@@ -1,0 +1,84 @@
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:TransitionPeriod a rdfs:Class .
+:ExpectationPhase a rdfs:Class .
+:PeriodState a rdfs:Class .
+:TransitionBasis a rdfs:Class .
+
+:OnboardingPeriod a :TransitionPeriod ; rdfs:label "Onboarding / induction" .
+:WarmUpPeriod a :TransitionPeriod ; rdfs:label "Warm-up / ramp-up" .
+:AcclimationPeriod a :TransitionPeriod ; rdfs:label "Acclimation / settling-in" .
+:TrainingPeriod a :TransitionPeriod ; rdfs:label "Training / supervised practice" .
+:ProbationPeriod a :TransitionPeriod ; rdfs:label "Probation / trial" .
+:GracePeriod a :TransitionPeriod ; rdfs:label "Grace / cure / remediation" .
+:CooldownPeriod a :TransitionPeriod ; rdfs:label "Cooldown / rest / recovery" .
+:CoolingOffPeriod a :TransitionPeriod ; rdfs:label "Cooling-off / reflection" .
+:SuspensionPeriod a :TransitionPeriod ; rdfs:label "Suspension / hold" .
+:ReentryPeriod a :TransitionPeriod ; rdfs:label "Re-entry / reactivation" .
+:HandoverPeriod a :TransitionPeriod ; rdfs:label "Handover / transition-out" .
+:OffboardingPeriod a :TransitionPeriod ; rdfs:label "Offboarding / wind-down" .
+
+:Immediate a :ExpectationPhase .
+:Deferred a :ExpectationPhase .
+:Staged a :ExpectationPhase .
+:Reduced a :ExpectationPhase .
+:Active a :ExpectationPhase .
+:Paused a :ExpectationPhase .
+:Restricted a :ExpectationPhase .
+:Residual a :ExpectationPhase .
+:PhaseUnknown a :ExpectationPhase .
+
+:NotEstablished a :PeriodState .
+:Scheduled a :PeriodState .
+:PeriodActive a :PeriodState .
+:ReviewDue a :PeriodState .
+:Closed a :PeriodState .
+:PeriodConflicted a :PeriodState .
+
+:periodKind a rdf:Property .
+:periodPurpose a rdf:Property .
+:periodBasis a rdf:Property .
+:periodTrigger a rdf:Property .
+:periodStartsAt a rdf:Property .
+:plannedEndsAt a rdf:Property .
+:closureCondition a rdf:Property .
+:periodReviewAt a rdf:Property .
+:periodState a rdf:Property .
+:affectsExpectation a rdf:Property .
+:expectationPhase a rdf:Property .
+:phaseThreshold a rdf:Property .
+:phaseMilestone a rdf:Property .
+:minimumSafeBaseline a rdf:Property .
+:periodDecisionMaker a rdf:Property .
+:periodNotice a rdf:Property .
+:periodVersion a rdf:Property .
+:periodClosedAt a rdf:Property .
+
+# These are explicit policy records, not default entailments.
+# No rule infers a period or its duration from a role change, absence, or new environment.
+:TR-01 a :TransitionRule ;
+  rdfs:label "No silent transition-period presumption" ;
+  :ruleStatement "Context suggesting onboarding, ramp-up, cooldown, or another transition prompts review; it does not establish a period or duration." .
+
+:TR-02 a :TransitionRule ;
+  rdfs:label "Expectation-specific phase" ;
+  :ruleStatement "A transition period affects only the expectations explicitly linked to it and assigned a phase." .
+
+:TR-03 a :TransitionRule ;
+  rdfs:label "Minimum safe baseline" ;
+  :ruleStatement "Safety-critical and other non-waivable duties remain applicable unless a valid higher-authority rule expressly provides otherwise." .
+
+:TR-04 a :TransitionRule ;
+  rdfs:label "No invented duration" ;
+  :ruleStatement "A duration must come from an applicable policy, agreement, law, explicit decision, or documented risk-based rule; otherwise duration remains unknown." .
+
+:TR-05 a :TransitionRule ;
+  rdfs:label "Fair staged expectations" ;
+  :ruleStatement "Staged milestones must be communicated, observable, proportionate, and supported by reasonable opportunity." .
+
+:TR-06 a :TransitionRule ;
+  rdfs:label "Explicit closure and residual duties" ;
+  :ruleStatement "Closure does not extinguish separately identified residual obligations." .
