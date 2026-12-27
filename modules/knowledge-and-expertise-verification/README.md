@@ -247,3 +247,10 @@ The executable evaluator is `python/non_intervention.py`; regression tests are i
 `constructive-challenge-and-organizational-support.md` treats questioning, dissent, re-verification, correction, and proportionate intervention as potentially constructive contributions to legitimate group and organizational aims—not inherently aggression, disloyalty, obstruction, or suppression. It covers goal alignment, changed conditions, additional perspectives, error correction, learning, coordination, continuity, risk protection, and resource alignment. It also guards against using claimed support as a pretext for retaliation, intimidation, arbitrary delay, unauthorized interference, or suppression.
 
 The framework distinguishes plural organizational aims and constraints, requires proportionate review and fair response, and reuses prior verification when still fit for purpose. The executable evaluator is `python/constructive_review.py`; regression tests are in `python/test_constructive_review.py`; RDF concepts and non-entailments are in `constructive-review-rules.ttl`.
+
+
+## Advice integrity and misleading support
+
+`advice-integrity-and-misleading-support.md` distinguishes factual error, reasoning error, material omission, misrepresentation, deceptive conduct, conflict of interest, competence/scope failure, staleness, reasonable disagreement, and good-faith uncertainty. Supportive tone, confidence, credentials, or claimed loyalty do not establish validity. Conversely, an error does not alone establish deception or bad faith. Advice is checked against traceable sources, reasoning, contrary evidence, omissions, uncertainty, competence, authority, conflicts, and changed conditions.
+
+The executable evaluator is `python/advice_integrity.py`; regression tests are in `python/test_advice_integrity.py`; RDF non-entailments are in `advice-integrity-rules.ttl`. Advice quality, intent, evidence state, and actual reliance remain separate dimensions.
