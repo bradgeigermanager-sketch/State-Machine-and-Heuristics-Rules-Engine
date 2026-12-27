@@ -4,7 +4,7 @@
 :NormativeClaimShape a sh:NodeShape ;
   sh:targetClass :NormativeClaim ;
   sh:property [ sh:path :hasNormativeConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :NormativeStatus ] ;
-  sh:property [ sh:path :hasIndependentRule ; sh:minCount 1 ; sh:class owl:Thing ] ;
+  sh:property [ sh:path :hasIndependentRule ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
   sh:property [ sh:path :hasApplicabilityDetermination ; sh:minCount 1 ] ;
   sh:property [ sh:path :hasElementEvidence ; sh:minCount 1 ] ;
   sh:property [ sh:path :hasCompetentAuthority ; sh:minCount 1 ] .
