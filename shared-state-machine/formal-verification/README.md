@@ -1,6 +1,6 @@
 # USMS Formal Verification Framework
 
-**Status:** Draft, additive to USMS 1.0.0-draft.1; formal verification catalogue 1.0.0-draft.3 and gate policy 1.0.0-draft.3.
+**Status:** Draft, additive to USMS 1.0.0-draft.1. The verification catalogue, gate policy, report schema, and authority interfaces are versioned independently.
 
 ## Representation and enforcement layers
 
@@ -16,14 +16,16 @@ The JSON catalogue remains the canonical authored registry. Executable logic cov
 
 ## Operational guardrails
 
-- guardrails/verification-gate.json declares mandatory test sets.
-- guardrails/test-bindings.json maps stable catalogue IDs to actual pytest node IDs.
-- guardrails/verification_gate.py checks implementation status, bindings, exactly-one PASS execution, version pins, and evidence integrity.
+- `guardrails/verification-gate.json` declares mandatory test sets.
+- `guardrails/test-bindings.json` maps stable catalogue IDs to actual pytest node IDs.
+- `guardrails/verification_gate.py` checks implementation status, bindings, exactly-one PASS execution, version pins, and evidence integrity.
 - The runner records a SHA-256 digest and byte count for every evidence file. The gate re-reads the file and verifies both values.
-- ../validation/validate_verification_graph.py validates the catalogue/profile graph.
-- ../validation/validate_verification_report.py validates a captured report as RDF/SHACL before the fail-closed gate is evaluated.
-- guardrails/verification_authority.py authenticates a trusted issuer signature, pins machine identity/version/digest and profile, constrains evidence references to a trusted root, enforces report freshness, consumes replay identifiers, and signs the resulting attestation.
-- ../validation/test_verification_authority.py exercises signature tampering, stale reports, machine digest mismatch, path traversal, and replay.
+- `../validation/validate_verification_graph.py` validates the catalogue/profile graph.
+- `../validation/validate_verification_report.py` validates a captured report as RDF/SHACL before the fail-closed gate is evaluated.
+- `guardrails/verification_authority.py` authenticates a trusted issuer signature, pins machine identity/version/digest and profile, constrains evidence references to a trusted root, enforces report freshness, consumes replay identifiers, and signs the resulting attestation.
+- `guardrails/postgres_replay_store.py` implements durable cross-process replay consumption using a unique issuer/report-run key. It requires the additive migration `persistence/postgresql/002_verification_authorizations.sql`.
+- `../validation/test_verification_authority.py` exercises signature tampering, stale reports, machine digest mismatch, path traversal, and replay.
+- `../validation/test_postgres_replay_store.py` checks the database adapter's SQL contract and fail-closed input validation. A live PostgreSQL integration test remains a separate CI responsibility.
 
 Missing, modified, unreadable, unsupported, non-PASS, or version-mismatched evidence blocks. NOT_APPLICABLE is not accepted by this baseline; future waivers must be explicit, authorized, scoped, versioned, and audited.
 
@@ -34,9 +36,18 @@ Missing, modified, unreadable, unsupported, non-PASS, or version-mismatched evid
 3. CI executes bound tests and records a machine-readable report.
 4. SHACL validates the report graph and its execution/evidence metadata.
 5. The application gate verifies exact catalogue, machine, and evaluator versions and evidence bytes.
-6. Operation proceeds only after ALLOW.
+6. The replay store atomically consumes the issuer/report-run pair.
+7. The authority issues a signed attestation; operation proceeds only after the runtime validates the exact machine-bound authorization result.
 
-CI executes the invariant-protected-commit profile against a formal logic/invariant fixture and uploads the report plus per-test output. This enforces the declared baseline in CI. It does not yet automatically intercept every runtime dispatch or external action. Runtime adapters must call the gate with a report for the actual machine version before protected operations.
+CI executes the invariant-protected-commit profile against a formal logic/invariant fixture and uploads the report plus per-test output. This enforces the declared baseline in CI. It does not yet automatically intercept every runtime dispatch or external action. Runtime adapters must call the authority with a report for the actual machine version before protected operations.
+
+## Trust and deployment boundaries
+
+- The current report and attestation signing implementation uses HMAC as a pluggable reference mechanism. It requires securely provisioned keys and does not provide public-key signatures, key rotation, revocation, or hardware-backed key custody.
+- `InMemoryReplayStore` is test-only. Production deployments must use a durable shared store such as `PostgresReplayStore`, and must apply migration 002.
+- CI fixture keys and fixture reports are test material only; they must never authorize production machines.
+- The runtime authorizer callback is a trusted host boundary. The host must verify the signed attestation and its machine/profile binding before returning ALLOW to the engine.
+- A durable replay record prevents reuse of a report run ID across processes. Operational retention, backup, and database permissions remain deployment responsibilities.
 
 ## Standards boundaries
 
@@ -51,4 +62,6 @@ CI executes the invariant-protected-commit profile against a formal logic/invari
     python shared-state-machine/validation/validate_verification_graph.py
     python shared-state-machine/validation/validate_verification_report.py --report /path/to/report.json
     python -m pytest -q shared-state-machine/validation/test_verification_gate.py
+    python -m pytest -q shared-state-machine/validation/test_verification_authority.py
+    python -m pytest -q shared-state-machine/validation/test_postgres_replay_store.py
     python -m pytest -q shared-state-machine/runtime/tests/test_predicate_logic.py
