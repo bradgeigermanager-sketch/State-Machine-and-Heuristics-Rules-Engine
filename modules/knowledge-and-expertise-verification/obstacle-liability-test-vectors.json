@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"OBST-01","case":"deliberate obstruction","intent_to_impede_legitimate_activity":true,"expected_origin":"DELIBERATE_OBSTRUCTION"},
+    {"id":"OBST-02","case":"knowing maintenance after notice","knowledge_of_impeding_effect":true,"continued_maintenance_after_notice":true,"expected_origin":"KNOWING_MAINTENANCE"},
+    {"id":"OBST-03","case":"accidental creation","accidental_origin_supported":true,"expected_origin":"ACCIDENTAL_INTERFERENCE"},
+    {"id":"OBST-04","case":"systemic distributed obstacle","system_contributions_supported":true,"expected_origin":"SYSTEMIC_OR_DISTRIBUTED"},
+    {"id":"OBST-05","case":"unjustified obstacle","authorized_purpose_verified":false,"expected_action":"REMOVE"},
+    {"id":"OBST-06","case":"less restrictive alternative","less_restrictive_alternative_exists":true,"expected_action":"PROVIDE_ACCESSIBLE_ALTERNATIVE"},
+    {"id":"OBST-07","case":"notice without duty","notice_given_to_controller":true,"duty_to_remove_or_mitigate_established":null,"expected_state":"UNKNOWN"},
+    {"id":"OBST-08","case":"duty without capacity","duty_to_remove_or_mitigate_established":true,"controller_has_authority_and_capacity":false,"expected_state":"UNKNOWN"},
+    {"id":"OBST-09","case":"accidental origin then failure to mitigate","accidental_origin_supported":true,"notice_given_to_controller":true,"expected_action":"REVIEW_MAINTENANCE_SEPARATELY"},
+    {"id":"OBST-10","case":"obstacle alone does not establish liability","legal_basis":null,"expected_liability":"UNKNOWN"}
+  ]
+}
