@@ -353,3 +353,16 @@ Run focused tests:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_drawback_assessment.py' -v
 ```
+
+
+## Distress imposed on others: responsibility and liability
+
+`distress-imposed-on-others-and-liability.md` assesses emotional and psychological distress without reducing it to financial loss, physical obstruction, or a medical diagnosis. It separates reported distress, causal contribution, foreseeability, intent/knowledge, legitimate purpose, proportionality, safeguards, response after notice, organizational responsibility, and jurisdiction-specific legal liability.
+
+The evaluator is `python/distress_assessment.py`; regression tests are in `python/test_distress_assessment.py`; RDF guardrails are in `distress-assessment-rules.ttl`; representative cases are in `distress-assessment-test-vectors.json`. A report is not treated as proof of cause or liability; absence of diagnosis is not treated as proof of absence. The model protects privacy and preserves conflicting or incomplete evidence.
+
+Run focused tests:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_distress_assessment.py' -v
+```
