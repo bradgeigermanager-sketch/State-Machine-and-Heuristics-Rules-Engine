@@ -84,3 +84,7 @@
 :VerificationTest rdfs:comment "A catalogue definition is not evidence that a test has been executed." .
 :TestExecution rdfs:comment "Execution evidence is version-pinned to the test, machine, catalogue, and evaluator." .
 :VerificationRequirement rdfs:comment "Operational enforcement is performed by the gate, not OWL inference alone." .
+
+:executionEvaluatorVersion a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :TestExecution ; rdfs:range xsd:string .
+:evidenceDigest a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :TestExecution ; rdfs:range xsd:string .
+:evidenceSizeBytes a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :TestExecution ; rdfs:range xsd:nonNegativeInteger .
