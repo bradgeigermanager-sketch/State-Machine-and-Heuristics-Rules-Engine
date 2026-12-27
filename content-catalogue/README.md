@@ -24,6 +24,7 @@ The collection labels in the CSV are preliminary filename/path-based triage, not
 ## Content reviews
 
 - [Review 01 — Repository identity and core architecture](content-review-01-architecture-and-core-concepts.md): identifies the distinct architecture families, entrypoint problems, shared-kernel candidates, and unresolved design tensions.
+- [Review 02 — Numbered overview series](content-review-02-numbered-overview-series.md): groups the 42 numbered files by actual content, maps their conceptual dependencies, and identifies validation and governance questions.
 
 ## Next steps
 
