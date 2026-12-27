@@ -53,7 +53,7 @@ class ExpectationBasisEvaluation:
 
 
 def evaluate_expectation_basis(declaration: ExpectationDeclaration) -> ExpectationBasisEvaluation:
-    """Assess whether an expectation is established; never infer knowledge from it."""
+    """Assess expectation status, not whether a person breached it or is culpable."""
     if declaration.conflicting_evidence:
         return ExpectationBasisEvaluation(
             ExpectationBasisState.CONFLICTED, False, False,
@@ -68,8 +68,8 @@ def evaluate_expectation_basis(declaration: ExpectationDeclaration) -> Expectati
         ))
         if complete:
             return ExpectationBasisEvaluation(
-                ExpectationBasisState.EXPLICIT, True, True,
-                ("Explicit basis, communication, scope and reasonable opportunity are recorded.",),
+                ExpectationBasisState.EXPLICIT, True, False,
+                ("The expectation is sufficiently established for prospective assessment; this does not establish breach, fault, or culpability.",),
             )
         return ExpectationBasisEvaluation(
             ExpectationBasisState.REVIEW_REQUIRED, False, False,
@@ -87,7 +87,7 @@ def evaluate_expectation_basis(declaration: ExpectationDeclaration) -> Expectati
     if all(signals):
         return ExpectationBasisEvaluation(
             ExpectationBasisState.IMPLIED_SUPPORTED, True, False,
-            ("Multiple documented contextual signals support an implied expectation; it cannot alone support an adverse finding.",),
+            ("Multiple documented contextual signals support prospective clarification and alignment; the implied expectation cannot alone support an adverse finding.",),
         )
     if any(signals):
         return ExpectationBasisEvaluation(
@@ -119,6 +119,8 @@ class PeriodAdjustment:
             raise ValueError("revised_ends_at must be timezone-aware")
         if self.revised_ends_at is not None and self.revised_ends_at <= self.occurred_at:
             raise ValueError("revised_ends_at must follow occurred_at")
+        if not self.affected_expectations:
+            raise ValueError("adjustment must identify at least one affected expectation")
 
 
 @dataclass(frozen=True)
@@ -151,6 +153,9 @@ def evaluate_adjustments(original_end: Optional[datetime],
             if event.revised_ends_at is None or (end is not None and event.revised_ends_at <= end):
                 reasons.append("Extension lacks a later, explicit revised end; original timing remains unchanged.")
                 continue
+            if end is not None and event.occurred_at >= end:
+                reasons.append("A retrospective extension cannot revive an elapsed period without a separately authorized reopening.")
+                continue
             end = event.revised_ends_at
             accepted_any = True
             clock_changed = True
@@ -169,13 +174,13 @@ def evaluate_adjustments(original_end: Optional[datetime],
             accepted_any = True
             reasons.append("Scope change recorded; only expectations explicitly listed in the change are affected.")
         elif event.kind == AdjustmentKind.EARLY_CLOSURE:
-            if event.occurred_at >= (end or event.occurred_at):
+            if end is not None and event.occurred_at >= end:
                 reasons.append("Early-closure event does not precede the current end.")
                 continue
             end = event.occurred_at
             accepted_any = True
             clock_changed = True
-            reasons.append("Approved early closure applied.")
+            reasons.append("Approved early closure applied as the effective end.")
     if not reasons:
         reasons.append("No applicable, effective adjustments were supplied.")
     return AdjustmentEvaluation(accepted_any, clock_changed, end, requires_quantification, tuple(reasons))
@@ -219,8 +224,6 @@ def resolve_overlapping_rules(candidates: Sequence[RuleCandidate],
     if len(phases) > 1:
         return RuleResolution(ResolutionState.CONFLICTED, None, ids,
                               "Equally ranked applicable rules prescribe different phases; explicit resolution is required.")
-    # Identical top-ranked phases are semantically consistent; retain deterministic
-    # representative by period_id without treating timestamp or insertion order as authority.
     selected = sorted(top, key=lambda c: c.period_id)[0]
     return RuleResolution(ResolutionState.SELECTED, selected, ids,
                           "Highest declared authority-precedence and specificity determine the phase.")
