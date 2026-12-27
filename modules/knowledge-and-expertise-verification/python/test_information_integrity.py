@@ -32,6 +32,21 @@ class InformationIntegrityTests(unittest.TestCase):
         a = assess_information_integrity(self.complete(representation_matches_actual_status=False))
         self.assertEqual(a.action, Action.LABEL_AND_DISCLOSE)
 
+    def test_missing_original_copy_is_a_preservation_defect(self):
+        a = assess_information_integrity(self.complete(
+            original_preserved_or_authorized_copy_located=False))
+        self.assertEqual(a.state, State.SUPPORTED)
+
+    def test_missing_source_identity_is_not_silently_accepted(self):
+        a = assess_information_integrity(self.complete(source_and_version_identified=False))
+        self.assertEqual(a.state, State.SUPPORTED)
+
+    def test_knowledge_assessment_does_not_run_without_established_inaccuracy(self):
+        a = assess_knowledge_and_responsibility(self.complete(
+            material_inaccuracy_detected=None, inaccuracy_evidence_reliable=True,
+            inaccurate_status_known_to_actor=True, actor_control_or_responsibility_supported=True))
+        self.assertEqual(a.state, State.UNKNOWN)
+
     def test_derivative_requires_source_link(self):
         a = assess_information_integrity(self.complete(derivative_linked_to_source=False))
         self.assertEqual(a.state, State.SUPPORTED)
