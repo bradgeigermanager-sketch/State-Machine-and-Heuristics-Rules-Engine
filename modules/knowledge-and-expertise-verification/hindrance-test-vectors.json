@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"HIND-01","case":"unnecessary material burden","necessary_for_purpose":false,"expected_action":"REMOVE_OR_SIMPLIFY"},
+    {"id":"HIND-02","case":"less burdensome alternative exists","less_burdensome_alternative_available":true,"expected_action":"REDESIGN"},
+    {"id":"HIND-03","case":"protected review delays activity","protected_or_legitimate_activity":true,"expected_state":"UNKNOWN"},
+    {"id":"HIND-04","case":"constraint basis expired","constraint_expired_or_basis_changed":true,"expected_action":"TIME_LIMIT_AND_REVIEW"},
+    {"id":"HIND-05","case":"creator not attributed","creator_or_controller_attributed":null,"expected_state":"UNKNOWN"},
+    {"id":"HIND-06","case":"burden has no supported causal link to actor","causal_contribution_supported":false,"expected_action":"NO_HINDRANCE_ESTABLISHED"},
+    {"id":"HIND-07","case":"available mitigation not taken","mitigation_available":true,"mitigation_taken":false,"expected_action":"RESOURCE_OR_ASSIST"},
+    {"id":"HIND-08","case":"burden alone does not establish liability","legal_basis":null,"expected_liability":"UNKNOWN"},
+    {"id":"HIND-09","case":"legal basis with missing jurisdiction","jurisdiction_and_rule_verified":false,"expected_liability":"UNKNOWN"},
+    {"id":"HIND-10","case":"material conflict","material_conflict":true,"expected_state":"CONFLICTED"}
+  ]
+}
