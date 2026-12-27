@@ -1,16 +1,56 @@
 @prefix : <https://example.org/knowledge-expertise/planned-source-value#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
 <https://example.org/knowledge-expertise/planned-source-value> a owl:Ontology .
-:SourceValueAssessment a owl:Class . :AnticipatedUtility a owl:Class .
-:VerifiedFit a owl:Class . :DemonstratedContribution a owl:Class .
-:RealizedOutcome a owl:Class . :ActualReliance a owl:Class .
-:linkedWorkItem a owl:ObjectProperty . :anticipatedBenefit a owl:ObjectProperty .
-:hasContributionEvidence a owl:ObjectProperty . :hasOutcomeEvidence a owl:ObjectProperty .
+
+:SourceValueAssessment a owl:Class .
+:AnticipatedUtility a owl:Class .
+:VerifiedFit a owl:Class .
+:DemonstratedContribution a owl:Class .
+:RealizedOutcome a owl:Class .
+:ActualReliance a owl:Class .
+:UnderlyingWorkPurpose a owl:Class .
+:SourceRelatedReason a owl:Class .
+:AcquisitionVerificationReason a owl:Class .
+:RecordedPlanningRationale a owl:Class .
+:PurposeLinkEvidence a owl:Class .
+:MotivationEvidence a owl:Class .
+
+:linkedWorkItem a owl:ObjectProperty .
+:anticipatedBenefit a owl:ObjectProperty .
+:hasContributionEvidence a owl:ObjectProperty .
+:hasOutcomeEvidence a owl:ObjectProperty .
 :hasRelianceEvidence a owl:ObjectProperty .
-:PlanningMaySupportAnticipatedUtility a owl:Class ; rdfs:comment "A deliberate planned reference may support a bounded inference of anticipated utility for a linked work item." .
-:AnticipatedUtilityNotRealizedBenefit a owl:Class ; rdfs:comment "Expected benefit is not evidence that improvement was realized." .
-:VerifiedFitNotReliance a owl:Class ; rdfs:comment "Verified fitness for purpose does not prove actual consultation or reliance." .
-:ContributionRequiresTrace a owl:Class ; rdfs:comment "A demonstrated contribution requires traceable evidence of what changed or was enabled." .
-:PlanningNotExpertise a owl:Class ; rdfs:comment "Planning to consult a source does not establish planner expertise or knowledge of source contents." .
-:ValueIncludesOpportunityCost a owl:Class ; rdfs:comment "Assess acquisition cost and the cost of non-acquisition, including avoidable error, omission, and rework." .
+:hasUnderlyingPurpose a owl:ObjectProperty .
+:hasSourceRelatedReason a owl:ObjectProperty .
+:hasAcquisitionVerificationReason a owl:ObjectProperty .
+:hasPurposeLinkEvidence a owl:ObjectProperty .
+:hasMotivationEvidence a owl:ObjectProperty .
+
+:PlanningMaySupportAnticipatedUtility a owl:Class ;
+    rdfs:comment "A deliberate planned reference may support a bounded inference of anticipated utility for a linked work item." .
+:SourceActionIsInstrumental a owl:Class ;
+    rdfs:comment "A planned obtain, copy, preserve, inspect, or verify action should be linked to the underlying work purpose and its source-specific instrumental reason." .
+:PurposeAndActionReasonAreDistinct a owl:Class ;
+    rdfs:comment "The reason a source may help the work is distinct from the reason a particular acquisition, copying, preservation, or verification step is needed." .
+:RecordedRationaleNotPrivateMotivation a owl:Class ;
+    rdfs:comment "A recorded planning rationale does not by itself prove a person's private or definitive mental motivation." .
+:PurposeLinkRequiresEvidence a owl:Class ;
+    rdfs:comment "An established purpose linkage requires supporting evidence and a traceable locator." .
+:MotivationRequiresIndependentEvidence a owl:Class ;
+    rdfs:comment "A claim about actual motivation requires its own evidence; the existence of a plan alone is insufficient." .
+:AnticipatedUtilityNotRealizedBenefit a owl:Class ;
+    rdfs:comment "Expected benefit is not evidence that improvement was realized." .
+:VerifiedFitNotReliance a owl:Class ;
+    rdfs:comment "Verified fitness for purpose does not prove actual consultation or reliance." .
+:ContributionRequiresTrace a owl:Class ;
+    rdfs:comment "A demonstrated contribution requires traceable evidence of what changed or was enabled." .
+:PlanningNotExpertise a owl:Class ;
+    rdfs:comment "Planning to consult a source does not establish planner expertise or knowledge of source contents." .
+:ValueIncludesOpportunityCost a owl:Class ;
+    rdfs:comment "Assess acquisition cost and the cost of non-acquisition, including avoidable error, omission, and rework." .
+:LaterExplanationNotContemporaneousMotive a owl:Class ;
+    rdfs:comment "A later explanation must not be represented as the contemporaneous reason without evidence of contemporaneous reliance." .
+:ContradictoryMotivationEvidenceRemainsVisible a owl:Class ;
+    rdfs:comment "Contradictory evidence about motivation is preserved as conflicted or not supported, not silently resolved." .
