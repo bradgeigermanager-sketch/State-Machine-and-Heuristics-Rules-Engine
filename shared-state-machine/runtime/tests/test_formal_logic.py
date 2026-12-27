@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from usms.formal_logic import (
@@ -127,3 +130,39 @@ def test_machine_invariant_uses_logic_and_blocks_contradictory_outcomes():
     assert result.failure_category == "invariant"
     assert engine.configuration == {"review"}
     assert engine.context == {"approved": False, "rejected": False}
+
+
+CONFORMANCE_VECTORS = (
+    Path(__file__).resolve().parents[2]
+    / "conformance"
+    / "formal-logic-vectors.json"
+)
+
+
+@pytest.mark.parametrize(
+    "vector",
+    json.loads(CONFORMANCE_VECTORS.read_text())["vectors"],
+    ids=lambda vector: vector["id"],
+)
+def test_portable_formal_logic_conformance_vectors(vector):
+    kind = vector["kind"]
+    expected = vector["expected"]
+    if kind == "tautology":
+        actual = is_tautology(vector["formula"])
+    elif kind == "contradiction":
+        actual = is_contradiction(vector["formula"])
+    elif kind == "satisfiable":
+        actual = is_satisfiable(vector["formula"])
+    elif kind == "entails":
+        actual = entails(vector["premises"], vector["conclusion"])
+    elif kind == "equivalent":
+        actual = equivalent(vector["left"], vector["right"])
+    elif kind == "counterexample":
+        actual = counterexample(vector["premises"], vector["conclusion"])
+    elif kind == "three_valued":
+        actual = evaluate_three_valued(vector["formula"], vector["valuation"])
+        if actual is None:
+            actual = "unknown"
+    else:
+        pytest.fail(f"Unsupported conformance vector kind: {kind}")
+    assert actual == expected
