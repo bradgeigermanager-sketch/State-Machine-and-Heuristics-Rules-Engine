@@ -57,6 +57,9 @@ jobs:
         run: python -m pytest -q shared-state-machine/validation/test_verification_authority.py
       - name: Test PostgreSQL verification replay store
         run: python -m pytest -q shared-state-machine/validation/test_postgres_replay_store.py
+      - name: Test runtime signed-attestation verifier
+        working-directory: shared-state-machine/runtime
+        run: python -m pytest -q tests/test_verification.py
       - name: Install reference runtime
         working-directory: shared-state-machine/runtime
         run: python -m pip install --no-deps -e .
