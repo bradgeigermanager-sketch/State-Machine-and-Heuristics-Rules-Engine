@@ -1,16 +1,31 @@
--- Additive migration: durable replay protection for authenticated USMS verification reports.
--- Apply after 001_core.sql. The unique issuer/run pair is the atomic replay boundary.
+-- Additive migration: durable, auditable authorization decisions and replay protection.
+-- Apply after 001_core.sql. One issuer/report-run pair can authorize at most once.
 CREATE TABLE IF NOT EXISTS usms.verification_authorizations (
     authorization_id UUID PRIMARY KEY,
     issuer_key_id TEXT NOT NULL CHECK (length(btrim(issuer_key_id)) > 0),
     report_run_id TEXT NOT NULL CHECK (length(btrim(report_run_id)) > 0),
+    profile_id TEXT NOT NULL CHECK (length(btrim(profile_id)) > 0),
+    machine_id TEXT NOT NULL CHECK (length(btrim(machine_id)) > 0),
+    machine_version TEXT NOT NULL CHECK (length(btrim(machine_version)) > 0),
+    machine_definition_sha256 CHAR(64) NOT NULL
+        CHECK (machine_definition_sha256 ~ '^[0-9a-f]{64}$'),
+    audience TEXT NOT NULL CHECK (length(btrim(audience)) > 0),
+    report_generated_at TIMESTAMPTZ NOT NULL,
+    issued_at TIMESTAMPTZ NOT NULL,
     expires_at TIMESTAMPTZ NOT NULL,
+    decision TEXT NOT NULL CHECK (decision = 'ALLOW'),
+    attestation_sha256 CHAR(64) NOT NULL
+        CHECK (attestation_sha256 ~ '^[0-9a-f]{64}$'),
     consumed_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    UNIQUE (issuer_key_id, report_run_id)
+    UNIQUE (issuer_key_id, report_run_id),
+    CHECK (issued_at >= report_generated_at - INTERVAL '30 seconds'),
+    CHECK (expires_at > issued_at)
 );
 
 CREATE INDEX IF NOT EXISTS verification_authorizations_expiry_idx
     ON usms.verification_authorizations(expires_at);
+CREATE INDEX IF NOT EXISTS verification_authorizations_machine_idx
+    ON usms.verification_authorizations(machine_id, machine_version, consumed_at DESC);
 
 -- Append-only: retention/archival is a separate governed operation.
 CREATE OR REPLACE FUNCTION usms.reject_verification_authorization_mutation()
@@ -26,4 +41,4 @@ BEFORE UPDATE OR DELETE ON usms.verification_authorizations
 FOR EACH ROW EXECUTE FUNCTION usms.reject_verification_authorization_mutation();
 
 COMMENT ON TABLE usms.verification_authorizations IS
-    'Append-only durable replay ledger; one issuer/report-run pair can be consumed once.';
+    'Append-only audit ledger of signed, machine-bound verification authorizations and replay consumption.';
