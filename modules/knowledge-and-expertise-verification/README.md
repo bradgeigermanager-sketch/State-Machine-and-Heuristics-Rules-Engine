@@ -146,3 +146,14 @@ The executable reference is `python/transition_taxonomy.py`, with regression tes
 The bounded temporal checker covers forbidden events, bounded response, precedence, mutual exclusion, and terminal-state absorption. An unfinished trace with an outstanding response obligation is UNKNOWN rather than a false success or premature failure. This is a finite-trace subset, not a full LTL/CTL model checker.
 
 Machine-readable artifacts: `transition-taxonomy-rules.ttl`, `transition-taxonomy-shapes.ttl`, and `transition-taxonomy-test-vectors.json`. OWL describes the vocabulary, SHACL validates declared shapes, Python performs operational checks, and a production adapter remains responsible for atomic authorization/revision checks and state mutation.
+
+
+## Compositional finite-state model checking
+
+`compositional-model-checking-framework.md` introduces bounded exhaustive exploration over the product of control states and finite policy-variable valuations. It detects reachable invariant violations with counterexample traces, unreachable goals, deadlocks before goals, and cycles that permit executions to avoid a required goal indefinitely.
+
+The standard-library reference checker is `python/compositional_model_checker.py`; regression tests are in `python/test_compositional_model_checker.py`. It validates finite variable domains and transition identifiers, enables a transition only when every declared precondition matches, and returns UNKNOWN when the configured state-space bound prevents exhaustive exploration.
+
+The model is intentionally explicit and conservative: missing prerequisites do not enable transitions, conflicting authority values do not satisfy exact authority gates, and fairness is never assumed. This is a bounded reference checker, not a full LTL/CTL model checker and not a production authorization or execution engine.
+
+Machine-readable artifacts: `compositional-model-checking-rules.ttl`, `compositional-model-checking-shapes.ttl`, and `compositional-model-checking-test-vectors.json`. CI runs the Python suite and validates the new RDF/SHACL declarations and test vectors.
