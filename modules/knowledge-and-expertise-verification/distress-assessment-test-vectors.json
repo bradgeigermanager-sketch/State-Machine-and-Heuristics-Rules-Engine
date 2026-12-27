@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"DIST-01","case":"disproportionate method","proportionate_method":false,"expected_action":"CHANGE_METHOD"},
+    {"id":"DIST-02","case":"less distressing alternative","less_distressing_alternative_available":true,"expected_action":"CHANGE_METHOD"},
+    {"id":"DIST-03","case":"notice without control","notice_received":true,"actor_control_or_capacity":false,"expected_state":"UNKNOWN"},
+    {"id":"DIST-04","case":"avoidable continuation after notice","notice_received":true,"actor_control_or_capacity":true,"continued_conduct_avoidable":true,"response_after_notice_appropriate":false,"expected_action":"STOP_OR_CORRECT"},
+    {"id":"DIST-05","case":"no causal attribution","causal_contribution_supported":false,"expected_action":"NO_ATTRIBUTED_DISTRESS"},
+    {"id":"DIST-06","case":"lack of diagnosis","diagnosis_required":false,"expected_handling":"ASSESS_DISTRESS_WITHOUT_DIAGNOSIS"},
+    {"id":"DIST-07","case":"conflicting accounts","material_conflict":true,"expected_state":"CONFLICTED"},
+    {"id":"DIST-08","case":"immediate safety risk","immediate_safety_risk":true,"expected_action":"PROTECT_AND_ESCALATE"},
+    {"id":"DIST-09","case":"distress alone does not establish liability","legal_basis":null,"expected_liability":"UNKNOWN"},
+    {"id":"DIST-10","case":"legal regime requires severity","severity_required":true,"legally_required_severity_supported":null,"expected_liability":"UNKNOWN"}
+  ]
+}
