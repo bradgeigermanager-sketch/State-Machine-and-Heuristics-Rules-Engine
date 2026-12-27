@@ -1,0 +1,28 @@
+name: Progressive Authority Guardrails
+
+on:
+  push:
+    paths:
+      - "modules/progressive-authority/**"
+      - ".github/workflows/progressive-authority-tests.yml"
+  pull_request:
+    paths:
+      - "modules/progressive-authority/**"
+      - ".github/workflows/progressive-authority-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run progressive authority tests
+        run: python -m unittest discover -s modules/progressive-authority/python -v

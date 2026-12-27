@@ -1,0 +1,97 @@
+schema_version: "1.0.0"
+policy_id: "example-progressive-authority"
+policy_name: "Example progressive access policy"
+status: "illustrative-not-production"
+risk_tier: "moderate"
+
+principal:
+  accepted_kinds: [human, service_account, software_agent, workflow]
+  identity_verification_required: true
+
+stages:
+  requested:
+    permissions: []
+  preparation:
+    permissions: [training_materials.read]
+  provisional:
+    permissions: [sandbox.read, sandbox.execute]
+    supervised: true
+    production_access: false
+  readiness_demonstrated:
+    permissions: []
+  qualified:
+    permissions: []
+  authorized:
+    permissions_from_explicit_grant: true
+  monitored:
+    enforce_continuous_authorization: true
+
+warmup:
+  minimum_duration: "P7D"
+  is_sufficient_for_qualification: false
+  clock_start_event: "provisional_access_activated"
+  pause_when:
+    - identity_verification_invalid
+    - required_monitoring_unavailable
+
+readiness:
+  required_criteria:
+    - id: identity_verified
+      evidence_types: [identity_verification]
+      required: true
+    - id: training_complete
+      evidence_types: [training_record]
+      required: true
+    - id: supervised_tasks
+      evidence_types: [supervised_task_record]
+      minimum_successes: 3
+      required: true
+    - id: security_assessment
+      evidence_types: [assessment_result]
+      minimum_score: 0.9
+      required: true
+  evidence:
+    require_provenance: true
+    require_timestamp: true
+    reject_withdrawn: true
+    maximum_age: "P90D"
+    conflicting_evidence: "block_and_escalate"
+
+qualification:
+  assessor_independent_of_subject: true
+  self_assessment_may_be_supplementary_only: true
+
+authorization:
+  explicit_approval_required: true
+  approver_must_hold_grant_authority: true
+  subject_may_not_approve_own_grant: true
+  require_scope_and_purpose: true
+  require_expiration: true
+  default_grant_duration: "P30D"
+  require_separation_of_duties_for:
+    - production.admin
+    - security.policy.change
+
+monitoring:
+  recheck_authorization_on_each_protected_operation: true
+  review_interval: "P30D"
+  trigger_reassessment_on:
+    - security_incident
+    - role_change
+    - evidence_expiration
+    - control_failure
+    - material_behavioral_drift
+
+exception_handling:
+  default: deny
+  break_glass:
+    enabled: false
+    maximum_duration: "PT1H"
+    require_reason: true
+    require_immediate_audit: true
+    require_post_event_review: true
+
+revocation:
+  revoke_on_expiration: true
+  reduce_effective_permissions_immediately: true
+  preserve_audit_history: true

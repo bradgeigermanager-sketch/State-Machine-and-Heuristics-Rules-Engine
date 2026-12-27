@@ -1,0 +1,91 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/ontology/progressive-authority#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ProgressiveAuthorityOntology a owl:Ontology ;
+  rdfs:label "Progressive Authority and Readiness Ontology" ;
+  rdfs:comment "Concept vocabulary for staged preparation, qualification, authorization, monitoring, and revocation. Runtime temporal and transition rules are enforced by the state machine, not OWL alone." .
+
+:Principal a owl:Class .
+:HumanPrincipal a owl:Class ; rdfs:subClassOf :Principal .
+:ServiceAccount a owl:Class ; rdfs:subClassOf :Principal .
+:SoftwareAgent a owl:Class ; rdfs:subClassOf :Principal .
+:WorkflowPrincipal a owl:Class ; rdfs:subClassOf :Principal .
+
+:ReadinessAssessment a owl:Class .
+:Qualification a owl:Class .
+:AuthorizationGrant a owl:Class .
+:Permission a owl:Class .
+:Resource a owl:Class .
+:Purpose a owl:Class .
+:Evidence a owl:Class .
+:EvidenceCriterion a owl:Class .
+:Approver a owl:Class .
+:Policy a owl:Class .
+:AuditEvent a owl:Class .
+:WarmupPeriod a owl:Class .
+:ExceptionGrant a owl:Class ; rdfs:subClassOf :AuthorizationGrant .
+
+:LifecycleState a owl:Class .
+:Requested a owl:NamedIndividual, :LifecycleState .
+:Preparation a owl:NamedIndividual, :LifecycleState .
+:Provisional a owl:NamedIndividual, :LifecycleState .
+:ReadinessDemonstrated a owl:NamedIndividual, :LifecycleState .
+:Qualified a owl:NamedIndividual, :LifecycleState .
+:Authorized a owl:NamedIndividual, :LifecycleState .
+:Monitored a owl:NamedIndividual, :LifecycleState .
+:Restricted a owl:NamedIndividual, :LifecycleState .
+:Suspended a owl:NamedIndividual, :LifecycleState .
+:Rejected a owl:NamedIndividual, :LifecycleState .
+:Expired a owl:NamedIndividual, :LifecycleState .
+:Revoked a owl:NamedIndividual, :LifecycleState .
+
+:hasReadinessAssessment a owl:ObjectProperty ;
+  rdfs:domain :Principal ; rdfs:range :ReadinessAssessment .
+:supportedByEvidence a owl:ObjectProperty ;
+  rdfs:domain :ReadinessAssessment ; rdfs:range :Evidence .
+:satisfiesCriterion a owl:ObjectProperty ;
+  rdfs:domain :Evidence ; rdfs:range :EvidenceCriterion .
+:hasQualification a owl:ObjectProperty ;
+  rdfs:domain :Principal ; rdfs:range :Qualification .
+:qualifiedUnderPolicy a owl:ObjectProperty ;
+  rdfs:domain :Qualification ; rdfs:range :Policy .
+:hasAuthorizationGrant a owl:ObjectProperty ;
+  rdfs:domain :Principal ; rdfs:range :AuthorizationGrant .
+:grantsPermission a owl:ObjectProperty ;
+  rdfs:domain :AuthorizationGrant ; rdfs:range :Permission .
+:appliesToResource a owl:ObjectProperty ;
+  rdfs:domain :AuthorizationGrant ; rdfs:range :Resource .
+:limitedToPurpose a owl:ObjectProperty ;
+  rdfs:domain :AuthorizationGrant ; rdfs:range :Purpose .
+:approvedBy a owl:ObjectProperty ;
+  rdfs:domain :AuthorizationGrant ; rdfs:range :Approver .
+:governedByPolicy a owl:ObjectProperty ;
+  rdfs:domain :AuthorizationGrant ; rdfs:range :Policy .
+:hasAuditEvent a owl:ObjectProperty ;
+  rdfs:domain :Principal ; rdfs:range :AuditEvent .
+:hasLifecycleState a owl:ObjectProperty ;
+  rdfs:domain :Principal ; rdfs:range :LifecycleState .
+:hasWarmupPeriod a owl:ObjectProperty ;
+  rdfs:domain :ReadinessAssessment ; rdfs:range :WarmupPeriod .
+
+:collectedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:validUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:effectiveFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:expiresAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:minimumDuration a owl:DatatypeProperty ; rdfs:range xsd:duration .
+:demonstratedCompetence a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:independentApprovalRequired a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:approvalRecorded a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:provenanceReference a owl:DatatypeProperty ; rdfs:range xsd:anyURI .
+
+:Competence a owl:Class .
+:TrustEvidence a owl:Class .
+:Authority a owl:Class .
+:Competence rdfs:comment "Capability to perform a task; does not itself confer trust or permission." .
+:TrustEvidence rdfs:comment "Attributable and current evidence relevant to reliability; does not itself confer permission." .
+:Authority rdfs:comment "Permission granted through an explicit authorization decision." .
+:WarmupPeriod rdfs:comment "An observation or preparation interval. Elapsed time alone does not entail qualification or authorization." .
+:AuthorizationGrant rdfs:comment "An explicit, scoped, purpose-limited, time-bounded grant recorded by an authorized approver." .

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "module": "progressive-authority",
+  "tests": [
+    {
+      "id": "PA-001",
+      "name": "Elapsed warm-up alone cannot qualify",
+      "given": {"state": "PROVISIONAL", "warmup_satisfied": true, "required_evidence_complete": false},
+      "event": "REQUEST_QUALIFICATION",
+      "expect": {"allowed": false, "reason": "READINESS_EVIDENCE_INCOMPLETE"}
+    },
+    {
+      "id": "PA-002",
+      "name": "Training alone cannot grant authority",
+      "given": {"state": "PREPARATION", "training_complete": true},
+      "event": "GRANT_AUTHORITY",
+      "expect": {"allowed": false, "reason": "NO_QUALIFICATION_OR_APPROVAL"}
+    },
+    {
+      "id": "PA-003",
+      "name": "Qualification alone cannot grant authority",
+      "given": {"state": "QUALIFIED", "independent_approval_recorded": false},
+      "event": "GRANT_AUTHORITY",
+      "expect": {"allowed": false, "reason": "EXPLICIT_APPROVAL_REQUIRED"}
+    },
+    {
+      "id": "PA-004",
+      "name": "Valid evidence and independent approval permit scoped grant",
+      "given": {"state": "QUALIFIED", "evidence_current": true, "approver_authorized": true, "approver_is_subject": false, "scope_defined": true, "purpose_defined": true, "expiry_defined": true},
+      "event": "GRANT_AUTHORITY",
+      "expect": {"allowed": true, "next_state": "AUTHORIZED"}
+    },
+    {
+      "id": "PA-005",
+      "name": "Self-approval is rejected",
+      "given": {"state": "QUALIFIED", "approver_authorized": true, "approver_is_subject": true},
+      "event": "GRANT_AUTHORITY",
+      "expect": {"allowed": false, "reason": "SELF_APPROVAL_PROHIBITED"}
+    },
+    {
+      "id": "PA-006",
+      "name": "Stale mandatory evidence blocks elevation",
+      "given": {"state": "READINESS_DEMONSTRATED", "required_evidence_complete": true, "evidence_current": false},
+      "event": "QUALIFY",
+      "expect": {"allowed": false, "reason": "EVIDENCE_STALE"}
+    },
+    {
+      "id": "PA-007",
+      "name": "Provisional scope cannot include production administration",
+      "given": {"state": "PREPARATION", "provisional_scope": ["sandbox.execute", "production.admin"]},
+      "event": "ACTIVATE_PROVISIONAL",
+      "expect": {"allowed": false, "reason": "PROVISIONAL_SCOPE_EXCEEDS_POLICY"}
+    },
+    {
+      "id": "PA-008",
+      "name": "Expired grant no longer authorizes protected operation",
+      "given": {"state": "MONITORED", "grant_expired": true},
+      "event": "PROTECTED_OPERATION",
+      "expect": {"allowed": false, "reason": "AUTHORIZATION_EXPIRED", "effective_state": "EXPIRED"}
+    },
+    {
+      "id": "PA-009",
+      "name": "Incident can suspend an active grant",
+      "given": {"state": "MONITORED", "security_incident_triggered": true},
+      "event": "REASSESS",
+      "expect": {"allowed": true, "next_state": "SUSPENDED", "permissions": []}
+    },
+    {
+      "id": "PA-010",
+      "name": "Revocation reduces effective permissions",
+      "given": {"state": "AUTHORIZED", "grant_revoked": true},
+      "event": "ENFORCE",
+      "expect": {"allowed": false, "next_state": "REVOKED", "permissions": []}
+    },
+    {
+      "id": "PA-011",
+      "name": "Emergency grant is bounded and audited",
+      "given": {"break_glass_enabled": true, "reason_recorded": true, "expiry_within_policy": true, "audit_enabled": true},
+      "event": "ISSUE_EMERGENCY_GRANT",
+      "expect": {"allowed": true, "requires_post_event_review": true}
+    },
+    {
+      "id": "PA-012",
+      "name": "Missing emergency reason fails closed",
+      "given": {"break_glass_enabled": true, "reason_recorded": false},
+      "event": "ISSUE_EMERGENCY_GRANT",
+      "expect": {"allowed": false, "reason": "EMERGENCY_REASON_REQUIRED"}
+    }
+  ]
+}
