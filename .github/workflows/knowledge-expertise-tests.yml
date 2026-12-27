@@ -47,7 +47,7 @@ jobs:
               "inference-rules.ttl", "converse-rules.ttl",
               "transition-period-rules.ttl", "transition-governance-rules.ttl",
               "decision-validity-rules.ttl", "transition-guard-rules.ttl",
-              "transition-taxonomy-rules.ttl"
+              "transition-taxonomy-rules.ttl", "compositional-model-checking-rules.ttl"
           ]
           parsed = {}
           for filename in ttl_files:
@@ -68,9 +68,20 @@ jobs:
           if not taxonomy_ok:
               raise SystemExit("Transition taxonomy SHACL validation failed")
 
+          model_data = Graph().parse(base / "compositional-model-checking-rules.ttl", format="turtle")
+          model_shapes = Graph().parse(base / "compositional-model-checking-shapes.ttl", format="turtle")
+          model_ok, _, model_report = validate(data_graph=model_data, shacl_graph=model_shapes, inference="none")
+          print(model_report)
+          if not model_ok:
+              raise SystemExit("Compositional model-checking SHACL validation failed")
+
           vectors = json.loads((base / "transition-taxonomy-test-vectors.json").read_text())
+          model_vectors = json.loads((base / "compositional-model-checking-test-vectors.json").read_text())
           if vectors.get("schema_version") != "1.0.0" or not vectors.get("cases"):
               raise SystemExit("Transition taxonomy test vectors are missing or malformed")
+          if model_vectors.get("schema_version") != "1.0.0" or not model_vectors.get("cases"):
+              raise SystemExit("Compositional model-checking test vectors are missing or malformed")
           print(f"Parsed {len(data)} ontology triples and {sum(parsed.values())} rule triples; "
-                f"validated {len(vectors['cases'])} transition taxonomy vectors")
+                f"validated {len(vectors['cases'])} transition taxonomy vectors and "
+                f"{len(model_vectors['cases'])} compositional model-checking vectors")
           PY
