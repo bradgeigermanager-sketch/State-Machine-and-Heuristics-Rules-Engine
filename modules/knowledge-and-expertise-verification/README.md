@@ -217,3 +217,10 @@ The reference evaluator is `python/planned_references.py`; tests are in `python/
 `planned-source-value.md` captures the instrumental-value implication of planning to obtain, verify, preserve, or refer to a source. Such planning may support a bounded inference that the source was expected to improve a linked work item—for accuracy, completeness, effectiveness, efficiency, consistency, traceability, reproducibility, or risk reduction. It does not prove source validity, successful acquisition, actual use, realized improvement, planner knowledge of its contents, or expertise.
 
 The framework separates anticipated utility, verified fitness for purpose, demonstrated contribution, realized outcome, and actual reliance. It also asks planners to consider both acquisition costs and the costs of not acquiring the source. The reference evaluator is `python/planned_source_value.py`, with regression tests in `python/test_planned_source_value.py`; the ontology is `planned-source-value-rules.ttl`.
+
+
+## Purpose and motivation behind planned source actions
+
+`planned-source-purpose-and-motivation.md` extends planned-reference value by connecting a source action to the underlying purpose of the work. It separates the underlying purpose, the source-specific reason it may help, and the reason obtaining/copying/preserving/verifying it is useful. It further distinguishes recorded rationale from private motivation, and both from actual reliance, demonstrated contribution, and realized outcome.
+
+The extended `python/planned_source_value.py` evaluator returns separate value, motivation, and reliance states. Purpose linkage and actual motivation require their own evidence and traceable locators; a planned action alone does not prove private motivation or actual use. Regression coverage is in `python/test_planned_source_value.py`.
