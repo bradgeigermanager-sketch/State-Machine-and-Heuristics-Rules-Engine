@@ -1,6 +1,7 @@
 """Execute the pytest tests required by a named fail-closed verification profile."""
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -48,18 +49,23 @@ def main() -> int:
             stderr=subprocess.STDOUT, check=False,
         )
         evidence_file = args.evidence_dir / (test_id + ".txt")
-        evidence_file.write_text(completed.stdout, encoding="utf-8")
+        payload = completed.stdout.encode("utf-8")
+        evidence_file.write_bytes(payload)
         executions.append({
             "test_id": test_id,
             "result": "PASS" if completed.returncode == 0 else "FAIL",
             "machine_definition_version": args.machine_definition_version,
             "catalogue_version": catalogue["catalogue_version"],
             "evaluator_version": profile["evaluator_version"],
-            "evidence_ref": str(evidence_file),
+            "evidence_ref": str(evidence_file.resolve()),
+            "evidence_sha256": hashlib.sha256(payload).hexdigest(),
+            "evidence_size_bytes": len(payload),
         })
 
     report = {
+        "report_schema_version": "1.0.0-draft.1",
         "run_id": run_id,
+        "profile_id": profile["id"],
         "catalogue_version": catalogue["catalogue_version"],
         "machine_definition_version": args.machine_definition_version,
         "evaluator_version": profile["evaluator_version"],
