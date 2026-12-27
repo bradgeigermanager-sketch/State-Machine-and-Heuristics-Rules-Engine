@@ -1,0 +1,39 @@
+@prefix : <https://example.org/state-machine/advice-integrity#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:AdviceIntegrityOntology a owl:Ontology ;
+  rdfs:comment "Vocabulary and non-entailment guardrails for supportive presentation, advice quality, factual/reasoning defects, and deceptive conduct." .
+
+:Advice a owl:Class .
+:SupportivePresentation a owl:Class .
+:FactualPremise a owl:Class .
+:ReasoningStep a owl:Class .
+:MaterialOmission a owl:Class .
+:Misrepresentation a owl:Class .
+:DeceptiveConduct a owl:Class .
+:ConflictOfInterest a owl:Class .
+:CompetenceScope a owl:Class .
+:AuthorityScope a owl:Class .
+:UncertaintyDisclosure a owl:Class .
+:IndependentReview a owl:Class .
+:Reliance a owl:Class .
+:Correction a owl:Class .
+
+:hasFactualPremise a owl:ObjectProperty .
+:usesReasoningStep a owl:ObjectProperty .
+:omitsMaterialInformation a owl:ObjectProperty .
+:hasSource a owl:ObjectProperty .
+:withinCompetenceScope a owl:ObjectProperty .
+:withinAuthorityScope a owl:ObjectProperty .
+:disclosesUncertainty a owl:ObjectProperty .
+:hasIndependentReview a owl:ObjectProperty .
+:wasReliedUpon a owl:ObjectProperty .
+
+:SupportivePresentation rdfs:comment "Does not entail factual accuracy, sound reasoning, competence, authority, impartiality, or honesty." .
+:FactualPremise rdfs:comment "A false premise does not by itself entail that the adviser knew it was false." .
+:MaterialOmission rdfs:comment "An omission does not by itself entail deliberate concealment." .
+:Misrepresentation rdfs:comment "Does not entail deceptive intent without separate evidence of knowledge or intent where required." .
+:ConflictOfInterest rdfs:comment "Does not by itself entail falsity, bias, or corruption." .
+:Reliance rdfs:comment "Receipt or availability of advice does not entail actual reliance." .
+:DeceptiveConduct rdfs:comment "Requires evidence of materially misleading conduct and the applicable knowledge/intent elements, assessed fairly." .
