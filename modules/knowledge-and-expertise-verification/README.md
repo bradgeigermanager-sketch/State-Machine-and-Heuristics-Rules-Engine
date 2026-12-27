@@ -288,3 +288,16 @@ Run the focused tests with:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_counterproductivity.py' -v
 ```
+
+
+## Careless harm and preventable impact
+
+`careless-harm-and-preventable-impact.md` defines a scoped assessment of reasonable care: what was knowable, foreseeable, preventable, proportionate, and within the actor's role and control at the time. It distinguishes unavoidable outcomes, reasonable mistakes, unavailable precautions, individual omissions, repeated failures after warning, and system-level contributors.
+
+The evaluator is `python/care_assessment.py`; regression tests are in `python/test_care_assessment.py`; RDF guardrails are in `care-assessment-rules.ttl`; representative cases are in `care-assessment-test-vectors.json`. The model separates immediate mitigation, assessment, remediation, learning, and culpability; an adverse outcome alone does not establish carelessness or legal negligence.
+
+Run focused tests with:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_care_assessment.py' -v
+```
