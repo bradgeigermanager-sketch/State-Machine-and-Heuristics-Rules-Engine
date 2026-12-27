@@ -340,3 +340,16 @@ Run focused tests with:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_obstacle_liability.py' -v
 ```
+
+
+## Drawbacks imposed on others and liability
+
+`drawbacks-imposed-on-others-and-liability.md` broadens burden assessment beyond physical obstacles and delays to include costs, lost opportunities, reduced autonomy or capability, degraded quality, transferred risks, environmental and institutional effects, and cumulative or delayed disadvantages. It maps benefits and drawbacks separately by affected party so aggregate gains do not erase concentrated burdens.
+
+The reference evaluator is `python/drawback_assessment.py`; regression tests are in `python/test_drawback_assessment.py`; RDF guardrails are in `drawback-assessment-rules.ttl`; representative cases are in `drawback-assessment-test-vectors.json`. It separates drawback identification, causal attribution, fairness and proportionality, mitigation, and legal liability. Liability requires a jurisdiction-specific rule and independently supported elements; the evaluator does not adjudicate.
+
+Run focused tests:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_drawback_assessment.py' -v
+```
