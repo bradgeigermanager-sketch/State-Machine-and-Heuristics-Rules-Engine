@@ -1,0 +1,93 @@
+version: 1
+repository: bradgeigermanager-sketch/State-Machine-and-Heuristics-Rules-Engine
+title: State Machine, Heuristics and Rules Engine
+description: A broad working library of state-machine concepts, policy and decision models, workflow/process/procedure templates, routing and navigation implementations, examples, and research notes.
+welcome: This portal organizes the repository's existing materials into navigable collections. It preserves source documents as-is; categories are discovery aids, not claims that every item is implemented, validated, or accepted.
+start_here:
+  - README.md
+  - architecture.md
+  - system_specification.md
+  - overview_network_workflow_process_procedure_tracker_generation_2.md
+  - overview_network_templates_library.md
+  - overview_network_system_taxonomy.md
+sections:
+  - id: core-architecture
+    title: Core architecture and consolidated specification
+    include:
+      - architecture.md
+      - system_specification.md
+      - README.md
+  - id: workflow-process-procedure
+    title: Workflow, process and procedure framework
+    include:
+      - overview_network_workflow_process_procedure_tracker_generation_*.md
+      - overview_network_execution*.md
+      - overview_network_lifecycle_template.md
+  - id: templates-and-taxonomies
+    title: Reusable templates and system taxonomies
+    include:
+      - overview_network_templates_library.md
+      - overview_network_*_template.md
+      - overview_network_system_taxonomy.md
+      - overview_network_taxonomies_*.md
+  - id: policy-and-governance
+    title: Policy, permissions, evidence and governance models
+    include:
+      - "v4*.md"
+  - id: navigation-implementation
+    title: Navigation and multidimensional implementation
+    include:
+      - nd_nav.py
+      - nd_nav_extended.py
+      - nd_nav_examples.py
+      - nd_nav_extended_examples.py
+      - nd_nav_explanation*.md
+  - id: network-and-knowledge-models
+    title: Network, topology and knowledge models
+    include:
+      - overview_network_*.md
+  - id: research-overviews
+    title: Additional concepts and research overviews
+    include:
+      - overview_*.md
+  - id: datasets
+    title: CSV datasets and structured tables
+    include:
+      - "*.csv"
+overrides:
+  "README.md":
+    category: overview
+    tags: ["start-here"]
+  "architecture.md":
+    category: architecture
+    tags: ["system-model", "layers"]
+  "system_specification.md":
+    category: specification
+    tags: ["consolidated-specification"]
+  "overview_network_workflow_process_procedure_tracker_generation_*.md":
+    category: workflow-framework
+    tags: ["process", "procedure", "tracker"]
+  "overview_network_*_template.md":
+    category: template
+    tags: ["reusable-design-template"]
+  "overview_network_system_taxonomy.md":
+    category: taxonomy
+    tags: ["system-model"]
+  "v4*.md":
+    category: policy-model
+    tags: ["policy", "governance"]
+  "nd_nav*.py":
+    category: implementation
+    tags: ["python", "navigation"]
+  "nd_nav*.md":
+    category: implementation-guide
+    tags: ["navigation", "worked-explanations"]
+  "*.csv":
+    category: dataset
+    tags: ["structured-data"]
+exclude:
+  - "**/.env"
+  - "**/*.pem"
+  - "**/*.key"
+  - "**/*credentials*"
+  - "**/*secret*"
