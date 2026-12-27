@@ -22,6 +22,10 @@ This directory establishes reusable state-machine contracts for the Fact-Checked
 
 The profiles share the generic execution contract but retain separate domain objects, invariants, and semantics.
 
+## Formal logic and verification
+
+- [Formal Logic Testing and Conformance](specification/formal-logic-testing.md): propositional proof checks, three-valued semantics, invariant integration, and the roadmap for bounded state-space and temporal properties.
+
 ## Contracts and validation
 
 - [JSON Schemas](schemas/), including explicit orthogonal-region definitions
