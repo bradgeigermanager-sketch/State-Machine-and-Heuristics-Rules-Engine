@@ -23,7 +23,9 @@ The JSON catalogue remains the canonical authored registry. Executable logic cov
 - `../validation/validate_verification_graph.py` validates the catalogue/profile graph.
 - `../validation/validate_verification_report.py` validates a captured report as RDF/SHACL before the fail-closed gate is evaluated.
 - `guardrails/verification_authority.py` authenticates a trusted issuer signature, pins machine identity/version/digest and profile, constrains report and evidence references to separate trusted roots, enforces report freshness, consumes replay identifiers, and signs the resulting attestation.
-- `guardrails/postgres_replay_store.py` implements durable cross-process replay consumption using a unique issuer/report-run key. It requires the additive migration `persistence/postgresql/002_verification_authorizations.sql`.
+- `guardrails/postgres_replay_store.py` implements durable cross-process replay consumption and writes the full machine-bound ALLOW decision (profile, machine ID/version/digest, audience, report/issue timestamps, and attestation digest) to an append-only ledger. It requires migration `persistence/postgresql/002_verification_authorizations.sql`.
+- `runtime/usms/verification.py` provides a runtime-side signed-attestation verifier; protected machines require this independent verifier as well as the authority callback.
+- Protected machine definitions must pin `verification_profile_id`, `verification_audience`, and `verification_report_envelope`.
 - `../validation/test_verification_authority.py` exercises signature tampering, stale reports, machine digest mismatch, report/evidence path traversal, and replay.
 - `../validation/test_postgres_replay_store.py` checks SQL and input contracts; `../validation/test_postgres_replay_store_integration.py` verifies one-time consumption against a live PostgreSQL service.
 
@@ -46,7 +48,7 @@ CI executes the invariant-protected-commit profile against a formal logic/invari
 - The current report and attestation signing implementation uses HMAC as a pluggable reference mechanism. It requires securely provisioned keys and does not provide public-key signatures, key rotation, revocation, or hardware-backed key custody.
 - `InMemoryReplayStore` is test-only. Production deployments must use a durable shared store such as `PostgresReplayStore`, and must apply migration 002.
 - CI fixture keys and fixture reports are test material only; they must never authorize production machines.
-- The runtime authorizer callback is a trusted host boundary. The host must verify the signed attestation and its machine/profile binding before returning ALLOW to the engine.
+- The runtime requires a separate attestation-verifier callback and checks signature, expiry, audience, profile, machine identity/version, and definition digest before protected dispatch. The HMAC runtime verifier is a reference mechanism; production key custody and asymmetric verification remain deployment responsibilities.
 - A durable replay record prevents reuse of a report run ID across processes. Operational retention, backup, and database permissions remain deployment responsibilities.
 
 ## Standards boundaries
