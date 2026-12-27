@@ -129,3 +129,20 @@ def test_naive_timestamp_blocks(tmp_path):
     result = check(profile, report)
     assert result["decision"] == "BLOCK"
     assert any("timezone" in error for error in result["errors"])
+
+def test_wrong_profile_id_blocks(tmp_path):
+    profile = POLICY["profiles"][0]
+    report = report_for(profile, tmp_path)
+    report["profile_id"] = "different-profile"
+    result = check(profile, report)
+    assert result["decision"] == "BLOCK"
+    assert "verification profile mismatch" in result["errors"]
+
+
+def test_unsupported_report_schema_blocks(tmp_path):
+    profile = POLICY["profiles"][0]
+    report = report_for(profile, tmp_path)
+    report["report_schema_version"] = "99.0.0"
+    result = check(profile, report)
+    assert result["decision"] == "BLOCK"
+    assert "unsupported or missing report schema version" in result["errors"]
