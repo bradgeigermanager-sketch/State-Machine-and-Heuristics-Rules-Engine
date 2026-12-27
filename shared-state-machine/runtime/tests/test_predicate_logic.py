@@ -73,3 +73,20 @@ def test_domain_members_must_be_unique():
     bad={"domains":{"people":["ada","ada"]},"predicates":{"Authorized":[]}}
     with pytest.raises(ValueError,match="Duplicate member"):
         evaluate_finite(True,bad)
+
+def test_formula_depth_limit_is_enforced():
+    formula=True
+    for _ in range(270):
+        formula={"op":"not","arg":formula}
+    with pytest.raises(ValueError,match="depth limit"):
+        evaluate_finite(formula,STRUCTURE,max_depth=256)
+
+def test_predicate_arity_is_checked():
+    bad={"domains":{"people":["ada"]},"predicates":{"Knows":[["ada","ben"]]}}
+    with pytest.raises(ValueError,match="expects arity"):
+        evaluate_finite(pred("Knows","ada"),bad)
+
+def test_inconsistent_predicate_fact_arity_is_rejected():
+    bad={"domains":{"people":["ada"]},"predicates":{"Knows":[["ada","ben"],["ada"]]}}
+    with pytest.raises(ValueError,match="inconsistent fact arity"):
+        evaluate_finite(True,bad)

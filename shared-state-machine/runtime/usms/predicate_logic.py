@@ -50,14 +50,23 @@ def _validate_structure(structure: Mapping[str, Any]) -> None:
                 raise ValueError(f"Predicate fact for {name!r} contains an invalid term")
 
 
-def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS, _bindings: Mapping[str, Any] | None = None) -> bool:
+def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS, max_depth: int = 256, _bindings: Mapping[str, Any] | None = None) -> bool:
     """Evaluate a formula in a finite interpretation; raise on invalid or over-budget input."""
     _validate_structure(structure)
     if not isinstance(max_evaluations, int) or isinstance(max_evaluations, bool) or max_evaluations < 1:
         raise ValueError("max_evaluations must be a positive integer")
+    if not isinstance(max_depth, int) or isinstance(max_depth, bool) or max_depth < 1:
+        raise ValueError("max_depth must be a positive integer")
     counter = [0]
+    predicate_sets = {name: {tuple(fact) for fact in facts} for name, facts in structure["predicates"].items()}
+    arities = {name: len(next(iter(facts))) for name, facts in predicate_sets.items() if facts}
+    for name, facts in predicate_sets.items():
+        if name in arities and any(len(fact) != arities[name] for fact in facts):
+            raise ValueError(f"Predicate {name!r} has inconsistent fact arity")
 
-    def visit(node: Formula, env: dict[str, Any]) -> bool:
+    def visit(node: Formula, env: dict[str, Any], depth: int = 1) -> bool:
+        if depth > max_depth:
+            raise ValueError("Formula depth limit exceeded")
         counter[0] += 1
         if counter[0] > max_evaluations:
             raise ValueError("Finite evaluation budget exceeded")
@@ -75,7 +84,9 @@ def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evalu
             if not isinstance(args, list) or not args:
                 raise ValueError("Predicate args must be a non-empty list")
             values = tuple(_term(arg, env) for arg in args)
-            return values in {tuple(fact) for fact in structure["predicates"][node["name"]]}
+            if node["name"] in arities and len(values) != arities[node["name"]]:
+                raise ValueError(f"Predicate {node['name']!r} expects arity {arities[node['name']]}")
+            return values in predicate_sets[node["name"]]
         if op == "eq":
             if set(node) != {"op", "left", "right"}:
                 raise ValueError("Equality requires left and right")
@@ -83,17 +94,17 @@ def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evalu
         if op == "not":
             if set(node) != {"op", "arg"}:
                 raise ValueError("not requires one arg")
-            return not visit(node["arg"], env)
+            return not visit(node["arg"], env, depth + 1)
         if op in {"and", "or"}:
             args = node.get("args")
             if set(node) != {"op", "args"} or not isinstance(args, list) or len(args) < 2:
                 raise ValueError(f"{op} requires at least two args")
-            values = [visit(arg, env) for arg in args]
+            values = [visit(arg, env, depth + 1) for arg in args]
             return all(values) if op == "and" else any(values)
         if op in {"implies", "iff", "xor"}:
             if set(node) != {"op", "left", "right"}:
                 raise ValueError(f"{op} requires left and right")
-            left, right = visit(node["left"], env), visit(node["right"], env)
+            left, right = visit(node["left"], env, depth + 1), visit(node["right"], env, depth + 1)
             return (not left or right) if op == "implies" else (left == right if op == "iff" else left != right)
         if op in {"forall", "exists"}:
             if set(node) != {"op", "var", "domain", "body"}:
@@ -106,7 +117,7 @@ def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evalu
             for member in members:
                 scoped = dict(env)
                 scoped[var] = member
-                outcomes.append(visit(node["body"], scoped))
+                outcomes.append(visit(node["body"], scoped, depth + 1))
                 if op == "forall" and not outcomes[-1]:
                     return False
                 if op == "exists" and outcomes[-1]:
@@ -120,7 +131,7 @@ def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evalu
     return visit(formula, initial)
 
 
-def find_witness(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS) -> dict[str, Any] | None:
+def find_witness(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS, max_depth: int = 256) -> dict[str, Any] | None:
     """Return a concrete witness for a top-level existential formula, if one exists."""
     _validate_structure(structure)
     if not isinstance(formula, dict) or formula.get("op") != "exists" or set(formula) != {"op", "var", "domain", "body"}:
@@ -129,7 +140,7 @@ def find_witness(formula: Formula, structure: Mapping[str, Any], *, max_evaluati
     if not isinstance(variable, str) or not variable or not isinstance(domain, str) or domain not in structure["domains"]:
         raise ValueError("Existential expression has invalid variable or undeclared domain")
     for member in structure["domains"][domain]:
-        if evaluate_finite(formula["body"], structure, max_evaluations=max_evaluations, _bindings={variable: member}):
+        if evaluate_finite(formula["body"], structure, max_evaluations=max_evaluations, max_depth=max_depth, _bindings={variable: member}):
             return {variable: member}
     return None
 

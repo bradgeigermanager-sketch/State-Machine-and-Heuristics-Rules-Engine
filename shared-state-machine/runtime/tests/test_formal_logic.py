@@ -166,3 +166,25 @@ def test_portable_formal_logic_conformance_vectors(vector):
     else:
         pytest.fail(f"Unsupported conformance vector kind: {kind}")
     assert actual == expected
+
+def test_modus_tollens_is_valid():
+    assert entails([["not","q"],["implies","p","q"]],["not","p"])
+
+def test_affirming_the_consequent_is_invalid():
+    assert counterexample(["q",["implies","p","q"]],"p")=={"p":False,"q":True}
+
+def test_denying_the_antecedent_is_invalid():
+    assert counterexample([["not","p"],["implies","p","q"]],["not","q"])=={"p":False,"q":True}
+
+def test_associativity_and_commutativity():
+    assert equivalent(["and","p",["and","q","r"]],["and","r",["and","p","q"]])
+    assert equivalent(["or","p",["or","q","r"]],["or","r",["or","p","q"]])
+
+def test_contradictory_premises_have_no_model():
+    assert is_contradiction(["and","p",["not","p"]])
+
+def test_irrelevant_premise_preserves_entailment():
+    assert entails(["p",["implies","p","q"],"independent"],"q")
+
+def test_three_valued_negation_preserves_unknown():
+    assert evaluate_three_valued(["not","p"],{"p":None}) is None

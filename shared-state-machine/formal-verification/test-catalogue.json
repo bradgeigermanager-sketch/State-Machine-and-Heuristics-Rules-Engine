@@ -1,6 +1,6 @@
 {
   "catalogue_id": "USMS-FORMAL-TEST-CATALOGUE",
-  "catalogue_version": "1.0.0-draft.2",
+  "catalogue_version": "1.0.0-draft.3",
   "specification_version": "1.0.0-draft.1",
   "status": "draft",
   "description": "Reusable formal logic, state-machine, policy, evidence, temporal, adversarial and integration test definitions. Catalogue entries are specifications, not assertions that every test is already executable.",
@@ -103,7 +103,7 @@
       "title": "Modus tollens",
       "intent": "NOT Q and P implies Q entail NOT P.",
       "expected_result": "ENTAILED",
-      "implementation_status": "catalogue",
+      "implementation_status": "implemented",
       "verification_layer": "propositional-runtime"
     },
     {
@@ -112,7 +112,7 @@
       "title": "Affirming the consequent",
       "intent": "Q and P implies Q do not entail P.",
       "expected_result": "COUNTEREXAMPLE",
-      "implementation_status": "catalogue",
+      "implementation_status": "implemented",
       "verification_layer": "propositional-runtime"
     },
     {
@@ -121,7 +121,7 @@
       "title": "Denying the antecedent",
       "intent": "NOT P and P implies Q do not entail NOT Q.",
       "expected_result": "COUNTEREXAMPLE",
-      "implementation_status": "catalogue",
+      "implementation_status": "implemented",
       "verification_layer": "propositional-runtime"
     },
     {
@@ -139,7 +139,7 @@
       "title": "Associativity and commutativity",
       "intent": "Reordering/grouping AND or OR preserves equivalence.",
       "expected_result": "EQUIVALENT",
-      "implementation_status": "catalogue",
+      "implementation_status": "implemented",
       "verification_layer": "propositional-runtime"
     },
     {
@@ -148,7 +148,7 @@
       "title": "Contradictory premises",
       "intent": "An inconsistent premise set has no satisfying model.",
       "expected_result": "UNSATISFIABLE",
-      "implementation_status": "catalogue",
+      "implementation_status": "implemented",
       "verification_layer": "propositional-runtime"
     },
     {
@@ -157,7 +157,7 @@
       "title": "Irrelevant premise",
       "intent": "Adding an independent premise does not invalidate an existing entailment.",
       "expected_result": "ENTAILED",
-      "implementation_status": "catalogue",
+      "implementation_status": "implemented",
       "verification_layer": "propositional-runtime"
     },
     {
@@ -220,7 +220,7 @@
       "title": "NOT Unknown",
       "intent": "Negation preserves Unknown.",
       "expected_result": "UNKNOWN",
-      "implementation_status": "catalogue",
+      "implementation_status": "implemented",
       "verification_layer": "propositional-runtime"
     },
     {
@@ -1093,7 +1093,7 @@
       "title": "Deep formula limit",
       "intent": "Formula depth and atom limits prevent resource exhaustion.",
       "expected_result": "LIMIT_ERROR",
-      "implementation_status": "planned",
+      "implementation_status": "implemented",
       "verification_layer": "machine-analysis"
     },
     {
