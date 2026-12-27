@@ -210,3 +210,10 @@ The reference evaluator is `python/source_acquisition.py`; regression tests are 
 `planned-reference-readiness.md` makes an anticipated citation, quotation, link, comparison, or source-dependent rationale an explicit planning dependency. Material references require an identified candidate, holdings check, acquisition/verification task, and required-by milestone before the earliest dependent activity. Candidate sources are not treated as verified. Unavailable sources trigger replanning, a verified alternative, scope reduction, delay, or an authorized exception—not fabricated citations.
 
 The reference evaluator is `python/planned_references.py`; tests are in `python/test_planned_references.py`. Machine-readable artifacts are `planned-reference-rules.ttl` and `planned-reference-test-vectors.json`. A ready source still does not prove that a decision-maker actually relied on it.
+
+
+## Anticipated value of planned source references
+
+`planned-source-value.md` captures the instrumental-value implication of planning to obtain, verify, preserve, or refer to a source. Such planning may support a bounded inference that the source was expected to improve a linked work item—for accuracy, completeness, effectiveness, efficiency, consistency, traceability, reproducibility, or risk reduction. It does not prove source validity, successful acquisition, actual use, realized improvement, planner knowledge of its contents, or expertise.
+
+The framework separates anticipated utility, verified fitness for purpose, demonstrated contribution, realized outcome, and actual reliance. It also asks planners to consider both acquisition costs and the costs of not acquiring the source. The reference evaluator is `python/planned_source_value.py`, with regression tests in `python/test_planned_source_value.py`; the ontology is `planned-source-value-rules.ttl`.
