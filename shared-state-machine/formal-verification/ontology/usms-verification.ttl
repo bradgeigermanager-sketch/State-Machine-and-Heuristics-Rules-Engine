@@ -6,7 +6,7 @@
 
 <https://bradgeigermanager-sketch.github.io/usms/verification>
     a owl:Ontology ;
-    owl:versionInfo "1.0.0-draft.1" ;
+    owl:versionInfo "1.0.0-draft.2" ;
     rdfs:label "USMS Verification Ontology" ;
     rdfs:comment "Vocabulary for formal test catalogues, verification requirements, executions, evidence, and guarded operations. OWL describes semantic relationships; SHACL and runtime gate policies enforce operational constraints." .
 

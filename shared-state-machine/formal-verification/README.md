@@ -1,6 +1,6 @@
 # USMS Formal Verification Framework
 
-**Status:** Draft, additive to USMS 1.0.0-draft.1.
+**Status:** Draft, additive to USMS 1.0.0-draft.1; formal verification catalogue 1.0.0-draft.2 and gate policy 1.0.0-draft.3.
 
 ## Representation and enforcement layers
 

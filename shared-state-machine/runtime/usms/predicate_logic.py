@@ -18,7 +18,7 @@ def _term(term: Any, env: Mapping[str, Any]) -> Any:
         if term["var"] not in env:
             raise ValueError(f"Unbound variable: {term['var']}")
         return env[term["var"]]
-    if term is None or isinstance(term, (str, int, float, bool)):
+    if isinstance(term, (str, int, float, bool)):
         return term
     raise ValueError(f"Unsupported term: {term!r}")
 

@@ -53,3 +53,11 @@ def test_evaluator_version_mismatch_blocks():
     report=report_for(profile)
     report["evaluator_version"]="different-evaluator"
     assert check(profile,report)["decision"]=="BLOCK"
+
+def test_execution_evaluator_version_mismatch_blocks():
+    profile=POLICY["profiles"][0]
+    report=report_for(profile)
+    report["executions"][0]["evaluator_version"]="different-evaluator"
+    result=check(profile,report)
+    assert result["decision"]=="BLOCK"
+    assert any("different evaluator version" in error for error in result["errors"])

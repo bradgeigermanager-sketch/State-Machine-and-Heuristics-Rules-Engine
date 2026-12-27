@@ -54,6 +54,7 @@ def main() -> int:
             "result": "PASS" if completed.returncode == 0 else "FAIL",
             "machine_definition_version": args.machine_definition_version,
             "catalogue_version": catalogue["catalogue_version"],
+            "evaluator_version": profile["evaluator_version"],
             "evidence_ref": str(evidence_file),
         })
 
