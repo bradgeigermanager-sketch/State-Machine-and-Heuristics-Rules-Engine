@@ -82,7 +82,7 @@ def evaluate_normative_claim(
         "required_procedure": b.procedure_satisfied,
         "competent_decision_authority": b.authority_competent,
     }
-    if b.mental_state_required:
+    if b.mental_state_required or requested_status is NormativeStatus.CULPABLE:
         checks["required_mental_state_evidence"] = b.required_mental_state_supported
     missing = tuple(name for name, passed in checks.items() if not passed)
     if missing:
@@ -99,13 +99,15 @@ def evaluate_recordkeeping_omission(
     deadline_passed: bool,
     reliable_omission_evidence: bool,
     exception_or_extension: bool = False,
+    procedure_satisfied: bool = False,
+    authority_competent: bool = False,
 ) -> GuardrailResult:
     """Assess the recordkeeping proposition separately from underlying conduct."""
     if exception_or_extension:
         return GuardrailResult(False, NormativeStatus.NONE,
                                "An exception or extension must be evaluated before alleging omission.")
     if not all((duty_applied, actor_attributed, deadline_passed,
-                reliable_omission_evidence)):
+                reliable_omission_evidence, procedure_satisfied, authority_competent)):
         return GuardrailResult(False, NormativeStatus.NONE,
             "The recordkeeping omission is not established on the supplied facts.",
             tuple(name for name, ok in {
@@ -113,9 +115,11 @@ def evaluate_recordkeeping_omission(
                 "responsible_actor": actor_attributed,
                 "deadline_passed": deadline_passed,
                 "reliable_evidence_of_omission": reliable_omission_evidence,
+                "required_procedure": procedure_satisfied,
+                "competent_authority": authority_competent,
             }.items() if not ok))
     return GuardrailResult(True, NormativeStatus.NON_COMPLIANT,
-        "Only the specific recordkeeping duty may be assessed; no conclusion about underlying conduct follows.")
+        "The specific recordkeeping duty is supported subject to the applicable standard; no conclusion about underlying conduct follows.")
 
 
 def underlying_conduct_conclusion_from_recordkeeping(result: GuardrailResult) -> GuardrailResult:
