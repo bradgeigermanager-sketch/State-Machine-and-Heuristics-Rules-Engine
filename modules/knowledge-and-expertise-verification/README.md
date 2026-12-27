@@ -125,3 +125,8 @@ Implied expectations require multiple documented signals and cannot alone suppor
 A breach result requires an explicit, established, applicable, communicated expectation; a defined criterion and effective interval; fair opportunity and access; a resolved transition phase; reliable in-scope evidence with provenance; and a valid, impartial process that considers the subject's response and material exceptions. Required causation must be separately supported.
 
 The result `BREACH_SUPPORTED` is strictly limited to the defined criterion. It does not determine intent, negligence, culpability, sanction, or legal liability. Implied expectations cannot independently support adverse findings. Missing evidence is UNKNOWN, and material conflicts remain CONFLICTED.
+
+
+## General decision-validity framework
+
+`decision-validity-framework.md` defines reusable validity gates across authorization, eligibility, access, suspension, termination, exceptions, appeals, and reversals. The Python reference implementation is `python/decision_validity.py`; regression tests are in `python/test_decision_validity.py`. Procedural validity and substantive support are separate dimensions. Appeals and reversals append linked records rather than rewriting original decisions.
