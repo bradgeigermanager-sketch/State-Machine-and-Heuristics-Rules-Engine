@@ -29,7 +29,7 @@ A missing test, absent binding, unsupported test, non-PASS result, missing evide
 4. Gate validates the report against exact catalogue and machine versions.
 5. Operation proceeds only after ALLOW; all other outcomes block or require explicit review.
 
-The current CI stage validates the ontology/shapes and gate behavior. It does not yet automatically intercept every runtime dispatch or external action. Runtime adapters must call the gate before protected operations; do not claim runtime enforcement until those call sites are wired and tested.
+The CI pipeline now executes the invariant-protected-commit profile against the formal logic/invariant fixture, evaluates its report through the fail-closed gate, and uploads the report plus per-test output as an artifact. This enforces the declared baseline in CI. It does not yet automatically intercept every runtime dispatch or external action. Runtime adapters must call the gate with a report for the actual machine version before protected operations; do not claim universal runtime enforcement until those call sites are wired and tested.
 
 ## Standards boundaries
 
