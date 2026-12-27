@@ -116,3 +116,12 @@ Period existence, basis, scope, start, duration or closure condition, milestones
 `expectation-governance.md` documents implied expectations, interruptions, resumption, extensions, scope changes, overlapping periods, precedence, and append-only timelines. The executable reference is `python/transition_governance.py`, with focused tests in `python/test_transition_governance.py`.
 
 Implied expectations require multiple documented signals and cannot alone support adverse findings. Interruptions do not automatically pause clocks; extensions require explicit approval, reason, scope, notice, and a revised end. Overlapping rules resolve only through declared authority precedence and specificity; equal-rank conflicts remain CONFLICTED.
+
+
+## Adverse-finding and decision-validity framework
+
+`adverse-finding-framework.md` defines the separate gates for assessing alleged non-compliance. `python/adverse_findings.py` is the conservative reference evaluator, with regression tests in `python/test_adverse_findings.py`.
+
+A breach result requires an explicit, established, applicable, communicated expectation; a defined criterion and effective interval; fair opportunity and access; a resolved transition phase; reliable in-scope evidence with provenance; and a valid, impartial process that considers the subject's response and material exceptions. Required causation must be separately supported.
+
+The result `BREACH_SUPPORTED` is strictly limited to the defined criterion. It does not determine intent, negligence, culpability, sanction, or legal liability. Implied expectations cannot independently support adverse findings. Missing evidence is UNKNOWN, and material conflicts remain CONFLICTED.
