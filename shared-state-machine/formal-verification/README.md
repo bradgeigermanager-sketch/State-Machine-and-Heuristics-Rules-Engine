@@ -22,10 +22,10 @@ The JSON catalogue remains the canonical authored registry. Executable logic cov
 - The runner records a SHA-256 digest and byte count for every evidence file. The gate re-reads the file and verifies both values.
 - `../validation/validate_verification_graph.py` validates the catalogue/profile graph.
 - `../validation/validate_verification_report.py` validates a captured report as RDF/SHACL before the fail-closed gate is evaluated.
-- `guardrails/verification_authority.py` authenticates a trusted issuer signature, pins machine identity/version/digest and profile, constrains evidence references to a trusted root, enforces report freshness, consumes replay identifiers, and signs the resulting attestation.
+- `guardrails/verification_authority.py` authenticates a trusted issuer signature, pins machine identity/version/digest and profile, constrains report and evidence references to separate trusted roots, enforces report freshness, consumes replay identifiers, and signs the resulting attestation.
 - `guardrails/postgres_replay_store.py` implements durable cross-process replay consumption using a unique issuer/report-run key. It requires the additive migration `persistence/postgresql/002_verification_authorizations.sql`.
-- `../validation/test_verification_authority.py` exercises signature tampering, stale reports, machine digest mismatch, path traversal, and replay.
-- `../validation/test_postgres_replay_store.py` checks the database adapter's SQL contract and fail-closed input validation. A live PostgreSQL integration test remains a separate CI responsibility.
+- `../validation/test_verification_authority.py` exercises signature tampering, stale reports, machine digest mismatch, report/evidence path traversal, and replay.
+- `../validation/test_postgres_replay_store.py` checks SQL and input contracts; `../validation/test_postgres_replay_store_integration.py` verifies one-time consumption against a live PostgreSQL service.
 
 Missing, modified, unreadable, unsupported, non-PASS, or version-mismatched evidence blocks. NOT_APPLICABLE is not accepted by this baseline; future waivers must be explicit, authorized, scoped, versioned, and audited.
 
@@ -64,4 +64,5 @@ CI executes the invariant-protected-commit profile against a formal logic/invari
     python -m pytest -q shared-state-machine/validation/test_verification_gate.py
     python -m pytest -q shared-state-machine/validation/test_verification_authority.py
     python -m pytest -q shared-state-machine/validation/test_postgres_replay_store.py
+    python -m pytest -q shared-state-machine/validation/test_postgres_replay_store_integration.py
     python -m pytest -q shared-state-machine/runtime/tests/test_predicate_logic.py
