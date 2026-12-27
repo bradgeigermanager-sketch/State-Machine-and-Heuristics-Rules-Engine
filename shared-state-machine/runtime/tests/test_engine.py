@@ -619,3 +619,76 @@ def test_completion_workflow_example_executes_end_to_end():
     assert result.outcome == "committed"
     assert result.selected_transition_ids == ["begin-processing", "complete-processing"]
     assert engine.configuration == {"done"}
+
+
+def _attested_authorizer(definition, profile_id, definition_sha256):
+    return {
+        "decision": "ALLOW",
+        "profile_id": profile_id,
+        "machine_id": definition["machine_id"],
+        "machine_version": definition["machine_version"],
+        "machine_definition_sha256": definition_sha256,
+    }
+
+
+def test_protected_machine_requires_authorizer_at_construction():
+    machine = simple_machine()
+    machine["verification_profile_id"] = "invariant-protected-commit"
+    with pytest.raises(DefinitionError, match="no verification_authorizer"):
+        MachineEngine(machine)
+
+
+def test_protected_dispatch_requires_matching_machine_attestation():
+    machine = simple_machine()
+    machine["verification_profile_id"] = "invariant-protected-commit"
+    engine = MachineEngine(
+        machine, guards={"go": lambda c, e: True},
+        verification_authorizer=_attested_authorizer,
+    )
+    result = engine.dispatch(Event("vg-1", "go"))
+    assert result.outcome == "committed"
+    assert engine.configuration == {"done"}
+
+
+def test_protected_dispatch_blocks_machine_digest_mismatch():
+    machine = simple_machine()
+    machine["verification_profile_id"] = "invariant-protected-commit"
+
+    def stale_authorizer(definition, profile_id, digest):
+        attestation = _attested_authorizer(definition, profile_id, digest)
+        attestation["machine_definition_sha256"] = "0" * 64
+        return attestation
+
+    engine = MachineEngine(
+        machine, guards={"go": lambda c, e: True},
+        verification_authorizer=stale_authorizer,
+    )
+    result = engine.dispatch(Event("vg-2", "go"))
+    assert result.outcome == "rejected"
+    assert result.failure_category == "verification_gate"
+    assert engine.configuration == {"start"}
+    assert engine.context_version == 0
+
+
+def test_protected_dispatch_blocks_authorizer_exception_and_can_retry():
+    machine = simple_machine()
+    machine["verification_profile_id"] = "invariant-protected-commit"
+    calls = {"count": 0}
+
+    def intermittent_authorizer(definition, profile_id, digest):
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise RuntimeError("attestation unavailable")
+        return _attested_authorizer(definition, profile_id, digest)
+
+    engine = MachineEngine(
+        machine, guards={"go": lambda c, e: True},
+        verification_authorizer=intermittent_authorizer,
+    )
+    event = Event("vg-3", "go")
+    blocked = engine.dispatch(event)
+    assert blocked.failure_category == "verification_gate"
+    assert engine.configuration == {"start"}
+    committed = engine.dispatch(event)
+    assert committed.outcome == "committed"
+    assert calls["count"] == 2
