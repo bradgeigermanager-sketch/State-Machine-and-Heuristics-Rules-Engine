@@ -170,7 +170,11 @@
     "verification_report_envelope": {
       "type": "string",
       "minLength": 1,
-      "description": "URI reference to a trusted signed verification-report envelope consumed by the configured Verification Authority. Required by the host integration for machines with verification_profile_id."
+      "description": "Relative reference to a signed verification-report envelope beneath the configured trusted report root. Required by the host integration for machines with verification_profile_id."
+    },
+    "verification_audience": {
+      "$ref": "common.schema.json#/$defs/identifier",
+      "description": "Required audience claim for a protected machine; the runtime accepts only a signed attestation intended for this exact audience."
     }
   },
   "additionalProperties": false,
@@ -183,7 +187,8 @@
       },
       "then": {
         "required": [
-          "verification_report_envelope"
+          "verification_report_envelope",
+          "verification_audience"
         ]
       }
     }
