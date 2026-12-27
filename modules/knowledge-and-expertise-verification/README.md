@@ -182,3 +182,12 @@ The standard-library evaluator is `python/absence_evidence.py`; regression tests
 `missingness-normative-guardrails.md` separates epistemic status (not recorded, not available, unknown, etc.) from normative conclusions (lawful/unlawful, compliant/non-compliant, wrongful, bad, culpable). Missingness alone establishes neither an adverse conclusion nor exoneration. Normative claims require an independently identified applicable rule, defined elements, independent evidence, attribution, due procedure, and competent authority; required mental-state elements need their own evidence.
 
 The Python guardrail is `python/missingness_normative_guardrails.py`, with regression tests in `python/test_missingness_normative_guardrails.py`. The OWL/RDF, SHACL, and JSON scenario files are `missingness-normative-guardrails-rules.ttl`, `missingness-normative-guardrails-shapes.ttl`, and `missingness-normative-guardrails-test-vectors.json`. A proven recordkeeping omission is kept separate from any conclusion about the underlying conduct.
+
+
+## Causal attribution and reason verification
+
+`causal-attribution-and-reason-verification.md` separates occurrence, description, cause, motivation, purpose, stated rationale, operative rationale, and responsibility. Evidence that an event occurred does not establish why it occurred; an outcome does not establish intent; a stated reason does not automatically establish the actual operative reason.
+
+When the reason matters, the framework requires an affirmative, documented search for likely primary sources and fair clarification where practicable. It distinguishes NOT_SEEKED from NOT_DOCUMENTED and UNAVAILABLE, and limits negative search claims to the sources and scope actually searched. Plausible explanations and bounded inferences must not be presented as definitive reasons.
+
+The standard-library evaluator is `python/causal_attribution.py`; regression tests are in `python/test_causal_attribution.py`. Machine-readable artifacts are `causal-attribution-rules.ttl` and `causal-attribution-test-vectors.json`. Causal responsibility, motive, fault, and culpability remain separate propositions with separate evidence requirements.
