@@ -27,7 +27,7 @@ def _validate(formula: Formula) -> None:
     if not isinstance(formula, (list, tuple)) or not formula:
         raise ValueError(f"Invalid formula node: {formula!r}")
     op = formula[0]
-    if op not in _OPERATORS:
+    if not isinstance(op, str) or op not in _OPERATORS:
         raise ValueError(f"Unsupported logical operator: {op!r}")
     args = formula[1:]
     if op in _UNARY and len(args) != 1:
