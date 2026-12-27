@@ -136,3 +136,14 @@ A conforming implementation must demonstrate that:
 8. suspension, restriction, expiration, and revocation reduce effective permissions;
 9. emergency grants are time-bounded and auditable;
 10. all state changes preserve actor, reason, policy version, and timestamp.
+
+
+## Runtime implementation
+
+A standard-library Python reference engine and executable unit tests are available in [python/](python/README.md). Run:
+
+```bash
+python -m unittest discover -s modules/progressive-authority/python -v
+```
+
+A GitHub Actions workflow runs these tests when this module changes. The reference implementation enforces explicit transitions, warm-up plus evidence guards, independent qualification, explicit scoped grants, per-operation authorization checks, and optimistic revision checks. Production deployment still requires durable audit storage, authenticated identities, distributed revocation propagation, and enforcement at every protected resource.
