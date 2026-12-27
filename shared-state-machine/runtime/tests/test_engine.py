@@ -720,3 +720,41 @@ def test_protected_dispatch_blocks_authorizer_exception_and_can_retry():
     committed = engine.dispatch(event)
     assert committed.outcome == "committed"
     assert calls["count"] == 2
+
+
+def test_protected_engine_integrates_with_real_hmac_attestation_verifier():
+    import hashlib
+    import hmac
+    import json
+    from datetime import datetime, timedelta, timezone
+    from usms.verification import HmacAttestationVerifier
+
+    key = b"runtime-integration-key-material-32-bytes"
+    machine = _protected_machine()
+
+    def signed_authorizer(definition, profile_id, digest):
+        attestation = {
+            "decision": "ALLOW",
+            "profile_id": profile_id,
+            "machine_id": definition["machine_id"],
+            "machine_version": definition["machine_version"],
+            "machine_definition_sha256": digest,
+            "audience": definition["verification_audience"],
+            "attestation_key_id": "authority-test-key",
+            "issued_at": datetime.now(timezone.utc).isoformat(),
+            "expires_at": (datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat(),
+        }
+        canonical = json.dumps(
+            attestation, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+        ).encode("utf-8")
+        attestation["attestation_signature"] = hmac.new(key, canonical, hashlib.sha256).hexdigest()
+        return attestation
+
+    engine = MachineEngine(
+        machine, guards={"go": lambda c, e: True},
+        verification_authorizer=signed_authorizer,
+        verification_attestation_verifier=HmacAttestationVerifier({"authority-test-key": key}),
+    )
+    result = engine.dispatch(Event("vg-real-hmac", "go"))
+    assert result.outcome == "committed"
+    assert engine.configuration == {"done"}
