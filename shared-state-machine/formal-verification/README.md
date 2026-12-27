@@ -23,11 +23,13 @@ The JSON catalogue remains the canonical authored registry. Executable logic cov
 - `../validation/validate_verification_graph.py` validates the catalogue/profile graph.
 - `../validation/validate_verification_report.py` validates a captured report as RDF/SHACL before the fail-closed gate is evaluated.
 - `guardrails/verification_authority.py` authenticates a trusted issuer signature, pins machine identity/version/digest and profile, constrains report and evidence references to separate trusted roots, enforces report freshness, consumes replay identifiers, and signs the resulting attestation.
-- `guardrails/postgres_replay_store.py` implements durable cross-process replay consumption and writes the full machine-bound ALLOW decision (profile, machine ID/version/digest, audience, report/issue timestamps, and attestation digest) to an append-only ledger. It requires migration `persistence/postgresql/002_verification_authorizations.sql`.
+- `guardrails/postgres_replay_store.py` implements durable cross-process replay consumption and writes the full machine-bound ALLOW decision (profile, machine ID/version/digest, audience, report/issue timestamps, and attestation digest) to an append-only ledger.
+- `guardrails/postgres_authorization_audit.py` records both ALLOW and BLOCK attempts in a separate append-only audit table. The authority fails closed if a configured audit sink cannot persist the decision.
+- Both tables are created by migration `persistence/postgresql/002_verification_authorizations.sql`.
 - `runtime/usms/verification.py` provides a runtime-side signed-attestation verifier; protected machines require this independent verifier as well as the authority callback.
 - Protected machine definitions must pin `verification_profile_id`, `verification_audience`, and `verification_report_envelope`.
 - `../validation/test_verification_authority.py` exercises signature tampering, stale reports, machine digest mismatch, report/evidence path traversal, and replay.
-- `../validation/test_postgres_replay_store.py` checks SQL and input contracts; `../validation/test_postgres_replay_store_integration.py` verifies one-time consumption against a live PostgreSQL service.
+- `../validation/test_postgres_replay_store.py` checks SQL and input contracts; `../validation/test_postgres_replay_store_integration.py` verifies one-time consumption against a live PostgreSQL service. The authorization audit has corresponding contract and live PostgreSQL tests.
 
 Missing, modified, unreadable, unsupported, non-PASS, or version-mismatched evidence blocks. NOT_APPLICABLE is not accepted by this baseline; future waivers must be explicit, authorized, scoped, versioned, and audited.
 
