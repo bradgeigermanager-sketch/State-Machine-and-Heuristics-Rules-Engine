@@ -78,6 +78,10 @@ def evaluate_impact(record: ImpactRecord) -> Assessment:
                           _NON_ENTAILMENTS)
 
     if record.material_unintended_harm is True and record.harm_causally_linked is True:
+        if record.evidence_reliable is not True:
+            return Assessment(State.UNKNOWN, Action.MONITOR,
+                              ("causal link is asserted but supporting evidence reliability is not established",),
+                              _NON_ENTAILMENTS)
         if record.within_authority is False:
             return Assessment(State.REFUTED, Action.ESCALATE,
                               ("material harm is causally linked; assessor lacks authority to direct correction",),
@@ -92,6 +96,13 @@ def evaluate_impact(record: ImpactRecord) -> Assessment:
                               _NON_ENTAILMENTS)
         return Assessment(State.REFUTED, Action.MODIFY,
                           ("material counterproductive effect is supported; modify the implicated component and reassess",),
+                          _NON_ENTAILMENTS)
+
+    if (record.net_effect_supports_goals is False
+            and record.evidence_reliable is True
+            and record.causal_contribution_supported is True):
+        return Assessment(State.REFUTED, Action.MODIFY,
+                          ("reliable evidence indicates the action's net effect does not support the defined goals",),
                           _NON_ENTAILMENTS)
 
     if record.material_unintended_harm is True and record.harm_causally_linked is not True:
