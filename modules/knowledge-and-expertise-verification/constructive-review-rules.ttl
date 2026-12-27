@@ -1,0 +1,42 @@
+@prefix : <https://example.org/state-machine/constructive-review#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:ConstructiveReviewOntology a owl:Ontology ;
+  rdfs:comment "Concepts and non-entailments for constructive challenge, reverification, and organizational support." .
+
+:ConstructiveReview a owl:Class .
+:GoalAlignment a owl:Class .
+:Reverification a owl:Class .
+:PerspectiveExpansion a owl:Class .
+:ErrorCorrection a owl:Class .
+:OrganizationalLearning a owl:Class .
+:Coordination a owl:Class .
+:ContinuityPreservation a owl:Class .
+:RiskProtection a owl:Class .
+:ConstructiveSupport a owl:Class .
+:Aggression a owl:Class .
+:Suppression a owl:Class .
+:Retaliation a owl:Class .
+:ReviewPurpose a owl:Class .
+:ReviewTrigger a owl:Class .
+:ProportionateMethod a owl:Class .
+:FairResponseOpportunity a owl:Class .
+:LegitimateGoal a owl:Class .
+:PriorVerification a owl:Class .
+
+:servesGoal a owl:ObjectProperty .
+:hasReviewPurpose a owl:ObjectProperty .
+:hasReviewTrigger a owl:ObjectProperty .
+:usesProportionateMethod a owl:ObjectProperty .
+:providesResponseOpportunity a owl:ObjectProperty .
+:reverifies a owl:ObjectProperty .
+:considersPerspective a owl:ObjectProperty .
+:preservesPriorWork a owl:ObjectProperty .
+
+# No axiom equates challenge/dissent/reverification with hostility or suppression.
+:ConstructiveReview rdfs:comment "May contribute to goal fulfillment, learning, correction, coordination, and protection when evidence, authority, fairness, and proportionality support that characterization." .
+:Aggression rdfs:comment "Must not be inferred solely from questioning, disagreement, correction, or review." .
+:Suppression rdfs:comment "Requires evidence of conduct that unjustifiably restricts legitimate participation, expression, or work; disagreement alone is insufficient." .
+:ConstructiveSupport rdfs:comment "A claimed supportive purpose is not sufficient without examining method, authority, proportionality, and effects." .
+:PriorVerification rdfs:comment "May be reused within its verified scope and currency; material changes can create a new verification need." .
