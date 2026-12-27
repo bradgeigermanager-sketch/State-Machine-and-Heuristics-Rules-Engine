@@ -162,6 +162,10 @@
         "$ref": "invariant.schema.json"
       },
       "description": "Optional inline invariant definitions; executable evaluator code remains outside the machine document."
+    },
+    "verification_profile_id": {
+      "$ref": "common.schema.json#/$defs/identifier",
+      "description": "Optional fail-closed verification profile required by the runtime before each new dispatch. If present, the host must supply a trusted authorizer bound to the exact canonical machine-definition digest."
     }
   },
   "additionalProperties": false
