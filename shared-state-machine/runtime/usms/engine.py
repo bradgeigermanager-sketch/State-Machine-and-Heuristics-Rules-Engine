@@ -564,12 +564,15 @@ class MachineEngine:
                 )
                 if not isinstance(attestation, Mapping):
                     raise ValueError("verification authorizer must return an attestation mapping")
+                if self.verification_attestation_verifier(attestation, self.verification_audience) is not True:
+                    raise ValueError("verification attestation signature, expiry, or audience is invalid")
                 expected = {
                     "decision": "ALLOW",
                     "profile_id": self.verification_profile_id,
                     "machine_id": self.machine_id,
                     "machine_version": self.machine_version,
                     "machine_definition_sha256": self.machine_definition_sha256,
+                    "audience": self.verification_audience,
                 }
                 mismatches = [key for key, value in expected.items() if attestation.get(key) != value]
                 if mismatches:
