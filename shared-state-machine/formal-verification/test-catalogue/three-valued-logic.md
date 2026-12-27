@@ -1,7 +1,7 @@
 # Three-valued logic and uncertainty
 
 **Category:** `TV`  
-**Catalogue version:** 1.0.0-draft.1
+**Catalogue version:** 1.0.0-draft.3
 
 This document specifies reusable test cases. The catalogue's `implementation_status` field distinguishes executable coverage from planned verification. A test marked planned is a requirement, not a claim of current capability.
 
@@ -11,7 +11,7 @@ This document specifies reusable test cases. The catalogue's `implementation_sta
 | `TV-002` | False AND Unknown | False dominates conjunction with Unknown. | `FALSE` | `implemented` |
 | `TV-003` | True OR Unknown | True dominates disjunction with Unknown. | `TRUE` | `implemented` |
 | `TV-004` | False OR Unknown | Strong Kleene disjunction returns Unknown. | `UNKNOWN` | `implemented` |
-| `TV-005` | NOT Unknown | Negation preserves Unknown. | `UNKNOWN` | `catalogue` |
+| `TV-005` | NOT Unknown | Negation preserves Unknown. | `UNKNOWN` | `implemented` |
 | `TV-006` | Unknown implies False | Unknown antecedent and false consequent evaluate Unknown. | `UNKNOWN` | `implemented` |
 | `TV-007` | Unknown authorization evidence | Unknown evidence cannot grant protected authorization. | `DENY_OR_BLOCK` | `planned` |
 | `TV-008` | Missing versus negative evidence | Absence of a record is distinct from evidence of falsity. | `DISTINCT_STATES` | `planned` |

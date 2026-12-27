@@ -71,6 +71,8 @@ From this directory:
     python -m pip install -e ".[test]"
     pytest
 
+Predicate logic tests are in `tests/test_predicate_logic.py`.
+
 The in-memory runtime core uses only the Python standard library. Pytest is needed for tests; the optional PostgreSQL adapter additionally requires psycopg 3 (install with the postgres extra).
 
 
