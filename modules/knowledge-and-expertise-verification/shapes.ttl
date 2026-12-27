@@ -27,3 +27,18 @@
   sh:targetClass :AuthorityGrant ;
   sh:property [ sh:path :authorizedAction ; sh:datatype xsd:string ; sh:minCount 1 ] ;
   sh:property [ sh:path :grantExpiresAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] .
+
+
+:TransitionPeriodShape a sh:NodeShape ;
+  sh:targetClass :TransitionPeriod ;
+  sh:property [ sh:path :periodKind ; sh:minCount 1 ] ;
+  sh:property [ sh:path :periodPurpose ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :periodBasis ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :periodStartsAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] ;
+  sh:property [ sh:path :affectsExpectation ; sh:minCount 1 ] ;
+  sh:property [ sh:path :plannedEndsAt ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :closureCondition ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+:ExpectationPhaseShape a sh:NodeShape ;
+  sh:targetSubjectsOf :expectationPhase ;
+  sh:property [ sh:path :expectationPhase ; sh:minCount 1 ; sh:maxCount 1 ] .
