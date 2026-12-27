@@ -71,7 +71,7 @@ class PlannedSourceValueTests(unittest.TestCase):
             source_related_reason="source may resolve an identified gap",
             acquisition_action_reason="verify the source before relying on it",
             purpose_link_evidence=True))
-        self.assertEqual(d.motivation_state, MotivationState.NOT_ASSESSED)
+        self.assertEqual(d.motivation_state, MotivationState.PLANNING_RATIONALE_RECORDED)
 
     def test_supported_purpose_link_is_bounded(self):
         d = evaluate_source_value(self.base(
