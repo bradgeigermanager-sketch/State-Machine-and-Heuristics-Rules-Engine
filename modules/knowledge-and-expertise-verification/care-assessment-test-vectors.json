@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"CARE-01","case":"adverse outcome alone","material_harm_or_near_miss":true,"expected_state":"UNKNOWN"},
+    {"id":"CARE-02","case":"foreseeable preventable omission with contribution","precautions_taken":false,"precaution_omission_evidenced":true,"omission_materially_contributed":true,"expected_action":"ADD_SAFEGUARDS"},
+    {"id":"CARE-03","case":"imminent harm and authorized mitigation","imminent_material_harm":true,"safe_authorized_mitigation_available":true,"expected_action":"MITIGATE_NOW"},
+    {"id":"CARE-04","case":"unforeseeable harm","harm_type_foreseeable_at_time":false,"expected_action":"NO_CARE_FAILURE_ESTABLISHED"},
+    {"id":"CARE-05","case":"precaution unavailable","reasonable_precautions_available":false,"expected_action":"NO_CARE_FAILURE_ESTABLISHED"},
+    {"id":"CARE-06","case":"omission without proven contribution","precaution_omission_evidenced":true,"omission_materially_contributed":null,"expected_state":"UNKNOWN"},
+    {"id":"CARE-07","case":"precautions taken but harm occurred","precautions_taken":true,"material_harm_or_near_miss":true,"expected_action":"REPAIR_AND_LEARN"},
+    {"id":"CARE-08","case":"system constraints not assessed","system_constraints_assessed":null,"expected_state":"UNKNOWN"},
+    {"id":"CARE-09","case":"conflicting warning evidence","material_conflict":true,"expected_state":"CONFLICTED"},
+    {"id":"CARE-10","case":"independent review required","independent_review_needed":true,"expected_action":"ESCALATE"}
+  ]
+}
