@@ -85,3 +85,12 @@ Install with:
     python -m pip install -e ".[postgres,test]"
 
 The adapter accepts a DB-API connection factory, so psycopg is optional and is not imported by the runtime core. The adapter's database transaction is authoritative; the configured local journal is a best-effort mirror. See [the PostgreSQL persistence profile](../persistence/postgresql/README.md) for its transaction boundary and production limitations.
+
+
+## Runtime verification enforcement boundary
+
+A machine definition may declare `verification_profile_id` to require a verification attestation before every non-duplicate dispatch. When this field is present, construction fails unless the host application supplies a trusted `verification_authorizer` callback. The callback receives a defensive copy of the exact machine definition, the required profile ID, and the SHA-256 digest of the canonical machine-definition JSON. It must return an attestation mapping that matches the required profile, machine ID, machine version, exact definition digest, and `decision="ALLOW"`.
+
+Missing, unavailable, malformed, denied, stale, or mismatched attestations reject the dispatch before event processing, action execution, or state/context mutation. A blocked event is not consumed, allowing a retry after the verification service recovers. The PostgreSQL adapter calls the same engine dispatch boundary after acquiring and synchronizing the persisted instance row, so this check also precedes persisted state mutation.
+
+The callback is a trusted host integration boundary, not a cryptographic signature verifier by itself. Production authorizers must validate the report schema, profile policy, catalogue/evaluator versions, evidence file integrity or immutable artifact references, machine identity/version, and exact machine-definition digest. They should also authenticate the report issuer and enforce report freshness/replay policy. CI fixture attestations are not production authorization tokens. Machines without `verification_profile_id` retain existing behavior; protected deployments should declare a profile explicitly.
