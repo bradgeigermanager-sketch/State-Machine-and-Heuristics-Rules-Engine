@@ -203,3 +203,10 @@ The standard-library evaluator is `python/causal_attribution.py`; regression tes
 `source-acquisition-and-reuse.md` defines a complete lifecycle for acquiring, verifying, preserving, extracting, indexing, cataloguing, and reusing source material. It requires checking approved holdings before duplicate retrieval, matching source identity and version, confirming purpose authorization and coverage, and retrieving only missing segments where possible. Original files remain distinct from OCR, extracted text, structured data, summaries, and annotations; derivatives retain precise source locators. Useful adjacent context is captured when proportionate and permitted, and version history is preserved additively.
 
 The reference evaluator is `python/source_acquisition.py`; regression tests are in `python/test_source_acquisition.py`. Machine-readable artifacts are `source-acquisition-rules.ttl` and `source-acquisition-test-vectors.json`. Reuse of a source does not establish that a later decision-maker actually considered it.
+
+
+## Planned-reference readiness and acquisition dependencies
+
+`planned-reference-readiness.md` makes an anticipated citation, quotation, link, comparison, or source-dependent rationale an explicit planning dependency. Material references require an identified candidate, holdings check, acquisition/verification task, and required-by milestone before the earliest dependent activity. Candidate sources are not treated as verified. Unavailable sources trigger replanning, a verified alternative, scope reduction, delay, or an authorized exception—not fabricated citations.
+
+The reference evaluator is `python/planned_references.py`; tests are in `python/test_planned_references.py`. Machine-readable artifacts are `planned-reference-rules.ttl` and `planned-reference-test-vectors.json`. A ready source still does not prove that a decision-maker actually relied on it.
