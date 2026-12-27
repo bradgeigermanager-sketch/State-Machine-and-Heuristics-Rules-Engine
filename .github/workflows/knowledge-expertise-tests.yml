@@ -47,7 +47,7 @@ jobs:
               "inference-rules.ttl", "converse-rules.ttl",
               "transition-period-rules.ttl", "transition-governance-rules.ttl",
               "decision-validity-rules.ttl", "transition-guard-rules.ttl",
-              "transition-taxonomy-rules.ttl", "compositional-model-checking-rules.ttl", "association-inference-rules.ttl", "absence-evidence-rules.ttl", "missingness-normative-guardrails-rules.ttl", "causal-attribution-rules.ttl"
+              "transition-taxonomy-rules.ttl", "compositional-model-checking-rules.ttl", "association-inference-rules.ttl", "absence-evidence-rules.ttl", "missingness-normative-guardrails-rules.ttl", "causal-attribution-rules.ttl", "documentation-basis-rules.ttl"
           ]
           parsed = {}
           for filename in ttl_files:
@@ -111,6 +111,12 @@ jobs:
               raise SystemExit("Absence-evidence test vectors are missing or malformed")
           if normative_vectors.get("schema_version") != "1.0.0" or not normative_vectors.get("cases"):
               raise SystemExit("Missingness normative test vectors are missing or malformed")
+
+          basis_data = Graph().parse(base / "documentation-basis-rules.ttl", format="turtle")
+          basis_vectors = json.loads((base / "documentation-basis-test-vectors.json").read_text())
+          if basis_vectors.get("schema_version") != "1.0.0" or not basis_vectors.get("cases"):
+              raise SystemExit("Documentation-basis test vectors are missing or malformed")
+          print(f"Parsed {len(basis_data)} documentation-basis triples and {len(basis_vectors['cases'])} documentation-basis vectors")
 
           causal_data = Graph().parse(base / "causal-attribution-rules.ttl", format="turtle")
           causal_vectors = json.loads((base / "causal-attribution-test-vectors.json").read_text())
