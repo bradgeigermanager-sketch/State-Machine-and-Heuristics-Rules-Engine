@@ -1,0 +1,236 @@
+{
+  "registry_version": "1.0.0-draft",
+  "generated_on": "2026-12-27",
+  "baseline": {
+    "main_commit": "de5c5fba3c02eec8c2b41890390f743d9d88c0ed",
+    "pr1_head": "1052b4c477bc1d0cc5c08701cd61edad9e838591",
+    "pr2_head": "c9281555f8ad51b0d2525347e937514ee7e25b0b"
+  },
+  "status_note": "Evidence-backed preliminary relationship map. CI status applies only to inspected PR heads. No production/operational claims.",
+  "components": [
+    {
+      "id": "COMP-CASE-LIFECYCLE",
+      "name": "Case lifecycle and decision outcome",
+      "domain": "decision workflow",
+      "authority": "proposed domain profile",
+      "maturity": "implemented-ci-tested",
+      "sources": [
+        "feature/executable-state-machine-core:src/decision_engine/models.py",
+        "feature/executable-state-machine-core:src/decision_engine/transitions.py",
+        "feature/executable-state-machine-core:src/decision_engine/engine.py"
+      ],
+      "tests": [
+        "feature/executable-state-machine-core:tests/test_state_machine.py"
+      ],
+      "notes": "Specialized fixed lifecycle; separate lifecycle state from decision outcome."
+    },
+    {
+      "id": "COMP-CASE-EVENT-STORE",
+      "name": "Case event store and replay",
+      "domain": "decision workflow",
+      "authority": "MVP adapter",
+      "maturity": "implemented-ci-tested-in-memory",
+      "sources": [
+        "feature/executable-state-machine-core:src/decision_engine/event_store.py"
+      ],
+      "tests": [
+        "feature/executable-state-machine-core:tests/test_state_machine.py"
+      ],
+      "open_questions": [
+        "Persist and verify structured RESUME resolution evidence during replay.",
+        "Production atomic persistence and multi-process concurrency are not provided."
+      ]
+    },
+    {
+      "id": "COMP-USMS-SPEC",
+      "name": "Universal State-Machine Specification",
+      "domain": "generic execution",
+      "authority": "proposed normative baseline",
+      "maturity": "specified",
+      "sources": [
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/specification/universal-state-machine-specification.md",
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/specification/transition-selection.md",
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/specification/execution-and-consistency.md"
+      ],
+      "tests": [
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/conformance/test-vectors.json"
+      ]
+    },
+    {
+      "id": "COMP-USMS-RUNTIME",
+      "name": "USMS bounded reference runtime",
+      "domain": "generic execution",
+      "authority": "reference implementation",
+      "maturity": "implemented-ci-tested",
+      "sources": [
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/runtime/usms/engine.py",
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/runtime/usms/models.py",
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/runtime/usms/errors.py"
+      ],
+      "tests": [
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/runtime/tests/test_engine.py"
+      ],
+      "limitations": [
+        "History states and cross-region synchronization exits unsupported.",
+        "External/irreversible/human actions, sagas, automated crash recovery and distributed guarantees unsupported."
+      ]
+    },
+    {
+      "id": "COMP-USMS-POSTGRES",
+      "name": "USMS PostgreSQL runtime adapter",
+      "domain": "generic persistence",
+      "authority": "reference persistence adapter",
+      "maturity": "implemented-postgres-ci-tested",
+      "sources": [
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/runtime/usms/postgres.py",
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/persistence/postgresql/001_core.sql"
+      ],
+      "tests": [
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/runtime/tests/test_postgres_adapter.py",
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/persistence/postgresql/tests/smoke.sql"
+      ],
+      "limitations": [
+        "Does not implement external-effect dispatcher, saga compensation or automated recovery worker."
+      ]
+    },
+    {
+      "id": "COMP-USMS-SCHEMAS",
+      "name": "USMS JSON schemas and semantic validation",
+      "domain": "contracts and validation",
+      "authority": "proposed machine contracts",
+      "maturity": "implemented-ci-validated",
+      "sources": [
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/schemas/"
+      ],
+      "tests": [
+        "feature/universal-state-machine-foundation-v1:shared-state-machine/validation/validate_usms.py"
+      ]
+    },
+    {
+      "id": "COMP-CLASSIFIER",
+      "name": "Weighted keyword classifier",
+      "domain": "standalone utility",
+      "authority": "unassigned",
+      "maturity": "source-present-unverified",
+      "sources": [
+        "main:classifier.py"
+      ],
+      "tests": []
+    },
+    {
+      "id": "COMP-ND-NAV",
+      "name": "Multidimensional navigation and tracking experiments",
+      "domain": "research utility",
+      "authority": "unassigned",
+      "maturity": "source-present-unverified",
+      "sources": [
+        "main:nd_nav.py",
+        "main:nd_nav_examples.py",
+        "main:nd_nav_extended.py",
+        "main:nd_nav_extended_examples.py"
+      ],
+      "tests": []
+    },
+    {
+      "id": "COMP-URL-CRAWLER",
+      "name": "URL extraction and retrieval utility",
+      "domain": "ingestion utility",
+      "authority": "unassigned",
+      "maturity": "source-present-unverified",
+      "sources": [
+        "main:url_crawler.py"
+      ],
+      "tests": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "COMP-USMS-SPEC",
+      "type": "specifies",
+      "to": "COMP-USMS-RUNTIME",
+      "evidence": "Runtime README identifies the runtime as a bounded implementation of USMS 1.0.0-draft.1."
+    },
+    {
+      "from": "COMP-USMS-SCHEMAS",
+      "type": "validates-contracts-for",
+      "to": "COMP-USMS-SPEC",
+      "evidence": "Validation script loads schemas, examples and semantic references."
+    },
+    {
+      "from": "COMP-USMS-RUNTIME",
+      "type": "uses-persistence-adapter",
+      "to": "COMP-USMS-POSTGRES",
+      "evidence": "PostgresRuntimeAdapter wraps engine dispatch and persists instance/execution state."
+    },
+    {
+      "from": "COMP-CASE-LIFECYCLE",
+      "type": "uses-event-store",
+      "to": "COMP-CASE-EVENT-STORE",
+      "evidence": "InMemoryEventStore applies lifecycle events and maintains case/event/idempotency state."
+    },
+    {
+      "from": "COMP-CASE-LIFECYCLE",
+      "type": "candidate-domain-profile-of",
+      "to": "COMP-USMS-SPEC",
+      "evidence": "Conceptual fit only; no implemented mapping or profile conformance tests yet."
+    },
+    {
+      "from": "COMP-CASE-EVENT-STORE",
+      "type": "candidate-persistence-adapter-for",
+      "to": "COMP-USMS-POSTGRES",
+      "evidence": "Potential shared persistence contract; no direct compatibility established."
+    },
+    {
+      "from": "COMP-CLASSIFIER",
+      "type": "no-verified-runtime-dependency",
+      "to": "COMP-USMS-RUNTIME",
+      "evidence": "No import or package relationship established by inspected file inventory."
+    },
+    {
+      "from": "COMP-ND-NAV",
+      "type": "no-verified-runtime-dependency",
+      "to": "COMP-USMS-RUNTIME",
+      "evidence": "Standalone numerical/navigation utilities; no runtime integration established."
+    },
+    {
+      "from": "COMP-URL-CRAWLER",
+      "type": "candidate-ingestion-adapter-for",
+      "to": "COMP-USMS-RUNTIME",
+      "evidence": "Possible future event producer; no current integration established."
+    }
+  ],
+  "open_findings": [
+    {
+      "id": "F-CASE-RESUME-REPLAY",
+      "severity": "high",
+      "status": "needs-design-fix",
+      "component": "COMP-CASE-EVENT-STORE",
+      "summary": "RESUME replay reconstructs blocking_condition_resolved=True without persisted evidence proving the original resolution context.",
+      "recommended_action": "Persist a structured, trusted resolution attestation and validate it during replay."
+    },
+    {
+      "id": "F-USMS-EXTERNAL-EFFECTS",
+      "severity": "high",
+      "status": "known-limitation",
+      "component": "COMP-USMS-RUNTIME",
+      "summary": "External and irreversible actions, saga compensation, automated recovery and distributed execution are not supported.",
+      "recommended_action": "Keep such actions rejected until outbox/saga/reconciliation contracts and tests exist."
+    },
+    {
+      "id": "F-USMS-CONFORMANCE",
+      "severity": "medium",
+      "status": "improvement",
+      "component": "COMP-USMS-SPEC",
+      "summary": "Conformance vectors are descriptive and should be mapped to executable tests and profiles.",
+      "recommended_action": "Add machine-readable test runner mapping each vector to runtime/profile test cases."
+    },
+    {
+      "id": "F-USMS-PROFILE-BRIDGE",
+      "severity": "high",
+      "status": "not-started",
+      "component": "COMP-CASE-LIFECYCLE",
+      "summary": "No demonstrated semantic adapter from PR #1's fixed case lifecycle to USMS.",
+      "recommended_action": "Create a decision-processing profile and prove equivalence against PR #1 scenarios."
+    }
+  ]
+}
