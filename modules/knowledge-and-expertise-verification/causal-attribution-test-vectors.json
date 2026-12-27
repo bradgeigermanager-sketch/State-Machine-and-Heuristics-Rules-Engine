@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "invariants": [
+    "occurrence_not_cause",
+    "outcome_not_motive",
+    "association_not_cause",
+    "not_sought_not_not_documented",
+    "stated_reason_not_operative_reason",
+    "missing_explanation_not_obstruction",
+    "limited_search_not_universal_absence"
+  ],
+  "cases": [
+    {
+      "id": "not-searched",
+      "input": {
+        "searched": [],
+        "scope_recorded": false
+      },
+      "expected": "NOT_SEEKED"
+    },
+    {
+      "id": "limited-search",
+      "input": {
+        "searched": [
+          "email"
+        ],
+        "scope_recorded": false
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "bounded-search",
+      "input": {
+        "searched": [
+          "decision-log"
+        ],
+        "scope_recorded": true,
+        "date_recorded": true,
+        "clarification_sought": true
+      },
+      "expected": "NOT_DOCUMENTED"
+    },
+    {
+      "id": "unknown-cause",
+      "input": {
+        "proposition": "CAUSE",
+        "status": "UNKNOWN"
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "outcome-motive",
+      "input": {
+        "proposition": "MOTIVATION",
+        "status": "ESTABLISHED",
+        "evidence": [
+          "outcome"
+        ],
+        "direct": false,
+        "contemporaneous": false
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "stated-operative-rationale",
+      "input": {
+        "proposition": "RATIONALE_OPERATIVE",
+        "status": "ESTABLISHED",
+        "stated_reason_only": true
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "cause-no-alternatives",
+      "input": {
+        "proposition": "CAUSE",
+        "status": "ESTABLISHED",
+        "evidence": [
+          "log"
+        ],
+        "reliable": true,
+        "scope_defined": true
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "bounded-inference",
+      "input": {
+        "proposition": "CAUSE",
+        "status": "SUPPORTED_INFERENCE",
+        "premises": [
+          "p1"
+        ],
+        "alternatives_considered": true,
+        "scope_defined": true
+      },
+      "expected": "SUPPORTED_INFERENCE"
+    },
+    {
+      "id": "conflicting-accounts",
+      "input": {
+        "proposition": "CAUSE",
+        "status": "CONFLICTED"
+      },
+      "expected": "CONFLICTED"
+    }
+  ]
+}\n
