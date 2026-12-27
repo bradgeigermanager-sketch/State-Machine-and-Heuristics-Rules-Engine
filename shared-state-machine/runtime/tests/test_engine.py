@@ -628,22 +628,36 @@ def _attested_authorizer(definition, profile_id, definition_sha256):
         "machine_id": definition["machine_id"],
         "machine_version": definition["machine_version"],
         "machine_definition_sha256": definition_sha256,
+        "audience": definition["verification_audience"],
+        "attestation_signature": "test-signature",
     }
 
 
-def test_protected_machine_requires_authorizer_at_construction():
+def _trusted_test_attestation_verifier(attestation, audience):
+    return attestation.get("attestation_signature") == "test-signature" and attestation.get("audience") == audience
+
+
+def _protected_machine():
     machine = simple_machine()
     machine["verification_profile_id"] = "invariant-protected-commit"
+    machine["verification_audience"] = "usms-runtime:test"
+    return machine
+
+
+def test_protected_machine_requires_authorizer_and_attestation_verifier():
+    machine = _protected_machine()
     with pytest.raises(DefinitionError, match="no verification_authorizer"):
         MachineEngine(machine)
+    with pytest.raises(DefinitionError, match="attestation_verifier"):
+        MachineEngine(machine, verification_authorizer=_attested_authorizer)
 
 
-def test_protected_dispatch_requires_matching_machine_attestation():
-    machine = simple_machine()
-    machine["verification_profile_id"] = "invariant-protected-commit"
+def test_protected_dispatch_requires_matching_verified_machine_attestation():
+    machine = _protected_machine()
     engine = MachineEngine(
         machine, guards={"go": lambda c, e: True},
         verification_authorizer=_attested_authorizer,
+        verification_attestation_verifier=_trusted_test_attestation_verifier,
     )
     result = engine.dispatch(Event("vg-1", "go"))
     assert result.outcome == "committed"
@@ -651,8 +665,7 @@ def test_protected_dispatch_requires_matching_machine_attestation():
 
 
 def test_protected_dispatch_blocks_machine_digest_mismatch():
-    machine = simple_machine()
-    machine["verification_profile_id"] = "invariant-protected-commit"
+    machine = _protected_machine()
 
     def stale_authorizer(definition, profile_id, digest):
         attestation = _attested_authorizer(definition, profile_id, digest)
@@ -662,6 +675,7 @@ def test_protected_dispatch_blocks_machine_digest_mismatch():
     engine = MachineEngine(
         machine, guards={"go": lambda c, e: True},
         verification_authorizer=stale_authorizer,
+        verification_attestation_verifier=_trusted_test_attestation_verifier,
     )
     result = engine.dispatch(Event("vg-2", "go"))
     assert result.outcome == "rejected"
@@ -670,9 +684,22 @@ def test_protected_dispatch_blocks_machine_digest_mismatch():
     assert engine.context_version == 0
 
 
+def test_protected_dispatch_blocks_invalid_signature_before_mutation():
+    machine = _protected_machine()
+    engine = MachineEngine(
+        machine, guards={"go": lambda c, e: True},
+        verification_authorizer=_attested_authorizer,
+        verification_attestation_verifier=lambda attestation, audience: False,
+    )
+    result = engine.dispatch(Event("vg-2-invalid-signature", "go"))
+    assert result.outcome == "rejected"
+    assert result.failure_category == "verification_gate"
+    assert engine.configuration == {"start"}
+    assert engine.context_version == 0
+
+
 def test_protected_dispatch_blocks_authorizer_exception_and_can_retry():
-    machine = simple_machine()
-    machine["verification_profile_id"] = "invariant-protected-commit"
+    machine = _protected_machine()
     calls = {"count": 0}
 
     def intermittent_authorizer(definition, profile_id, digest):
@@ -684,6 +711,7 @@ def test_protected_dispatch_blocks_authorizer_exception_and_can_retry():
     engine = MachineEngine(
         machine, guards={"go": lambda c, e: True},
         verification_authorizer=intermittent_authorizer,
+        verification_attestation_verifier=_trusted_test_attestation_verifier,
     )
     event = Event("vg-3", "go")
     blocked = engine.dispatch(event)
