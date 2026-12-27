@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 GATE = ROOT / "formal-verification" / "guardrails"
 sys.path.insert(0, str(GATE))
-from verification_authority import InMemoryReplayStore, VerificationAuthority, VerificationDenied, canonical_json
+from verification_authority import InMemoryReplayStore, VerificationAuthority, VerificationDenied, canonical_json, verify_attestation
 
 CAT = json.loads((ROOT / "formal-verification" / "test-catalogue.json").read_text())
 POLICY = json.loads((GATE / "verification-gate.json").read_text())
@@ -73,3 +73,14 @@ def test_report_replay_is_rejected(tmp_path):
     authority,definition,digest,_,_=fixture_authority(tmp_path)
     authority(definition,"logic-evaluation",digest)
     with pytest.raises(VerificationDenied,match="replay"): authority(definition,"logic-evaluation",digest)
+
+
+def test_attestation_verifier_checks_signature_and_expiry(tmp_path):
+    authority, definition, digest, _, _ = fixture_authority(tmp_path)
+    attestation = authority(definition, "logic-evaluation", digest)
+    assert verify_attestation(attestation, trusted_keys={"runtime-authority": ATTESTATION_KEY})
+    altered = dict(attestation); altered["machine_id"] = "other.machine"
+    assert not verify_attestation(altered, trusted_keys={"runtime-authority": ATTESTATION_KEY})
+    expired_at = datetime.now(timezone.utc) + timedelta(days=1)
+    assert not verify_attestation(attestation, trusted_keys={"runtime-authority": ATTESTATION_KEY},
+                                  now=expired_at)
