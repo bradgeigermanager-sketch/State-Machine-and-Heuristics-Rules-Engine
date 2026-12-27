@@ -21,6 +21,10 @@ The collection labels in the CSV are preliminary filename/path-based triage, not
 5. Do not promote a proposal to canonical specification merely because it is newer or longer.
 6. Keep draft PR material explicitly separate until reviewed and accepted.
 
+## Content reviews
+
+- [Review 01 — Repository identity and core architecture](content-review-01-architecture-and-core-concepts.md): identifies the distinct architecture families, entrypoint problems, shared-kernel candidates, and unresolved design tensions.
+
 ## Next steps
 
 1. Read and extract metadata from each source file.
