@@ -73,3 +73,29 @@
   sh:property [ sh:path :assessorImpartial ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path :subjectResponseConsidered ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path :materialExceptionsConsidered ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+
+
+:DecisionRecordShape a sh:NodeShape ;
+  sh:targetClass :DecisionRecord ;
+  sh:property [ sh:path :decisionSubject ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionScope ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionPurpose ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionMaker ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionAuthorityBasis ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionAuthorized ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :decisionEffectiveFrom ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :decisionRecordedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :decisionRequirement ; sh:minCount 1 ] .
+
+:DecisionRequirementShape a sh:NodeShape ;
+  sh:targetClass :DecisionRequirement ;
+  sh:property [ sh:path :requirementMandatory ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :requirementApplies ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:DecisionReviewEventShape a sh:NodeShape ;
+  sh:targetClass :DecisionReviewEvent ;
+  sh:property [ sh:path :reviewTargetsDecision ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :reviewIndependent ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :reviewAuthorityBasis ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :reviewRecordedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] .
