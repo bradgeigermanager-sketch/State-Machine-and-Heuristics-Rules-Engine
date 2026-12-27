@@ -1,0 +1,35 @@
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ExpectationDeclaration a owl:Class .
+:PeriodAdjustment a owl:Class .
+:InterruptionEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:ResumptionEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:ExtensionEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:ScopeChangeEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:EarlyClosureEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:RulePrecedence a owl:Class .
+
+:expectationExplicit a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationCommunicated a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reasonableAccess a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:consistentPractice a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reasonableOpportunity a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationScopeDefined a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationBasisState a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentKind a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:adjustmentBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentReason a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentApprovedBy a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentCommunicated a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:adjustmentAffects a owl:ObjectProperty ; rdfs:range :KnowledgeExpectation .
+:revisedPeriodEnd a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:pauseClockExplicitly a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:precedenceRank a owl:DatatypeProperty ; rdfs:range xsd:integer .
+:specificityRank a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+# These are descriptive records. No OWL axiom turns contextual signals into
+# expertise, fault, authority, or an automatically extended transition period.
