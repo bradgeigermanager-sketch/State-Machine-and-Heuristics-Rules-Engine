@@ -1,0 +1,51 @@
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Rule catalogue. These are operational constraints, not OWL entailment axioms.
+# A consuming rules engine must implement them explicitly.
+
+:Rule-ExpectationIsNotKnowledge a :NonEntailmentRule ;
+  rdfs:label "Expectation is not familiarity" ;
+  :antecedent "Subject expectsKnowledge expectation; expectation expectationTopic topic" ;
+  :prohibitedConclusion "Subject is familiar with topic" .
+
+:Rule-ExposureIsNotCompetence a :NonEntailmentRule ;
+  rdfs:label "Exposure is not competence" ;
+  :antecedent "Subject hasExposure exposure; exposure exposureTopic topic" ;
+  :prohibitedConclusion "Subject is competent in any task or level" .
+
+:Rule-DomainScope a :EvidenceMatchingRule ;
+  rdfs:label "Evidence must match domain and task" ;
+  :requirement "Evidence domain, topic, task, and level must match the claim being evaluated" .
+
+:Rule-CurrentEvidence a :EvidenceMatchingRule ;
+  rdfs:label "Evidence must satisfy configured freshness policy" ;
+  :requirement "Evidence outside the policy window is UNKNOWN for current qualification unless policy explicitly permits it" .
+
+:Rule-ConflictPreservation a :EvidenceMatchingRule ;
+  rdfs:label "Contradictions remain visible" ;
+  :requirement "Material positive and negative evidence for the same claim yields CONFLICTED until resolved" .
+
+:Rule-OpportunityFairness a :ExpectationRule ;
+  rdfs:label "Expectation requires fair opportunity" ;
+  :requirement "Do not convert an unsupported expectation into a negative finding when required level, evidence standard, or reasonable opportunity is absent" .
+
+:Rule-ExpertiseDoesNotAuthorize a :NonEntailmentRule ;
+  rdfs:label "Expertise does not grant authority" ;
+  :prohibitedConclusion "Subject has an AuthorityGrant" .
+
+# Illustrative SPARQL: retrieve assessment records only when topic and level match.
+# This query finds candidate evidence; the runtime must still evaluate dates,
+# provenance, standards, conflicts, and policy thresholds.
+:MatchingAssessmentQuery a :SPARQLRule ;
+  :queryText """
+    SELECT ?subject ?assessment ?evidence
+    WHERE {
+      ?subject :hasAssessment ?assessment .
+      ?assessment :assessmentTopic ?topic ;
+                  :assessmentLevel ?level ;
+                  :assessmentEvidence ?evidence .
+      FILTER (?topic = :RequestedTopic && ?level = :RequestedLevel)
+    }
+  """ .
