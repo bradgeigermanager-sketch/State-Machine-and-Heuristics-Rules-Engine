@@ -26,29 +26,51 @@ jobs:
           python-version: "3.12"
       - name: Run reference-engine tests
         run: python -m unittest discover -s modules/knowledge-and-expertise-verification/python -v
-      - name: Validate RDF and SHACL artifacts
+      - name: Validate RDF, SHACL, and test-vector artifacts
         run: |
           python -m pip install rdflib==7.1.4 pyshacl==0.30.1
           python - <<'PY'
+          import json
+          from pathlib import Path
           from rdflib import Graph
           from pyshacl import validate
-          base = "modules/knowledge-and-expertise-verification/"
-          data = Graph().parse(base + "ontology.ttl", format="turtle")
-          shapes = Graph().parse(base + "shapes.ttl", format="turtle")
-          conforms, report, text = validate(data_graph=data, shacl_graph=shapes, inference="none")
-          print(text)
+
+          base = Path("modules/knowledge-and-expertise-verification/")
+          data = Graph().parse(base / "ontology.ttl", format="turtle")
+          shapes = Graph().parse(base / "shapes.ttl", format="turtle")
+          conforms, report, report_text = validate(data_graph=data, shacl_graph=shapes, inference="none")
+          print(report_text)
           if not conforms:
-              raise SystemExit("SHACL validation failed")
-          rules = Graph().parse(base + "inference-rules.ttl", format="turtle")
-          converse = Graph().parse(base + "converse-rules.ttl", format="turtle")
-          transitions = Graph().parse(base + "transition-period-rules.ttl", format="turtle")
-          governance = Graph().parse(base + "transition-governance-rules.ttl", format="turtle")
-          decisions = Graph().parse(base + "decision-validity-rules.ttl", format="turtle")
-          transition_guard = Graph().parse(base + "transition-guard-rules.ttl", format="turtle")
-          transition_shapes = Graph().parse(base + "transition-guard-shapes.ttl", format="turtle")
-          transition_conforms, transition_report, transition_text = validate(data_graph=transition_guard, shacl_graph=transition_shapes, inference="none")
-          print(transition_text)
-          if not transition_conforms:
+              raise SystemExit("Knowledge/expertise SHACL validation failed")
+
+          ttl_files = [
+              "inference-rules.ttl", "converse-rules.ttl",
+              "transition-period-rules.ttl", "transition-governance-rules.ttl",
+              "decision-validity-rules.ttl", "transition-guard-rules.ttl",
+              "transition-taxonomy-rules.ttl"
+          ]
+          parsed = {}
+          for filename in ttl_files:
+              graph = Graph().parse(base / filename, format="turtle")
+              parsed[filename] = len(graph)
+
+          guard_data = Graph().parse(base / "transition-guard-rules.ttl", format="turtle")
+          guard_shapes = Graph().parse(base / "transition-guard-shapes.ttl", format="turtle")
+          guard_ok, _, guard_report = validate(data_graph=guard_data, shacl_graph=guard_shapes, inference="none")
+          print(guard_report)
+          if not guard_ok:
               raise SystemExit("Transition guard SHACL validation failed")
-          print(f"Parsed {len(data)} ontology triples, {len(shapes)} shape triples, {len(rules)} inference-rule triples, {len(converse)} converse-rule triples, {len(transitions)} transition-rule triples, {len(governance)} governance-rule triples, {len(decisions)} decision-rule triples, {len(transition_guard)} transition-guard triples, {len(transition_shapes)} transition-shape triples")
+
+          taxonomy_data = Graph().parse(base / "transition-taxonomy-rules.ttl", format="turtle")
+          taxonomy_shapes = Graph().parse(base / "transition-taxonomy-shapes.ttl", format="turtle")
+          taxonomy_ok, _, taxonomy_report = validate(data_graph=taxonomy_data, shacl_graph=taxonomy_shapes, inference="none")
+          print(taxonomy_report)
+          if not taxonomy_ok:
+              raise SystemExit("Transition taxonomy SHACL validation failed")
+
+          vectors = json.loads((base / "transition-taxonomy-test-vectors.json").read_text())
+          if vectors.get("schema_version") != "1.0.0" or not vectors.get("cases"):
+              raise SystemExit("Transition taxonomy test vectors are missing or malformed")
+          print(f"Parsed {len(data)} ontology triples and {sum(parsed.values())} rule triples; "
+                f"validated {len(vectors['cases'])} transition taxonomy vectors")
           PY
