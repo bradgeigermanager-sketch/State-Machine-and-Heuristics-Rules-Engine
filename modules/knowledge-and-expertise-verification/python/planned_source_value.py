@@ -129,7 +129,7 @@ def evaluate_source_value(a: SourceValueAssessment) -> ValueDecision:
         if not a.acquisition_cost_considered:
             actions.append("Consider acquisition, verification, integration, and delay costs.")
         if not a.non_acquisition_cost_considered:
-            actions.append("Consider error, omission, duplication, and rework costs if not acquired.")
+            actions.append("Consider non-acquisition costs, including error, omission, duplication, and rework.")
         permitted = tuple(actions)
     else:
         state = ValueState.NOT_ASSESSED
