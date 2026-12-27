@@ -10,6 +10,7 @@ This framework combines complementary standards:
 2. OWL 2 RL axioms define class/property semantics, subclassing, domains, ranges, and disjointness. The validator invokes OWL RL inference, not complete OWL DL reasoning.
 3. SHACL validates catalogue, profile, execution, evidence metadata, and report graph constraints.
 4. A fail-closed application gate enforces operational requirements and cryptographically checks evidence files.
+5. The Verification Authority authenticates signed reports, constrains evidence paths, checks freshness and replay, and issues machine-bound signed attestations.
 
 The JSON catalogue remains the canonical authored registry. Executable logic coverage includes a bounded finite-domain first-order fragment and a propositional evaluator. Predicate evaluation uses explicit finite structures and a closed-world interpretation; it is not an OWL open-world entailment result.
 
@@ -21,6 +22,8 @@ The JSON catalogue remains the canonical authored registry. Executable logic cov
 - The runner records a SHA-256 digest and byte count for every evidence file. The gate re-reads the file and verifies both values.
 - ../validation/validate_verification_graph.py validates the catalogue/profile graph.
 - ../validation/validate_verification_report.py validates a captured report as RDF/SHACL before the fail-closed gate is evaluated.
+- guardrails/verification_authority.py authenticates a trusted issuer signature, pins machine identity/version/digest and profile, constrains evidence references to a trusted root, enforces report freshness, consumes replay identifiers, and signs the resulting attestation.
+- ../validation/test_verification_authority.py exercises signature tampering, stale reports, machine digest mismatch, path traversal, and replay.
 
 Missing, modified, unreadable, unsupported, non-PASS, or version-mismatched evidence blocks. NOT_APPLICABLE is not accepted by this baseline; future waivers must be explicit, authorized, scoped, versioned, and audited.
 
