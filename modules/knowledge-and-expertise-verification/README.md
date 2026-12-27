@@ -261,3 +261,17 @@ The executable evaluator is `python/advice_integrity.py`; regression tests are i
 `informed-agency-and-non-coercive-support.md` develops the principle that assistance should improve informed understanding and decision capability, not merely secure agreement or compliance. It distinguishes information, advice, instruction, authorization, decision, persuasion, and coercion; sets expectations for explaining evidence, alternatives, risks, uncertainty, competence limits, conflicts, decision rights, and correction; and treats pressure indicators as prompts for inquiry rather than automatic proof of misconduct.
 
 The reference evaluator is `python/informed_agency.py`, with regression tests in `python/test_informed_agency.py` and RDF non-entailments in `informed-agency-rules.ttl`. It keeps agency, pressure, authority, voluntariness, and evidence status separate. In particular, expertise does not create authority, acceptance does not prove understanding, refusal does not prove incompetence, and compliance does not prove agreement.
+
+
+## Direction rationale, reproducibility, and utility
+
+`direction-rationale-reproducibility-and-utility.md` defines safeguards for instructions that specify an action without adequately explaining its purpose, rationale, applicability, or expected utility. It distinguishes non-disclosure, uncertainty, justified restriction, unavailability, and misrepresentation; protects legitimate urgent and security-sensitive instructions while requiring bounded explanation and later clarification where practicable.
+
+The reference evaluator is `python/direction_rationale.py`; regression tests are in `python/test_direction_rationale.py`; RDF non-entailments are in `direction-rationale-rules.ttl`; representative cases are in `direction-rationale-test-vectors.json`.
+
+Run the added tests with:
+
+```bash
+python -m unittest modules.knowledge-and-expertise-verification.python.test_direction_rationale
+```
+
