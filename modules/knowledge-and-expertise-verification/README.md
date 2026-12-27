@@ -101,3 +101,11 @@ Run the complete suite:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -v
 ```
+
+
+## Transition periods and time-dependent expectations
+
+`transition-periods.md` defines onboarding, warm-up/ramp-up, acclimation, training, probation, grace/remediation, cooldown/recovery, cooling-off, suspension, re-entry, handover, and offboarding as distinct period types. `transition-period-rules.ttl` records their rule catalogue; `transition-period-test-vectors.json` provides scenarios; and `python/transition_periods.py` evaluates an explicit period and expectation-specific phase.
+
+Period existence, basis, scope, start, duration or closure condition, milestones, communication, and review must be established. No period or duration is inferred merely because a role or environment changed. Safety baselines can remain immediately applicable while other expectations are deferred, staged, reduced, paused, restricted, or residual. Period status and expectation phase are separate outputs.
+
