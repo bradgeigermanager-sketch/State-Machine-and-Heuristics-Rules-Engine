@@ -120,3 +120,33 @@ def load_authority_from_environment(*, catalogue, policy, bindings, evidence_roo
     return VerificationAuthority(catalogue=catalogue, policy=policy, bindings=bindings,
         evidence_root=evidence_root, issuer_keys={issuer_id:issuer_key}, replay_store=replay_store,
         attestation_key_id=attestation_id, attestation_key=attestation_key)
+
+
+def verify_attestation(attestation: dict[str, Any], *, trusted_keys: dict[str, bytes],
+                       now: datetime | None = None, expected_audience: str | None = None) -> bool:
+    """Verify authority signature, key identity, expiry, and optional audience."""
+    if not isinstance(attestation, dict):
+        return False
+    key_id = attestation.get("attestation_key_id")
+    signature = attestation.get("attestation_signature")
+    key = trusted_keys.get(key_id) if isinstance(key_id, str) else None
+    if not isinstance(key, bytes) or len(key) < 32 or not isinstance(signature, str):
+        return False
+    payload = dict(attestation)
+    payload.pop("attestation_signature", None)
+    expected = hmac.new(key, canonical_json(payload), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, signature):
+        return False
+    try:
+        issued = datetime.fromisoformat(attestation["issued_at"].replace("Z", "+00:00"))
+        expires = datetime.fromisoformat(attestation["expires_at"].replace("Z", "+00:00"))
+    except (KeyError, AttributeError, TypeError, ValueError):
+        return False
+    if issued.tzinfo is None or expires.tzinfo is None or expires <= issued:
+        return False
+    current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    if current < issued - timedelta(seconds=30) or current >= expires:
+        return False
+    if expected_audience is not None and attestation.get("audience") != expected_audience:
+        return False
+    return attestation.get("decision") == "ALLOW"
