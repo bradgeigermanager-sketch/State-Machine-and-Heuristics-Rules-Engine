@@ -173,5 +173,19 @@
       "description": "URI reference to a trusted signed verification-report envelope consumed by the configured Verification Authority. Required by the host integration for machines with verification_profile_id."
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "verification_profile_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "verification_report_envelope"
+        ]
+      }
+    }
+  ]
 }
