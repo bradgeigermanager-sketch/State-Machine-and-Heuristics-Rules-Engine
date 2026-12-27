@@ -1,0 +1,47 @@
+@prefix : <https://example.org/knowledge-expertise/purpose-verification#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/knowledge-expertise/purpose-verification> a owl:Ontology .
+
+:ObservedActivity a owl:Class .
+:StatedPurpose a owl:Class .
+:FunctionalContribution a owl:Class .
+:BroaderAim a owl:Class .
+:ActorMotivation a owl:Class .
+:ExistingWork a owl:Class .
+:Dependency a owl:Class .
+:SupportAction a owl:Class .
+:PurposeEvidence a owl:Class .
+:PurposeVerification a owl:Class .
+:InterventionAssessment a owl:Class .
+
+:hasStatedPurpose a owl:ObjectProperty .
+:hasFunctionalContribution a owl:ObjectProperty .
+:contributesToBroaderAim a owl:ObjectProperty .
+:hasMotivationEvidence a owl:ObjectProperty .
+:dependsOn a owl:ObjectProperty .
+:hasExistingWork a owl:ObjectProperty .
+:supportsActivity a owl:ObjectProperty .
+:hasPurposeEvidence a owl:ObjectProperty .
+
+:PurposeDoesNotEntailMotivation a owl:Class ;
+ rdfs:comment "Stated purpose does not entail private motivation." .
+:FunctionDoesNotEntailPurpose a owl:Class ;
+ rdfs:comment "Observed functional contribution does not by itself establish intended purpose." .
+:AssociationDoesNotEntailSupport a owl:Class ;
+ rdfs:comment "Association with a beneficial project does not prove every associated action supports it." .
+:UncertaintyDoesNotEntailBadPurpose a owl:Class ;
+ rdfs:comment "Unknown or undocumented purpose does not entail improper or harmful purpose." .
+:ApparentBenefitDoesNotEntailLegitimacy a owl:Class ;
+ rdfs:comment "Apparent usefulness does not establish legitimacy, authorization, or good intent." .
+:PurposeVerificationPrecedesMaterialIntervention a owl:Class ;
+ rdfs:comment "Where purpose materially affects intervention, verify proportionately before redirecting, duplicating, interrupting, or withdrawing support." .
+:ExistingWorkReviewPrecedesDuplication a owl:Class ;
+ rdfs:comment "Inspect existing work, artifacts, and dependencies before assigning duplicative effort." .
+:SupportMustRespectBroaderAim a owl:Class ;
+ rdfs:comment "Assess whether local support helps or harms the larger process and its legitimate aims." .
+:UncertainPurposeFavorsReversibleAction a owl:Class ;
+ rdfs:comment "When material purpose remains uncertain, prefer reversible, minimally disruptive action where safe and practicable." .
+:UrgentProtectiveActionException a owl:Class ;
+ rdfs:comment "Uncertainty does not prevent independently justified urgent protective action; its basis and limits must be recorded." .
