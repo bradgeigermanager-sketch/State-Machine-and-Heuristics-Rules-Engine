@@ -142,3 +142,37 @@
 :pauseClockExplicitly a owl:DatatypeProperty ; rdfs:range xsd:boolean .
 :precedenceRank a owl:DatatypeProperty ; rdfs:range xsd:integer .
 :specificityRank a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+# Adverse-finding safeguards: a breach finding is distinct from culpability.
+:AllegedBreachAssessment a owl:Class .
+:ExpectationValidityRecord a owl:Class .
+:OpportunityRecord a owl:Class .
+:ConductEvidenceRecord a owl:Class .
+:ProceduralReviewRecord a owl:Class .
+:FindingState a owl:Class .
+:BREACH_SUPPORTED a :FindingState .
+:NO_BREACH_SUPPORTED a :FindingState .
+:NOT_ASSESSABLE a :FindingState .
+:UNKNOWN_FINDING a :FindingState .
+:CONFLICTED_FINDING a :FindingState .
+:explicitExpectation a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationEstablished a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationApplicable a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationCommunicated a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:criterionDefined a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:effectiveFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:effectiveUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:reasonableOpportunityEstablished a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:accessAvailable a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:instructionAdequate a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:accommodationsConsidered a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:transitionPhaseResolved a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceReliable a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceProvenanceRecorded a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceWithinScope a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:assessmentMethodValid a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:assessorImpartial a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:subjectResponseConsidered a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:materialExceptionsConsidered a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:culpabilityDetermined a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:hasFindingState a owl:ObjectProperty ; rdfs:range :FindingState .
