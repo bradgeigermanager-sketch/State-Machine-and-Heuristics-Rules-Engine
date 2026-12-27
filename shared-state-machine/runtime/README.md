@@ -96,3 +96,8 @@ A machine definition may declare `verification_profile_id`, `verification_audien
 Missing, unavailable, malformed, denied, expired, incorrectly signed, wrong-audience, or machine-mismatched attestations reject dispatch before event processing, action execution, or state/context mutation. A blocked event is not consumed, allowing retry after the verification service recovers. The PostgreSQL adapter calls the same engine dispatch boundary after acquiring and synchronizing the persisted instance row, so this check also precedes persisted state mutation.
 
 The Verification Authority validates signed reports, gate policy, catalogue/evaluator versions, evidence integrity and trusted artifact roots, then atomically consumes the issuer/report-run pair. The PostgreSQL ledger stores the profile, machine identity/version/digest, audience, report and issue timestamps, decision, and signed-attestation digest under an append-only constraint. CI fixture credentials are test material only and must never authorize production machines. Machines without `verification_profile_id` retain existing behavior.
+
+
+### Durable authorization decision audit
+
+The authority can be configured with `PostgresAuthorizationAuditLog` from the formal-verification guardrails package. It records both ALLOW and BLOCK outcomes, including machine/profile/audience claims and a reason code, in the append-only `verification_authorization_attempts` table. If configured audit persistence fails, the authority fails closed and does not return an ALLOW attestation. The separate replay ledger records one-time consumption and the digest of successful attestations. Apply PostgreSQL migration 002 before enabling either adapter.
