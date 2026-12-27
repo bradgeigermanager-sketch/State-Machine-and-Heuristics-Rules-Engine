@@ -1,0 +1,16 @@
+@prefix : <https://example.org/knowledge-expertise/planned-source-value#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://example.org/knowledge-expertise/planned-source-value> a owl:Ontology .
+:SourceValueAssessment a owl:Class . :AnticipatedUtility a owl:Class .
+:VerifiedFit a owl:Class . :DemonstratedContribution a owl:Class .
+:RealizedOutcome a owl:Class . :ActualReliance a owl:Class .
+:linkedWorkItem a owl:ObjectProperty . :anticipatedBenefit a owl:ObjectProperty .
+:hasContributionEvidence a owl:ObjectProperty . :hasOutcomeEvidence a owl:ObjectProperty .
+:hasRelianceEvidence a owl:ObjectProperty .
+:PlanningMaySupportAnticipatedUtility a owl:Class ; rdfs:comment "A deliberate planned reference may support a bounded inference of anticipated utility for a linked work item." .
+:AnticipatedUtilityNotRealizedBenefit a owl:Class ; rdfs:comment "Expected benefit is not evidence that improvement was realized." .
+:VerifiedFitNotReliance a owl:Class ; rdfs:comment "Verified fitness for purpose does not prove actual consultation or reliance." .
+:ContributionRequiresTrace a owl:Class ; rdfs:comment "A demonstrated contribution requires traceable evidence of what changed or was enabled." .
+:PlanningNotExpertise a owl:Class ; rdfs:comment "Planning to consult a source does not establish planner expertise or knowledge of source contents." .
+:ValueIncludesOpportunityCost a owl:Class ; rdfs:comment "Assess acquisition cost and the cost of non-acquisition, including avoidable error, omission, and rework." .
