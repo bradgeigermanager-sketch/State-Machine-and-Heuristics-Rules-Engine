@@ -63,6 +63,8 @@ jobs:
           --machine-definition-version usms-formal-logic-fixture-1.0.0
           --report-out /tmp/usms-verification-report.json
           --evidence-dir /tmp/usms-verification-evidence
+      - name: Validate verification report RDF and SHACL graph
+        run: python shared-state-machine/validation/validate_verification_report.py --report /tmp/usms-verification-report.json
       - name: Upload verification report and evidence
         if: always()
         uses: actions/upload-artifact@v4
