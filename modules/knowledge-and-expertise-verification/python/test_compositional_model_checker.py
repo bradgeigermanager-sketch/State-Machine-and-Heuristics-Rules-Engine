@@ -27,8 +27,7 @@ class CompositionalModelCheckerTests(unittest.TestCase):
 
     def test_composed_approval_gate_blocks_bypass(self):
         transitions = [
-            ModelTransition("grant", "NEW", "READY", updates={"approval": "GRANTED"}),
-            ModelTransition("commit", "READY", "COMMITTED",
+            ModelTransition("commit", "NEW", "COMMITTED",
                             requires={"approval": "GRANTED"}, updates={"request": "COMMITTED"}),
         ]
         report = explore(self.model(transitions))
