@@ -41,5 +41,6 @@ jobs:
               raise SystemExit("SHACL validation failed")
           rules = Graph().parse(base + "inference-rules.ttl", format="turtle")
           converse = Graph().parse(base + "converse-rules.ttl", format="turtle")
-          print(f"Parsed {len(data)} ontology triples, {len(shapes)} shape triples, {len(rules)} inference-rule triples, {len(converse)} converse-rule triples")
+          transitions = Graph().parse(base + "transition-period-rules.ttl", format="turtle")
+          print(f"Parsed {len(data)} ontology triples, {len(shapes)} shape triples, {len(rules)} inference-rule triples, {len(converse)} converse-rule triples, {len(transitions)} transition-rule triples")
           PY
