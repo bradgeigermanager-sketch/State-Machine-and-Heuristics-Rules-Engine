@@ -123,3 +123,12 @@ def test_authority_fails_closed_when_decision_audit_is_unavailable(tmp_path):
     authority.audit_log = BrokenAudit()
     with pytest.raises(VerificationDenied, match="durably audited"):
         authority(definition, "logic-evaluation", digest)
+
+def test_environment_loader_refuses_test_only_replay_store():
+    from verification_authority import load_authority_from_environment
+    with pytest.raises(ValueError, match="durable replay store"):
+        load_authority_from_environment(
+            catalogue=CAT, policy=POLICY, bindings=BIND,
+            evidence_root=Path("."), report_root=Path("."),
+            replay_store=InMemoryReplayStore(), audit_log=object(),
+        )
