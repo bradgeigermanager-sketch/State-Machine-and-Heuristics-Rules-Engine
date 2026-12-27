@@ -44,7 +44,7 @@ class VerificationDenied(RuntimeError):
 class VerificationAuthority:
     def __init__(self, *, catalogue, policy, bindings, evidence_root: Path,
                  report_root: Path, issuer_keys: dict[str, bytes], replay_store: ReplayStore,
-                 attestation_key_id: str, attestation_key: bytes,
+                 attestation_key_id: str, attestation_key: bytes, audit_log=None,
                  max_report_age=timedelta(minutes=15), allowed_clock_skew=timedelta(seconds=30)):
         if not issuer_keys or any(not isinstance(k, bytes) or len(k) < 32 for k in issuer_keys.values()):
             raise ValueError("issuer HMAC keys must contain at least 32 bytes")
@@ -59,6 +59,7 @@ class VerificationAuthority:
         self.catalogue, self.policy, self.bindings = catalogue, policy, bindings
         self.issuer_keys, self.replay_store = dict(issuer_keys), replay_store
         self.attestation_key_id, self.attestation_key = attestation_key_id, attestation_key
+        self.audit_log = audit_log
         self.max_report_age, self.allowed_clock_skew = max_report_age, allowed_clock_skew
         self.profiles = {p["id"]: p for p in policy.get("profiles", [])}
 
@@ -70,11 +71,41 @@ class VerificationAuthority:
 
     def __call__(self, definition, profile_id, machine_definition_sha256):
         try:
-            return self.authorize(definition, profile_id, machine_definition_sha256)
-        except VerificationDenied:
-            raise
+            attestation = self.authorize(definition, profile_id, machine_definition_sha256)
         except Exception as exc:
+            if self.audit_log is not None:
+                try:
+                    self.audit_log.record({
+                        "decision": "BLOCK",
+                        "reason_code": type(exc).__name__,
+                        "profile_id": profile_id,
+                        "machine_id": definition.get("machine_id"),
+                        "machine_version": definition.get("machine_version"),
+                        "machine_definition_sha256": machine_definition_sha256,
+                        "audience": definition.get("verification_audience"),
+                    })
+                except Exception as audit_exc:
+                    raise VerificationDenied("authorization blocked and durable audit logging is unavailable") from audit_exc
+            if isinstance(exc, VerificationDenied):
+                raise
             raise VerificationDenied("authority error: " + type(exc).__name__) from exc
+        if self.audit_log is not None:
+            try:
+                self.audit_log.record({
+                    "decision": "ALLOW",
+                    "reason_code": "verification_gate_passed",
+                    "profile_id": profile_id,
+                    "machine_id": attestation["machine_id"],
+                    "machine_version": attestation["machine_version"],
+                    "machine_definition_sha256": attestation["machine_definition_sha256"],
+                    "audience": attestation["audience"],
+                    "report_issuer_key_id": attestation["report_issuer_key_id"],
+                    "report_run_id": attestation["report_run_id"],
+                    "attestation_sha256": hashlib.sha256(canonical_json(attestation)).hexdigest(),
+                })
+            except Exception as exc:
+                raise VerificationDenied("authorization decision could not be durably audited") from exc
+        return attestation
 
     @staticmethod
     def _resolve_under_root(raw: Any, root: Path, label: str) -> Path:
