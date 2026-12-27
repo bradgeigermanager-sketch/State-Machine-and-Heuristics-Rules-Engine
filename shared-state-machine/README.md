@@ -22,15 +22,19 @@ This directory establishes reusable state-machine contracts for the Fact-Checked
 
 The profiles share the generic execution contract but retain separate domain objects, invariants, and semantics.
 
-## Formal logic and verification
+## Formal verification
 
-- [Formal Logic Testing and Conformance](specification/formal-logic-testing.md): propositional proof checks, three-valued semantics, invariant integration, and the roadmap for bounded state-space and temporal properties.
+- [Formal Verification and Test Catalogue](formal-verification/README.md): 128 reusable test definitions across 11 categories, with a machine-readable registry, JSON Schema, and category specifications.
+- [Formal Logic Testing and Conformance](specification/formal-logic-testing.md): currently implemented finite propositional logic, strong Kleene three-valued evaluation, portable vectors, and runtime invariant integration.
+
+The catalogue is broader than the current evaluator. Predicate logic, comprehensive graph analysis, policy/evidence verification, and temporal model checking remain planned or partial. Consult each test's implementation status; catalogue inclusion is not evidence of execution or success.
 
 ## Contracts and validation
 
 - [JSON Schemas](schemas/), including explicit orthogonal-region definitions
 - [Example machines](examples/)
 - [Conformance vectors](conformance/test-vectors.json)
+- [Formal logic vectors](conformance/formal-logic-vectors.json)
 - [Schema and semantic validator](validation/README.md)
 - [PostgreSQL persistence profile](persistence/postgresql/README.md)
 
@@ -52,4 +56,4 @@ Definitions pin machine and schema versions. Runtime implementations MUST reject
 
 ## Current scope and limitations
 
-This initial delivery establishes the normative model, interoperable JSON contracts, examples, conformance vectors, and an early reference runtime. It is not a production-ready workflow engine. The PostgreSQL DDL baseline is now included and is exercised by CI smoke tests; a transactional runtime adapter, distributed event deduplication, hierarchical/parallel execution, and saga recovery remain future milestones. The hierarchy extension is specification/schema/validation work only; it is not yet executable.
+This initial delivery establishes the normative model, interoperable JSON contracts, examples, conformance vectors, and an early reference runtime. It is not a production-ready workflow engine. The PostgreSQL DDL baseline is included and exercised by CI smoke tests; transactional runtime behavior, distributed event deduplication, and saga recovery remain distinct capabilities requiring their own verification. The hierarchy extension is specification/schema/validation work only; it is not yet fully executable.
