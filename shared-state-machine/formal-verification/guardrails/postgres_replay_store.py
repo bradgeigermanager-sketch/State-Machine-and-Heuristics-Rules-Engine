@@ -1,8 +1,8 @@
 """PostgreSQL-backed atomic replay store for VerificationAuthority.
 
-The database migration 002_verification_authorizations.sql must be applied first.
-The connection factory must return a DB-API connection whose context manager commits
-on success and rolls back on exception (as psycopg connections do).
+Apply persistence/postgresql/002_verification_authorizations.sql first.
+The connection factory must return a DB-API connection whose context manager
+commits on success and rolls back on exception (as psycopg connections do).
 """
 from __future__ import annotations
 
@@ -24,29 +24,22 @@ class PostgresReplayStore:
             raise ValueError("issuer must be a non-empty string")
         if not isinstance(run_id, str) or not run_id.strip():
             raise ValueError("run_id must be a non-empty string")
-        if expires_at.tzinfo is None:
-            raise ValueError("expires_at must be timezone-aware")
+        if not isinstance(expires_at, datetime) or expires_at.tzinfo is None:
+            raise ValueError("expires_at must be a timezone-aware datetime")
 
-        # ON CONFLICT is the serialization point: concurrent workers racing to
-        # consume the same report can have only one successful insertion.
+        # The unique constraint plus ON CONFLICT is the serialization point:
+        # concurrent workers racing on one issuer/run pair cannot both win.
         with self._connection_factory() as connection:
             with connection.cursor() as cursor:
                 cursor.execute(
                     """
                     INSERT INTO usms.verification_authorizations (
-                        authorization_id, issuer_key_id, report_run_id,
-                        profile_id, machine_id, machine_version,
-                        machine_definition_sha256, report_generated_at,
-                        expires_at, decision
+                        authorization_id, issuer_key_id, report_run_id, expires_at
                     )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, 'ALLOW')
+                    VALUES (%s, %s, %s, %s)
                     ON CONFLICT (issuer_key_id, report_run_id) DO NOTHING
                     RETURNING authorization_id
                     """,
-                    (
-                        str(uuid4()), issuer, run_id,
-                        "runtime-bound", "runtime-bound", "runtime-bound",
-                        "0" * 64, expires_at, expires_at, 
-                    ),
+                    (str(uuid4()), issuer, run_id, expires_at),
                 )
                 return cursor.fetchone() is not None
