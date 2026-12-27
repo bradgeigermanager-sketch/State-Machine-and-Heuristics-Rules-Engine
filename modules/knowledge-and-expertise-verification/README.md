@@ -392,3 +392,18 @@ Run focused tests:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_information_integrity.py' -v
 ```
+
+
+## Information change, substitution, and knowing retention of inaccuracy
+
+`information-change-substitution-and-known-error-management.md` defines a general taxonomy of information operations, including addition, correction, update, substitution, transformation, normalization, aggregation, estimation/imputation, proxy replacement, redaction, reclassification, withdrawal, and retention with known error. It requires scoped equivalence assessments and preserves the distinction between audit retention and unqualified use.
+
+The executable evaluator is `python/information_change.py`; regression tests are in `python/test_information_change.py`; RDF guardrails are in `information-change-rules.ttl`; representative cases are in `information-change-test-vectors.json`.
+
+It separately assesses whether a material inaccuracy is established, whether an actor knew of it, whether the actor had control and a reasonable opportunity to correct or qualify it, whether an applicable duty exists, and whether inaccurate information continued in unqualified downstream use. It does not infer deceptive intent or legal liability from retention alone.
+
+Run focused tests:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_information_change.py' -v
+```
