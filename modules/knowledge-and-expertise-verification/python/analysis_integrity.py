@@ -102,6 +102,21 @@ def assess_analysis_integrity(r: AnalysisRecord) -> Assessment:
             _NON_ENTAILMENTS,
         )
 
+    if r.baseline_and_assumptions_recorded is False:
+        return Assessment(State.SUPPORTED, Action.QUALIFY_OR_SUSPEND,
+                          ("baseline or assumptions are not recorded well enough to validate the result",),
+                          _NON_ENTAILMENTS)
+    if r.relevant_changes_identified is False:
+        return Assessment(State.UNKNOWN, Action.MONITOR,
+                          ("the record does not establish whether relevant changes were identified; do not infer that no changes occurred",
+                           ), _NON_ENTAILMENTS)
+    if r.changes_to_people_resources_or_context_assessed is False:
+        return Assessment(State.SUPPORTED, Action.REASSESS_CAUSAL_MODEL,
+                          ("changes to people, resources, or context were not assessed",), _NON_ENTAILMENTS)
+    if r.actor_induced_changes_separated_from_external_changes is False:
+        return Assessment(State.SUPPORTED, Action.REASSESS_CAUSAL_MODEL,
+                          ("actor-induced modifications were not separated from external changes",),
+                          _NON_ENTAILMENTS)
     if r.material_changes_incorporated_or_shown_irrelevant is False:
         return Assessment(
             State.SUPPORTED, Action.RECOMPUTE,
