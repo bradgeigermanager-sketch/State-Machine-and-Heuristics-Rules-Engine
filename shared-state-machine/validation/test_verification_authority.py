@@ -25,7 +25,7 @@ def fixture_authority(tmp_path):
             "evidence_ref":item.name,"evidence_sha256":hashlib.sha256(data).hexdigest(),"evidence_size_bytes":len(data)})
     envelope_path = evidence / "report-envelope.json"
     definition = {"machine_id":"authority.test","machine_version":"1.0.0",
-        "verification_report_envelope":"report-envelope.json"}
+        "verification_report_envelope":"report-envelope.json","verification_audience":"usms-runtime:authority.test"}
     digest = "b" * 64
     report = {"report_schema_version":"1.0.0-draft.1","run_id":"run-authority-1",
         "profile_id":profile["id"],"machine_id":definition["machine_id"],
@@ -84,9 +84,9 @@ def test_report_replay_is_rejected(tmp_path):
 def test_attestation_verifier_checks_signature_and_expiry(tmp_path):
     authority, definition, digest, _, _ = fixture_authority(tmp_path)
     attestation = authority(definition, "logic-evaluation", digest)
-    assert verify_attestation(attestation, trusted_keys={"runtime-authority": ATTESTATION_KEY})
+    assert verify_attestation(attestation, trusted_keys={"runtime-authority": ATTESTATION_KEY}, expected_audience="usms-runtime:authority.test")
     altered = dict(attestation); altered["machine_id"] = "other.machine"
-    assert not verify_attestation(altered, trusted_keys={"runtime-authority": ATTESTATION_KEY})
+    assert not verify_attestation(altered, trusted_keys={"runtime-authority": ATTESTATION_KEY}, expected_audience="usms-runtime:authority.test")
     expired_at = datetime.now(timezone.utc) + timedelta(days=1)
     assert not verify_attestation(attestation, trusted_keys={"runtime-authority": ATTESTATION_KEY},
-                                  now=expired_at)
+                                  now=expired_at, expected_audience="usms-runtime:authority.test")
