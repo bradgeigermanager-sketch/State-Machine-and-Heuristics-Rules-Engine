@@ -44,5 +44,11 @@ jobs:
           transitions = Graph().parse(base + "transition-period-rules.ttl", format="turtle")
           governance = Graph().parse(base + "transition-governance-rules.ttl", format="turtle")
           decisions = Graph().parse(base + "decision-validity-rules.ttl", format="turtle")
-          print(f"Parsed {len(data)} ontology triples, {len(shapes)} shape triples, {len(rules)} inference-rule triples, {len(converse)} converse-rule triples, {len(transitions)} transition-rule triples, {len(governance)} governance-rule triples, {len(decisions)} decision-rule triples")
+          transition_guard = Graph().parse(base + "transition-guard-rules.ttl", format="turtle")
+          transition_shapes = Graph().parse(base + "transition-guard-shapes.ttl", format="turtle")
+          transition_conforms, transition_report, transition_text = validate(data_graph=transition_guard, shacl_graph=transition_shapes, inference="none")
+          print(transition_text)
+          if not transition_conforms:
+              raise SystemExit("Transition guard SHACL validation failed")
+          print(f"Parsed {len(data)} ontology triples, {len(shapes)} shape triples, {len(rules)} inference-rule triples, {len(converse)} converse-rule triples, {len(transitions)} transition-rule triples, {len(governance)} governance-rule triples, {len(decisions)} decision-rule triples, {len(transition_guard)} transition-guard triples, {len(transition_shapes)} transition-shape triples")
           PY
