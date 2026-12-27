@@ -123,6 +123,9 @@ class VerificationAuthority:
             raise VerificationDenied("machine version mismatch")
         if report.get("profile_id") != profile_id:
             raise VerificationDenied("profile mismatch")
+        audience = definition.get("verification_audience")
+        if not isinstance(audience, str) or not audience.strip():
+            raise VerificationDenied("protected machine must declare verification_audience")
         try:
             generated = datetime.fromisoformat(report["generated_at"].replace("Z", "+00:00"))
         except (KeyError, AttributeError, TypeError, ValueError) as exc:
@@ -157,7 +160,8 @@ class VerificationAuthority:
             "machine_version": definition["machine_version"],
             "machine_definition_sha256": machine_definition_sha256,
             "report_run_id": run_id, "report_issuer_key_id": key_id,
-            "report_generated_at": generated.isoformat(), "issued_at": now.isoformat(),
+            "report_generated_at": generated.isoformat(), "audience": audience,
+            "issued_at": now.isoformat(),
             "expires_at": expires.isoformat(), "attestation_key_id": self.attestation_key_id,
         }
         attestation["attestation_signature"] = hmac.new(
