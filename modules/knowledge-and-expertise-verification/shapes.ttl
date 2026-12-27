@@ -1,0 +1,29 @@
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ExpectationShape a sh:NodeShape ;
+  sh:targetClass :KnowledgeExpectation ;
+  sh:property [ sh:path :expectationTopic ; sh:class :Topic ; sh:minCount 1 ] ;
+  sh:property [ sh:path :expectationLevel ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :expectationBasis ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:AssessmentShape a sh:NodeShape ;
+  sh:targetClass :FamiliarityAssessment, :CompetenceAssessment, :ExpertiseAssessment ;
+  sh:property [ sh:path :assessmentTopic ; sh:class :Topic ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessmentLevel ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessmentStandard ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessmentMethod ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessmentEvidence ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessedBy ; sh:minCount 1 ] ;
+  sh:property [ sh:path :collectedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] ;
+  sh:property [ sh:path :evidenceSource ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:EvidenceShape a sh:NodeShape ;
+  sh:targetClass :Evidence ;
+  sh:property [ sh:path :evidenceLimitations ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:AuthorityGrantShape a sh:NodeShape ;
+  sh:targetClass :AuthorityGrant ;
+  sh:property [ sh:path :authorizedAction ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :grantExpiresAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] .
