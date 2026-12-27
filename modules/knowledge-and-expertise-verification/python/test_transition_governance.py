@@ -61,14 +61,16 @@ class AdjustmentTests(unittest.TestCase):
         e = self.event(AdjustmentKind.INTERRUPTION, pause_clock=True)
         r = evaluate_adjustments(NOW + timedelta(days=5), [e], "x")
         self.assertTrue(r.accepted)
-        self.assertTrue(r.changes_period_clock)
+        self.assertFalse(r.changes_period_clock)
+        self.assertTrue(r.requires_quantification)
         self.assertEqual(r.effective_end, NOW + timedelta(days=5))
-        self.assertIn("duration must be separately quantified", r.reasons[0])
+        self.assertIn("adjusted end remains unknown", r.reasons[0])
 
     def test_absence_does_not_automatically_extend(self):
         e = self.event(AdjustmentKind.INTERRUPTION, pause_clock=False)
         r = evaluate_adjustments(NOW + timedelta(days=5), [e], "x")
         self.assertFalse(r.changes_period_clock)
+        self.assertFalse(r.requires_quantification)
         self.assertEqual(r.effective_end, NOW + timedelta(days=5))
 
     def test_extension_requires_explicit_later_end(self):
