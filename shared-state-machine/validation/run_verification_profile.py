@@ -61,7 +61,7 @@ def main() -> int:
         "run_id": run_id,
         "catalogue_version": catalogue["catalogue_version"],
         "machine_definition_version": args.machine_definition_version,
-        "evaluator_version": "usms-verification-gate-1.0.0-draft.1",
+        "evaluator_version": profile["evaluator_version"],
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "executions": executions,
     }

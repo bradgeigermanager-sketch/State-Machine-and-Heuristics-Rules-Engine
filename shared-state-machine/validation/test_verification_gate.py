@@ -13,10 +13,10 @@ POLICY = json.loads((GATE / "verification-gate.json").read_text())
 
 def report_for(profile, version="machine-1"):
     return {"run_id":"ci-001","catalogue_version":CAT["catalogue_version"],
-            "machine_definition_version":version,"evaluator_version":"usms-logic-1.0",
+            "machine_definition_version":version,"evaluator_version":profile["evaluator_version"],
             "generated_at":"2026-12-27T12:00:00Z",
             "executions":[{"test_id":tid,"result":"PASS","machine_definition_version":version,
-                           "catalogue_version":CAT["catalogue_version"],"evidence_ref":"artifact://ci/"+tid}
+                           "catalogue_version":CAT["catalogue_version"],"evaluator_version":profile["evaluator_version"],"evidence_ref":"artifact://ci/"+tid}
                           for tid in profile["required_test_ids"]]}
 
 def check(profile, report, version="machine-1"):
@@ -47,3 +47,9 @@ def test_unimplemented_required_test_blocks():
     result=check(profile,report_for(profile))
     assert result["decision"]=="BLOCK"
     assert any("not implemented" in error for error in result["errors"])
+
+def test_evaluator_version_mismatch_blocks():
+    profile=POLICY["profiles"][0]
+    report=report_for(profile)
+    report["evaluator_version"]="different-evaluator"
+    assert check(profile,report)["decision"]=="BLOCK"

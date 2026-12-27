@@ -7,13 +7,13 @@ from .formal_logic import (
     atoms, counterexample, entails, equivalent, evaluate, evaluate_three_valued,
     is_contradiction, is_satisfiable, is_tautology,
 )
-from .models import DispatchResult, Event, GuardResult
+from .predicate_logic import evaluate_finite, find_witness\nfrom .models import DispatchResult, Event, GuardResult
 from .postgres import PostgresRuntimeAdapter
 
 __all__ = [
     "MachineEngine", "Event", "GuardResult", "DispatchResult", "PostgresRuntimeAdapter",
     "InMemoryJournal", "JsonlJournal", "DefinitionError",
     "atoms", "evaluate", "evaluate_three_valued", "is_satisfiable",
-    "is_tautology", "is_contradiction", "entails", "counterexample", "equivalent",
+    "is_tautology", "is_contradiction", "entails", "counterexample", "equivalent",\n    "evaluate_finite", "find_witness",
     "ExecutionConflict", "GuardEvaluationError", "IdempotencyConflict", "MicrostepLimitExceeded", "RuntimeErrorBase",
 ]

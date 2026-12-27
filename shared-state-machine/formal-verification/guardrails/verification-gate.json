@@ -1,6 +1,6 @@
 {
   "gate_policy_id": "USMS-VERIFICATION-GATE",
-  "policy_version": "1.0.0-draft.2",
+  "policy_version": "1.0.0-draft.3",
   "default_mode": "fail_closed",
   "allowed_result_for_required_test": "PASS",
   "required_report_fields": [
@@ -35,7 +35,8 @@
         "FO-007",
         "FO-008",
         "FO-009"
-      ]
+      ],
+      "evaluator_version": "usms-verification-gate-1.0.0-draft.3"
     },
     {
       "id": "invariant-protected-commit",
@@ -65,7 +66,8 @@
         "FO-007",
         "FO-008",
         "FO-009"
-      ]
+      ],
+      "evaluator_version": "usms-verification-gate-1.0.0-draft.3"
     }
   ],
   "rules": [

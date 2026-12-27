@@ -12,6 +12,8 @@ def evaluate_gate(*, profile: dict[str, Any], catalogue: dict[str, Any],
     expected_catalogue = catalogue.get("catalogue_version")
     if report.get("catalogue_version") != expected_catalogue:
         errors.append("catalogue version mismatch")
+    if report.get("evaluator_version") != profile.get("evaluator_version"):
+        errors.append("evaluator version mismatch")
     if report.get("machine_definition_version") != machine_definition_version:
         errors.append("machine definition version mismatch")
     for field in ("run_id", "evaluator_version", "generated_at"):
@@ -47,6 +49,8 @@ def evaluate_gate(*, profile: dict[str, Any], catalogue: dict[str, Any],
             errors.append(test_id + ": result is not PASS")
         if record.get("machine_definition_version") != machine_definition_version:
             errors.append(test_id + ": execution is for a different machine version")
+        if record.get("evaluator_version") != profile.get("evaluator_version"):
+            errors.append(test_id + ": execution is for a different evaluator version")
         if record.get("catalogue_version") != expected_catalogue:
             errors.append(test_id + ": execution is for a different catalogue version")
         if not record.get("evidence_ref"):

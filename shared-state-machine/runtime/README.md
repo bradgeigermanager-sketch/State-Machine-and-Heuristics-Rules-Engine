@@ -62,7 +62,7 @@ Runtime 0.3 rejects history pseudostates, eventless transitions in branching mod
 
 ## Formal logic tests
 
-The runtime includes a safe, finite propositional-logic evaluator for satisfiability, tautology, contradiction, entailment, counterexamples, equivalence, and strong Kleene three-valued evaluation. An integration test verifies that a logically contradictory decision context is rejected by a pre-commit invariant. See [Formal Logic Testing and Conformance](../specification/formal-logic-testing.md). These checks reason over explicit propositions and finite truth assignments; they do not prove arbitrary Python guards or the entire deployed system.
+The runtime includes safe, bounded, data-only propositional and finite-domain predicate-logic evaluators for satisfiability, tautology, contradiction, entailment, counterexamples, equivalence, and strong Kleene three-valued evaluation. An integration test verifies that a logically contradictory decision context is rejected by a pre-commit invariant. See [Formal Logic Testing and Conformance](../specification/formal-logic-testing.md). Predicate evaluation is explicitly finite-domain and closed-world for each declared predicate extension; it does not claim OWL open-world entailment or general first-order theorem proving. These checks do not prove arbitrary Python guards or the entire deployed system.
 
 ## Run tests
 

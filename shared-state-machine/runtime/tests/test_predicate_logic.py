@@ -1,5 +1,5 @@
 import pytest
-from usms.predicate_logic import evaluate_finite
+from usms.predicate_logic import evaluate_finite, find_witness
 
 STRUCTURE = {
     "domains": {"people": ["ada", "ben"], "empty": []},
@@ -24,7 +24,10 @@ def test_universal_quantification_requires_every_member():
     assert not evaluate_finite(quant("forall","p","people",pred("Authorized",var("p"))),STRUCTURE)
 
 def test_existential_quantification_returns_witness():
-    assert evaluate_finite(quant("exists","p","people",pred("Authorized",var("p"))),STRUCTURE)
+    formula=quant("exists","p","people",pred("Authorized",var("p")))
+    assert evaluate_finite(formula,STRUCTURE)
+    assert find_witness(formula,STRUCTURE)=={"p":"ada"}
+    assert find_witness(quant("exists","p","people",pred("Knows",var("p"),"ada")),STRUCTURE) is None
     assert not evaluate_finite(quant("exists","p","people",pred("Missing",var("p"))),{**STRUCTURE,"predicates":{**STRUCTURE["predicates"],"Missing":[]}})
 
 def test_universal_quantification_over_empty_domain_is_true():

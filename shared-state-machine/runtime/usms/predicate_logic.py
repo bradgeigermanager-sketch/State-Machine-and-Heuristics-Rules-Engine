@@ -50,7 +50,7 @@ def _validate_structure(structure: Mapping[str, Any]) -> None:
                 raise ValueError(f"Predicate fact for {name!r} contains an invalid term")
 
 
-def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS) -> bool:
+def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS, _bindings: Mapping[str, Any] | None = None) -> bool:
     """Evaluate a formula in a finite interpretation; raise on invalid or over-budget input."""
     _validate_structure(structure)
     if not isinstance(max_evaluations, int) or isinstance(max_evaluations, bool) or max_evaluations < 1:
@@ -114,7 +114,24 @@ def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evalu
             return op == "forall"
         raise ValueError(f"Unsupported predicate-logic operator: {op!r}")
 
-    return visit(formula, {})
+    initial = dict(_bindings or {})
+    if any(value is None or not isinstance(value, (str, int, float, bool)) for value in initial.values()):
+        raise ValueError("Initial variable bindings must be non-null scalar values")
+    return visit(formula, initial)
+
+
+def find_witness(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS) -> dict[str, Any] | None:
+    """Return a concrete witness for a top-level existential formula, if one exists."""
+    _validate_structure(structure)
+    if not isinstance(formula, dict) or formula.get("op") != "exists" or set(formula) != {"op", "var", "domain", "body"}:
+        raise ValueError("find_witness requires a top-level exists expression")
+    variable, domain = formula["var"], formula["domain"]
+    if not isinstance(variable, str) or not variable or not isinstance(domain, str) or domain not in structure["domains"]:
+        raise ValueError("Existential expression has invalid variable or undeclared domain")
+    for member in structure["domains"][domain]:
+        if evaluate_finite(formula["body"], structure, max_evaluations=max_evaluations, _bindings={variable: member}):
+            return {variable: member}
+    return None
 
 
 def satisfies_all(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS) -> bool:
