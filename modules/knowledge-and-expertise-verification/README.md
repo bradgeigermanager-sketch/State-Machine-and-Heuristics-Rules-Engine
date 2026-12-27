@@ -1,0 +1,90 @@
+# Knowledge, Familiarity, Competence, and Expertise Verification
+
+**Status:** Draft module, version 1.0.0  
+**Branch:** `draft/knowledge-expertise-verification-v1`
+
+## Purpose
+
+Provide an evidence-aware model for deciding what a person, agent, or system is reasonably expected to know, what they have encountered, what they can explain or do, and whether they have demonstrated expertise in a defined domain and level.
+
+The module prevents a common category error: treating a role-based expectation, exposure, familiarity, credentials, or prior discussion as proof of present competence or expertise.
+
+## Separate the predicates
+
+| Concept | Meaning | What it does not establish |
+|---|---|---|
+| Expected knowledge | A normative expectation attached to a role, task, or agreement | Actual knowledge or fault |
+| Exposure | Encountered material or instruction | Understanding or retention |
+| Familiarity | Can recognize, explain, navigate, or recall defined subject matter | Ability to perform to a standard |
+| Competence | Can perform specified tasks to a defined standard | Broad expertise or authority |
+| Expertise | Sustained, deep or broad competence with transfer and calibrated limits in a scoped domain | Permission to act |
+| Authority | Explicit permission for an action, resource, and period | Knowledge or competence |
+
+Expected knowledge is normative metadata, not a descriptive assessment. A missing assessment is **UNKNOWN**, not evidence of inability. Evidence may also be **CONFLICTED**; contradictory observations must not be silently averaged away.
+
+## Formal non-entailments
+
+The following implications are prohibited:
+
+- `ExpectedKnowledge(subject, topic) ⇏ Familiar(subject, topic)`
+- `Exposure(subject, topic) ⇏ Familiar(subject, topic)`
+- `Familiar(subject, topic) ⇏ Competent(subject, task, level)`
+- `Competent(subject, task, level) ⇏ Expert(subject, domain, level)`
+- `Expert(subject, domain, level) ⇏ Authorized(subject, action)`
+- `Credential(subject, credential) ⇏ Expert(subject, domain, level)`
+- `PreviouslyDiscussed(subject, topic) ⇏ CurrentlyVerified(subject, topic)`
+
+Evidence must match the claimed subject, domain, task, level, assessment method, and relevant time window. Evidence in one domain does not establish expertise in another.
+
+## Decision semantics
+
+The reference engine returns one of four evidence states:
+
+- `SUPPORTED`: sufficient applicable, current, non-conflicting evidence meets the defined standard.
+- `REFUTED`: applicable evidence directly fails the stated criterion.
+- `UNKNOWN`: evidence is absent, insufficient, out of scope, or not current.
+- `CONFLICTED`: materially applicable evidence supports incompatible conclusions.
+
+These are evidence conclusions, not judgments about a person's worth or general ability. Implementations should preserve the underlying evidence and explain the reason for every decision.
+
+## Fair expectation-setting
+
+Before treating a knowledge expectation as enforceable, record:
+1. the role, task, or agreement that creates the expectation;
+2. the exact topic and required level;
+3. why that level is relevant and proportionate;
+4. the evidence standard and assessment method;
+5. whether the subject had a reasonable opportunity to learn, access materials, and demonstrate the knowledge;
+6. accommodations or contextual constraints relevant to a fair assessment.
+
+An unsupported expectation must not be converted into a negative finding about actual knowledge, competence, intent, or fault.
+
+## Evidence record
+
+Evidence should include subject, topic/domain, task where relevant, level, evidence type, result, method, source/provenance, assessor or producing system, collection time, verification time, limitations, and freshness policy. Credentials may be supporting evidence but are not conclusive on their own.
+
+## Formal artifacts
+
+- `ontology.ttl`: OWL/RDF vocabulary. It deliberately does not assert that expectations imply knowledge.
+- `shapes.ttl`: SHACL record-shape constraints.
+- `inference-rules.ttl`: explicit rule catalogue and SPARQL patterns for evidence matching; no unsupported OWL entailments.
+- `test-vectors.json`: machine-readable positive, negative, temporal, and conflict cases.
+- `python/knowledge_expertise.py`: standard-library reference decision engine.
+- `python/test_knowledge_expertise.py`: executable tests.
+- `temporal-properties.md`: configurable currency and reassessment rules.
+
+OWL is used for vocabulary and explicit relationships; SHACL validates data shape; executable code enforces policy decisions. OWL's open-world semantics are retained: absence of a statement does not mean false. The four-state result is an application-level decision model, not an OWL truth value.
+
+## Run tests
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -v
+```
+
+## Integration with progressive authority
+
+A supported competence or expertise assessment may satisfy a policy-defined qualification prerequisite. It never creates an authorization grant. The progressive-authority module must still independently verify approver authority, scope, purpose, validity interval, separation of duties, and operation-time permission checks.
+
+## Limits
+
+This module is a decision-support and system-design framework, not a universal credentialing standard, psychological diagnosis, legal determination, or substitute for domain-specific assessment. Thresholds, freshness windows, and required evidence must be configured for the actual risk and context.
