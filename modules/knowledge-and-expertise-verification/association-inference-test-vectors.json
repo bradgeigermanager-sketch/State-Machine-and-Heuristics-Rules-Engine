@@ -1,0 +1,26 @@
+{
+  "schema_version":"1.0.0",
+  "principle":"association_is_not_knowledge_and_is_not_transitive",
+  "cases":[
+    {"id":"AI-001","scenario":"affiliation_only","claim":"ACTUAL_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-002","scenario":"proximity_only","claim":"ACTUAL_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-003","scenario":"associated_expert","claim":"EXPERTISE","expected":"UNKNOWN"},
+    {"id":"AI-004","scenario":"access_without_use","claim":"ACTUAL_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-005","scenario":"document_owner_without_reading","claim":"ACTUAL_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-006","scenario":"shared_project","claim":"ACTUAL_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-007","scenario":"role_without_notice_or_opportunity","claim":"EXPECTED_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-008","scenario":"fair_explicit_expectation","claim":"EXPECTED_FAMILIARITY","expected":"SUPPORTED_PROSPECTIVE_ONLY"},
+    {"id":"AI-009","scenario":"expectation_without_access","claim":"EXPECTED_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-010","scenario":"unrelated_topic","claim":"ACTUAL_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-011","scenario":"direct_assessment","claim":"ACTUAL_FAMILIARITY","expected":"SUPPORTED_BOUNDED"},
+    {"id":"AI-012","scenario":"exposure_without_assessment","claim":"ACTUAL_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-013","scenario":"familiarity_not_competence","claim":"COMPETENCE","expected":"UNKNOWN"},
+    {"id":"AI-014","scenario":"task_performance","claim":"COMPETENCE","expected":"SUPPORTED_TASK_SCOPED"},
+    {"id":"AI-015","scenario":"single_performance_not_expertise","claim":"EXPERTISE","expected":"UNKNOWN"},
+    {"id":"AI-016","scenario":"repeated_performance_with_standard","claim":"EXPERTISE","expected":"SUPPORTED_STANDARD_SCOPED"},
+    {"id":"AI-017","scenario":"no_expertise_standard","claim":"EXPERTISE","expected":"UNKNOWN"},
+    {"id":"AI-018","scenario":"stale_or_unverified","claim":"ACTUAL_FAMILIARITY","expected":"UNKNOWN"},
+    {"id":"AI-019","scenario":"conflicting_evidence","claim":"ACTUAL_FAMILIARITY","expected":"CONFLICTED"},
+    {"id":"AI-020","scenario":"association_chain","claim":"ACTUAL_FAMILIARITY","expected":"UNKNOWN"}
+  ]
+}

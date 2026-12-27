@@ -47,7 +47,7 @@ jobs:
               "inference-rules.ttl", "converse-rules.ttl",
               "transition-period-rules.ttl", "transition-governance-rules.ttl",
               "decision-validity-rules.ttl", "transition-guard-rules.ttl",
-              "transition-taxonomy-rules.ttl", "compositional-model-checking-rules.ttl"
+              "transition-taxonomy-rules.ttl", "compositional-model-checking-rules.ttl", "association-inference-rules.ttl"
           ]
           parsed = {}
           for filename in ttl_files:
@@ -75,13 +75,24 @@ jobs:
           if not model_ok:
               raise SystemExit("Compositional model-checking SHACL validation failed")
 
+          association_data = Graph().parse(base / "association-inference-rules.ttl", format="turtle")
+          association_shapes = Graph().parse(base / "association-inference-shapes.ttl", format="turtle")
+          association_ok, _, association_report = validate(data_graph=association_data, shacl_graph=association_shapes, inference="none")
+          print(association_report)
+          if not association_ok:
+              raise SystemExit("Association inference SHACL validation failed")
+
           vectors = json.loads((base / "transition-taxonomy-test-vectors.json").read_text())
           model_vectors = json.loads((base / "compositional-model-checking-test-vectors.json").read_text())
+          association_vectors = json.loads((base / "association-inference-test-vectors.json").read_text())
           if vectors.get("schema_version") != "1.0.0" or not vectors.get("cases"):
               raise SystemExit("Transition taxonomy test vectors are missing or malformed")
           if model_vectors.get("schema_version") != "1.0.0" or not model_vectors.get("cases"):
               raise SystemExit("Compositional model-checking test vectors are missing or malformed")
+          if association_vectors.get("schema_version") != "1.0.0" or not association_vectors.get("cases"):
+              raise SystemExit("Association inference test vectors are missing or malformed")
           print(f"Parsed {len(data)} ontology triples and {sum(parsed.values())} rule triples; "
                 f"validated {len(vectors['cases'])} transition taxonomy vectors and "
-                f"{len(model_vectors['cases'])} compositional model-checking vectors")
+                f"{len(model_vectors['cases'])} compositional model-checking vectors and "
+                f"{len(association_vectors['cases'])} association inference vectors")
           PY

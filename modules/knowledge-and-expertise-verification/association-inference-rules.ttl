@@ -1,0 +1,59 @@
+@prefix : <https://example.org/state-machine/association-inference#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/state-machine/association-inference> a owl:Ontology ;
+  rdfs:label "Association and Presumed Knowledge Inference Ontology" ;
+  rdfs:comment "A relationship does not automatically entail familiarity, competence, expertise, or a normative expectation." .
+
+:Subject a owl:Class . :RelatedEntity a owl:Class . :Association a owl:Class .
+:Topic a owl:Class . :KnowledgeExpectation a owl:Class .
+:ActualFamiliarityClaim a owl:Class . :CompetenceClaim a owl:Class .
+:ExpertiseClaim a owl:Class . :DirectEvidence a owl:Class .
+:AssessmentStandard a owl:Class . :InferenceStatus a owl:Class .
+:NonEntailingAssociation a owl:Class ; rdfs:subClassOf :Association .
+:Proximity a owl:Class ; rdfs:subClassOf :NonEntailingAssociation .
+:Affiliation a owl:Class ; rdfs:subClassOf :NonEntailingAssociation .
+:SharedRole a owl:Class ; rdfs:subClassOf :NonEntailingAssociation .
+:SharedProject a owl:Class ; rdfs:subClassOf :NonEntailingAssociation .
+:Access a owl:Class ; rdfs:subClassOf :NonEntailingAssociation .
+:Communication a owl:Class ; rdfs:subClassOf :NonEntailingAssociation .
+:Relationship a owl:Class ; rdfs:subClassOf :NonEntailingAssociation .
+:AssociatedExpert a owl:Class ; rdfs:subClassOf :NonEntailingAssociation .
+:DocumentOwnership a owl:Class ; rdfs:subClassOf :NonEntailingAssociation .
+:DirectExposure a owl:Class ; rdfs:subClassOf :Association .
+:Instruction a owl:Class ; rdfs:subClassOf :Association .
+:Participation a owl:Class ; rdfs:subClassOf :Association .
+:DemonstratedPerformance a owl:Class ; rdfs:subClassOf :DirectEvidence .
+
+:hasAssociation a owl:ObjectProperty ; rdfs:domain :Subject ; rdfs:range :Association .
+:associationEntity a owl:ObjectProperty ; rdfs:domain :Association ; rdfs:range :RelatedEntity .
+:associationTopic a owl:ObjectProperty ; rdfs:domain :Association ; rdfs:range :Topic .
+:associationVerified a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:associationDirect a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:associationCurrent a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:associationScopeMatch a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:associationLevelMatch a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:demonstrated a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reliableMethod a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:conflictingEvidence a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:hasExpectation a owl:ObjectProperty ; rdfs:domain :Subject ; rdfs:range :KnowledgeExpectation .
+:expectationExplicit a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationCommunicated a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+:expectationScope a owl:ObjectProperty ; rdfs:range :Topic .
+:expectationLevel a owl:DatatypeProperty ; rdfs:range xsd:string .
+:roleRelevance a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reasonableAccess a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reasonableOpportunity a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:proportionateExpectation a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:hasDirectEvidence a owl:ObjectProperty ; rdfs:range :DirectEvidence .
+:usesStandard a owl:ObjectProperty ; rdfs:range :AssessmentStandard .
+:SUPPORTED a :InferenceStatus . :REFUTED a :InferenceStatus .
+:UNKNOWN a :InferenceStatus . :CONFLICTED a :InferenceStatus .
+
+# No property chains transfer knowledge through association.
+# No transitivity axiom is declared for hasAssociation.
+# An expectation is normative and never entails actual familiarity.
+# Expertise of a related entity is not expertise of the subject.

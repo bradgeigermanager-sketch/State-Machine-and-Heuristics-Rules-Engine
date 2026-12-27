@@ -157,3 +157,12 @@ The standard-library reference checker is `python/compositional_model_checker.py
 The model is intentionally explicit and conservative: missing prerequisites do not enable transitions, conflicting authority values do not satisfy exact authority gates, and fairness is never assumed. This is a bounded reference checker, not a full LTL/CTL model checker and not a production authorization or execution engine.
 
 Machine-readable artifacts: `compositional-model-checking-rules.ttl`, `compositional-model-checking-shapes.ttl`, and `compositional-model-checking-test-vectors.json`. CI runs the Python suite and validates the new RDF/SHACL declarations and test vectors.
+
+
+## Association and presumed-connection tests
+
+`association-inference-framework.md` and `python/association_inference.py` distinguish association from actual familiarity, competence, expertise, and normative expectations. Proximity, affiliation, shared roles/projects, access, communication, relationships, credentials linked to others, association with experts, and document ownership are non-entailing on their own.
+
+A prospective expectation requires an explicit and communicated basis, defined scope and level, role relevance, reasonable access and opportunity, and proportionality. This supports an expectation only; actual familiarity remains unproven. Descriptive claims require direct, current, reliable, scope- and level-matched evidence. Task competence requires demonstrated performance; expertise requires repeated evidence against a declared standard.
+
+The regression suite is `python/test_association_inference.py`; machine-readable artifacts are `association-inference-rules.ttl`, `association-inference-shapes.ttl`, and `association-inference-test-vectors.json`. Association is not presumed transitive, and conflicting evidence remains CONFLICTED.

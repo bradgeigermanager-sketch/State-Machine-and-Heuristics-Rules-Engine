@@ -1,0 +1,24 @@
+@prefix : <https://example.org/state-machine/association-inference#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:AssociationShape a sh:NodeShape ;
+  sh:targetClass :Association ;
+  sh:property [ sh:path :associationTopic ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Topic ] ;
+  sh:property [ sh:path :associationVerified ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:ExpectationShape a sh:NodeShape ;
+  sh:targetClass :KnowledgeExpectation ;
+  sh:property [ sh:path :expectationExplicit ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationCommunicated ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationBasis ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Topic ] ;
+  sh:property [ sh:path :expectationLevel ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:DirectEvidenceShape a sh:NodeShape ;
+  sh:targetClass :DirectEvidence ;
+  sh:property [ sh:path :associationDirect ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :associationCurrent ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :associationScopeMatch ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :associationLevelMatch ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :reliableMethod ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
