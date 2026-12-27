@@ -233,3 +233,10 @@ The extended `python/planned_source_value.py` evaluator returns separate value, 
 The goal is to avoid unnecessary repetition and disruption, preserve useful existing work, and direct effort toward verified needs and legitimate broader aims. Unknown or undocumented purpose does not establish bad intent; apparent usefulness does not establish good intent, legitimacy, or authority. Where material uncertainty remains, prefer clarification and reversible, minimally disruptive action where safe and practicable.
 
 The executable reference evaluator is `python/purpose_verification.py`; regression tests are in `python/test_purpose_verification.py`; formal non-entailments and guardrails are in `purpose-verification-rules.ttl`.
+
+
+## Non-intervention, silence, and non-endorsement
+
+`non-intervention-and-non-endorsement.md` prevents silence, non-questioning, non-objection, non-intervention, non-prevention, or non-enforcement from being treated as affirmative support, endorsement, consent, agreement, authorization, awareness, capacity, opportunity, duty, or deliberate choice. It also prevents objections and interventions from being generalized into opposition to every related aim. Position and responsibility require independent, scoped evidence.
+
+The executable evaluator is `python/non_intervention.py`; regression tests are in `python/test_non_intervention.py`; RDF non-entailments are in `non-intervention-rules.ttl`. A possible breach of a duty to intervene is evaluated separately from endorsement of the underlying conduct.
