@@ -60,6 +60,10 @@ This is an in-process staging guarantee, not a distributed transaction guarantee
 
 Runtime 0.3 rejects history pseudostates, eventless transitions in branching mode, multiple active roots, transitions with multiple sources or targets, external/irreversible/human action categories, and unsupported cross-region execution. Specification support does not imply runtime support.
 
+## Formal logic tests
+
+The runtime includes a safe, finite propositional-logic evaluator for satisfiability, tautology, contradiction, entailment, counterexamples, equivalence, and strong Kleene three-valued evaluation. An integration test verifies that a logically contradictory decision context is rejected by a pre-commit invariant. See [Formal Logic Testing and Conformance](../specification/formal-logic-testing.md). These checks reason over explicit propositions and finite truth assignments; they do not prove arbitrary Python guards or the entire deployed system.
+
 ## Run tests
 
 From this directory:
