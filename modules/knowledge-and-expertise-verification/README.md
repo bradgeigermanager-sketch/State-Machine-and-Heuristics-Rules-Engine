@@ -175,3 +175,10 @@ The regression suite is `python/test_association_inference.py`; machine-readable
 A test not performed because it did not apply is NOT_APPLICABLE, not a failed test. A missing record or measurement is UNKNOWN, not proof of zero, non-occurrence, or inability. A valid negative result can refute only the precise tested proposition within the method's scope, time window, sensitivity, and provenance limits. Non-detection is not automatically proof of absence.
 
 The standard-library evaluator is `python/absence_evidence.py`; regression tests are in `python/test_absence_evidence.py`. RDF/OWL and SHACL artifacts are `absence-evidence-rules.ttl` and `absence-evidence-shapes.ttl`; machine-readable cases are in `absence-evidence-test-vectors.json`. The evaluator preserves UNKNOWN and CONFLICTED rather than coercing missing data into adverse findings.
+
+
+## Guardrails against turning missingness into normative judgments
+
+`missingness-normative-guardrails.md` separates epistemic status (not recorded, not available, unknown, etc.) from normative conclusions (lawful/unlawful, compliant/non-compliant, wrongful, bad, culpable). Missingness alone establishes neither an adverse conclusion nor exoneration. Normative claims require an independently identified applicable rule, defined elements, independent evidence, attribution, due procedure, and competent authority; required mental-state elements need their own evidence.
+
+The Python guardrail is `python/missingness_normative_guardrails.py`, with regression tests in `python/test_missingness_normative_guardrails.py`. The OWL/RDF, SHACL, and JSON scenario files are `missingness-normative-guardrails-rules.ttl`, `missingness-normative-guardrails-shapes.ttl`, and `missingness-normative-guardrails-test-vectors.json`. A proven recordkeeping omission is kept separate from any conclusion about the underlying conduct.
