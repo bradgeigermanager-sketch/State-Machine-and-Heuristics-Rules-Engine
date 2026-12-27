@@ -1,0 +1,22 @@
+@prefix : <https://example.org/state-machine/compositional-model-checking#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:FiniteModelShape a sh:NodeShape ;
+  sh:targetClass :FiniteModel ;
+  sh:property [ sh:path :hasInitialState ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :ProductState ] ;
+  sh:property [ sh:path :maximumStates ; sh:datatype xsd:positiveInteger ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:TransitionShape a sh:NodeShape ;
+  sh:targetClass :ModelTransition ;
+  sh:property [ sh:path :transitionId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:InvariantShape a sh:NodeShape ;
+  sh:targetClass :SafetyInvariant ;
+  sh:property [ sh:path :invariantId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :forbiddenValuation ; sh:minCount 1 ; sh:class :ForbiddenValuation ] .
+
+:VariableShape a sh:NodeShape ;
+  sh:targetClass :FiniteVariable ;
+  sh:property [ sh:path :variableName ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :hasDomainValue ; sh:minCount 1 ; sh:class :DomainValue ] .

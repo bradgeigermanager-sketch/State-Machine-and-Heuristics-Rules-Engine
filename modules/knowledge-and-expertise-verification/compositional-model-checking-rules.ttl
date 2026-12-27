@@ -1,0 +1,52 @@
+@prefix : <https://example.org/state-machine/compositional-model-checking#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/state-machine/compositional-model-checking> a owl:Ontology ;
+  rdfs:label "Compositional Finite-State Model Checking Ontology" ;
+  rdfs:comment "Vocabulary for product states, finite variable domains, transitions, invariants, counterexamples, liveness goals, and bounded exploration. It does not itself authorize or execute operations." .
+
+:FiniteModel a owl:Class .
+:ProductState a owl:Class .
+:ControlState a owl:Class .
+:FiniteVariable a owl:Class .
+:DomainValue a owl:Class .
+:ModelTransition a owl:Class .
+:Precondition a owl:Class .
+:StateUpdate a owl:Class .
+:SafetyInvariant a owl:Class .
+:ForbiddenValuation a owl:Class .
+:Counterexample a owl:Class .
+:LivenessGoal a owl:Class .
+:ExplorationResult a owl:Class .
+:FairnessAssumption a owl:Class .
+
+:PASS a owl:NamedIndividual .
+:FAIL a owl:NamedIndividual .
+:UNKNOWN a owl:NamedIndividual .
+
+:hasInitialState a owl:ObjectProperty ; rdfs:domain :FiniteModel ; rdfs:range :ProductState .
+:hasTransition a owl:ObjectProperty ; rdfs:domain :FiniteModel ; rdfs:range :ModelTransition .
+:hasInvariant a owl:ObjectProperty ; rdfs:domain :FiniteModel ; rdfs:range :SafetyInvariant .
+:hasControlState a owl:ObjectProperty ; rdfs:range :ControlState .
+:hasVariable a owl:ObjectProperty ; rdfs:range :FiniteVariable .
+:hasDomainValue a owl:ObjectProperty ; rdfs:domain :FiniteVariable ; rdfs:range :DomainValue .
+:requires a owl:ObjectProperty ; rdfs:domain :ModelTransition ; rdfs:range :Precondition .
+:updates a owl:ObjectProperty ; rdfs:domain :ModelTransition ; rdfs:range :StateUpdate .
+:forbiddenValuation a owl:ObjectProperty ; rdfs:domain :SafetyInvariant ; rdfs:range :ForbiddenValuation .
+:hasCounterexample a owl:ObjectProperty ; rdfs:domain :ExplorationResult ; rdfs:range :Counterexample .
+:checksGoal a owl:ObjectProperty ; rdfs:domain :FiniteModel ; rdfs:range :LivenessGoal .
+:assumesFairness a owl:ObjectProperty ; rdfs:domain :FiniteModel ; rdfs:range :FairnessAssumption .
+
+:variableName a owl:DatatypeProperty ; rdfs:range xsd:string .
+:domainValue a owl:DatatypeProperty ; rdfs:range xsd:string .
+:transitionId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:invariantId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:maximumStates a owl:DatatypeProperty ; rdfs:range xsd:positiveInteger .
+:exploredStateCount a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger .
+:resultStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
+:tracePosition a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger .
+
+# Missing prerequisites do not enable transitions. State-bound exhaustion is UNKNOWN.
+# Fairness is never assumed unless separately declared and justified.

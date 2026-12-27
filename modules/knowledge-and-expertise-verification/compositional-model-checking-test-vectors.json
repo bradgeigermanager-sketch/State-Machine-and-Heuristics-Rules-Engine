@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "semantics": {
+    "transition_enabled_only_if_all_preconditions_match": true,
+    "missing_precondition": "NOT_ENABLED",
+    "invariant_counterexample": "FAIL",
+    "state_limit": "UNKNOWN",
+    "fairness_assumed": false
+  },
+  "cases": [
+    {"id":"CMC-001","scenario":"approval_then_commit","expected_reachable":["APPROVED","COMMITTED"],"expected":"PASS"},
+    {"id":"CMC-002","scenario":"commit_without_approval","expected_reachable":["NEW"],"expected":"PASS"},
+    {"id":"CMC-003","scenario":"conflicting_authorities","authority":"CONFLICTED","expected":"COMMIT_NOT_REACHABLE"},
+    {"id":"CMC-004","scenario":"unsafe_commit","invariant":"committed_implies_safe","expected":"FAIL_WITH_COUNTEREXAMPLE"},
+    {"id":"CMC-005","scenario":"infinite_wait_cycle","goal":"DONE","expected":"LIVENESS_FAIL"},
+    {"id":"CMC-006","scenario":"all_paths_reach_goal","goal":"DONE","expected":"LIVENESS_PASS"},
+    {"id":"CMC-007","scenario":"deadlock_before_goal","goal":"DONE","expected":"LIVENESS_FAIL"},
+    {"id":"CMC-008","scenario":"state_space_limit","expected":"UNKNOWN"},
+    {"id":"CMC-009","scenario":"invalid_domain_value","expected":"INVALID_MODEL"},
+    {"id":"CMC-010","scenario":"duplicate_transition_id","expected":"INVALID_MODEL"}
+  ]
+}
