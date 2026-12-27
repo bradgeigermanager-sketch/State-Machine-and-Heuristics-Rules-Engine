@@ -1,0 +1,77 @@
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/state-machine/knowledge-expertise> a owl:Ontology ;
+  rdfs:label "Knowledge and Expertise Verification Ontology" ;
+  rdfs:comment "An evidence-aware vocabulary. Normative expectations are not assertions of descriptive knowledge." .
+
+:Subject a owl:Class .
+:HumanSubject a owl:Class ; rdfs:subClassOf :Subject .
+:AgentSubject a owl:Class ; rdfs:subClassOf :Subject .
+:KnowledgeDomain a owl:Class .
+:Topic a owl:Class .
+:Task a owl:Class .
+:KnowledgeExpectation a owl:Class ;
+  rdfs:comment "A normative expectation; not evidence that its subject knows the topic." .
+:ExposureRecord a owl:Class .
+:FamiliarityAssessment a owl:Class .
+:CompetenceAssessment a owl:Class .
+:ExpertiseAssessment a owl:Class .
+:Evidence a owl:Class .
+:Credential a owl:Class .
+:AssessmentStandard a owl:Class .
+:AssessmentMethod a owl:Class .
+:Assessor a owl:Class .
+:OpportunityToLearn a owl:Class .
+:FreshnessPolicy a owl:Class .
+:AuthorityGrant a owl:Class ;
+  rdfs:comment "Explicit permission, modeled independently from knowledge and expertise." .
+:EvidenceStatus a owl:Class .
+
+:SUPPORTED a :EvidenceStatus .
+:REFUTED a :EvidenceStatus .
+:UNKNOWN a :EvidenceStatus .
+:CONFLICTED a :EvidenceStatus .
+
+:expectsKnowledge a owl:ObjectProperty ;
+  rdfs:domain :Subject ; rdfs:range :KnowledgeExpectation .
+:expectationTopic a owl:ObjectProperty ;
+  rdfs:domain :KnowledgeExpectation ; rdfs:range :Topic .
+:expectationLevel a owl:DatatypeProperty ;
+  rdfs:domain :KnowledgeExpectation ; rdfs:range xsd:string .
+:expectationBasis a owl:DatatypeProperty ;
+  rdfs:domain :KnowledgeExpectation ; rdfs:range xsd:string .
+:hasExposure a owl:ObjectProperty ; rdfs:domain :Subject ; rdfs:range :ExposureRecord .
+:exposureTopic a owl:ObjectProperty ; rdfs:domain :ExposureRecord ; rdfs:range :Topic .
+:hasAssessment a owl:ObjectProperty ; rdfs:domain :Subject .
+:assessmentTopic a owl:ObjectProperty ; rdfs:range :Topic .
+:assessmentDomain a owl:ObjectProperty ; rdfs:range :KnowledgeDomain .
+:assessmentTask a owl:ObjectProperty ; rdfs:range :Task .
+:assessmentLevel a owl:DatatypeProperty ; rdfs:range xsd:string .
+:assessmentStandard a owl:ObjectProperty ; rdfs:range :AssessmentStandard .
+:assessmentMethod a owl:ObjectProperty ; rdfs:range :AssessmentMethod .
+:assessmentEvidence a owl:ObjectProperty ; rdfs:range :Evidence .
+:assessedBy a owl:ObjectProperty ; rdfs:range :Assessor .
+:assessmentStatus a owl:ObjectProperty ; rdfs:range :EvidenceStatus .
+:collectedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:verifiedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:validUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:evidenceSource a owl:DatatypeProperty ; rdfs:range xsd:string .
+:evidenceLimitations a owl:DatatypeProperty ; rdfs:range xsd:string .
+:hasOpportunity a owl:ObjectProperty ; rdfs:range :OpportunityToLearn .
+:reasonableOpportunity a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:credentialFor a owl:ObjectProperty ; rdfs:range :KnowledgeDomain .
+:hasAuthorityGrant a owl:ObjectProperty ; rdfs:range :AuthorityGrant .
+:authorizedAction a owl:DatatypeProperty ; rdfs:domain :AuthorityGrant ; rdfs:range xsd:string .
+:grantExpiresAt a owl:DatatypeProperty ; rdfs:domain :AuthorityGrant ; rdfs:range xsd:dateTime .
+
+:FamiliarityAssessment rdfs:subClassOf :Evidence .
+:CompetenceAssessment rdfs:subClassOf :Evidence .
+:ExpertiseAssessment rdfs:subClassOf :Evidence .
+
+# Deliberately absent: no property chain or class axiom converts an expectation,
+# exposure, credential, familiarity, competence, or expertise into another state
+# or into AuthorityGrant.
