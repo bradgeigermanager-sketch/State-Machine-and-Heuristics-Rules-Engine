@@ -196,3 +196,10 @@ The standard-library evaluator is `python/causal_attribution.py`; regression tes
 ## Affirmative documentation and reason-basis verification
 
 `documentation-basis-verification.md` and `python/documentation_basis.py` require an invoked or implicitly relied-upon source to be identified, located, inspected, and checked for identity, version, authority, applicability, and (where historical reliance is claimed) availability and consideration at decision time. A claimed previously obtained copy must have a traceable preserved location. Later explanations are not silently treated as contemporaneous reasons; bounded unsuccessful searches do not establish universal nonexistence. Regression tests are in `python/test_documentation_basis.py`; machine-readable artifacts are `documentation-basis-rules.ttl` and `documentation-basis-test-vectors.json`.
+
+
+## Source acquisition, preservation, and reuse
+
+`source-acquisition-and-reuse.md` defines a complete lifecycle for acquiring, verifying, preserving, extracting, indexing, cataloguing, and reusing source material. It requires checking approved holdings before duplicate retrieval, matching source identity and version, confirming purpose authorization and coverage, and retrieving only missing segments where possible. Original files remain distinct from OCR, extracted text, structured data, summaries, and annotations; derivatives retain precise source locators. Useful adjacent context is captured when proportionate and permitted, and version history is preserved additively.
+
+The reference evaluator is `python/source_acquisition.py`; regression tests are in `python/test_source_acquisition.py`. Machine-readable artifacts are `source-acquisition-rules.ttl` and `source-acquisition-test-vectors.json`. Reuse of a source does not establish that a later decision-maker actually considered it.
