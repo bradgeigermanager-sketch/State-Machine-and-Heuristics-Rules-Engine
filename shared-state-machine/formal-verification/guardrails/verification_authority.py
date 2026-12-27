@@ -215,6 +215,11 @@ class VerificationAuthority:
 
 
 def load_authority_from_environment(*, catalogue, policy, bindings, evidence_root, report_root, replay_store, audit_log=None):
+    """Build a deployment authority; require durable replay and decision-audit adapters."""
+    if isinstance(replay_store, InMemoryReplayStore):
+        raise ValueError("environment-configured authority requires a durable replay store")
+    if audit_log is None:
+        raise ValueError("environment-configured authority requires a durable authorization audit log")
     issuer_id = os.environ["USMS_REPORT_ISSUER_KEY_ID"]
     issuer_key = bytes.fromhex(os.environ["USMS_REPORT_ISSUER_HMAC_KEY_HEX"])
     attestation_id = os.environ["USMS_ATTESTATION_KEY_ID"]
