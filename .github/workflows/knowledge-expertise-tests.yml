@@ -47,7 +47,7 @@ jobs:
               "inference-rules.ttl", "converse-rules.ttl",
               "transition-period-rules.ttl", "transition-governance-rules.ttl",
               "decision-validity-rules.ttl", "transition-guard-rules.ttl",
-              "transition-taxonomy-rules.ttl", "compositional-model-checking-rules.ttl", "association-inference-rules.ttl", "absence-evidence-rules.ttl", "missingness-normative-guardrails-rules.ttl", "causal-attribution-rules.ttl", "documentation-basis-rules.ttl", "source-acquisition-rules.ttl"
+              "transition-taxonomy-rules.ttl", "compositional-model-checking-rules.ttl", "association-inference-rules.ttl", "absence-evidence-rules.ttl", "missingness-normative-guardrails-rules.ttl", "causal-attribution-rules.ttl", "documentation-basis-rules.ttl", "source-acquisition-rules.ttl", "planned-reference-rules.ttl"
           ]
           parsed = {}
           for filename in ttl_files:
@@ -111,6 +111,12 @@ jobs:
               raise SystemExit("Absence-evidence test vectors are missing or malformed")
           if normative_vectors.get("schema_version") != "1.0.0" or not normative_vectors.get("cases"):
               raise SystemExit("Missingness normative test vectors are missing or malformed")
+
+          planned_data = Graph().parse(base / "planned-reference-rules.ttl", format="turtle")
+          planned_vectors = json.loads((base / "planned-reference-test-vectors.json").read_text())
+          if planned_vectors.get("schema_version") != "1.0.0" or not planned_vectors.get("cases"):
+              raise SystemExit("Planned-reference test vectors are missing or malformed")
+          print(f"Parsed {len(planned_data)} planned-reference triples and {len(planned_vectors['cases'])} planned-reference vectors")
 
           acquisition_data = Graph().parse(base / "source-acquisition-rules.ttl", format="turtle")
           acquisition_vectors = json.loads((base / "source-acquisition-test-vectors.json").read_text())
