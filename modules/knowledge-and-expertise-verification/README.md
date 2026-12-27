@@ -166,3 +166,12 @@ Machine-readable artifacts: `compositional-model-checking-rules.ttl`, `compositi
 A prospective expectation requires an explicit and communicated basis, defined scope and level, role relevance, reasonable access and opportunity, and proportionality. This supports an expectation only; actual familiarity remains unproven. Descriptive claims require direct, current, reliable, scope- and level-matched evidence. Task competence requires demonstrated performance; expertise requires repeated evidence against a declared standard.
 
 The regression suite is `python/test_association_inference.py`; machine-readable artifacts are `association-inference-rules.ttl`, `association-inference-shapes.ttl`, and `association-inference-test-vectors.json`. Association is not presumed transitive, and conflicting evidence remains CONFLICTED.
+
+
+## Absence of evidence, missing measurements, and non-applicability
+
+`absence-evidence-framework.md` defines distinct states for not performed, not applicable, not required, unavailable, unrecorded, unknown, not detected, negative result, positive observation, and conflicted evidence. These states must not be collapsed into a generic false/failed value.
+
+A test not performed because it did not apply is NOT_APPLICABLE, not a failed test. A missing record or measurement is UNKNOWN, not proof of zero, non-occurrence, or inability. A valid negative result can refute only the precise tested proposition within the method's scope, time window, sensitivity, and provenance limits. Non-detection is not automatically proof of absence.
+
+The standard-library evaluator is `python/absence_evidence.py`; regression tests are in `python/test_absence_evidence.py`. RDF/OWL and SHACL artifacts are `absence-evidence-rules.ttl` and `absence-evidence-shapes.ttl`; machine-readable cases are in `absence-evidence-test-vectors.json`. The evaluator preserves UNKNOWN and CONFLICTED rather than coercing missing data into adverse findings.
