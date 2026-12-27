@@ -27,6 +27,24 @@ class AnalysisIntegrityTests(unittest.TestCase):
         a = assess_analysis_integrity(self.complete(material_changes_incorporated_or_shown_irrelevant=False))
         self.assertEqual((a.state, a.action), (State.SUPPORTED, Action.RECOMPUTE))
 
+    def test_unassessed_people_and_context_changes_are_a_defect(self):
+        a = assess_analysis_integrity(self.complete(
+            changes_to_people_resources_or_context_assessed=False))
+        self.assertEqual((a.state, a.action), (State.SUPPORTED, Action.REASSESS_CAUSAL_MODEL))
+
+    def test_actor_induced_changes_must_be_separated(self):
+        a = assess_analysis_integrity(self.complete(
+            actor_induced_changes_separated_from_external_changes=False))
+        self.assertEqual((a.state, a.action), (State.SUPPORTED, Action.REASSESS_CAUSAL_MODEL))
+
+    def test_unidentified_changes_remain_unknown_not_absent(self):
+        a = assess_analysis_integrity(self.complete(relevant_changes_identified=False))
+        self.assertEqual(a.state, State.UNKNOWN)
+
+    def test_missing_baseline_requires_qualification(self):
+        a = assess_analysis_integrity(self.complete(baseline_and_assumptions_recorded=False))
+        self.assertEqual(a.action, Action.QUALIFY_OR_SUSPEND)
+
     def test_unverified_inputs_require_correction(self):
         a = assess_analysis_integrity(self.complete(inputs_and_sources_verified=False))
         self.assertEqual(a.action, Action.CORRECT_INPUTS)
