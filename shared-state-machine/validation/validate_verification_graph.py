@@ -52,7 +52,7 @@ def main() -> int:
     data = catalogue_graph()
     data += ontology
     shapes = Graph().parse(FV / "shapes" / "verification-shapes.ttl", format="turtle")
-    conforms, _, report = validate(data_graph=data, shacl_graph=shapes, inference="rdfs",
+    conforms, _, report = validate(data_graph=data, shacl_graph=shapes, inference="owlrl",
                                    abort_on_first=False, allow_infos=False, allow_warnings=False)
     if not conforms:
         raise SystemExit(report)

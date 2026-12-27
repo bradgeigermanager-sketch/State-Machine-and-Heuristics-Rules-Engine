@@ -7,7 +7,7 @@
 This framework deliberately combines three complementary standards:
 
 1. RDF/Turtle represents verification concepts and relationships as a graph.
-2. OWL axioms in ontology/usms-verification.ttl define class/property semantics, subclassing, domains, ranges, and disjointness. OWL is not treated as an operational policy engine.
+2. OWL 2 RL axioms in ontology/usms-verification.ttl define class/property semantics, subclassing, domains, ranges, and disjointness. The validator invokes OWL RL inference; it does not claim complete OWL DL reasoning. OWL is not treated as an operational policy engine.
 3. SHACL shapes in shapes/verification-shapes.ttl validate catalogue and execution graph constraints.
 
 The JSON catalogue remains the canonical authored registry for this first iteration. The validator projects it into RDF and checks it against the ontology and SHACL shapes, avoiding two independently edited copies of test definitions.
@@ -41,7 +41,7 @@ The CI pipeline now executes the invariant-protected-commit profile against the 
 
 ## Run validation
 
-Install rdflib, pyshacl, and pytest, then run from repository root:
+Install rdflib, pyshacl, owlrl, and pytest, then run from repository root:
 
     python shared-state-machine/validation/validate_verification_graph.py
     python -m pytest -q shared-state-machine/validation/test_verification_gate.py
