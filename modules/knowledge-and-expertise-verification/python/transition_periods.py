@@ -134,6 +134,12 @@ def evaluate_transition(
     else:
         state = PeriodState.ACTIVE
 
+    if period.planned_ends_at is None and not period.closure_condition:
+        return TransitionEvaluation(
+            state, ExpectationPhase.UNKNOWN,
+            "No planned end or objective closure condition establishes the period duration.",
+        )
+
     if state == PeriodState.CLOSED:
         if rule and rule.expectation_id == expectation_id and rule.phase == ExpectationPhase.RESIDUAL:
             if rule.communicated and rule.basis:
