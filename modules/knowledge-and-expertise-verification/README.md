@@ -135,3 +135,14 @@ The result `BREACH_SUPPORTED` is strictly limited to the defined criterion. It d
 ## Guarded state transitions
 
 The [guarded transition module](transition-guard-README.md) connects decision validity and scoped authorization to state changes. Its evaluator does not execute operations; adapters must atomically re-check authority and revision before side effects.
+
+
+## Formal transition taxonomy, invariants, and temporal verification
+
+`transition-taxonomy-framework.md` defines permitted, prohibited, conditional, and reversible transitions; preconditions, postconditions, and continuously maintained invariants; graph reachability and dead-end analysis; and a bounded finite-trace temporal-property catalogue.
+
+The executable reference is `python/transition_taxonomy.py`, with regression tests in `python/test_transition_taxonomy.py`. It preserves PASS, FAIL, UNKNOWN, and CONFLICTED observations. Missing prerequisites defer a transition; failed prerequisites block it; conflicts remain explicit. Reversible transitions must name a compensation transition, which is itself a separately guarded action.
+
+The bounded temporal checker covers forbidden events, bounded response, precedence, mutual exclusion, and terminal-state absorption. An unfinished trace with an outstanding response obligation is UNKNOWN rather than a false success or premature failure. This is a finite-trace subset, not a full LTL/CTL model checker.
+
+Machine-readable artifacts: `transition-taxonomy-rules.ttl`, `transition-taxonomy-shapes.ttl`, and `transition-taxonomy-test-vectors.json`. OWL describes the vocabulary, SHACL validates declared shapes, Python performs operational checks, and a production adapter remains responsible for atomic authorization/revision checks and state mutation.
