@@ -42,3 +42,17 @@
 :ExpectationPhaseShape a sh:NodeShape ;
   sh:targetSubjectsOf :expectationPhase ;
   sh:property [ sh:path :expectationPhase ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+
+:ExpectationDeclarationShape a sh:NodeShape ;
+  sh:targetClass :ExpectationDeclaration ;
+  sh:property [ sh:path :expectationExplicit ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationScopeDefined ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:PeriodAdjustmentShape a sh:NodeShape ;
+  sh:targetClass :PeriodAdjustment ;
+  sh:property [ sh:path :adjustmentKind ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :adjustmentAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] ;
+  sh:property [ sh:path :adjustmentBasis ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :adjustmentReason ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :adjustmentAffects ; sh:minCount 1 ] .
