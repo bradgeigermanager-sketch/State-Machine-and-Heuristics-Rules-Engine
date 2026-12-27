@@ -1,5 +1,5 @@
 {
-  "bindings_version": "1.0.0-draft.1",
+  "bindings_version": "1.0.0-draft.2",
   "runner": "pytest",
   "working_directory": "shared-state-machine/runtime",
   "bindings": [
@@ -62,6 +62,38 @@
     {
       "test_id": "AD-011",
       "pytest_node": "tests/test_formal_logic.py::test_invalid_formula_grammar_is_rejected"
+    },
+    {
+      "test_id": "FO-001",
+      "pytest_node": "tests/test_predicate_logic.py::test_universal_quantification_requires_every_member"
+    },
+    {
+      "test_id": "FO-002",
+      "pytest_node": "tests/test_predicate_logic.py::test_existential_quantification_returns_witness"
+    },
+    {
+      "test_id": "FO-003",
+      "pytest_node": "tests/test_predicate_logic.py::test_universal_quantification_over_empty_domain_is_true"
+    },
+    {
+      "test_id": "FO-004",
+      "pytest_node": "tests/test_predicate_logic.py::test_existential_quantification_over_empty_domain_is_false"
+    },
+    {
+      "test_id": "FO-005",
+      "pytest_node": "tests/test_predicate_logic.py::test_quantifier_negation_equivalence"
+    },
+    {
+      "test_id": "FO-007",
+      "pytest_node": "tests/test_predicate_logic.py::test_entity_identity_uses_identifiers_not_attributes"
+    },
+    {
+      "test_id": "FO-008",
+      "pytest_node": "tests/test_predicate_logic.py::test_directed_relationship_is_not_symmetric"
+    },
+    {
+      "test_id": "FO-009",
+      "pytest_node": "tests/test_predicate_logic.py::test_quantifier_respects_declared_domain_scope"
     }
   ]
 }

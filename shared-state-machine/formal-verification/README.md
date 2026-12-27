@@ -10,7 +10,7 @@ This framework deliberately combines three complementary standards:
 2. OWL 2 RL axioms in ontology/usms-verification.ttl define class/property semantics, subclassing, domains, ranges, and disjointness. The validator invokes OWL RL inference; it does not claim complete OWL DL reasoning. OWL is not treated as an operational policy engine.
 3. SHACL shapes in shapes/verification-shapes.ttl validate catalogue and execution graph constraints.
 
-The JSON catalogue remains the canonical authored registry for this first iteration. The validator projects it into RDF and checks it against the ontology and SHACL shapes, avoiding two independently edited copies of test definitions.
+The JSON catalogue remains the canonical authored registry for this first iteration. Its finite-domain predicate-logic fragment now has an executable evaluator for universal/existential quantification, empty domains, quantifier negation, identifier identity, directed relations, and domain scope. This is explicitly separate from OWL's open-world semantics. The validator projects it into RDF and checks it against the ontology and SHACL shapes, avoiding two independently edited copies of test definitions.
 
 ## Operational guardrails
 
@@ -45,3 +45,4 @@ Install rdflib, pyshacl, owlrl, and pytest, then run from repository root:
 
     python shared-state-machine/validation/validate_verification_graph.py
     python -m pytest -q shared-state-machine/validation/test_verification_gate.py
+\n    python -m pytest -q shared-state-machine/runtime/tests/test_predicate_logic.py\n

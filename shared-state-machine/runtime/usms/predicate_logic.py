@@ -1,0 +1,121 @@
+"""Bounded finite-domain first-order logic evaluator.
+
+This is a data-only evaluator for finite structures, not a general theorem prover.
+It uses closed-world predicate extensions within an explicitly supplied structure.
+"""
+from __future__ import annotations
+from collections.abc import Mapping
+from typing import Any
+
+Formula = Any
+DEFAULT_MAX_EVALUATIONS = 100_000
+
+
+def _term(term: Any, env: Mapping[str, Any]) -> Any:
+    if isinstance(term, dict):
+        if set(term) != {"var"} or not isinstance(term["var"], str) or not term["var"]:
+            raise ValueError("Variable terms must be exactly {'var': non-empty-name}")
+        if term["var"] not in env:
+            raise ValueError(f"Unbound variable: {term['var']}")
+        return env[term["var"]]
+    if term is None or isinstance(term, (str, int, float, bool)):
+        return term
+    raise ValueError(f"Unsupported term: {term!r}")
+
+
+def _validate_structure(structure: Mapping[str, Any]) -> None:
+    if not isinstance(structure, Mapping):
+        raise ValueError("Structure must be a mapping")
+    domains = structure.get("domains")
+    predicates = structure.get("predicates")
+    if not isinstance(domains, Mapping) or not isinstance(predicates, Mapping):
+        raise ValueError("Structure requires domains and predicates mappings")
+    for name, members in domains.items():
+        if not isinstance(name, str) or not name or not isinstance(members, (list, tuple)):
+            raise ValueError("Each domain must have a name and a finite list/tuple of members")
+        try:
+            if len(set(members)) != len(members):
+                raise ValueError(f"Duplicate member in domain {name!r}")
+        except TypeError as exc:
+            raise ValueError(f"Domain {name!r} members must be hashable scalars") from exc
+        if any(x is None or not isinstance(x, (str, int, float, bool)) for x in members):
+            raise ValueError(f"Domain {name!r} members must be non-null scalar values")
+    for name, facts in predicates.items():
+        if not isinstance(name, str) or not name or not isinstance(facts, (list, tuple, set, frozenset)):
+            raise ValueError("Each predicate must have a name and a finite collection of tuples")
+        for fact in facts:
+            if not isinstance(fact, (list, tuple)):
+                raise ValueError(f"Predicate fact for {name!r} must be a tuple/list")
+            if any(x is None or not isinstance(x, (str, int, float, bool)) for x in fact):
+                raise ValueError(f"Predicate fact for {name!r} contains an invalid term")
+
+
+def evaluate_finite(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS) -> bool:
+    """Evaluate a formula in a finite interpretation; raise on invalid or over-budget input."""
+    _validate_structure(structure)
+    if not isinstance(max_evaluations, int) or isinstance(max_evaluations, bool) or max_evaluations < 1:
+        raise ValueError("max_evaluations must be a positive integer")
+    counter = [0]
+
+    def visit(node: Formula, env: dict[str, Any]) -> bool:
+        counter[0] += 1
+        if counter[0] > max_evaluations:
+            raise ValueError("Finite evaluation budget exceeded")
+        if isinstance(node, bool):
+            return node
+        if not isinstance(node, dict) or not isinstance(node.get("op"), str):
+            raise ValueError(f"Invalid predicate-logic expression: {node!r}")
+        op = node["op"]
+        if op == "pred":
+            if set(node) != {"op", "name", "args"} or not isinstance(node["name"], str) or not node["name"]:
+                raise ValueError("Predicate expression requires op, name, and args")
+            if node["name"] not in structure["predicates"]:
+                raise ValueError(f"Undeclared predicate: {node['name']}")
+            args = node["args"]
+            if not isinstance(args, list) or not args:
+                raise ValueError("Predicate args must be a non-empty list")
+            values = tuple(_term(arg, env) for arg in args)
+            return values in {tuple(fact) for fact in structure["predicates"][node["name"]]}
+        if op == "eq":
+            if set(node) != {"op", "left", "right"}:
+                raise ValueError("Equality requires left and right")
+            return _term(node["left"], env) == _term(node["right"], env)
+        if op == "not":
+            if set(node) != {"op", "arg"}:
+                raise ValueError("not requires one arg")
+            return not visit(node["arg"], env)
+        if op in {"and", "or"}:
+            args = node.get("args")
+            if set(node) != {"op", "args"} or not isinstance(args, list) or len(args) < 2:
+                raise ValueError(f"{op} requires at least two args")
+            values = [visit(arg, env) for arg in args]
+            return all(values) if op == "and" else any(values)
+        if op in {"implies", "iff", "xor"}:
+            if set(node) != {"op", "left", "right"}:
+                raise ValueError(f"{op} requires left and right")
+            left, right = visit(node["left"], env), visit(node["right"], env)
+            return (not left or right) if op == "implies" else (left == right if op == "iff" else left != right)
+        if op in {"forall", "exists"}:
+            if set(node) != {"op", "var", "domain", "body"}:
+                raise ValueError(f"{op} requires var, domain, and body")
+            var, domain = node["var"], node["domain"]
+            if not isinstance(var, str) or not var or not isinstance(domain, str) or domain not in structure["domains"]:
+                raise ValueError("Quantifier has invalid variable or undeclared domain")
+            members = structure["domains"][domain]
+            outcomes = []
+            for member in members:
+                scoped = dict(env)
+                scoped[var] = member
+                outcomes.append(visit(node["body"], scoped))
+                if op == "forall" and not outcomes[-1]:
+                    return False
+                if op == "exists" and outcomes[-1]:
+                    return True
+            return op == "forall"
+        raise ValueError(f"Unsupported predicate-logic operator: {op!r}")
+
+    return visit(formula, {})
+
+
+def satisfies_all(formula: Formula, structure: Mapping[str, Any], *, max_evaluations: int = DEFAULT_MAX_EVALUATIONS) -> bool:
+    return evaluate_finite(formula, structure, max_evaluations=max_evaluations)

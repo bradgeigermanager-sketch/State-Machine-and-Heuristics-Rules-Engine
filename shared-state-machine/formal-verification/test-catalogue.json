@@ -1,6 +1,6 @@
 {
   "catalogue_id": "USMS-FORMAL-TEST-CATALOGUE",
-  "catalogue_version": "1.0.0-draft.1",
+  "catalogue_version": "1.0.0-draft.2",
   "specification_version": "1.0.0-draft.1",
   "status": "draft",
   "description": "Reusable formal logic, state-machine, policy, evidence, temporal, adversarial and integration test definitions. Catalogue entries are specifications, not assertions that every test is already executable.",
@@ -274,8 +274,8 @@
       "title": "Universal quantification",
       "intent": "A universal claim holds only when every modeled member satisfies the predicate.",
       "expected_result": "ALL_MEMBERS_SATISFY",
-      "implementation_status": "planned",
-      "verification_layer": "predicate-logic"
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
     },
     {
       "id": "FO-002",
@@ -283,8 +283,8 @@
       "title": "Existential quantification",
       "intent": "An existential claim requires a concrete witness.",
       "expected_result": "WITNESS_REQUIRED",
-      "implementation_status": "planned",
-      "verification_layer": "predicate-logic"
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
     },
     {
       "id": "FO-003",
@@ -292,8 +292,8 @@
       "title": "Empty universal domain",
       "intent": "Universal quantification over an empty domain follows declared vacuous-truth semantics.",
       "expected_result": "TRUE",
-      "implementation_status": "planned",
-      "verification_layer": "predicate-logic"
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
     },
     {
       "id": "FO-004",
@@ -301,8 +301,8 @@
       "title": "Empty existential domain",
       "intent": "Existential quantification over an empty domain is false.",
       "expected_result": "FALSE",
-      "implementation_status": "planned",
-      "verification_layer": "predicate-logic"
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
     },
     {
       "id": "FO-005",
@@ -310,8 +310,8 @@
       "title": "Quantifier negation",
       "intent": "NOT FORALL x P(x) is equivalent to EXISTS x NOT P(x).",
       "expected_result": "EQUIVALENT",
-      "implementation_status": "planned",
-      "verification_layer": "predicate-logic"
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
     },
     {
       "id": "FO-006",
@@ -328,8 +328,8 @@
       "title": "Entity identity",
       "intent": "Distinct entity identifiers are not conflated by matching attributes alone.",
       "expected_result": "DISTINCT",
-      "implementation_status": "planned",
-      "verification_layer": "predicate-logic"
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
     },
     {
       "id": "FO-008",
@@ -337,8 +337,8 @@
       "title": "Relationship direction",
       "intent": "Directed relations are not assumed symmetric.",
       "expected_result": "DIRECTION_PRESERVED",
-      "implementation_status": "planned",
-      "verification_layer": "predicate-logic"
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
     },
     {
       "id": "FO-009",
@@ -346,8 +346,8 @@
       "title": "Scope restriction",
       "intent": "A predicate applies only within its declared scope.",
       "expected_result": "OUT_OF_SCOPE",
-      "implementation_status": "planned",
-      "verification_layer": "predicate-logic"
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
     },
     {
       "id": "FO-010",

@@ -1,6 +1,6 @@
 {
   "gate_policy_id": "USMS-VERIFICATION-GATE",
-  "policy_version": "1.0.0-draft.1",
+  "policy_version": "1.0.0-draft.2",
   "default_mode": "fail_closed",
   "allowed_result_for_required_test": "PASS",
   "required_report_fields": [
@@ -26,7 +26,15 @@
         "TV-002",
         "TV-003",
         "TV-004",
-        "TV-006"
+        "TV-006",
+        "FO-001",
+        "FO-002",
+        "FO-003",
+        "FO-004",
+        "FO-005",
+        "FO-007",
+        "FO-008",
+        "FO-009"
       ]
     },
     {
@@ -48,7 +56,15 @@
         "IN-002",
         "IN-011",
         "AD-008",
-        "AD-011"
+        "AD-011",
+        "FO-001",
+        "FO-002",
+        "FO-003",
+        "FO-004",
+        "FO-005",
+        "FO-007",
+        "FO-008",
+        "FO-009"
       ]
     }
   ],
