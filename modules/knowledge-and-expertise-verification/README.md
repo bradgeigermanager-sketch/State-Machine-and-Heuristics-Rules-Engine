@@ -301,3 +301,16 @@ Run focused tests with:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_care_assessment.py' -v
 ```
+
+
+## Harm, conduct, risk, non-prevention, and liability
+
+`harm-conduct-risk-and-liability.md` separates harm characterization, deliberate conduct, knowing risk-taking, carelessness, accident, unavoidable outcomes, duties to act, risk acceptance, prevention/remediation, and legal liability. It expressly prevents treating non-prevention as automatic consent, endorsement, risk acceptance, or liability, and prevents treating protective or remedial action as an automatic admission.
+
+The evaluator is `python/harm_liability.py`; regression tests are in `python/test_harm_liability.py`; RDF non-entailments are in `harm-liability-rules.ttl`; representative cases are in `harm-liability-test-vectors.json`. Liability checks require an identified jurisdiction-specific regime and its elements; the evaluator supports structured review, not legal adjudication.
+
+Run focused tests with:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_harm_liability.py' -v
+```
