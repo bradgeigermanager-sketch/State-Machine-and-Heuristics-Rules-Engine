@@ -275,3 +275,16 @@ Run the added tests with:
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_direction_rationale.py' -v
 ```
 
+
+
+## Counterproductivity and unintended consequences
+
+`counterproductivity-and-unintended-consequences.md` adds an evidence-aware check of whether an action advances its intended legitimate objectives in practice. It evaluates mechanisms, baselines and alternatives, direct and indirect effects, time horizons, opportunity costs, distribution of burdens, dependencies, displaced work, learning/capability effects, and feedback/stop conditions.
+
+The evaluator is `python/counterproductivity.py`; regression tests are in `python/test_counterproductivity.py`; RDF non-entailments are in `counterproductivity-rules.ttl`; representative cases are in `counterproductivity-test-vectors.json`. Findings of counterproductivity require reliable evidence and scoped causal support; uncertain causation remains UNKNOWN, and counterproductivity does not imply deceptive intent or culpability.
+
+Run the focused tests with:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_counterproductivity.py' -v
+```
