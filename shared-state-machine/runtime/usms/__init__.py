@@ -10,10 +10,11 @@ from .formal_logic import (
 from .predicate_logic import evaluate_finite, find_witness
 from .models import DispatchResult, Event, GuardResult
 from .postgres import PostgresRuntimeAdapter
+from .verification import HmacAttestationVerifier
 
 __all__ = [
     "MachineEngine", "Event", "GuardResult", "DispatchResult", "PostgresRuntimeAdapter",
-    "InMemoryJournal", "JsonlJournal", "DefinitionError",
+    "InMemoryJournal", "JsonlJournal", "DefinitionError", "HmacAttestationVerifier",
     "atoms", "evaluate", "evaluate_three_valued", "is_satisfiable",
     "is_tautology", "is_contradiction", "entails", "counterexample", "equivalent",
     "evaluate_finite", "find_witness",
