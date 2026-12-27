@@ -75,3 +75,41 @@
 # Deliberately absent: no property chain or class axiom converts an expectation,
 # exposure, credential, familiarity, competence, or expertise into another state
 # or into AuthorityGrant.
+
+
+# Transition periods and time-dependent expectation phases.
+:TransitionPeriod a owl:Class .
+:TransitionRule a owl:Class .
+:ExpectationPhase a owl:Class .
+:PeriodState a owl:Class .
+:periodKind a owl:ObjectProperty .
+:periodPurpose a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodTrigger a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodStartsAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:plannedEndsAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:closureCondition a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodReviewAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:periodState a owl:ObjectProperty ; rdfs:range :PeriodState .
+:affectsExpectation a owl:ObjectProperty ; rdfs:range :KnowledgeExpectation .
+:expectationPhase a owl:ObjectProperty ; rdfs:range :ExpectationPhase .
+:phaseThreshold a owl:DatatypeProperty ; rdfs:range xsd:string .
+:phaseMilestone a owl:DatatypeProperty ; rdfs:range xsd:string .
+:minimumSafeBaseline a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:periodDecisionMaker a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodNotice a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodVersion a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodClosedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+
+:OnboardingPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:WarmUpPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:AcclimationPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:TrainingPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:ProbationPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:GracePeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:CooldownPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:CoolingOffPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:SuspensionPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:ReentryPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:HandoverPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:OffboardingPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
