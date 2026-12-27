@@ -21,7 +21,7 @@ def canonical_json(value: Any) -> bytes:
 
 
 class ReplayStore(Protocol):
-    def consume(self, issuer: str, run_id: str, expires_at: datetime) -> bool: ...
+    def consume(self, issuer: str, run_id: str, expires_at: datetime, authorization: Mapping[str, Any]) -> bool: ...
 
 
 class InMemoryReplayStore:
@@ -29,7 +29,7 @@ class InMemoryReplayStore:
     def __init__(self):
         self._seen = set()
 
-    def consume(self, issuer, run_id, expires_at):
+    def consume(self, issuer, run_id, expires_at, authorization):
         key = (issuer, run_id)
         if key in self._seen:
             return False
@@ -153,8 +153,8 @@ class VerificationAuthority:
         if not isinstance(run_id, str) or not run_id:
             raise VerificationDenied("missing run ID")
         expires = generated + self.max_report_age
-        if not self.replay_store.consume(key_id, run_id, expires):
-            raise VerificationDenied("report replay detected")
+        if expires <= now:
+            raise VerificationDenied("verification report has expired")
         attestation = {
             "decision": "ALLOW", "profile_id": profile_id, "machine_id": definition["machine_id"],
             "machine_version": definition["machine_version"],
@@ -167,6 +167,19 @@ class VerificationAuthority:
         attestation["attestation_signature"] = hmac.new(
             self.attestation_key, canonical_json(attestation), hashlib.sha256
         ).hexdigest()
+        authorization_record = {
+            "profile_id": profile_id,
+            "machine_id": definition["machine_id"],
+            "machine_version": definition["machine_version"],
+            "machine_definition_sha256": machine_definition_sha256,
+            "audience": audience,
+            "report_generated_at": generated,
+            "issued_at": now,
+            "decision": "ALLOW",
+            "attestation_sha256": hashlib.sha256(canonical_json(attestation)).hexdigest(),
+        }
+        if not self.replay_store.consume(key_id, run_id, expires, authorization_record):
+            raise VerificationDenied("report replay detected")
         return attestation
 
 
