@@ -1,0 +1,48 @@
+@prefix : <https://example.org/knowledge-expertise/absence-evidence#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://example.org/knowledge-expertise/absence-evidence> a owl:Ontology ;
+  rdfs:label "Absence of evidence and non-applicability rules" .
+
+:ObservationState a owl:Class .
+:Finding a owl:Class .
+:EvidenceRecord a owl:Class .
+:NotPerformed a :ObservationState .
+:NotApplicable a :ObservationState .
+:NotRequired a :ObservationState .
+:NotAvailable a :ObservationState .
+:NotRecorded a :ObservationState .
+:NotDetected a :ObservationState .
+:NegativeResult a :ObservationState .
+:ObservedPositive a :ObservationState .
+:Unknown a :ObservationState .
+:Conflicted a :ObservationState .
+:Supported a :Finding .
+:Refuted a :Finding .
+:Undetermined a :Finding .
+:ApplicabilityUndetermined a :Finding .
+
+:hasObservationState a owl:ObjectProperty ;
+  rdfs:domain :EvidenceRecord ; rdfs:range :ObservationState .
+:hasFinding a owl:ObjectProperty ;
+  rdfs:domain :EvidenceRecord ; rdfs:range :Finding .
+:hasMethod a owl:ObjectProperty .
+:appliesToScope a owl:ObjectProperty .
+:hasProvenance a owl:ObjectProperty .
+:hasDetectionLimit a owl:DatatypeProperty .
+:hasTimeWindow a owl:DatatypeProperty .
+:methodValid a owl:DatatypeProperty .
+:sufficientlySensitive a owl:DatatypeProperty .
+:wasRequired a owl:DatatypeProperty .
+:wasApplicable a owl:DatatypeProperty .
+
+# Deliberately no property chain or axiom converting missing/not-performed
+# observations into a negative result or a substantive finding.
+:NotPerformed rdfs:comment "No test occurred; this state entails no test result." .
+:NotApplicable rdfs:comment "Procedure does not govern this case; not pass, fail, or waiver." .
+:NotDetected rdfs:comment "A method did not detect a target; non-detection is not absence." .
+:NotRecorded rdfs:comment "No record is available; occurrence remains undetermined." .
+:NegativeResult rdfs:comment "A bounded result requiring valid method, applicability, scope, time, sensitivity, and provenance." .
+:Undetermined rdfs:comment "Application-level unknown; absence alone cannot entail this finding's opposite." .
