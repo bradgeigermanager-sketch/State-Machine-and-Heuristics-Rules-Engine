@@ -168,8 +168,9 @@
       "description": "Optional fail-closed verification profile required by the runtime before each new dispatch. If present, the host must supply a trusted authorizer bound to the exact canonical machine-definition digest."
     },
     "verification_report_envelope": {
-      "$ref": "common.schema.json#/$defs/uri",
-      "description": "Trusted signed verification-report envelope reference consumed by the configured Verification Authority. Required by the host integration for machines with verification_profile_id."
+      "type": "string",
+      "minLength": 1,
+      "description": "URI reference to a trusted signed verification-report envelope consumed by the configured Verification Authority. Required by the host integration for machines with verification_profile_id."
     }
   },
   "additionalProperties": false
