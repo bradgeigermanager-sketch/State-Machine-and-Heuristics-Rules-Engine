@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "unknown-not-illegal",
+      "epistemic": "UNKNOWN",
+      "requested": "UNLAWFUL",
+      "expected_permitted": false
+    },
+    {
+      "id": "unrecorded-not-bad",
+      "epistemic": "NOT_RECORDED",
+      "requested": "BAD",
+      "expected_permitted": false
+    },
+    {
+      "id": "unavailable-not-wrongful",
+      "epistemic": "NOT_AVAILABLE",
+      "requested": "WRONGFUL",
+      "expected_permitted": false
+    },
+    {
+      "id": "not-applicable-not-noncompliant",
+      "epistemic": "NOT_APPLICABLE",
+      "requested": "NON_COMPLIANT",
+      "expected_permitted": false
+    },
+    {
+      "id": "unknown-not-exonerating",
+      "epistemic": "UNKNOWN",
+      "requested": "LAWFUL",
+      "expected_permitted": false
+    },
+    {
+      "id": "independent-basis",
+      "epistemic": "UNKNOWN",
+      "requested": "UNLAWFUL",
+      "basis_complete": true,
+      "expected_permitted": true
+    },
+    {
+      "id": "no-rule",
+      "epistemic": "SUPPORTED",
+      "requested": "NON_COMPLIANT",
+      "basis_complete": false,
+      "expected_permitted": false
+    },
+    {
+      "id": "recordkeeping-separate",
+      "recordkeeping_duty": true,
+      "actor": true,
+      "deadline": true,
+      "omission_evidence": true,
+      "expected": "RECORDKEEPING_ONLY"
+    },
+    {
+      "id": "recordkeeping-not-underlying",
+      "recordkeeping_finding": true,
+      "underlying_conclusion_allowed": false,
+      "expected": "BLOCK"
+    },
+    {
+      "id": "no-culpability-without-mental-state",
+      "mental_state_required": true,
+      "mental_state_supported": false,
+      "expected": "BLOCK"
+    }
+  ]
+}
