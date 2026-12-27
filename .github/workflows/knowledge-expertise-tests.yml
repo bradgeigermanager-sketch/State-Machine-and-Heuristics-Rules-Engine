@@ -117,7 +117,8 @@ jobs:
           if causal_vectors.get("schema_version") != "1.0" or not causal_vectors.get("cases"):
               raise SystemExit("Causal attribution test vectors are missing or malformed")
           print(f"Parsed {len(causal_data)} causal-attribution triples and {len(causal_vectors['cases'])} causal-attribution vectors")
-\n          print(f"Parsed {len(data)} ontology triples and {sum(parsed.values())} rule triples; "
+
+          print(f"Parsed {len(data)} ontology triples and {sum(parsed.values())} rule triples; "
                 f"validated {len(vectors['cases'])} transition taxonomy vectors and "
                 f"{len(model_vectors['cases'])} compositional model-checking vectors and "
                 f"{len(association_vectors['cases'])} association inference vectors")
