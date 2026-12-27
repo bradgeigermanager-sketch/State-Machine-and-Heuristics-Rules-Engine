@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "no-existing",
+      "expected_action": "RETRIEVE_AND_VERIFY"
+    },
+    {
+      "id": "matching-verified",
+      "expected_action": "REUSE_EXISTING"
+    },
+    {
+      "id": "version-mismatch",
+      "expected_action": "RETRIEVE_OR_RESOLVE_VERSION"
+    },
+    {
+      "id": "unverified-existing",
+      "expected_action": "VERIFY_EXISTING_FIRST"
+    },
+    {
+      "id": "purpose-not-authorized",
+      "expected_action": "OBTAIN_PURPOSE_AUTHORIZATION"
+    },
+    {
+      "id": "missing-segment",
+      "expected_action": "ACQUIRE_MISSING_SEGMENTS"
+    },
+    {
+      "id": "access-denied",
+      "expected_action": "DENY_ACCESS"
+    },
+    {
+      "id": "copy-restricted",
+      "expected_action": "RETRIEVE_WITHOUT_COPY"
+    },
+    {
+      "id": "derivative-no-map",
+      "expected_action": "RESTORE_SOURCE_MAPPING"
+    },
+    {
+      "id": "limitations-unrecorded",
+      "expected_action": "RECORD_LIMITATIONS"
+    },
+    {
+      "id": "stale-source",
+      "expected_action": "CHECK_CURRENCY"
+    }
+  ]
+}\n
