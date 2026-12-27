@@ -254,3 +254,10 @@ The framework distinguishes plural organizational aims and constraints, requires
 `advice-integrity-and-misleading-support.md` distinguishes factual error, reasoning error, material omission, misrepresentation, deceptive conduct, conflict of interest, competence/scope failure, staleness, reasonable disagreement, and good-faith uncertainty. Supportive tone, confidence, credentials, or claimed loyalty do not establish validity. Conversely, an error does not alone establish deception or bad faith. Advice is checked against traceable sources, reasoning, contrary evidence, omissions, uncertainty, competence, authority, conflicts, and changed conditions.
 
 The executable evaluator is `python/advice_integrity.py`; regression tests are in `python/test_advice_integrity.py`; RDF non-entailments are in `advice-integrity-rules.ttl`. Advice quality, intent, evidence state, and actual reliance remain separate dimensions.
+
+
+## Informed agency and non-coercive support
+
+`informed-agency-and-non-coercive-support.md` develops the principle that assistance should improve informed understanding and decision capability, not merely secure agreement or compliance. It distinguishes information, advice, instruction, authorization, decision, persuasion, and coercion; sets expectations for explaining evidence, alternatives, risks, uncertainty, competence limits, conflicts, decision rights, and correction; and treats pressure indicators as prompts for inquiry rather than automatic proof of misconduct.
+
+The reference evaluator is `python/informed_agency.py`, with regression tests in `python/test_informed_agency.py` and RDF non-entailments in `informed-agency-rules.ttl`. It keeps agency, pressure, authority, voluntariness, and evidence status separate. In particular, expertise does not create authority, acceptance does not prove understanding, refusal does not prove incompetence, and compliance does not prove agreement.
