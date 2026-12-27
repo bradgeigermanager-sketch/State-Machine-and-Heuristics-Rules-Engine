@@ -56,16 +56,16 @@ class MissingnessNormativeGuardrailTests(unittest.TestCase):
             EpistemicStatus.SUPPORTED, NormativeStatus.CULPABLE, b2).permitted)
 
     def test_recordkeeping_omission_requires_separate_duty_proof(self):
-        r = evaluate_recordkeeping_omission(True, True, True, True)
+        r = evaluate_recordkeeping_omission(True, True, True, True, False, True, True)
         self.assertTrue(r.permitted)
         self.assertEqual(r.status, NormativeStatus.NON_COMPLIANT)
 
     def test_recordkeeping_exception_blocks_omission_finding(self):
         self.assertFalse(evaluate_recordkeeping_omission(
-            True, True, True, True, exception_or_extension=True).permitted)
+            True, True, True, True, exception_or_extension=True, procedure_satisfied=True, authority_competent=True).permitted)
 
     def test_recordkeeping_finding_does_not_transfer_to_underlying_conduct(self):
-        record = evaluate_recordkeeping_omission(True, True, True, True)
+        record = evaluate_recordkeeping_omission(True, True, True, True, procedure_satisfied=True, authority_competent=True)
         underlying = underlying_conduct_conclusion_from_recordkeeping(record)
         self.assertFalse(underlying.permitted)
         self.assertEqual(underlying.status, NormativeStatus.NONE)
