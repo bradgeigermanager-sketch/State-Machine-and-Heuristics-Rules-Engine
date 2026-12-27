@@ -126,6 +126,7 @@ class AdjustmentEvaluation:
     accepted: bool
     changes_period_clock: bool
     effective_end: Optional[datetime]
+    requires_quantification: bool
     reasons: tuple[str, ...]
 
 
@@ -138,6 +139,7 @@ def evaluate_adjustments(original_end: Optional[datetime],
     end = original_end
     accepted_any = False
     clock_changed = False
+    requires_quantification = False
     reasons = []
     for event in sorted(adjustments, key=lambda item: item.occurred_at):
         if expectation_id not in event.affected_expectations:
@@ -156,8 +158,8 @@ def evaluate_adjustments(original_end: Optional[datetime],
         elif event.kind == AdjustmentKind.INTERRUPTION:
             accepted_any = True
             if event.pause_clock:
-                clock_changed = True
-                reasons.append("Explicitly approved interruption pauses the period clock only for the named expectation; duration must be separately quantified.")
+                requires_quantification = True
+                reasons.append("A pause is authorized for the named expectation, but the adjusted end remains unknown until the paused duration is quantified and recorded.")
             else:
                 reasons.append("Interruption recorded; no automatic pause or deadline reset.")
         elif event.kind == AdjustmentKind.RESUMPTION:
@@ -176,7 +178,7 @@ def evaluate_adjustments(original_end: Optional[datetime],
             reasons.append("Approved early closure applied.")
     if not reasons:
         reasons.append("No applicable, effective adjustments were supplied.")
-    return AdjustmentEvaluation(accepted_any, clock_changed, end, tuple(reasons))
+    return AdjustmentEvaluation(accepted_any, clock_changed, end, requires_quantification, tuple(reasons))
 
 
 @dataclass(frozen=True)
