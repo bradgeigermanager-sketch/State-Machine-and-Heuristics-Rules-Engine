@@ -80,8 +80,8 @@ def evaluate_care(record: CareRecord) -> Assessment:
             return Assessment(State.UNKNOWN, Action.REPAIR_AND_LEARN,
                               ("harm or near miss occurred despite recorded precautions; examine residual risks and system conditions without presuming carelessness",),
                               _NON_ENTAILMENTS)
-        return Assessment(State.SUPPORTED, Action.NO_CARE_FAILURE_ESTABLISHED,
-                          ("recorded precautions were taken; this is not proof of perfect care or absence of risk",),
+        return Assessment(State.UNKNOWN, Action.CLARIFY_OR_CHECK,
+                          ("some precautions are recorded, but their adequacy against the applicable standard and circumstances has not been established",),
                           _NON_ENTAILMENTS)
 
     required = {
