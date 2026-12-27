@@ -1,0 +1,45 @@
+@prefix : <https://example.org/knowledge-expertise/missingness-normative#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://example.org/knowledge-expertise/missingness-normative> a owl:Ontology ;
+  rdfs:label "Epistemic missingness and normative conclusion guardrails" .
+
+:EpistemicStatus a owl:Class .
+:NormativeStatus a owl:Class .
+:EvidenceRecord a owl:Class .
+:NormativeClaim a owl:Class .
+:NotRecorded a :EpistemicStatus .
+:NotAvailable a :EpistemicStatus .
+:NotPerformed a :EpistemicStatus .
+:NotApplicable a :EpistemicStatus .
+:Unknown a :EpistemicStatus .
+:NotDetected a :EpistemicStatus .
+:Conflicted a :EpistemicStatus .
+:Unlawful a :NormativeStatus .
+:Lawful a :NormativeStatus .
+:NonCompliant a :NormativeStatus .
+:Compliant a :NormativeStatus .
+:Wrongful a :NormativeStatus .
+:Improper a :NormativeStatus .
+:Bad a :NormativeStatus .
+:Culpable a :NormativeStatus .
+
+:hasEpistemicStatus a owl:ObjectProperty ;
+  rdfs:domain :EvidenceRecord ; rdfs:range :EpistemicStatus .
+:hasNormativeConclusion a owl:ObjectProperty ;
+  rdfs:domain :NormativeClaim ; rdfs:range :NormativeStatus .
+:hasIndependentRule a owl:ObjectProperty .
+:hasApplicabilityDetermination a owl:ObjectProperty .
+:hasElementEvidence a owl:ObjectProperty .
+:hasCompetentAuthority a owl:ObjectProperty .
+
+# No axiom or property chain maps an epistemic status to a normative status.
+# The absence of a record/triple is not a negative fact under OWL semantics.
+:NotRecorded rdfs:comment "Does not entail unlawful, wrongful, bad, non-compliant, or their opposites." .
+:NotAvailable rdfs:comment "Source unavailability does not establish the source's contents or a normative conclusion." .
+:Unknown rdfs:comment "Undetermined is neither adverse proof nor exoneration." .
+:NotApplicable rdfs:comment "A non-applicable procedure is not a failed requirement." .
+:NonCompliant rdfs:comment "Requires independent applicable duty, defined elements, evidence, attribution, and procedure." .
+:Culpable rdfs:comment "Requires a separately defined culpability standard and evidence of any required mental state." .
