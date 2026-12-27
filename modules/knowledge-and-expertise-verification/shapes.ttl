@@ -56,3 +56,20 @@
   sh:property [ sh:path :adjustmentBasis ; sh:datatype xsd:string ; sh:minCount 1 ] ;
   sh:property [ sh:path :adjustmentReason ; sh:datatype xsd:string ; sh:minCount 1 ] ;
   sh:property [ sh:path :adjustmentAffects ; sh:minCount 1 ] .
+
+:AdverseFindingShape a sh:NodeShape ;
+  sh:targetClass :AllegedBreachAssessment ;
+  sh:property [ sh:path :explicitExpectation ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationEstablished ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationApplicable ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationCommunicated ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :criterionDefined ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :effectiveFrom ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :reasonableOpportunityEstablished ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :transitionPhaseResolved ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :evidenceReliable ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :evidenceProvenanceRecorded ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :assessmentMethodValid ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :assessorImpartial ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :subjectResponseConsidered ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :materialExceptionsConsidered ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
