@@ -366,3 +366,16 @@ Run focused tests:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_distress_assessment.py' -v
 ```
+
+
+## Analysis integrity under interventions and changing conditions
+
+`analysis-integrity-under-interventions-and-changing-conditions.md` addresses calculation and analysis errors caused by stale assumptions, modified inputs, diverted people or resources, changed circumstances, denominator shifts, confounding, feedback, spillovers, and failure to account for intervention effects. It requires changes to be identified, attributed, incorporated or shown irrelevant, and material outputs to be recalculated or qualified.
+
+The evaluator is `python/analysis_integrity.py`; regression tests are in `python/test_analysis_integrity.py`; RDF guardrails are in `analysis-integrity-rules.ttl`; representative cases are in `analysis-integrity-test-vectors.json`. It preserves the distinction between analytical defect, causal attribution, responsibility, and legal liability.
+
+Run focused tests:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_analysis_integrity.py' -v
+```
