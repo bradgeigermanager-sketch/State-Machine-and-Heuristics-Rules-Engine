@@ -90,3 +90,36 @@ def test_attestation_verifier_checks_signature_and_expiry(tmp_path):
     expired_at = datetime.now(timezone.utc) + timedelta(days=1)
     assert not verify_attestation(attestation, trusted_keys={"runtime-authority": ATTESTATION_KEY},
                                   now=expired_at, expected_audience="usms-runtime:authority.test")
+
+class MemoryAudit:
+    def __init__(self):
+        self.records = []
+    def record(self, item):
+        self.records.append(dict(item))
+
+
+def test_authority_audits_allow_and_block_decisions(tmp_path):
+    authority, definition, digest, report, path = fixture_authority(tmp_path)
+    audit = MemoryAudit()
+    authority.audit_log = audit
+    authority(definition, "logic-evaluation", digest)
+    assert audit.records[-1]["decision"] == "ALLOW"
+    assert audit.records[-1]["attestation_sha256"]
+    report["machine_definition_sha256"] = "c" * 64
+    path.write_text(json.dumps(VerificationAuthority.sign_report(
+        report, issuer_key_id="ci-issuer", issuer_key=ISSUER_KEY
+    )))
+    with pytest.raises(VerificationDenied):
+        authority(definition, "logic-evaluation", digest)
+    assert audit.records[-1]["decision"] == "BLOCK"
+    assert audit.records[-1]["reason_code"] == "VerificationDenied"
+
+
+def test_authority_fails_closed_when_decision_audit_is_unavailable(tmp_path):
+    authority, definition, digest, _, _ = fixture_authority(tmp_path)
+    class BrokenAudit:
+        def record(self, item):
+            raise RuntimeError("database unavailable")
+    authority.audit_log = BrokenAudit()
+    with pytest.raises(VerificationDenied, match="durably audited"):
+        authority(definition, "logic-evaluation", digest)
