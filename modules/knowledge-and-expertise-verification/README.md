@@ -88,3 +88,16 @@ A supported competence or expertise assessment may satisfy a policy-defined qual
 ## Limits
 
 This module is a decision-support and system-design framework, not a universal credentialing standard, psychological diagnosis, legal determination, or substitute for domain-specific assessment. Thresholds, freshness windows, and required evidence must be configured for the actual risk and context.
+
+
+## Converse reasoning
+
+`converse-principles.md` classifies proposed reverse inferences as VALID, CONDITIONAL, INVALID, or ORTHOGONAL. The machine-readable catalogue is `converse-rules.ttl`; guarded cases are in `converse-test-vectors.json`.
+
+The executable policy layer in `python/knowledge_expertise.py` deliberately treats missing guard conditions as UNKNOWN. It never promotes an invalid or orthogonal converse into a conclusion. A guarded failed assessment yields only a scoped REFUTED result; it is not a general judgment about the subject.
+
+Run the complete suite:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -v
+```
