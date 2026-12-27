@@ -9,6 +9,8 @@ from typing import Any
 
 Formula = Any
 DEFAULT_MAX_EVALUATIONS = 100_000
+MAX_DOMAIN_MEMBERS = 10_000
+MAX_PREDICATE_FACTS = 100_000
 
 
 def _term(term: Any, env: Mapping[str, Any]) -> Any:
@@ -33,6 +35,8 @@ def _validate_structure(structure: Mapping[str, Any]) -> None:
     for name, members in domains.items():
         if not isinstance(name, str) or not name or not isinstance(members, (list, tuple)):
             raise ValueError("Each domain must have a name and a finite list/tuple of members")
+        if len(members) > MAX_DOMAIN_MEMBERS:
+            raise ValueError(f"Domain {name!r} exceeds member limit")
         try:
             if len(set(members)) != len(members):
                 raise ValueError(f"Duplicate member in domain {name!r}")
@@ -43,6 +47,8 @@ def _validate_structure(structure: Mapping[str, Any]) -> None:
     for name, facts in predicates.items():
         if not isinstance(name, str) or not name or not isinstance(facts, (list, tuple, set, frozenset)):
             raise ValueError("Each predicate must have a name and a finite collection of tuples")
+        if len(facts) > MAX_PREDICATE_FACTS:
+            raise ValueError(f"Predicate {name!r} exceeds fact limit")
         for fact in facts:
             if not isinstance(fact, (list, tuple)):
                 raise ValueError(f"Predicate fact for {name!r} must be a tuple/list")

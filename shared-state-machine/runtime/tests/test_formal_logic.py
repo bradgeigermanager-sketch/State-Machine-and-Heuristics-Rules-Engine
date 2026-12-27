@@ -188,3 +188,8 @@ def test_irrelevant_premise_preserves_entailment():
 
 def test_three_valued_negation_preserves_unknown():
     assert evaluate_three_valued(["not","p"],{"p":None}) is None
+
+def test_propositional_atom_limit_is_enforced():
+    formula=["and", *[f"p{i}" for i in range(17)]]
+    with pytest.raises(ValueError,match="atom limit exceeded"):
+        is_satisfiable(formula)

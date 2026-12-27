@@ -90,3 +90,8 @@ def test_inconsistent_predicate_fact_arity_is_rejected():
     bad={"domains":{"people":["ada"]},"predicates":{"Knows":[["ada","ben"],["ada"]]}}
     with pytest.raises(ValueError,match="inconsistent fact arity"):
         evaluate_finite(True,bad)
+
+def test_domain_member_limit_is_enforced():
+    large={"domains":{"people":[str(i) for i in range(10001)]},"predicates":{}}
+    with pytest.raises(ValueError,match="member limit"):
+        evaluate_finite(True,large)

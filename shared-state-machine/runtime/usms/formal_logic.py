@@ -11,6 +11,7 @@ from itertools import product
 from typing import Any
 
 Formula = Any
+MAX_PROPOSITIONAL_ATOMS = 16
 _BINARY = {"implies", "iff", "xor"}
 _NARY = {"and", "or"}
 _UNARY = {"not"}
@@ -121,6 +122,8 @@ def evaluate_three_valued(formula: Formula, valuation: Mapping[str, bool | None]
 def valuations(formulas: Sequence[Formula]):
     """Yield every two-valued assignment for the atoms in formulas."""
     names = sorted({name for formula in formulas for name in atoms(formula)})
+    if len(names) > MAX_PROPOSITIONAL_ATOMS:
+        raise ValueError(f"Propositional atom limit exceeded: {len(names)} > {MAX_PROPOSITIONAL_ATOMS}")
     for values in product((False, True), repeat=len(names)):
         yield dict(zip(names, values))
 

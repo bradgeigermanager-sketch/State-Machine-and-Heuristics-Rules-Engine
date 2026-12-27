@@ -24,3 +24,6 @@ Use adversarial fixtures at trust boundaries: malformed serialization, unexpecte
 ## Resource safety
 
 Set explicit limits for formula nodes/depth, number of atoms, valuations, reachable states, transition expansions, event size, and execution time. Resource exhaustion is not a proof of safety; it is INCONCLUSIVE or ERROR with the bound recorded.
+
+
+The bounded evaluators also cap propositional atom count, finite-domain member count, predicate fact count, formula depth, and total evaluation steps to avoid uncontrolled exhaustive work.
