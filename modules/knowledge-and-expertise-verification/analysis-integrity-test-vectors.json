@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"AI-01","case":"material change omitted from calculation","material_changes_incorporated_or_shown_irrelevant":false,"expected_state":"SUPPORTED","expected_action":"RECOMPUTE"},
+    {"id":"AI-02","case":"resources diverted from evaluated person but not separated","actor_induced_changes_separated_from_external_changes":false,"expected_state":"UNKNOWN"},
+    {"id":"AI-03","case":"denominator or time-window mismatch","units_denominators_and_time_windows_checked":false,"expected_action":"RECOMPUTE"},
+    {"id":"AI-04","case":"spillover effects not assessed","confounding_and_spillovers_assessed":false,"expected_action":"REASSESS_CAUSAL_MODEL"},
+    {"id":"AI-05","case":"missing values assumed unchanged","missingness_and_measurement_limits_assessed":false,"expected_action":"CORRECT_INPUTS"},
+    {"id":"AI-06","case":"change-related error with reliable evidence","error_caused_or_contributed_to_by_change":true,"error_evidence_reliable":true,"expected_state":"SUPPORTED"},
+    {"id":"AI-07","case":"error allegation with unreliable evidence","error_caused_or_contributed_to_by_change":true,"error_evidence_reliable":false,"expected_state":"UNKNOWN"},
+    {"id":"AI-08","case":"high-stakes analysis incomplete","high_stakes":true,"expected_action":"QUALIFY_OR_SUSPEND"},
+    {"id":"AI-09","case":"materially conflicting source values","material_conflict":true,"expected_state":"CONFLICTED"},
+    {"id":"AI-10","case":"downstream decisions not traced","downstream_reliance_traced":false,"expected_action":"TRACE_DOWNSTREAM_RELIANCE"},
+    {"id":"AI-11","case":"no specified defect after scoped validation","independent_validation_completed":true,"expected_state":"REFUTED","expected_action":"NO_SPECIFIED_DEFECT_FOUND"}
+  ]
+}
