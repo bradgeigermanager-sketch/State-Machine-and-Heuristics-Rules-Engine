@@ -6,11 +6,15 @@ Distinguish an explicit expectation from an implied one and from an assumption. 
 
 An implied expectation may be used to guide clarification, planning, and prospective alignment when its basis is sufficiently documented. It must not, by itself, support an adverse finding of fault, unwillingness, incompetence, or breach. Such findings require an explicit and fair standard, reliable evidence, and applicable process. Partial signals produce REVIEW_REQUIRED; conflicting evidence produces CONFLICTED; no adequate signals produce UNSUPPORTED.
 
+An explicit expectation is not itself proof of breach or culpability either. The expectation evaluator answers only whether the standard is sufficiently established for assessment. A separate assessment must establish the applicable duty, notice, capability/opportunity, conduct, reliable evidence, causation where relevant, and consideration of applicable exceptions or defenses. Never convert the existence of a standard directly into a finding against a subject.
+
 ## Interruptions, absence, and resumption
 
 An interruption is an event, not an automatic extension. Record its cause, timing, affected expectations, evidence, and whether an authorized decision-maker explicitly approved a clock pause. Do not assume that illness, leave, system downtime, missing access, reassignment, or delayed training restarts an entire onboarding or assessment period.
 
 A resumption preserves elapsed history. It may require a refreshed plan or a staged re-entry, but the model must not reset the clock or erase prior progress unless an explicit, reasoned, communicated rule authorizes that effect. The effect may differ by expectation: a blocked task may pause while safety, preservation, or communication duties continue.
+
+A pause without a quantified duration does not yield a computable adjusted end. The evaluator must return a quantification requirement rather than guessing. An extension submitted after the original period has elapsed cannot silently revive it; require a separately authorized reopening or a new period. An approved early-closure event may close a period even when it was originally event-closed rather than date-closed.
 
 ## Extensions and early closure
 
@@ -37,4 +41,4 @@ A timeline view should distinguish:
 - what remained unchanged;
 - what is unresolved.
 
-The reference implementation in `python/transition_governance.py` evaluates expectation-basis sufficiency, explicit adjustments, and overlap precedence. It intentionally does not infer a pause duration from an interruption: the duration must be explicitly quantified by a separate approved record.
+The reference implementation in `python/transition_governance.py` evaluates expectation-basis sufficiency, explicit adjustments, and overlap precedence. It intentionally does not infer a pause duration from an interruption: the duration must be explicitly quantified by a separate approved record. It also does not determine breach, fault, or culpability.
