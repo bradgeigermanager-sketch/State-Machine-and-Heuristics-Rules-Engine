@@ -1,0 +1,45 @@
+@prefix : <https://example.org/state-machine/care-assessment#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:CareAssessmentOntology a owl:Ontology ;
+  rdfs:comment "Vocabulary and non-entailment guardrails for reasonable care, foreseeable risk, precautions, system conditions, and preventable impact." .
+
+:CareStandard a owl:Class .
+:ActorRole a owl:Class .
+:AvailableInformation a owl:Class .
+:Warning a owl:Class .
+:ForeseeableRisk a owl:Class .
+:RiskAssessment a owl:Class .
+:ReasonablePrecaution a owl:Class .
+:PrecautionOmission a owl:Class .
+:CapacityAndOpportunity a owl:Class .
+:SystemConstraint a owl:Class .
+:AdverseOutcome a owl:Class .
+:NearMiss a owl:Class .
+:CausalContribution a owl:Class .
+:Remediation a owl:Class .
+:LearningAction a owl:Class .
+
+:assessedAgainst a owl:ObjectProperty .
+:hasRole a owl:ObjectProperty .
+:hadAvailableInformation a owl:ObjectProperty .
+:wasWarnedBy a owl:ObjectProperty .
+:identifiedRisk a owl:ObjectProperty .
+:performedRiskAssessment a owl:ObjectProperty .
+:tookPrecaution a owl:ObjectProperty .
+:omittedPrecaution a owl:ObjectProperty .
+:hadCapacityAndOpportunity a owl:ObjectProperty .
+:affectedBySystemConstraint a owl:ObjectProperty .
+:resultedInOutcome a owl:ObjectProperty .
+:hasCausalContributionEvidence a owl:ObjectProperty .
+:promptedRemediation a owl:ObjectProperty .
+:promptedLearning a owl:ObjectProperty .
+
+:AdverseOutcome rdfs:comment "An adverse outcome alone does not entail a breach of reasonable care or establish causation." .
+:PrecautionOmission rdfs:comment "An omission is assessable only against an applicable, reasonably available precaution and the actor's role, capacity, and opportunity." .
+:NearMiss rdfs:comment "A near miss may justify preventive learning without proving injury or culpability." .
+:SystemConstraint rdfs:comment "System conditions must be assessed separately from individual actions; neither automatically determines the other." .
+
+# No OWL axiom maps adverse outcome to carelessness, negligence, intent, or culpability.
+# No property chain infers warning receipt from warning existence or causation from sequence.
