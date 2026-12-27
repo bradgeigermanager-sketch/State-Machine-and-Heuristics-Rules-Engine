@@ -43,7 +43,7 @@ def test_machine_version_mismatch_blocks():
     assert check(profile,report_for(profile,"old"),"machine-1")["decision"]=="BLOCK"
 
 def test_unimplemented_required_test_blocks():
-    profile=dict(POLICY["profiles"][0],required_test_ids=["FO-001"])
+    profile=dict(POLICY["profiles"][0],required_test_ids=["FO-006"])
     result=check(profile,report_for(profile))
     assert result["decision"]=="BLOCK"
     assert any("not implemented" in error for error in result["errors"])
