@@ -25,6 +25,8 @@ The collection labels in the CSV are preliminary filename/path-based triage, not
 
 - [Review 01 — Repository identity and core architecture](content-review-01-architecture-and-core-concepts.md): identifies the distinct architecture families, entrypoint problems, shared-kernel candidates, and unresolved design tensions.
 - [Review 02 — Numbered overview series](content-review-02-numbered-overview-series.md): groups the 42 numbered files by actual content, maps their conceptual dependencies, and identifies validation and governance questions.
+- [Review 03 — Executable implementations](content-review-03-executable-implementations.md): compares PR #1 and PR #2, records CI evidence, identifies integration boundaries, and flags the case RESUME replay issue.
+- [Component relationship registry](component-relationship-registry.json): machine-readable preliminary component, source, test, relationship, and open-finding records.
 
 ## Next steps
 
