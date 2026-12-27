@@ -214,7 +214,7 @@ class VerificationAuthority:
         return attestation
 
 
-def load_authority_from_environment(*, catalogue, policy, bindings, evidence_root, report_root, replay_store):
+def load_authority_from_environment(*, catalogue, policy, bindings, evidence_root, report_root, replay_store, audit_log=None):
     issuer_id = os.environ["USMS_REPORT_ISSUER_KEY_ID"]
     issuer_key = bytes.fromhex(os.environ["USMS_REPORT_ISSUER_HMAC_KEY_HEX"])
     attestation_id = os.environ["USMS_ATTESTATION_KEY_ID"]
@@ -222,7 +222,7 @@ def load_authority_from_environment(*, catalogue, policy, bindings, evidence_roo
     return VerificationAuthority(
         catalogue=catalogue, policy=policy, bindings=bindings, evidence_root=evidence_root,
         report_root=report_root, issuer_keys={issuer_id: issuer_key}, replay_store=replay_store,
-        attestation_key_id=attestation_id, attestation_key=attestation_key,
+        attestation_key_id=attestation_id, attestation_key=attestation_key, audit_log=audit_log,
     )
 
 
