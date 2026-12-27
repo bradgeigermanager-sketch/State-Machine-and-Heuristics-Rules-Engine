@@ -27,6 +27,7 @@ class MachineEngine:
         journal: Any | None = None, instance_id: str | None = None,
         initial_context: Mapping[str, Any] | None = None,
         verification_authorizer: Callable[[Mapping[str, Any], str, str], Mapping[str, Any]] | None = None,
+        verification_attestation_verifier: Callable[[Mapping[str, Any], str], bool] | None = None,
     ) -> None:
         self.definition = deepcopy(definition)
         self.machine_id = definition.get("machine_id", "unnamed")
@@ -35,16 +36,24 @@ class MachineEngine:
         self.guards, self.actions, self.invariants = dict(guards or {}), dict(actions or {}), dict(invariants or {})
         self.journal = journal or InMemoryJournal()
         self.verification_authorizer = verification_authorizer
+        self.verification_attestation_verifier = verification_attestation_verifier
         self.verification_profile_id = self.definition.get("verification_profile_id")
+        self.verification_audience = self.definition.get("verification_audience")
         self.machine_definition_sha256 = hashlib.sha256(
             json.dumps(self.definition, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         ).hexdigest()
         if self.verification_profile_id is not None:
             if not isinstance(self.verification_profile_id, str) or not self.verification_profile_id.strip():
                 raise DefinitionError("verification_profile_id must be a non-empty string")
+            if not isinstance(self.verification_audience, str) or not self.verification_audience.strip():
+                raise DefinitionError("protected machines require a non-empty verification_audience")
             if not callable(self.verification_authorizer):
                 raise DefinitionError(
                     "This machine requires a verification profile but no verification_authorizer was configured."
+                )
+            if not callable(self.verification_attestation_verifier):
+                raise DefinitionError(
+                    "This machine requires a trusted verification_attestation_verifier."
                 )
         self.context = deepcopy(dict(initial_context or {}))
         self.context_version = 0
