@@ -1,0 +1,48 @@
+@prefix : <https://example.org/state-machine/obstacle-liability#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:ObstacleLiabilityOntology a owl:Ontology ;
+  rdfs:comment "Models obstacle creation, maintenance, control, duties to remove, and jurisdiction-specific liability." .
+
+:Obstacle a owl:Class .
+:ImpededActivity a owl:Class .
+:Creator a owl:Class .
+:Maintainer a owl:Class .
+:Controller a owl:Class .
+:Beneficiary a owl:Class .
+:AffectedParty a owl:Class .
+:AuthorityBasis a owl:Class .
+:LegalDuty a owl:Class .
+:RemovalCapacity a owl:Class .
+:Notice a owl:Class .
+:OpportunityToAct a owl:Class .
+:Mitigation a owl:Class .
+:LegalRegime a owl:Class .
+:LiabilityElement a owl:Class .
+
+:impedes a owl:ObjectProperty .
+:createdBy a owl:ObjectProperty .
+:maintainedBy a owl:ObjectProperty .
+:controlledBy a owl:ObjectProperty .
+:benefits a owl:ObjectProperty .
+:affects a owl:ObjectProperty .
+:authorizedBy a owl:ObjectProperty .
+:subjectToDuty a owl:ObjectProperty .
+:hasNotice a owl:ObjectProperty .
+:hasRemovalCapacity a owl:ObjectProperty .
+:hasOpportunity a owl:ObjectProperty .
+:mitigatedBy a owl:ObjectProperty .
+:governedBy a owl:ObjectProperty .
+:hasLiabilityElement a owl:ObjectProperty .
+
+:Obstacle rdfs:comment "Existence or impact of an obstacle does not by itself entail deliberate obstruction, breach, causation, or liability." .
+:Creator rdfs:comment "Attribution requires evidence of creation, maintenance, control, or causal contribution; communication or visibility alone is insufficient." .
+:LegalDuty rdfs:comment "A duty to remove or mitigate must be independently identified; notice alone does not create a universal duty." .
+:RemovalCapacity rdfs:comment "Responsibility for failure to remove depends on authority, practical capacity, reasonable opportunity, and applicable exceptions." .
+:LegalRegime rdfs:comment "Liability requires a jurisdiction-specific rule and its elements; this ontology asserts no universal obstruction offence or cause of action." .
+
+# No axiom equates obstacle existence with liability.
+# No axiom infers intent from an obstacle's effect.
+# No axiom infers a duty to remove from notice alone.
+# No axiom treats an accidental origin as justification for continued maintenance after notice.
