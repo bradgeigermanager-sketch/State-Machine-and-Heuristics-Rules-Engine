@@ -1,0 +1,67 @@
+{
+  "bindings_version": "1.0.0-draft.1",
+  "runner": "pytest",
+  "working_directory": "shared-state-machine/runtime",
+  "bindings": [
+    {
+      "test_id": "PL-001",
+      "pytest_node": "tests/test_formal_logic.py::test_excluded_middle_is_a_tautology"
+    },
+    {
+      "test_id": "PL-002",
+      "pytest_node": "tests/test_formal_logic.py::test_contradiction_is_unsatisfiable"
+    },
+    {
+      "test_id": "PL-003",
+      "pytest_node": "tests/test_formal_logic.py::test_modus_ponens_is_valid"
+    },
+    {
+      "test_id": "PL-007",
+      "pytest_node": "tests/test_formal_logic.py::test_demorgan_equivalence"
+    },
+    {
+      "test_id": "PL-011",
+      "pytest_node": "tests/test_formal_logic.py::test_missing_or_non_boolean_valuation_is_rejected"
+    },
+    {
+      "test_id": "PL-012",
+      "pytest_node": "tests/test_formal_logic.py::test_invalid_formula_grammar_is_rejected"
+    },
+    {
+      "test_id": "TV-001",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "TV-002",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "TV-003",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "TV-004",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "TV-006",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "IN-002",
+      "pytest_node": "tests/test_formal_logic.py::test_machine_invariant_uses_logic_and_blocks_contradictory_outcomes"
+    },
+    {
+      "test_id": "IN-011",
+      "pytest_node": "tests/test_formal_logic.py::test_machine_invariant_uses_logic_and_blocks_contradictory_outcomes"
+    },
+    {
+      "test_id": "AD-008",
+      "pytest_node": "tests/test_formal_logic.py::test_machine_invariant_uses_logic_and_blocks_contradictory_outcomes"
+    },
+    {
+      "test_id": "AD-011",
+      "pytest_node": "tests/test_formal_logic.py::test_invalid_formula_grammar_is_rejected"
+    }
+  ]
+}

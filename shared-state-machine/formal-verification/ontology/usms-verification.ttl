@@ -1,0 +1,60 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/usms/verification#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://bradgeigermanager-sketch.github.io/usms/verification>
+    a owl:Ontology ;
+    owl:versionInfo "1.0.0-draft.1" ;
+    rdfs:label "USMS Verification Ontology" ;
+    rdfs:comment "Vocabulary for formal test catalogues, verification requirements, executions, evidence, and guarded operations. OWL describes semantic relationships; SHACL and runtime gate policies enforce operational constraints." .
+
+:VerificationArtifact a owl:Class .
+:TestCatalogue a owl:Class ; rdfs:subClassOf :VerificationArtifact .
+:TestCategory a owl:Class .
+:VerificationTest a owl:Class .
+:VerificationRequirement a owl:Class .
+:GuardedOperation a owl:Class .
+:VerificationRun a owl:Class .
+:TestExecution a owl:Class .
+:MachineDefinition a owl:Class .
+:EvidenceArtifact a owl:Class .
+:VerificationResult a owl:Class .
+:ImplementedTest a owl:Class ; rdfs:subClassOf :VerificationTest .
+:PlannedTest a owl:Class ; rdfs:subClassOf :VerificationTest .
+:PartialTest a owl:Class ; rdfs:subClassOf :VerificationTest .
+:ImplementedTest owl:disjointWith :PlannedTest, :PartialTest .
+:PlannedTest owl:disjointWith :PartialTest .
+:TestExecution owl:disjointWith :VerificationTest .
+:VerificationRun owl:disjointWith :MachineDefinition .
+
+:hasCategory a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :VerificationTest ; rdfs:range :TestCategory .
+:hasTest a owl:ObjectProperty ; rdfs:domain :TestCatalogue ; rdfs:range :VerificationTest .
+:requiresTest a owl:ObjectProperty ; rdfs:domain :VerificationRequirement ; rdfs:range :VerificationTest .
+:guardsOperation a owl:ObjectProperty ; rdfs:domain :VerificationRequirement ; rdfs:range :GuardedOperation .
+:hasRequirement a owl:ObjectProperty ; rdfs:domain :GuardedOperation ; rdfs:range :VerificationRequirement .
+:hasExecution a owl:ObjectProperty ; rdfs:domain :VerificationRun ; rdfs:range :TestExecution .
+:executesTest a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :TestExecution ; rdfs:range :VerificationTest .
+:verifiesMachine a owl:ObjectProperty ; rdfs:domain :VerificationRun ; rdfs:range :MachineDefinition .
+:hasEvidence a owl:ObjectProperty ; rdfs:domain :TestExecution ; rdfs:range :EvidenceArtifact .
+
+:testId a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationTest ; rdfs:range xsd:string .
+:implementationStatus a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationTest ; rdfs:range xsd:string .
+:verificationLayer a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationTest ; rdfs:range xsd:string .
+:expectedResult a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationTest ; rdfs:range xsd:string .
+:resultStatus a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :TestExecution ; rdfs:range xsd:string .
+:machineVersion a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationRun ; rdfs:range xsd:string .
+:catalogueVersion a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationRun ; rdfs:range xsd:string .
+:evaluatorVersion a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationRun ; rdfs:range xsd:string .
+:runIdentifier a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationRun ; rdfs:range xsd:string .
+:generatedAt a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationRun ; rdfs:range xsd:dateTime .
+:requiredForRelease a owl:DatatypeProperty ; rdfs:domain :VerificationRequirement ; rdfs:range xsd:boolean .
+:failClosed a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :VerificationRequirement ; rdfs:range xsd:boolean .
+
+:PASS a :VerificationResult . :FAIL a :VerificationResult .
+:UNKNOWN a :VerificationResult . :NOT_APPLICABLE a :VerificationResult .
+:ERROR a :VerificationResult . :INCONCLUSIVE a :VerificationResult .
+:VerificationTest rdfs:comment "A catalogue definition is not evidence that a test has been executed." .
+:TestExecution rdfs:comment "Execution evidence is version-pinned to the test, machine, catalogue, and evaluator." .
+:VerificationRequirement rdfs:comment "Operational enforcement is performed by the gate, not OWL inference alone." .

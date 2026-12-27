@@ -1,71 +1,47 @@
-# USMS Formal Verification and Test Catalogue
+# USMS Formal Verification Framework
 
-**Catalogue:** `USMS-FORMAL-TEST-CATALOGUE`  
-**Version:** 1.0.0-draft.1  
-**Status:** Draft
+**Status:** Draft, additive to USMS 1.0.0-draft.1.
 
-## Purpose
+## Representation and enforcement layers
 
-This is the reusable verification catalogue for the Universal State-Machine Specification (USMS). It covers logic and inference, uncertainty, quantified rules, machine structure, invariants, transition selection, policy consistency, evidence provenance, temporal behavior, adversarial robustness and cross-system integration.
+This framework deliberately combines three complementary standards:
 
-The catalogue is machine-readable in [test-catalogue.json](test-catalogue.json), with a JSON Schema at [schemas/formal-test-catalogue.schema.json](schemas/formal-test-catalogue.schema.json). Human-readable category specifications are in [test-catalogue/](test-catalogue/).
+1. RDF/Turtle represents verification concepts and relationships as a graph.
+2. OWL axioms in ontology/usms-verification.ttl define class/property semantics, subclassing, domains, ranges, and disjointness. OWL is not treated as an operational policy engine.
+3. SHACL shapes in shapes/verification-shapes.ttl validate catalogue and execution graph constraints.
 
-## Catalogue inventory
+The JSON catalogue remains the canonical authored registry for this first iteration. The validator projects it into RDF and checks it against the ontology and SHACL shapes, avoiding two independently edited copies of test definitions.
 
-| Category | Prefix | Test count | Scope |
-|---|---:|---:|---|
-| Propositional logic and inference | `PL` | 12 | [Specification](test-catalogue/propositional-logic.md) |
-| Three-valued logic and uncertainty | `TV` | 10 | [Specification](test-catalogue/three-valued-logic.md) |
-| Predicate logic and quantified rules | `FO` | 10 | [Specification](test-catalogue/predicate-logic.md) |
-| State-machine structural properties | `SM` | 12 | [Specification](test-catalogue/state-machine-structure.md) |
-| Invariants and constraints | `IN` | 12 | [Specification](test-catalogue/invariants.md) |
-| Transition selection and determinism | `TR` | 12 | [Specification](test-catalogue/transition-selection.md) |
-| Policy, authorization and precedence | `PO` | 12 | [Specification](test-catalogue/policy-consistency.md) |
-| Evidence, provenance and reasoning | `EV` | 12 | [Specification](test-catalogue/evidence-and-provenance.md) |
-| Temporal logic and workflow progression | `TL` | 12 | [Specification](test-catalogue/temporal-logic.md) |
-| Adversarial and robustness tests | `AD` | 12 | [Specification](test-catalogue/adversarial-robustness.md) |
-| Cross-system integration and conformance | `IX` | 12 | [Specification](test-catalogue/integration.md) |
+## Operational guardrails
 
-**Total: 128 stable test definitions across 11 categories.**
+- guardrails/verification-gate.json declares mandatory test sets for logic evaluation and protected commits.
+- guardrails/test-bindings.json maps stable catalogue IDs to actual pytest node IDs.
+- guardrails/verification_gate.py checks that required tests are implemented, executable, executed exactly once, PASS, evidence-backed, and version-pinned.
+- ../validation/validate_verification_graph.py projects the catalogue into RDF and runs SHACL validation.
 
-## Test status is not test outcome
+A missing test, absent binding, unsupported test, non-PASS result, missing evidence, or version mismatch blocks the gate. NOT_APPLICABLE is not accepted by this baseline; future waivers must be explicit, authorized, scoped, versioned, and audited.
 
-Each definition has an implementation status:
+## Intended pipeline
 
-- `implemented`: a corresponding executable test or behavior exists in the current draft implementation.
-- `partially_implemented`: only part of the stated behavior is currently covered.
-- `catalogue`: the case is defined but not yet linked to a dedicated executable test.
-- `planned`: future evaluator, model checker or integration work is required.
+1. Machine/profile declares which verification gate applies to an operation.
+2. Pipeline resolves mandatory test IDs from the versioned gate policy.
+3. CI executes bound tests and records a machine-readable report.
+4. Gate validates the report against exact catalogue and machine versions.
+5. Operation proceeds only after ALLOW; all other outcomes block or require explicit review.
 
-An implementation status does not mean a particular CI run passed. Execution outcomes are separate: `PASS`, `FAIL`, `UNKNOWN`, `NOT_APPLICABLE`, `ERROR`, or `INCONCLUSIVE`.
+The current CI stage validates the ontology/shapes and gate behavior. It does not yet automatically intercept every runtime dispatch or external action. Runtime adapters must call the gate before protected operations; do not claim runtime enforcement until those call sites are wired and tested.
 
-## Required execution record
+## Standards boundaries
 
-Every formal test execution should capture:
+- Turtle is a serialization syntax, not a logic system by itself.
+- OWL derives logical consequences from ontology axioms; it is not a substitute for SHACL or application authorization.
+- SHACL validates graph shapes; it does not prove arbitrary Python behavior.
+- The gate evaluates recorded test evidence; it does not itself execute pytest.
+- PASS applies only to the exact model, versions, assumptions, and explored bounds recorded in the report.
 
-- test ID and catalogue version;
-- machine, rule-set and policy identifiers and versions;
-- evaluator and semantics version;
-- assumptions, input model and truth assignments;
-- state-space or time bounds, where applicable;
-- outcome and timestamp/run identifier;
-- counterexample, witness, trace or diagnostic when available.
+## Run validation
 
-A PASS is limited to the assumptions and model actually evaluated. The current finite propositional evaluator is not a predicate-logic or temporal-logic model checker.
+Install rdflib, pyshacl, and pytest, then run from repository root:
 
-## Current implementation boundary
-
-The existing runtime provides finite propositional evaluation, strong Kleene three-valued evaluation, counterexample generation and an invariant integration test. The formal logic vectors are in [the conformance directory](../conformance/formal-logic-vectors.json).
-
-Predicate logic, exhaustive state-space analysis, temporal verification and broad policy/evidence integrations remain planned. The catalogue deliberately records these requirements without claiming that they are already implemented.
-
-## Validation
-
-From the repository root:
-
-```bash
-python shared-state-machine/validation/validate_formal_catalogue.py
-python -m pytest -q shared-state-machine/validation/test_formal_catalogue.py
-```
-
-The catalogue validator checks schema conformance, stable ID uniqueness, category references, required fields and the presence of each human-readable category document.
+    python shared-state-machine/validation/validate_verification_graph.py
+    python -m pytest -q shared-state-machine/validation/test_verification_gate.py

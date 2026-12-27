@@ -1,0 +1,63 @@
+{
+  "gate_policy_id": "USMS-VERIFICATION-GATE",
+  "policy_version": "1.0.0-draft.1",
+  "default_mode": "fail_closed",
+  "allowed_result_for_required_test": "PASS",
+  "required_report_fields": [
+    "run_id",
+    "catalogue_version",
+    "machine_definition_version",
+    "evaluator_version",
+    "generated_at"
+  ],
+  "profiles": [
+    {
+      "id": "logic-evaluation",
+      "description": "Minimum proof obligations before evaluating a formal guard or logic expression.",
+      "fail_closed": true,
+      "required_test_ids": [
+        "PL-001",
+        "PL-002",
+        "PL-003",
+        "PL-007",
+        "PL-011",
+        "PL-012",
+        "TV-001",
+        "TV-002",
+        "TV-003",
+        "TV-004",
+        "TV-006"
+      ]
+    },
+    {
+      "id": "invariant-protected-commit",
+      "description": "Logic baseline plus invariant, atomicity, and adversarial checks before a protected state/context commit.",
+      "fail_closed": true,
+      "required_test_ids": [
+        "PL-001",
+        "PL-002",
+        "PL-003",
+        "PL-007",
+        "PL-011",
+        "PL-012",
+        "TV-001",
+        "TV-002",
+        "TV-003",
+        "TV-004",
+        "TV-006",
+        "IN-002",
+        "IN-011",
+        "AD-008",
+        "AD-011"
+      ]
+    }
+  ],
+  "rules": [
+    "Every required test ID must exist in the version-pinned catalogue.",
+    "Every required test must be marked implemented and have an executable test binding.",
+    "Every required test must have a PASS execution for the exact machine-definition and catalogue versions.",
+    "FAIL, UNKNOWN, ERROR, INCONCLUSIVE, missing execution, stale version, missing evidence, or evaluator mismatch blocks the guarded operation.",
+    "A planned or partially implemented required test blocks the operation; it is never silently skipped.",
+    "NOT_APPLICABLE requires an explicit, versioned, authorized waiver; no waiver mechanism is enabled in this baseline."
+  ]
+}
