@@ -191,3 +191,8 @@ The Python guardrail is `python/missingness_normative_guardrails.py`, with regre
 When the reason matters, the framework requires an affirmative, documented search for likely primary sources and fair clarification where practicable. It distinguishes NOT_SEEKED from NOT_DOCUMENTED and UNAVAILABLE, and limits negative search claims to the sources and scope actually searched. Plausible explanations and bounded inferences must not be presented as definitive reasons.
 
 The standard-library evaluator is `python/causal_attribution.py`; regression tests are in `python/test_causal_attribution.py`. Machine-readable artifacts are `causal-attribution-rules.ttl` and `causal-attribution-test-vectors.json`. Causal responsibility, motive, fault, and culpability remain separate propositions with separate evidence requirements.
+
+
+## Affirmative documentation and reason-basis verification
+
+`documentation-basis-verification.md` and `python/documentation_basis.py` require an invoked or implicitly relied-upon source to be identified, located, inspected, and checked for identity, version, authority, applicability, and (where historical reliance is claimed) availability and consideration at decision time. A claimed previously obtained copy must have a traceable preserved location. Later explanations are not silently treated as contemporaneous reasons; bounded unsuccessful searches do not establish universal nonexistence. Regression tests are in `python/test_documentation_basis.py`; machine-readable artifacts are `documentation-basis-rules.ttl` and `documentation-basis-test-vectors.json`.
