@@ -1,0 +1,48 @@
+@prefix : <https://example.org/state-machine/information-integrity#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:InformationIntegrityOntology a owl:Ontology ;
+  rdfs:comment "Represents source identity, artifact integrity, transformations, disclosure, accuracy, downstream reliance, correction, and bounded responsibility." .
+
+:InformationArtifact a owl:Class .
+:OriginalArtifact a owl:Class .
+:DerivativeArtifact a owl:Class .
+:Transformation a owl:Class .
+:Omission a owl:Class .
+:IntegrityCheck a owl:Class .
+:AccuracyAssessment a owl:Class .
+:ProvenanceRecord a owl:Class .
+:Disclosure a owl:Class .
+:Recipient a owl:Class .
+:Reliance a owl:Class .
+:Correction a owl:Class .
+:Notice a owl:Class .
+:ResponsibilityAssessment a owl:Class .
+
+:derivedFrom a owl:ObjectProperty .
+:transformedBy a owl:ObjectProperty .
+:omits a owl:ObjectProperty .
+:hasProvenance a owl:ObjectProperty .
+:hasIntegrityCheck a owl:ObjectProperty .
+:hasAccuracyAssessment a owl:ObjectProperty .
+:disclosedTo a owl:ObjectProperty .
+:receivedBy a owl:ObjectProperty .
+:reliedUponBy a owl:ObjectProperty .
+:corrects a owl:ObjectProperty .
+:supersedes a owl:ObjectProperty .
+:notifiedBy a owl:ObjectProperty .
+:controlledBy a owl:ObjectProperty .
+:hasLimitation a owl:ObjectProperty .
+
+:OriginalArtifact rdfs:comment "Preserved source identity does not itself prove substantive truth, authority, or currency." .
+:DerivativeArtifact rdfs:comment "A derivative must remain linked to the exact source version and its transformations; it does not silently inherit source verification." .
+:Transformation rdfs:comment "A transformation may be legitimate; disclosure, authority, scope, and interpretive effect are separately assessed." .
+:Correction rdfs:comment "Corrections are additive, traceable, and linked to affected versions and downstream uses." .
+:ResponsibilityAssessment rdfs:comment "Knowledge, notice, control, conduct, causation, and legal responsibility are separate propositions." .
+
+# Deliberate deception is not entailed by modification or discrepancy.
+# Actual knowledge is not entailed by receipt, repetition, or downstream reliance.
+# Authenticity or hash identity does not entail substantive accuracy.
+# Missing disclosure does not entail that no modification occurred.
+# No axiom converts correction into admission of culpability or liability.
