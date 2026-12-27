@@ -224,3 +224,12 @@ The framework separates anticipated utility, verified fitness for purpose, demon
 `planned-source-purpose-and-motivation.md` extends planned-reference value by connecting a source action to the underlying purpose of the work. It separates the underlying purpose, the source-specific reason it may help, and the reason obtaining/copying/preserving/verifying it is useful. It further distinguishes recorded rationale from private motivation, and both from actual reliance, demonstrated contribution, and realized outcome.
 
 The extended `python/planned_source_value.py` evaluator returns separate value, motivation, and reliance states. Purpose linkage and actual motivation require their own evidence and traceable locators; a planned action alone does not prove private motivation or actual use. Regression coverage is in `python/test_planned_source_value.py`.
+
+
+## Purpose verification and support alignment
+
+`purpose-verification-and-support-alignment.md` addresses how to respond when an activity, process, condition, or emerging effort is noticed. It requires proportionate verification of purpose before materially attributing intent, redirecting, duplicating, interrupting, or withdrawing support. It separates observed activity, stated purpose, demonstrated function, broader aims, motivation, existing work/dependencies, and intervention effects.
+
+The goal is to avoid unnecessary repetition and disruption, preserve useful existing work, and direct effort toward verified needs and legitimate broader aims. Unknown or undocumented purpose does not establish bad intent; apparent usefulness does not establish good intent, legitimacy, or authority. Where material uncertainty remains, prefer clarification and reversible, minimally disruptive action where safe and practicable.
+
+The executable reference evaluator is `python/purpose_verification.py`; regression tests are in `python/test_purpose_verification.py`; formal non-entailments and guardrails are in `purpose-verification-rules.ttl`.
