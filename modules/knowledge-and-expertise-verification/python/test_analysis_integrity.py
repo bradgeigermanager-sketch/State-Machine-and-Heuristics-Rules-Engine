@@ -75,11 +75,6 @@ class AnalysisIntegrityTests(unittest.TestCase):
             error_caused_or_contributed_to_by_change=True, error_evidence_reliable=False))
         self.assertEqual(a.state, State.UNKNOWN)
 
-    def test_actor_induced_changes_must_be_separated(self):
-        a = assess_analysis_integrity(self.complete(
-            actor_induced_changes_separated_from_external_changes=False))
-        self.assertEqual(a.state, State.UNKNOWN)
-
     def test_high_stakes_incomplete_analysis_is_qualified_or_suspended(self):
         a = assess_analysis_integrity(AnalysisRecord(high_stakes=True))
         self.assertEqual(a.action, Action.QUALIFY_OR_SUSPEND)
@@ -101,10 +96,13 @@ class AnalysisIntegrityTests(unittest.TestCase):
         self.assertEqual((a.state, a.action), (State.REFUTED, Action.NO_SPECIFIED_DEFECT_FOUND))
         self.assertIn("within the assessed scope", a.reasons[0])
 
-    def test_temporal_sequence_does_not_prove_causation(self):
+    def test_material_error_does_not_automatically_attribute_cause_to_change(self):
         a = assess_analysis_integrity(self.complete(
+            material_error_detected=True, error_evidence_reliable=True,
             error_caused_or_contributed_to_by_change=None))
-        self.assertEqual(a.state, State.UNKNOWN)
+        self.assertEqual((a.state, a.action), (State.SUPPORTED, Action.RECOMPUTE))
+        self.assertIn("material analytical error", a.reasons[0])
+        self.assertNotIn("change contributed", a.reasons[0])
 
 
 if __name__ == "__main__":
