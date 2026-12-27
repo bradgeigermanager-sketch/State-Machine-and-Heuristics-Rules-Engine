@@ -327,3 +327,16 @@ Run focused tests with:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_hindrance_assessment.py' -v
 ```
+
+
+## Obstacle creation, maintenance, removal, and liability
+
+`obstacle-creation-maintenance-and-liability.md` treats obstacles themselves as assessable conduct or maintained conditions. It distinguishes deliberate obstruction, knowing maintenance after notice, careless creation/maintenance, accidental interference, and systemic or distributed causes. It separately identifies creators, maintainers, controllers, beneficiaries, affected parties, and actors with authority/capacity to remove or mitigate.
+
+The evaluator is `python/obstacle_liability.py`; regression tests are in `python/test_obstacle_liability.py`; RDF guardrails are in `obstacle-liability-rules.ttl`; representative cases are in `obstacle-liability-test-vectors.json`. Notice alone does not create a universal duty to remove; failure-to-remove analysis requires an independently established duty, control/capacity, reasonable opportunity, and applicable exceptions. Legal liability requires jurisdiction-specific elements and qualified review.
+
+Run focused tests with:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_obstacle_liability.py' -v
+```
