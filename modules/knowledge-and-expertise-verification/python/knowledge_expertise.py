@@ -15,6 +15,13 @@ class Status(str, Enum):
     CONFLICTED = "CONFLICTED"
 
 
+class ConverseClass(str, Enum):
+    VALID = "VALID"
+    CONDITIONAL = "CONDITIONAL"
+    INVALID = "INVALID"
+    ORTHOGONAL = "ORTHOGONAL"
+
+
 @dataclass(frozen=True)
 class Evidence:
     domain: str
@@ -38,6 +45,56 @@ class Expectation:
     evidence_standard: Optional[str]
     reasonable_opportunity: Optional[bool]
     basis: Optional[str] = None
+
+
+# Each rule lists every guard required for its conditional inference.
+_CONVERSE_RULES = {
+    "CP-01": (ConverseClass.CONDITIONAL,
+              ("demonstrated", "scope_match", "level_match", "current", "proportionate")),
+    "CP-02": (ConverseClass.INVALID, ()),
+    "CP-03": (ConverseClass.CONDITIONAL,
+              ("performance_demonstrated", "knowledge_necessary_to_task", "assessment_valid")),
+    "CP-04": (ConverseClass.CONDITIONAL,
+              ("expertise_supported", "standard_defines_competence")),
+    "CP-05": (ConverseClass.ORTHOGONAL, ()),
+    "CP-06": (ConverseClass.INVALID, ()),
+    "CP-07": (ConverseClass.CONDITIONAL,
+              ("verified", "scope_match", "reliable", "current", "non_conflicting")),
+    "CP-08": (ConverseClass.CONDITIONAL,
+              ("failed", "valid", "fair", "reliable", "scope_match")),
+    "CP-09": (ConverseClass.CONDITIONAL,
+              ("expectation_imposed", "reasonable_access", "opportunity_to_demonstrate")),
+}
+
+
+def classify_converse(rule_id: str) -> ConverseClass:
+    """Return the declared logical classification; unknown identifiers are errors."""
+    try:
+        return _CONVERSE_RULES[rule_id][0]
+    except KeyError:
+        raise KeyError(f"unknown converse rule: {rule_id}") from None
+
+
+def evaluate_converse(rule_id: str, guards: dict) -> Status:
+    """Evaluate a converse rule without treating missing guards as satisfied.
+
+    INVALID and ORTHOGONAL rules never create the proposed converse conclusion.
+    Conditional rules return UNKNOWN unless every required guard is explicitly true.
+    CP-08 is the only rule whose guarded result is REFUTED: it evaluates a scoped
+    failed assessment, not a general statement about the subject.
+    """
+    classification, required = _CONVERSE_RULES.get(
+        rule_id, (None, None)
+    )
+    if classification is None:
+        raise KeyError(f"unknown converse rule: {rule_id}")
+    if classification in {ConverseClass.INVALID, ConverseClass.ORTHOGONAL}:
+        return Status.UNKNOWN
+    if not all(guards.get(name) is True for name in required):
+        return Status.UNKNOWN
+    if rule_id == "CP-08":
+        return Status.REFUTED
+    return Status.SUPPORTED
 
 
 def evaluate_evidence(
@@ -81,5 +138,5 @@ def evaluate_expectation_fairness(expectation: Expectation) -> Status:
 
 def authority_is_granted(explicit_grant: bool, expertise_status: Status) -> bool:
     """Expertise is never an authorization source; explicit grant is independently required."""
-    del expertise_status  # Deliberately irrelevant to authorization.
+    del expertise_status
     return explicit_grant
