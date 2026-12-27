@@ -42,3 +42,36 @@ FOR EACH ROW EXECUTE FUNCTION usms.reject_verification_authorization_mutation();
 
 COMMENT ON TABLE usms.verification_authorizations IS
     'Append-only audit ledger of signed, machine-bound verification authorizations and replay consumption.';
+
+
+-- Every authorization attempt, including denials, is retained independently of
+-- the one-time ALLOW/replay ledger above.
+CREATE TABLE IF NOT EXISTS usms.verification_authorization_attempts (
+    attempt_id UUID PRIMARY KEY,
+    attempted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    decision TEXT NOT NULL CHECK (decision IN ('ALLOW', 'BLOCK')),
+    reason_code TEXT NOT NULL,
+    profile_id TEXT,
+    machine_id TEXT,
+    machine_version TEXT,
+    machine_definition_sha256 CHAR(64),
+    audience TEXT,
+    report_issuer_key_id TEXT,
+    report_run_id TEXT,
+    attestation_sha256 CHAR(64),
+    CHECK (machine_definition_sha256 IS NULL OR machine_definition_sha256 ~ '^[0-9a-f]{64}$'),
+    CHECK (attestation_sha256 IS NULL OR attestation_sha256 ~ '^[0-9a-f]{64}$')
+);
+
+CREATE INDEX IF NOT EXISTS verification_authorization_attempts_machine_idx
+    ON usms.verification_authorization_attempts(machine_id, attempted_at DESC);
+CREATE INDEX IF NOT EXISTS verification_authorization_attempts_decision_idx
+    ON usms.verification_authorization_attempts(decision, attempted_at DESC);
+
+DROP TRIGGER IF EXISTS verification_authorization_attempts_immutable ON usms.verification_authorization_attempts;
+CREATE TRIGGER verification_authorization_attempts_immutable
+BEFORE UPDATE OR DELETE ON usms.verification_authorization_attempts
+FOR EACH ROW EXECUTE FUNCTION usms.reject_verification_authorization_mutation();
+
+COMMENT ON TABLE usms.verification_authorization_attempts IS
+    'Append-only record of every protected-operation authorization attempt, including denials.';
