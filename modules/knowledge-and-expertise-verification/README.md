@@ -109,3 +109,10 @@ python -m unittest discover -s modules/knowledge-and-expertise-verification/pyth
 
 Period existence, basis, scope, start, duration or closure condition, milestones, communication, and review must be established. No period or duration is inferred merely because a role or environment changed. Safety baselines can remain immediately applicable while other expectations are deferred, staged, reduced, paused, restricted, or residual. Period status and expectation phase are separate outputs.
 
+
+
+## Expectation governance and overlapping transitions
+
+`expectation-governance.md` documents implied expectations, interruptions, resumption, extensions, scope changes, overlapping periods, precedence, and append-only timelines. The executable reference is `python/transition_governance.py`, with focused tests in `python/test_transition_governance.py`.
+
+Implied expectations require multiple documented signals and cannot alone support adverse findings. Interruptions do not automatically pause clocks; extensions require explicit approval, reason, scope, notice, and a revised end. Overlapping rules resolve only through declared authority precedence and specificity; equal-rank conflicts remain CONFLICTED.
