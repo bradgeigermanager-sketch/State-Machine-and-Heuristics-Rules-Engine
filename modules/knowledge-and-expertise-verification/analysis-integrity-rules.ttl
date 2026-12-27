@@ -1,0 +1,48 @@
+@prefix : <https://example.org/state-machine/analysis-integrity#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:AnalysisIntegrityOntology a owl:Ontology ;
+  rdfs:comment "Models analytical dependencies, interventions, changing conditions, recalculation, provenance, and bounded conclusions." .
+
+:Analysis a owl:Class .
+:Method a owl:Class .
+:InputSnapshot a owl:Class .
+:Baseline a owl:Class .
+:Assumption a owl:Class .
+:Intervention a owl:Class .
+:ConditionChange a owl:Class .
+:AffectedPerson a owl:Class .
+:Resource a owl:Class .
+:Dependency a owl:Class .
+:Measurement a owl:Class .
+:Uncertainty a owl:Class .
+:AnalysisVersion a owl:Class .
+:Decision a owl:Class .
+:Evidence a owl:Class .
+
+:usesMethod a owl:ObjectProperty .
+:usesInputSnapshot a owl:ObjectProperty .
+:usesBaseline a owl:ObjectProperty .
+:dependsOn a owl:ObjectProperty .
+:modifies a owl:ObjectProperty .
+:affects a owl:ObjectProperty .
+:changesCondition a owl:ObjectProperty .
+:performedBy a owl:ObjectProperty .
+:authorizedBy a owl:ObjectProperty .
+:accountedForIn a owl:ObjectProperty .
+:reassessedBy a owl:ObjectProperty .
+:supportedBy a owl:ObjectProperty .
+:producesVersion a owl:ObjectProperty .
+:supersedes a owl:ObjectProperty .
+:reliedUponBy a owl:ObjectProperty .
+
+:Intervention rdfs:comment "An intervention may alter the inputs, opportunities, population, or causal relationships assumed by an analysis." .
+:InputSnapshot rdfs:comment "A reproducible input snapshot does not by itself establish that inputs are valid, current, or representative." .
+:Analysis rdfs:comment "An analysis based on changed conditions must account for material changes, recompute, qualify, or suspend its conclusion." .
+:AnalysisVersion rdfs:comment "Corrections are additive and preserve original versions, input snapshots, provenance, and supersession links." .
+
+# No axiom derives causation from temporal sequence.
+# No axiom derives fault, intent, or liability from an analytical discrepancy.
+# No axiom treats missing values as zero or unchanged.
+# No axiom treats a pre-intervention estimate as automatically valid post-intervention.
