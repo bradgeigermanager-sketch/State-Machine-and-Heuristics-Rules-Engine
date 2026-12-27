@@ -6,6 +6,7 @@ History, durable persistence, and external effects remain outside this in-memory
 from __future__ import annotations
 
 import hashlib
+import json
 import uuid
 from copy import deepcopy
 from typing import Any, Callable, Mapping
@@ -25,6 +26,7 @@ class MachineEngine:
         actions: Mapping[str, Action] | None = None, invariants: Mapping[str, Invariant] | None = None,
         journal: Any | None = None, instance_id: str | None = None,
         initial_context: Mapping[str, Any] | None = None,
+        verification_authorizer: Callable[[Mapping[str, Any], str, str], Mapping[str, Any]] | None = None,
     ) -> None:
         self.definition = deepcopy(definition)
         self.machine_id = definition.get("machine_id", "unnamed")
@@ -32,6 +34,18 @@ class MachineEngine:
         self.instance_id = instance_id or str(uuid.uuid4())
         self.guards, self.actions, self.invariants = dict(guards or {}), dict(actions or {}), dict(invariants or {})
         self.journal = journal or InMemoryJournal()
+        self.verification_authorizer = verification_authorizer
+        self.verification_profile_id = self.definition.get("verification_profile_id")
+        self.machine_definition_sha256 = hashlib.sha256(
+            json.dumps(self.definition, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        if self.verification_profile_id is not None:
+            if not isinstance(self.verification_profile_id, str) or not self.verification_profile_id.strip():
+                raise DefinitionError("verification_profile_id must be a non-empty string")
+            if not callable(self.verification_authorizer):
+                raise DefinitionError(
+                    "This machine requires a verification profile but no verification_authorizer was configured."
+                )
         self.context = deepcopy(dict(initial_context or {}))
         self.context_version = 0
         self._seen_event_ids: set[str] = set()
@@ -533,6 +547,34 @@ class MachineEngine:
                 detail="Duplicate event_id ignored by this runtime instance.",
                 context_version_before=self.context_version, context_version_after=self.context_version,
             ))
+        if self.verification_profile_id is not None:
+            try:
+                attestation = self.verification_authorizer(
+                    deepcopy(self.definition), self.verification_profile_id,
+                    self.machine_definition_sha256,
+                )
+                if not isinstance(attestation, Mapping):
+                    raise ValueError("verification authorizer must return an attestation mapping")
+                expected = {
+                    "decision": "ALLOW",
+                    "profile_id": self.verification_profile_id,
+                    "machine_id": self.machine_id,
+                    "machine_version": self.machine_version,
+                    "machine_definition_sha256": self.machine_definition_sha256,
+                }
+                mismatches = [key for key, value in expected.items() if attestation.get(key) != value]
+                if mismatches:
+                    raise ValueError("verification attestation mismatch: " + ", ".join(mismatches))
+            except Exception as exc:
+                blocked = DispatchResult(
+                    outcome="rejected", instance_id=self.instance_id, event_id=event.event_id,
+                    source_configuration=before, target_configuration=before,
+                    failure_category="verification_gate",
+                    detail="Protected dispatch blocked by verification gate: " + str(exc),
+                    context_version_before=self.context_version,
+                    context_version_after=self.context_version,
+                )
+                return self._record(blocked)
         self._seen_event_ids.add(event.event_id)
         working_configuration = set(self.configuration)
         working_context = deepcopy(self.context)
