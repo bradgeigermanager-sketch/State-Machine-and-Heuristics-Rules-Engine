@@ -11,13 +11,13 @@ NOW = datetime(2026, 12, 27, 12, 0, tzinfo=timezone.utc)
 
 
 class ExpectationBasisTests(unittest.TestCase):
-    def test_explicit_well_defined_expectation(self):
+    def test_explicit_well_defined_expectation_is_assessable_not_a_finding(self):
         d = ExpectationDeclaration("x", explicit=True, role_or_policy_basis="policy 4",
             communicated=True, scope_defined=True, reasonable_opportunity=True)
         r = evaluate_expectation_basis(d)
         self.assertEqual(r.state, ExpectationBasisState.EXPLICIT)
         self.assertTrue(r.binding_for_assessment)
-        self.assertTrue(r.may_support_adverse_finding)
+        self.assertFalse(r.may_support_adverse_finding)
 
     def test_implied_expectation_requires_multiple_signals_and_never_adverse(self):
         d = ExpectationDeclaration("x", role_or_policy_basis="role standard",
@@ -84,6 +84,20 @@ class AdjustmentTests(unittest.TestCase):
                        approved_by=None)
         r = evaluate_adjustments(NOW + timedelta(days=5), [e], "x")
         self.assertEqual(r.effective_end, NOW + timedelta(days=5))
+
+    def test_extension_after_period_end_requires_reopening(self):
+        e = self.event(AdjustmentKind.EXTENSION, occurred_at=NOW + timedelta(days=6),
+                       revised_ends_at=NOW + timedelta(days=12))
+        r = evaluate_adjustments(NOW + timedelta(days=5), [e], "x")
+        self.assertEqual(r.effective_end, NOW + timedelta(days=5))
+        self.assertIn("cannot revive an elapsed period", r.reasons[0])
+
+    def test_early_closure_can_close_open_ended_period(self):
+        e = self.event(AdjustmentKind.EARLY_CLOSURE)
+        r = evaluate_adjustments(None, [e], "x")
+        self.assertTrue(r.accepted)
+        self.assertTrue(r.changes_period_clock)
+        self.assertEqual(r.effective_end, NOW)
 
     def test_adjustment_is_expectation_scoped(self):
         e = self.event(AdjustmentKind.EXTENSION, revised_ends_at=NOW + timedelta(days=10))
