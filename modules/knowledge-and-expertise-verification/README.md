@@ -379,3 +379,16 @@ Run focused tests:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_analysis_integrity.py' -v
 ```
+
+
+## Information integrity, concealed modification, and downstream reliance
+
+`information-integrity-concealed-modification-and-downstream-reliance.md` governs original and derivative artifacts, undisclosed changes, selective presentation, stale or superseded information, provenance, accuracy, status representation, recipient notice, downstream reliance, correction, and propagation. It distinguishes deliberate falsification from legitimate transformation, accidental corruption, careless maintenance, outdated information, and unresolved disagreement.
+
+The evaluator is `python/information_integrity.py`; regression tests are in `python/test_information_integrity.py`; RDF guardrails are in `information-integrity-rules.ttl`; representative cases are in `information-integrity-test-vectors.json`. The evaluator separates artifact defects from actor knowledge, notice, control, reliance, and responsibility.
+
+Run focused tests:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_information_integrity.py' -v
+```
