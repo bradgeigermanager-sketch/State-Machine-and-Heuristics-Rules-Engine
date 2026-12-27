@@ -1,0 +1,51 @@
+@prefix : <https://example.org/state-machine/information-change#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:InformationChangeOntology a owl:Ontology ;
+  rdfs:comment "Vocabulary for information operations, substitution, semantic equivalence, missingness, known error retention, and downstream correction." .
+
+:InformationOperation a owl:Class .
+:Addition a owl:Class .
+:Correction a owl:Class .
+:Update a owl:Class .
+:Substitution a owl:Class .
+:Transformation a owl:Class .
+:Normalization a owl:Class .
+:Aggregation a owl:Class .
+:EstimationOrImputation a owl:Class .
+:ProxyReplacement a owl:Class .
+:Redaction a owl:Class .
+:Reclassification a owl:Class .
+:RetentionWithKnownError a owl:Class .
+:InformationArtifact a owl:Class .
+:OriginalArtifact a owl:Class .
+:ReplacementArtifact a owl:Class .
+:EquivalenceAssessment a owl:Class .
+:Disclosure a owl:Class .
+:KnowledgeAssessment a owl:Class .
+:CorrectionOpportunity a owl:Class .
+:DownstreamUse a owl:Class .
+
+:replaces a owl:ObjectProperty .
+:derivedFrom a owl:ObjectProperty .
+:hasOperation a owl:ObjectProperty .
+:hasEquivalenceAssessment a owl:ObjectProperty .
+:hasDisclosure a owl:ObjectProperty .
+:hasKnowledgeAssessment a owl:ObjectProperty .
+:hasCorrectionOpportunity a owl:ObjectProperty .
+:hasDownstreamUse a owl:ObjectProperty .
+:corrects a owl:ObjectProperty .
+:preservesAuditHistory a owl:DatatypeProperty .
+:continuesUnqualifiedUse a owl:DatatypeProperty .
+
+:Substitution rdfs:comment "Substitution does not entail semantic equivalence." .
+:ProxyReplacement rdfs:comment "A proxy remains distinct from the target construct absent a scoped equivalence assessment." .
+:EstimationOrImputation rdfs:comment "Estimated or imputed values are not entailed to be observed values." .
+:RetentionWithKnownError rdfs:comment "Knowledge, control, duty, opportunity, use, and intent are separate assessments." .
+:Correction rdfs:comment "Correction is additive and traceable; it does not erase the original artifact." .
+
+# No axiom equates labels, units, sources, categories, or downstream use with semantic equivalence.
+# No axiom converts missing information into zero, an observation, or a negative finding.
+# No axiom infers deceptive intent, negligence, or legal liability from continued retention alone.
+# No axiom treats audit preservation as endorsement or unqualified reliance.
