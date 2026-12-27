@@ -1,0 +1,33 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/ontology/progressive-authority#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:EvidenceShape a sh:NodeShape ;
+  sh:targetClass :Evidence ;
+  sh:property [ sh:path :collectedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :provenanceReference ; sh:datatype xsd:anyURI ; sh:minCount 1 ] ;
+  sh:property [ sh:path :satisfiesCriterion ; sh:class :EvidenceCriterion ; sh:minCount 1 ] .
+
+:AuthorizationGrantShape a sh:NodeShape ;
+  sh:targetClass :AuthorizationGrant ;
+  sh:property [ sh:path :approvedBy ; sh:class :Approver ; sh:minCount 1 ] ;
+  sh:property [ sh:path :governedByPolicy ; sh:class :Policy ; sh:minCount 1 ] ;
+  sh:property [ sh:path :grantsPermission ; sh:class :Permission ; sh:minCount 1 ] ;
+  sh:property [ sh:path :appliesToResource ; sh:class :Resource ; sh:minCount 1 ] ;
+  sh:property [ sh:path :limitedToPurpose ; sh:class :Purpose ; sh:minCount 1 ] ;
+  sh:property [ sh:path :effectiveFrom ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expiresAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:sparql [
+    sh:message "Authorization expiry must be later than its effective time." ;
+    sh:select """
+      PREFIX : <https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/ontology/progressive-authority#>
+      SELECT $this WHERE {
+        $this :effectiveFrom ?start ; :expiresAt ?end .
+        FILTER (?end <= ?start)
+      }
+    """
+  ] .
+
+:PrincipalShape a sh:NodeShape ;
+  sh:targetClass :Principal ;
+  sh:property [ sh:path :hasLifecycleState ; sh:class :LifecycleState ; sh:minCount 1 ; sh:maxCount 1 ] .
