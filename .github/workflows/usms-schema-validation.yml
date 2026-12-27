@@ -95,6 +95,10 @@ jobs:
           psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --single-transaction --file=shared-state-machine/persistence/postgresql/001_core.sql
           psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --single-transaction --file=shared-state-machine/persistence/postgresql/002_verification_authorizations.sql
           psql --host=127.0.0.1 --username=postgres --dbname=usms_ci --set=ON_ERROR_STOP=1 --file=shared-state-machine/persistence/postgresql/tests/smoke.sql
+      - name: Run PostgreSQL replay-store integration test
+        env:
+          USMS_TEST_DATABASE_URL: postgresql://postgres:usms_ci_password@127.0.0.1:5432/usms_ci
+        run: python -m pytest -q shared-state-machine/validation/test_postgres_replay_store_integration.py
       - name: Run PostgreSQL runtime adapter integration tests
         working-directory: shared-state-machine/runtime
         env:
