@@ -33,6 +33,18 @@ def catalogue_graph() -> Graph:
             graph.add((node, prop, Literal(value)))
         graph.add((node, V.hasCategory, categories[item["category"]]))
         graph.add((URIRef(BASE + "catalogue"), V.hasTest, node))
+    policy = json.loads((FV / "guardrails" / "verification-gate.json").read_text(encoding="utf-8"))
+    for profile in policy["profiles"]:
+        operation = URIRef(BASE + "operation/" + profile["id"])
+        requirement = URIRef(BASE + "requirement/" + profile["id"])
+        graph.add((operation, RDF.type, V.GuardedOperation))
+        graph.add((requirement, RDF.type, V.VerificationRequirement))
+        graph.add((operation, V.hasRequirement, requirement))
+        graph.add((requirement, V.guardsOperation, operation))
+        graph.add((requirement, V.failClosed, Literal(bool(profile["fail_closed"]))))
+        graph.add((requirement, V.requiredForRelease, Literal(True)))
+        for test_id in profile["required_test_ids"]:
+            graph.add((requirement, V.requiresTest, URIRef(BASE + "test/" + test_id)))
     return graph
 
 def main() -> int:
