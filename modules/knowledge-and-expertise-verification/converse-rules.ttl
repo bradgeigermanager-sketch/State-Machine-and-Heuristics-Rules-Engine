@@ -1,0 +1,83 @@
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Converse rules are catalogue records, not unrestricted OWL entailments.
+# Classification values: VALID, CONDITIONAL, INVALID, ORTHOGONAL.
+:ConverseRule a rdfs:Class .
+:classification a rdf:Property .
+:forwardStatement a rdf:Property .
+:converseStatement a rdf:Property .
+:guardCondition a rdf:Property .
+:scopeLimit a rdf:Property .
+:prohibitedConclusion a rdf:Property .
+
+:CP01 a :ConverseRule ;
+  rdfs:label "Demonstrated capability may inform future expectation" ;
+  :classification "CONDITIONAL" ;
+  :forwardStatement "Expectation does not establish familiarity." ;
+  :converseStatement "Demonstrated capability may support a future expectation." ;
+  :guardCondition "Capability is validly demonstrated; scope and level match; evidence is current; expectation is proportionate and role-relevant." ;
+  :scopeLimit "Do not exceed demonstrated scope, level, or freshness." .
+
+:CP02 a :ConverseRule ;
+  rdfs:label "Familiarity does not identify its source" ;
+  :classification "INVALID" ;
+  :forwardStatement "Exposure does not establish familiarity." ;
+  :converseStatement "Familiarity proves a specific exposure record." ;
+  :prohibitedConclusion "Do not infer a particular exposure event or source from familiarity alone." .
+
+:CP03 a :ConverseRule ;
+  rdfs:label "Performance may establish task-specific familiarity" ;
+  :classification "CONDITIONAL" ;
+  :forwardStatement "Familiarity does not establish competence." ;
+  :converseStatement "Demonstrated performance may establish task-specific knowledge sufficient for that performance." ;
+  :guardCondition "The task necessarily exercises the identified knowledge and the assessment is valid." ;
+  :scopeLimit "No inference to broad subject familiarity or unrelated tasks." .
+
+:CP04 a :ConverseRule ;
+  rdfs:label "Expertise entails its defined competence components" ;
+  :classification "CONDITIONAL" ;
+  :forwardStatement "Competence alone does not establish expertise." ;
+  :converseStatement "A valid expertise finding entails required competence components." ;
+  :guardCondition "The declared expertise standard explicitly includes those competence dimensions and the expertise assessment is supported." ;
+  :scopeLimit "Only the competence dimensions named by the standard." .
+
+:CP05 a :ConverseRule ;
+  rdfs:label "Authority and expertise are independent" ;
+  :classification "ORTHOGONAL" ;
+  :forwardStatement "Expertise does not establish authority." ;
+  :converseStatement "Authority establishes expertise." ;
+  :prohibitedConclusion "An authority grant does not establish knowledge, competence, or expertise." .
+
+:CP06 a :ConverseRule ;
+  rdfs:label "Credentials are not necessary proof of expertise" ;
+  :classification "INVALID" ;
+  :forwardStatement "Credentials alone do not establish expertise." ;
+  :converseStatement "Absence of credentials establishes absence of expertise." ;
+  :prohibitedConclusion "Do not refute expertise solely because credentials are absent." .
+
+:CP07 a :ConverseRule ;
+  rdfs:label "Current verification supports a bounded present claim" ;
+  :classification "CONDITIONAL" ;
+  :forwardStatement "Prior discussion does not establish current verification." ;
+  :converseStatement "Current verification supports a present claim." ;
+  :guardCondition "Evidence matches claim scope, is reliable and non-conflicting, and meets configured freshness policy." ;
+  :scopeLimit "No permanent or out-of-domain conclusion." .
+
+:CP08 a :ConverseRule ;
+  rdfs:label "Assessment failure is a scoped finding" ;
+  :classification "CONDITIONAL" ;
+  :forwardStatement "A task assessment may evaluate competence." ;
+  :converseStatement "A failed assessment refutes the scoped criterion." ;
+  :guardCondition "Assessment is valid, fair, reliable, relevant, and matched to the declared criterion." ;
+  :scopeLimit "No general inability inference." .
+
+:CP09 a :ConverseRule ;
+  rdfs:label "Expectations require reasonable opportunity" ;
+  :classification "CONDITIONAL" ;
+  :forwardStatement "An expectation is normative, not descriptive." ;
+  :converseStatement "An imposed expectation entails provision of reasonable opportunity." ;
+  :guardCondition "Apply the governing institutional, contractual, and legal context; define access and demonstration opportunity." ;
+  :scopeLimit "Do not infer fault from unmet expectation without fair opportunity and valid assessment." .
