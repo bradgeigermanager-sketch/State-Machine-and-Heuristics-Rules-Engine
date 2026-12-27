@@ -47,7 +47,7 @@ jobs:
               "inference-rules.ttl", "converse-rules.ttl",
               "transition-period-rules.ttl", "transition-governance-rules.ttl",
               "decision-validity-rules.ttl", "transition-guard-rules.ttl",
-              "transition-taxonomy-rules.ttl", "compositional-model-checking-rules.ttl", "association-inference-rules.ttl", "absence-evidence-rules.ttl"
+              "transition-taxonomy-rules.ttl", "compositional-model-checking-rules.ttl", "association-inference-rules.ttl", "absence-evidence-rules.ttl", "missingness-normative-guardrails-rules.ttl"
           ]
           parsed = {}
           for filename in ttl_files:
@@ -82,6 +82,13 @@ jobs:
           if not absence_ok:
               raise SystemExit("Absence-evidence SHACL validation failed")
 
+          normative_data = Graph().parse(base / "missingness-normative-guardrails-rules.ttl", format="turtle")
+          normative_shapes = Graph().parse(base / "missingness-normative-guardrails-shapes.ttl", format="turtle")
+          normative_ok, _, normative_report = validate(data_graph=normative_data, shacl_graph=normative_shapes, inference="none")
+          print(normative_report)
+          if not normative_ok:
+              raise SystemExit("Missingness normative guardrails SHACL validation failed")
+
           association_data = Graph().parse(base / "association-inference-rules.ttl", format="turtle")
           association_shapes = Graph().parse(base / "association-inference-shapes.ttl", format="turtle")
           association_ok, _, association_report = validate(data_graph=association_data, shacl_graph=association_shapes, inference="none")
@@ -93,6 +100,7 @@ jobs:
           model_vectors = json.loads((base / "compositional-model-checking-test-vectors.json").read_text())
           association_vectors = json.loads((base / "association-inference-test-vectors.json").read_text())
           absence_vectors = json.loads((base / "absence-evidence-test-vectors.json").read_text())
+          normative_vectors = json.loads((base / "missingness-normative-guardrails-test-vectors.json").read_text())
           if vectors.get("schema_version") != "1.0.0" or not vectors.get("cases"):
               raise SystemExit("Transition taxonomy test vectors are missing or malformed")
           if model_vectors.get("schema_version") != "1.0.0" or not model_vectors.get("cases"):
@@ -101,6 +109,8 @@ jobs:
               raise SystemExit("Association inference test vectors are missing or malformed")
           if absence_vectors.get("schema_version") != "1.0.0" or not absence_vectors.get("cases"):
               raise SystemExit("Absence-evidence test vectors are missing or malformed")
+          if normative_vectors.get("schema_version") != "1.0.0" or not normative_vectors.get("cases"):
+              raise SystemExit("Missingness normative test vectors are missing or malformed")
           print(f"Parsed {len(data)} ontology triples and {sum(parsed.values())} rule triples; "
                 f"validated {len(vectors['cases'])} transition taxonomy vectors and "
                 f"{len(model_vectors['cases'])} compositional model-checking vectors and "
