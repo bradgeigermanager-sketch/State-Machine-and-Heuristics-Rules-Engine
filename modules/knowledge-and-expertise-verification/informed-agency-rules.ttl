@@ -1,0 +1,45 @@
+@prefix : <https://example.org/state-machine/informed-agency#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:InformedAgencyOntology a owl:Ontology ;
+  rdfs:comment "Models advice, instruction, authorization, decision rights, agency support, pressure indicators, and non-entailments." .
+
+:Information a owl:Class .
+:Advice a owl:Class .
+:Instruction a owl:Class .
+:Authorization a owl:Class .
+:Decision a owl:Class .
+:Persuasion a owl:Class .
+:CoerciveConduct a owl:Class .
+:Recipient a owl:Class .
+:DecisionMaker a owl:Class .
+:DecisionRight a owl:Class .
+:Alternative a owl:Class .
+:MaterialReason a owl:Class .
+:PressureIndicator a owl:Class .
+:InformedAgency a owl:Class .
+:IndependentReview a owl:Class .
+:Correction a owl:Class .
+
+:advises a owl:ObjectProperty .
+:instructs a owl:ObjectProperty .
+:authorizes a owl:ObjectProperty .
+:decides a owl:ObjectProperty .
+:hasDecisionRight a owl:ObjectProperty .
+:providesAlternative a owl:ObjectProperty .
+:explainsReason a owl:ObjectProperty .
+:hasPressureIndicator a owl:ObjectProperty .
+:offersIndependentReview a owl:ObjectProperty .
+:issuesCorrection a owl:ObjectProperty .
+
+:Advice rdfs:comment "Does not entail instruction, authorization, decision power, or coercive authority." .
+:Instruction rdfs:comment "Requires a separately established authority basis and scope." .
+:Persuasion rdfs:comment "Persuasion is not inherently coercion; assess method, truthfulness, pressure, and context." .
+:PressureIndicator rdfs:comment "An indicator warrants inquiry; it does not alone prove manipulation, deception, or coercion." .
+:InformedAgency rdfs:comment "Supported by intelligible reasons, material alternatives, uncertainty, rights, and meaningful opportunity to question." .
+:Recipient rdfs:comment "Acceptance does not entail understanding or voluntariness; refusal does not entail incompetence or hostility." .
+:DecisionRight rdfs:comment "Expertise or advisory status does not by itself create a decision right." .
+
+# Deliberately no property chain from :advises to :instructs, :authorizes, or :decides.
+# Deliberately no axiom equating compliance with agreement or consent.
