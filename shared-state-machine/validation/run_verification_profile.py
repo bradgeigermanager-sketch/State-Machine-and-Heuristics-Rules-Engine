@@ -66,7 +66,7 @@ def main() -> int:
         "executions": executions,
     }
     args.report_out.parent.mkdir(parents=True, exist_ok=True)
-    args.report_out.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    args.report_out.write_text(json.dumps(report, indent=2) + chr(10), encoding="utf-8")
     decision = evaluate_gate(
         profile=profile, catalogue=catalogue, bindings=bindings,
         report=report, machine_definition_version=args.machine_definition_version,
