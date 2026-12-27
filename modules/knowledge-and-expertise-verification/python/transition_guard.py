@@ -181,9 +181,9 @@ def evaluate_transition(policy: TransitionPolicy, request: TransitionRequest,
         failed.append("authorization grant is refuted")
     elif request.authorization.evidence_state != TruthState.SUPPORTED:
         missing.append("supported authorization evidence")
-    if requested < auth_start or requested >= auth_end:
+    if now < auth_start or now >= auth_end:
         failed.append("authorization is outside its effective interval")
-    if revoked is not None and requested >= revoked:
+    if revoked is not None and now >= revoked:
         failed.append("authorization was revoked before the requested transition")
     if before is not None and now < before:
         missing.append("transition warm-up or cooling-off period has not elapsed")
