@@ -158,6 +158,10 @@ def evaluate_transition(policy: TransitionPolicy, request: TransitionRequest,
             ("invalid or timezone-naive timestamp: " + str(exc),), (), (),
             "COMPENSATE" if policy.reversible else "RECOVERY", evaluated_at)
 
+    if requested > now:
+        missing.append("request timestamp is in the future")
+    if policy.minimum_approvals < 1:
+        failed.append("policy must require at least one approval")
     if request.expected_revision != request.actual_revision:
         return TransitionEvaluation(TransitionState.STALE, request.request_id,
             ("optimistic concurrency check failed; refresh state and reevaluate",),
@@ -203,6 +207,8 @@ def evaluate_transition(policy: TransitionPolicy, request: TransitionRequest,
             missing.append(reason)
 
     observed = {item.guard_id: item for item in request.observations}
+    if len(observed) != len(request.observations):
+        reasons.append("duplicate guard observations create an unresolved conflict")
     for requirement in policy.required_guards:
         if not requirement.mandatory:
             continue
