@@ -1,0 +1,48 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/usms/verification#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:TestShape a sh:NodeShape ;
+  sh:targetClass :VerificationTest ;
+  sh:property [ sh:path :testId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :implementationStatus ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("implemented" "partially_implemented" "catalogue" "planned") ] ;
+  sh:property [ sh:path :expectedResult ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :verificationLayer ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :hasCategory ; sh:class :TestCategory ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:ExecutionShape a sh:NodeShape ;
+  sh:targetClass :TestExecution ;
+  sh:property [ sh:path :executesTest ; sh:class :VerificationTest ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :resultStatus ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("PASS" "FAIL" "UNKNOWN" "NOT_APPLICABLE" "ERROR" "INCONCLUSIVE") ] ;
+  sh:property [ sh:path :hasEvidence ; sh:class :EvidenceArtifact ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :executionEvaluatorVersion ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :evidenceDigest ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+  sh:property [ sh:path :evidenceSizeBytes ; sh:datatype xsd:nonNegativeInteger ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:RequirementShape a sh:NodeShape ;
+  sh:targetClass :VerificationRequirement ;
+  sh:property [ sh:path :requiresTest ; sh:class :VerificationTest ; sh:minCount 1 ] ;
+  sh:property [ sh:path :failClosed ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:RunShape a sh:NodeShape ;
+  sh:targetClass :VerificationRun ;
+  sh:property [ sh:path :machineVersion ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :catalogueVersion ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :evaluatorVersion ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :runIdentifier ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :generatedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :hasExecution ; sh:class :TestExecution ; sh:minCount 1 ] .
+
+:FailClosedRequirementShape a sh:NodeShape ;
+  sh:targetClass :VerificationRequirement ;
+  sh:sparql [
+    sh:message "A fail-closed requirement cannot treat a non-implemented test as satisfied." ;
+    sh:select """
+      PREFIX : <https://bradgeigermanager-sketch.github.io/usms/verification#>
+      SELECT $this WHERE {
+        $this :failClosed true ; :requiresTest ?test .
+        ?test :implementationStatus ?status .
+        FILTER (?status != "implemented")
+      }
+    """
+  ] .

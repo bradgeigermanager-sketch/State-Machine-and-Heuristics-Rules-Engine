@@ -1,0 +1,131 @@
+{
+  "bindings_version": "1.0.0-draft.3",
+  "runner": "pytest",
+  "working_directory": "shared-state-machine/runtime",
+  "bindings": [
+    {
+      "test_id": "PL-001",
+      "pytest_node": "tests/test_formal_logic.py::test_excluded_middle_is_a_tautology"
+    },
+    {
+      "test_id": "PL-002",
+      "pytest_node": "tests/test_formal_logic.py::test_contradiction_is_unsatisfiable"
+    },
+    {
+      "test_id": "PL-003",
+      "pytest_node": "tests/test_formal_logic.py::test_modus_ponens_is_valid"
+    },
+    {
+      "test_id": "PL-007",
+      "pytest_node": "tests/test_formal_logic.py::test_demorgan_equivalence"
+    },
+    {
+      "test_id": "PL-011",
+      "pytest_node": "tests/test_formal_logic.py::test_missing_or_non_boolean_valuation_is_rejected"
+    },
+    {
+      "test_id": "PL-012",
+      "pytest_node": "tests/test_formal_logic.py::test_invalid_formula_grammar_is_rejected"
+    },
+    {
+      "test_id": "TV-001",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "TV-002",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "TV-003",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "TV-004",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "TV-006",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_logic_preserves_unknown"
+    },
+    {
+      "test_id": "IN-002",
+      "pytest_node": "tests/test_formal_logic.py::test_machine_invariant_uses_logic_and_blocks_contradictory_outcomes"
+    },
+    {
+      "test_id": "IN-011",
+      "pytest_node": "tests/test_formal_logic.py::test_machine_invariant_uses_logic_and_blocks_contradictory_outcomes"
+    },
+    {
+      "test_id": "AD-008",
+      "pytest_node": "tests/test_formal_logic.py::test_machine_invariant_uses_logic_and_blocks_contradictory_outcomes"
+    },
+    {
+      "test_id": "AD-011",
+      "pytest_node": "tests/test_formal_logic.py::test_invalid_formula_grammar_is_rejected"
+    },
+    {
+      "test_id": "FO-001",
+      "pytest_node": "tests/test_predicate_logic.py::test_universal_quantification_requires_every_member"
+    },
+    {
+      "test_id": "FO-002",
+      "pytest_node": "tests/test_predicate_logic.py::test_existential_quantification_returns_witness"
+    },
+    {
+      "test_id": "FO-003",
+      "pytest_node": "tests/test_predicate_logic.py::test_universal_quantification_over_empty_domain_is_true"
+    },
+    {
+      "test_id": "FO-004",
+      "pytest_node": "tests/test_predicate_logic.py::test_existential_quantification_over_empty_domain_is_false"
+    },
+    {
+      "test_id": "FO-005",
+      "pytest_node": "tests/test_predicate_logic.py::test_quantifier_negation_equivalence"
+    },
+    {
+      "test_id": "FO-007",
+      "pytest_node": "tests/test_predicate_logic.py::test_entity_identity_uses_identifiers_not_attributes"
+    },
+    {
+      "test_id": "FO-008",
+      "pytest_node": "tests/test_predicate_logic.py::test_directed_relationship_is_not_symmetric"
+    },
+    {
+      "test_id": "FO-009",
+      "pytest_node": "tests/test_predicate_logic.py::test_quantifier_respects_declared_domain_scope"
+    },
+    {
+      "test_id": "PL-004",
+      "pytest_node": "tests/test_formal_logic.py::test_modus_tollens_is_valid"
+    },
+    {
+      "test_id": "PL-005",
+      "pytest_node": "tests/test_formal_logic.py::test_affirming_the_consequent_is_invalid"
+    },
+    {
+      "test_id": "PL-006",
+      "pytest_node": "tests/test_formal_logic.py::test_denying_the_antecedent_is_invalid"
+    },
+    {
+      "test_id": "PL-008",
+      "pytest_node": "tests/test_formal_logic.py::test_associativity_and_commutativity"
+    },
+    {
+      "test_id": "PL-009",
+      "pytest_node": "tests/test_formal_logic.py::test_contradictory_premises_have_no_model"
+    },
+    {
+      "test_id": "PL-010",
+      "pytest_node": "tests/test_formal_logic.py::test_irrelevant_premise_preserves_entailment"
+    },
+    {
+      "test_id": "TV-005",
+      "pytest_node": "tests/test_formal_logic.py::test_three_valued_negation_preserves_unknown"
+    },
+    {
+      "test_id": "AD-010",
+      "pytest_node": "tests/test_predicate_logic.py::test_formula_depth_limit_is_enforced"
+    }
+  ]
+}

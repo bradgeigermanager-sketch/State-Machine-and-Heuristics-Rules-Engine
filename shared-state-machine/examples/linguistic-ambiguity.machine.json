@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "machine_id": "example.linguistic-ambiguity",
+  "machine_version": "1.0.0",
+  "name": "Linguistic Ambiguity Demonstrator",
+  "description": "Illustrates preservation of multiple lexical/semantic hypotheses before contextual resolution.",
+  "profile_ids": [
+    "linguistic-processing",
+    "translation-ir"
+  ],
+  "execution_policy": {
+    "processing_mode": "run_to_completion",
+    "selection_mode": "branching",
+    "unknown_guard_policy": "branch",
+    "event_ordering": "instance_fifo",
+    "max_microsteps": 200,
+    "max_branches": 64
+  },
+  "initial_state_ids": [
+    "input_received"
+  ],
+  "states": [
+    {
+      "state_id": "input_received",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "tokenized",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "candidate_generation",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "hypothesis_set",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "contextual_resolution",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "resolved",
+      "state_type": "final"
+    },
+    {
+      "state_id": "unresolved_review",
+      "state_type": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": "tokenize",
+      "source_state_ids": [
+        "input_received"
+      ],
+      "target_state_ids": [
+        "tokenized"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "input_accepted"
+      },
+      "action_ids": [],
+      "priority": 100
+    },
+    {
+      "transition_id": "generate_candidates",
+      "source_state_ids": [
+        "tokenized"
+      ],
+      "target_state_ids": [
+        "candidate_generation"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "tokenization_completed"
+      },
+      "action_ids": [],
+      "priority": 100
+    },
+    {
+      "transition_id": "preserve_hypotheses",
+      "source_state_ids": [
+        "candidate_generation"
+      ],
+      "target_state_ids": [
+        "hypothesis_set"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "lexical_candidates_generated"
+      },
+      "action_ids": [],
+      "priority": 100
+    },
+    {
+      "transition_id": "resolve_with_context",
+      "source_state_ids": [
+        "hypothesis_set"
+      ],
+      "target_state_ids": [
+        "contextual_resolution"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "context_available"
+      },
+      "guard_id": "resolution_evidence_sufficient",
+      "action_ids": [],
+      "priority": 100
+    },
+    {
+      "transition_id": "retain_ambiguity",
+      "source_state_ids": [
+        "hypothesis_set"
+      ],
+      "target_state_ids": [
+        "unresolved_review"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "resolution_attempted"
+      },
+      "guard_id": "ambiguity_unresolved",
+      "action_ids": [],
+      "priority": 90
+    },
+    {
+      "transition_id": "emit_translation_ir",
+      "source_state_ids": [
+        "contextual_resolution"
+      ],
+      "target_state_ids": [
+        "resolved"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "interpretation_validated"
+      },
+      "guard_id": "translation_ir_valid",
+      "action_ids": [],
+      "priority": 100
+    }
+  ],
+  "guard_ids": [
+    "resolution_evidence_sufficient",
+    "ambiguity_unresolved",
+    "translation_ir_valid"
+  ],
+  "action_ids": []
+}

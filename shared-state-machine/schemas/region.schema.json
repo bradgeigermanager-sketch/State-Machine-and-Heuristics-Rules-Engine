@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/region.schema.json",
+  "title": "USMS Orthogonal Region",
+  "description": "A region within a parallel state. Member states are direct children of the owning parallel state.",
+  "type": "object",
+  "required": ["region_id", "initial_state_id", "state_ids"],
+  "properties": {
+    "region_id": { "$ref": "common.schema.json#/$defs/identifier" },
+    "initial_state_id": { "$ref": "common.schema.json#/$defs/identifier" },
+    "state_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/identifier" },
+      "uniqueItems": true
+    },
+    "metadata": { "$ref": "common.schema.json#/$defs/metadata" }
+  },
+  "additionalProperties": false
+}

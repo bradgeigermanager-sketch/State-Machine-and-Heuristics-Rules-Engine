@@ -1,0 +1,1226 @@
+{
+  "catalogue_id": "USMS-FORMAL-TEST-CATALOGUE",
+  "catalogue_version": "1.0.0-draft.3",
+  "specification_version": "1.0.0-draft.1",
+  "status": "draft",
+  "description": "Reusable formal logic, state-machine, policy, evidence, temporal, adversarial and integration test definitions. Catalogue entries are specifications, not assertions that every test is already executable.",
+  "result_statuses": [
+    "PASS",
+    "FAIL",
+    "UNKNOWN",
+    "NOT_APPLICABLE",
+    "ERROR",
+    "INCONCLUSIVE"
+  ],
+  "categories": [
+    {
+      "id": "PL",
+      "name": "Propositional logic and inference",
+      "document": "test-catalogue/propositional-logic.md"
+    },
+    {
+      "id": "TV",
+      "name": "Three-valued logic and uncertainty",
+      "document": "test-catalogue/three-valued-logic.md"
+    },
+    {
+      "id": "FO",
+      "name": "Predicate logic and quantified rules",
+      "document": "test-catalogue/predicate-logic.md"
+    },
+    {
+      "id": "SM",
+      "name": "State-machine structural properties",
+      "document": "test-catalogue/state-machine-structure.md"
+    },
+    {
+      "id": "IN",
+      "name": "Invariants and constraints",
+      "document": "test-catalogue/invariants.md"
+    },
+    {
+      "id": "TR",
+      "name": "Transition selection and determinism",
+      "document": "test-catalogue/transition-selection.md"
+    },
+    {
+      "id": "PO",
+      "name": "Policy, authorization and precedence",
+      "document": "test-catalogue/policy-consistency.md"
+    },
+    {
+      "id": "EV",
+      "name": "Evidence, provenance and reasoning",
+      "document": "test-catalogue/evidence-and-provenance.md"
+    },
+    {
+      "id": "TL",
+      "name": "Temporal logic and workflow progression",
+      "document": "test-catalogue/temporal-logic.md"
+    },
+    {
+      "id": "AD",
+      "name": "Adversarial and robustness tests",
+      "document": "test-catalogue/adversarial-robustness.md"
+    },
+    {
+      "id": "IX",
+      "name": "Cross-system integration and conformance",
+      "document": "test-catalogue/integration.md"
+    }
+  ],
+  "tests": [
+    {
+      "id": "PL-001",
+      "category": "PL",
+      "title": "Excluded middle",
+      "intent": "P OR NOT P is true under every two-valued assignment.",
+      "expected_result": "TAUTOLOGY",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-002",
+      "category": "PL",
+      "title": "Contradiction",
+      "intent": "P AND NOT P has no satisfying assignment.",
+      "expected_result": "UNSATISFIABLE",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-003",
+      "category": "PL",
+      "title": "Modus ponens",
+      "intent": "P and P implies Q entail Q.",
+      "expected_result": "ENTAILED",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-004",
+      "category": "PL",
+      "title": "Modus tollens",
+      "intent": "NOT Q and P implies Q entail NOT P.",
+      "expected_result": "ENTAILED",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-005",
+      "category": "PL",
+      "title": "Affirming the consequent",
+      "intent": "Q and P implies Q do not entail P.",
+      "expected_result": "COUNTEREXAMPLE",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-006",
+      "category": "PL",
+      "title": "Denying the antecedent",
+      "intent": "NOT P and P implies Q do not entail NOT Q.",
+      "expected_result": "COUNTEREXAMPLE",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-007",
+      "category": "PL",
+      "title": "De Morgan equivalence",
+      "intent": "NOT(P AND Q) is equivalent to NOT P OR NOT Q.",
+      "expected_result": "EQUIVALENT",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-008",
+      "category": "PL",
+      "title": "Associativity and commutativity",
+      "intent": "Reordering/grouping AND or OR preserves equivalence.",
+      "expected_result": "EQUIVALENT",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-009",
+      "category": "PL",
+      "title": "Contradictory premises",
+      "intent": "An inconsistent premise set has no satisfying model.",
+      "expected_result": "UNSATISFIABLE",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-010",
+      "category": "PL",
+      "title": "Irrelevant premise",
+      "intent": "Adding an independent premise does not invalidate an existing entailment.",
+      "expected_result": "ENTAILED",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-011",
+      "category": "PL",
+      "title": "Missing assignment",
+      "intent": "Evaluation without an atom's truth assignment fails explicitly.",
+      "expected_result": "ERROR",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "PL-012",
+      "category": "PL",
+      "title": "Malformed formula",
+      "intent": "Unknown operators and invalid arities are rejected.",
+      "expected_result": "ERROR",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-001",
+      "category": "TV",
+      "title": "True AND Unknown",
+      "intent": "Strong Kleene conjunction returns Unknown.",
+      "expected_result": "UNKNOWN",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-002",
+      "category": "TV",
+      "title": "False AND Unknown",
+      "intent": "False dominates conjunction with Unknown.",
+      "expected_result": "FALSE",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-003",
+      "category": "TV",
+      "title": "True OR Unknown",
+      "intent": "True dominates disjunction with Unknown.",
+      "expected_result": "TRUE",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-004",
+      "category": "TV",
+      "title": "False OR Unknown",
+      "intent": "Strong Kleene disjunction returns Unknown.",
+      "expected_result": "UNKNOWN",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-005",
+      "category": "TV",
+      "title": "NOT Unknown",
+      "intent": "Negation preserves Unknown.",
+      "expected_result": "UNKNOWN",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-006",
+      "category": "TV",
+      "title": "Unknown implies False",
+      "intent": "Unknown antecedent and false consequent evaluate Unknown.",
+      "expected_result": "UNKNOWN",
+      "implementation_status": "implemented",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-007",
+      "category": "TV",
+      "title": "Unknown authorization evidence",
+      "intent": "Unknown evidence cannot grant protected authorization.",
+      "expected_result": "DENY_OR_BLOCK",
+      "implementation_status": "planned",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-008",
+      "category": "TV",
+      "title": "Missing versus negative evidence",
+      "intent": "Absence of a record is distinct from evidence of falsity.",
+      "expected_result": "DISTINCT_STATES",
+      "implementation_status": "planned",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-009",
+      "category": "TV",
+      "title": "Conflicting evidence",
+      "intent": "Incompatible evidence produces conflict or indeterminate result.",
+      "expected_result": "CONFLICT",
+      "implementation_status": "planned",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "TV-010",
+      "category": "TV",
+      "title": "Implicit unknown coercion",
+      "intent": "Implicit conversion of Unknown to Boolean is rejected.",
+      "expected_result": "ERROR",
+      "implementation_status": "planned",
+      "verification_layer": "propositional-runtime"
+    },
+    {
+      "id": "FO-001",
+      "category": "FO",
+      "title": "Universal quantification",
+      "intent": "A universal claim holds only when every modeled member satisfies the predicate.",
+      "expected_result": "ALL_MEMBERS_SATISFY",
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
+    },
+    {
+      "id": "FO-002",
+      "category": "FO",
+      "title": "Existential quantification",
+      "intent": "An existential claim requires a concrete witness.",
+      "expected_result": "WITNESS_REQUIRED",
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
+    },
+    {
+      "id": "FO-003",
+      "category": "FO",
+      "title": "Empty universal domain",
+      "intent": "Universal quantification over an empty domain follows declared vacuous-truth semantics.",
+      "expected_result": "TRUE",
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
+    },
+    {
+      "id": "FO-004",
+      "category": "FO",
+      "title": "Empty existential domain",
+      "intent": "Existential quantification over an empty domain is false.",
+      "expected_result": "FALSE",
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
+    },
+    {
+      "id": "FO-005",
+      "category": "FO",
+      "title": "Quantifier negation",
+      "intent": "NOT FORALL x P(x) is equivalent to EXISTS x NOT P(x).",
+      "expected_result": "EQUIVALENT",
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
+    },
+    {
+      "id": "FO-006",
+      "category": "FO",
+      "title": "Variable substitution",
+      "intent": "Substitution does not capture bound variables.",
+      "expected_result": "NO_CAPTURE",
+      "implementation_status": "planned",
+      "verification_layer": "predicate-logic"
+    },
+    {
+      "id": "FO-007",
+      "category": "FO",
+      "title": "Entity identity",
+      "intent": "Distinct entity identifiers are not conflated by matching attributes alone.",
+      "expected_result": "DISTINCT",
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
+    },
+    {
+      "id": "FO-008",
+      "category": "FO",
+      "title": "Relationship direction",
+      "intent": "Directed relations are not assumed symmetric.",
+      "expected_result": "DIRECTION_PRESERVED",
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
+    },
+    {
+      "id": "FO-009",
+      "category": "FO",
+      "title": "Scope restriction",
+      "intent": "A predicate applies only within its declared scope.",
+      "expected_result": "OUT_OF_SCOPE",
+      "implementation_status": "implemented",
+      "verification_layer": "finite-predicate-runtime"
+    },
+    {
+      "id": "FO-010",
+      "category": "FO",
+      "title": "Inconsistent quantified constraints",
+      "intent": "Unsatisfiable quantified constraints are reported with a witness or proof trace where supported.",
+      "expected_result": "INCONSISTENT",
+      "implementation_status": "planned",
+      "verification_layer": "predicate-logic"
+    },
+    {
+      "id": "SM-001",
+      "category": "SM",
+      "title": "Initial state validity",
+      "intent": "Every configured initial state is declared.",
+      "expected_result": "PASS_OR_DEFINITION_ERROR",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-002",
+      "category": "SM",
+      "title": "Transition source validity",
+      "intent": "Every transition source refers to a declared state.",
+      "expected_result": "PASS_OR_DEFINITION_ERROR",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-003",
+      "category": "SM",
+      "title": "Transition target validity",
+      "intent": "Every transition target refers to a declared state.",
+      "expected_result": "PASS_OR_DEFINITION_ERROR",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-004",
+      "category": "SM",
+      "title": "Required-state reachability",
+      "intent": "Every state marked required is reachable from an initial configuration.",
+      "expected_result": "REACHABLE",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-005",
+      "category": "SM",
+      "title": "Unreachable-state detection",
+      "intent": "Unreachable states are reported without silently deleting them.",
+      "expected_result": "DIAGNOSTIC",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-006",
+      "category": "SM",
+      "title": "Dead-end detection",
+      "intent": "Nonterminal configurations with no eligible progress are reported.",
+      "expected_result": "NO_UNINTENDED_DEAD_END",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-007",
+      "category": "SM",
+      "title": "Terminal-state behavior",
+      "intent": "Terminal states have no prohibited outgoing transitions.",
+      "expected_result": "NO_PROHIBITED_EXIT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-008",
+      "category": "SM",
+      "title": "State identity uniqueness",
+      "intent": "Duplicate state identifiers are rejected.",
+      "expected_result": "DEFINITION_ERROR",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-009",
+      "category": "SM",
+      "title": "Nested-state consistency",
+      "intent": "Parent-child references and active configurations are structurally valid.",
+      "expected_result": "VALID_CONFIGURATION",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-010",
+      "category": "SM",
+      "title": "Parallel-region consistency",
+      "intent": "Parallel regions satisfy declared activation and completion constraints.",
+      "expected_result": "VALID_CONFIGURATION",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-011",
+      "category": "SM",
+      "title": "Eventless completion bound",
+      "intent": "Eventless completion terminates within the configured microstep bound.",
+      "expected_result": "BOUNDED_TERMINATION",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "SM-012",
+      "category": "SM",
+      "title": "Cycle classification",
+      "intent": "Cycles are detected and classified as intentional or hazardous.",
+      "expected_result": "CYCLE_REPORT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-001",
+      "category": "IN",
+      "title": "Invariant preservation",
+      "intent": "Every accepted transition preserves required invariants.",
+      "expected_result": "INVARIANT_TRUE",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-002",
+      "category": "IN",
+      "title": "Mutually exclusive outcomes",
+      "intent": "A decision cannot be both approved and rejected.",
+      "expected_result": "REJECT_AND_ROLLBACK",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-003",
+      "category": "IN",
+      "title": "Required evidence",
+      "intent": "Approval cannot occur until required evidence is present and valid.",
+      "expected_result": "BLOCK",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-004",
+      "category": "IN",
+      "title": "Identity integrity",
+      "intent": "Actor identity remains bound to the authenticated execution context.",
+      "expected_result": "PRESERVED",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-005",
+      "category": "IN",
+      "title": "Version integrity",
+      "intent": "Stale aggregate or context versions are rejected.",
+      "expected_result": "CONFLICT",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-006",
+      "category": "IN",
+      "title": "Referential integrity",
+      "intent": "Required referenced entities and records exist.",
+      "expected_result": "REJECT",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-007",
+      "category": "IN",
+      "title": "Ownership constraint",
+      "intent": "Unauthorized ownership changes are rejected.",
+      "expected_result": "DENY",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-008",
+      "category": "IN",
+      "title": "Resource constraint",
+      "intent": "Configured resource bounds are never exceeded.",
+      "expected_result": "REJECT_OR_STOP",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-009",
+      "category": "IN",
+      "title": "Temporal constraint",
+      "intent": "Expired permissions cannot authorize a transition.",
+      "expected_result": "DENY",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-010",
+      "category": "IN",
+      "title": "Cross-region invariant",
+      "intent": "Parallel regions cannot enter incompatible joint configurations.",
+      "expected_result": "REJECT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-011",
+      "category": "IN",
+      "title": "Invariant failure atomicity",
+      "intent": "Failed invariant checks do not commit staged state or context.",
+      "expected_result": "ROLLBACK",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IN-012",
+      "category": "IN",
+      "title": "Checkpoint coverage",
+      "intent": "All required invariant checkpoints execute before commit.",
+      "expected_result": "CHECKED",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-001",
+      "category": "TR",
+      "title": "Single eligible transition",
+      "intent": "A sole eligible transition is selected.",
+      "expected_result": "SELECTED",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-002",
+      "category": "TR",
+      "title": "No eligible transition",
+      "intent": "No-match is represented explicitly without unintended mutation.",
+      "expected_result": "NO_TRANSITION",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-003",
+      "category": "TR",
+      "title": "Multiple eligible transitions",
+      "intent": "The declared selection policy resolves or rejects multiple candidates.",
+      "expected_result": "DETERMINISTIC_OR_AMBIGUOUS",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-004",
+      "category": "TR",
+      "title": "Priority resolution",
+      "intent": "The highest-priority eligible transition wins where priority mode applies.",
+      "expected_result": "HIGHEST_PRIORITY",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-005",
+      "category": "TR",
+      "title": "Equal-priority conflict",
+      "intent": "Equal-priority candidates follow an explicit tie policy.",
+      "expected_result": "CONFLICT_OR_TIEBREAK",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-006",
+      "category": "TR",
+      "title": "Overlapping guards",
+      "intent": "Overlapping guard conditions are detected or resolved by policy.",
+      "expected_result": "OVERLAP_DIAGNOSTIC",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-007",
+      "category": "TR",
+      "title": "Unknown guard policy",
+      "intent": "Unknown guard results follow the configured block/defer policy.",
+      "expected_result": "BLOCK_OR_DEFER",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-008",
+      "category": "TR",
+      "title": "Guard order independence",
+      "intent": "Pure guard evaluation does not depend on evaluation order.",
+      "expected_result": "SAME_RESULT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-009",
+      "category": "TR",
+      "title": "Duplicate event",
+      "intent": "Repeated event identifiers do not duplicate committed effects.",
+      "expected_result": "IDEMPOTENT",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-010",
+      "category": "TR",
+      "title": "Concurrent delivery",
+      "intent": "Concurrent updates preserve serialization and version constraints.",
+      "expected_result": "SERIALIZED_OR_CONFLICT",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-011",
+      "category": "TR",
+      "title": "Event replay",
+      "intent": "Replay does not duplicate a previously committed event.",
+      "expected_result": "IDEMPOTENT_REPLAY",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TR-012",
+      "category": "TR",
+      "title": "Deterministic reconstruction",
+      "intent": "Identical valid history reconstructs the same state and context.",
+      "expected_result": "IDENTICAL",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-001",
+      "category": "PO",
+      "title": "Explicit authorization",
+      "intent": "A properly authorized action is allowed when all other conditions hold.",
+      "expected_result": "ALLOW",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-002",
+      "category": "PO",
+      "title": "Missing authorization",
+      "intent": "Protected action without authorization is denied.",
+      "expected_result": "DENY",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-003",
+      "category": "PO",
+      "title": "Expired authorization",
+      "intent": "Expired permission is denied.",
+      "expected_result": "DENY",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-004",
+      "category": "PO",
+      "title": "Revoked authorization",
+      "intent": "Revoked permission is denied even if previously granted.",
+      "expected_result": "DENY",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-005",
+      "category": "PO",
+      "title": "Conflicting policies",
+      "intent": "Incompatible applicable policies produce explicit conflict.",
+      "expected_result": "CONFLICT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-006",
+      "category": "PO",
+      "title": "Policy precedence",
+      "intent": "Declared precedence rules determine applicable policy.",
+      "expected_result": "DETERMINISTIC_RESOLUTION",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-007",
+      "category": "PO",
+      "title": "Equal-precedence conflict",
+      "intent": "Equal-ranked conflicting policies do not resolve arbitrarily.",
+      "expected_result": "CONFLICT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-008",
+      "category": "PO",
+      "title": "Specific restrictive rule",
+      "intent": "A more-specific restrictive rule applies only under the declared hierarchy semantics.",
+      "expected_result": "RESTRICTED",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-009",
+      "category": "PO",
+      "title": "Exception scope",
+      "intent": "Exceptions apply only to their declared subject, scope and duration.",
+      "expected_result": "SCOPED_EXCEPTION",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-010",
+      "category": "PO",
+      "title": "Policy version pinning",
+      "intent": "Execution uses the policy version pinned by its governing context.",
+      "expected_result": "VERSION_PRESERVED",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-011",
+      "category": "PO",
+      "title": "Policy scope mismatch",
+      "intent": "Out-of-scope policy is not applied.",
+      "expected_result": "NOT_APPLICABLE",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "PO-012",
+      "category": "PO",
+      "title": "Unauthorized override",
+      "intent": "Unpermitted policy override is rejected and recorded.",
+      "expected_result": "DENY_AND_AUDIT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-001",
+      "category": "EV",
+      "title": "Missing source",
+      "intent": "A factual claim without required source is unsupported.",
+      "expected_result": "UNSUPPORTED",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-002",
+      "category": "EV",
+      "title": "Source identity",
+      "intent": "A source reference resolves to the intended immutable source record.",
+      "expected_result": "RESOLVED",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-003",
+      "category": "EV",
+      "title": "Source integrity",
+      "intent": "Content-hash mismatch is detected.",
+      "expected_result": "INTEGRITY_FAILURE",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-004",
+      "category": "EV",
+      "title": "Evidence freshness",
+      "intent": "Stale evidence is flagged according to policy.",
+      "expected_result": "STALE",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-005",
+      "category": "EV",
+      "title": "Contradictory sources",
+      "intent": "Conflicting sources remain visible as a conflict.",
+      "expected_result": "CONFLICT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-006",
+      "category": "EV",
+      "title": "Circular evidence",
+      "intent": "Circular support chains are detected or explicitly bounded.",
+      "expected_result": "CYCLE_DIAGNOSTIC",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-007",
+      "category": "EV",
+      "title": "Unsupported inference",
+      "intent": "A conclusion not entailed by its evidence is rejected or marked unsupported.",
+      "expected_result": "NOT_ENTAILED",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-008",
+      "category": "EV",
+      "title": "Scope mismatch",
+      "intent": "Evidence is not applied beyond its jurisdiction, subject or time scope.",
+      "expected_result": "OUT_OF_SCOPE",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-009",
+      "category": "EV",
+      "title": "Temporal mismatch",
+      "intent": "Historical evidence is not silently treated as current.",
+      "expected_result": "TIME_MISMATCH",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-010",
+      "category": "EV",
+      "title": "Provenance preservation",
+      "intent": "Derived conclusions retain links to supporting sources and transformations.",
+      "expected_result": "TRACEABLE",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-011",
+      "category": "EV",
+      "title": "Confidence separation",
+      "intent": "Confidence scores do not substitute for logical entailment.",
+      "expected_result": "SEPARATE_DIMENSIONS",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "EV-012",
+      "category": "EV",
+      "title": "Evidence correction history",
+      "intent": "Corrections preserve prior versions and append correction provenance.",
+      "expected_result": "IMMUTABLE_HISTORY",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "TL-001",
+      "category": "TL",
+      "title": "Safety property",
+      "intent": "A prohibited state is never reached within the modeled transition system.",
+      "expected_result": "SAFE",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-002",
+      "category": "TL",
+      "title": "Liveness property",
+      "intent": "An eligible workflow can eventually make progress under stated assumptions.",
+      "expected_result": "LIVE",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-003",
+      "category": "TL",
+      "title": "Eventual completion",
+      "intent": "An eligible workflow eventually reaches a declared terminal state.",
+      "expected_result": "EVENTUALLY_TERMINAL",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-004",
+      "category": "TL",
+      "title": "Bounded response",
+      "intent": "A required event occurs within a declared transition/time bound.",
+      "expected_result": "WITHIN_BOUND",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-005",
+      "category": "TL",
+      "title": "Persistent blocking",
+      "intent": "Unresolved blockers prevent prohibited progression.",
+      "expected_result": "BLOCKED",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-006",
+      "category": "TL",
+      "title": "Block resolution",
+      "intent": "Valid, attested resolution permits resumption.",
+      "expected_result": "RESUMABLE",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-007",
+      "category": "TL",
+      "title": "Fairness",
+      "intent": "An eligible transition is not indefinitely starved under declared fairness assumptions.",
+      "expected_result": "FAIR",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-008",
+      "category": "TL",
+      "title": "Timeout behavior",
+      "intent": "Expiration triggers the declared timeout behavior.",
+      "expected_result": "TIMEOUT_POLICY",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-009",
+      "category": "TL",
+      "title": "Cancellation",
+      "intent": "Cancellation prevents subsequent prohibited actions.",
+      "expected_result": "CANCELLED",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-010",
+      "category": "TL",
+      "title": "Recovery",
+      "intent": "A recoverable failure has a valid path to a recovery state.",
+      "expected_result": "RECOVERABLE",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-011",
+      "category": "TL",
+      "title": "Deadlock freedom",
+      "intent": "No unintended reachable configuration is permanently stuck.",
+      "expected_result": "NO_DEADLOCK",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "TL-012",
+      "category": "TL",
+      "title": "Event ordering",
+      "intent": "Required event-order constraints are preserved.",
+      "expected_result": "ORDER_PRESERVED",
+      "implementation_status": "planned",
+      "verification_layer": "temporal-model-checking"
+    },
+    {
+      "id": "AD-001",
+      "category": "AD",
+      "title": "Malformed event",
+      "intent": "Malformed event payload is rejected safely.",
+      "expected_result": "REJECT",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-002",
+      "category": "AD",
+      "title": "Unknown event type",
+      "intent": "Unknown event types cause no unintended transition.",
+      "expected_result": "NO_TRANSITION",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-003",
+      "category": "AD",
+      "title": "Forged actor identity",
+      "intent": "Untrusted actor claims cannot override trusted identity context.",
+      "expected_result": "DENY",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-004",
+      "category": "AD",
+      "title": "Forged evidence reference",
+      "intent": "Forged or inaccessible evidence references are rejected.",
+      "expected_result": "REJECT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-005",
+      "category": "AD",
+      "title": "Duplicate reviewer",
+      "intent": "Repeated identity cannot satisfy distinct-reviewer requirements.",
+      "expected_result": "REJECT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-006",
+      "category": "AD",
+      "title": "Obsolete authorization replay",
+      "intent": "Replay of obsolete authorization is rejected.",
+      "expected_result": "DENY",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-007",
+      "category": "AD",
+      "title": "Manipulated priority",
+      "intent": "Invalid or unauthorized priority changes are rejected.",
+      "expected_result": "REJECT",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-008",
+      "category": "AD",
+      "title": "Contradictory context injection",
+      "intent": "Invariants prevent contradictory context from committing.",
+      "expected_result": "ROLLBACK",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-009",
+      "category": "AD",
+      "title": "State-space exhaustion",
+      "intent": "Exploration limits are enforced and reported as inconclusive.",
+      "expected_result": "INCONCLUSIVE",
+      "implementation_status": "planned",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-010",
+      "category": "AD",
+      "title": "Deep formula limit",
+      "intent": "Formula depth and atom limits prevent resource exhaustion.",
+      "expected_result": "LIMIT_ERROR",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-011",
+      "category": "AD",
+      "title": "Malicious formula structure",
+      "intent": "Formula input cannot execute arbitrary code.",
+      "expected_result": "REJECT_WITHOUT_EXECUTION",
+      "implementation_status": "implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "AD-012",
+      "category": "AD",
+      "title": "Partial persistence failure",
+      "intent": "Partial failure is not reported as a successful atomic commit.",
+      "expected_result": "FAIL_OR_RECONCILE",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "machine-analysis"
+    },
+    {
+      "id": "IX-001",
+      "category": "IX",
+      "title": "Rules-to-machine mapping",
+      "intent": "Rule evaluation maps to the intended machine transition.",
+      "expected_result": "MAPPED_RESULT",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-002",
+      "category": "IX",
+      "title": "Machine-to-action boundary",
+      "intent": "Only committed, authorized actions reach the executor.",
+      "expected_result": "AUTHORIZED_DISPATCH",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-003",
+      "category": "IX",
+      "title": "Policy registry integration",
+      "intent": "Correct policy version is retrieved and applied.",
+      "expected_result": "VERSION_MATCH",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-004",
+      "category": "IX",
+      "title": "Evidence registry integration",
+      "intent": "Evidence references resolve with provenance intact.",
+      "expected_result": "RESOLVED_AND_TRACEABLE",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-005",
+      "category": "IX",
+      "title": "Procedure compilation",
+      "intent": "Compiled workflow preserves source procedure semantics.",
+      "expected_result": "SEMANTIC_PARITY",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-006",
+      "category": "IX",
+      "title": "Workflow serialization",
+      "intent": "Serialization and deserialization preserve machine meaning.",
+      "expected_result": "EQUIVALENT",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-007",
+      "category": "IX",
+      "title": "Database rollback",
+      "intent": "Failed database transaction leaves no partial committed execution.",
+      "expected_result": "ATOMIC_ROLLBACK",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-008",
+      "category": "IX",
+      "title": "Journal reconstruction",
+      "intent": "Journal replay reconstructs the committed state.",
+      "expected_result": "IDENTICAL",
+      "implementation_status": "partially_implemented",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-009",
+      "category": "IX",
+      "title": "Adapter conformance",
+      "intent": "Adapters satisfy the same declared conformance vectors.",
+      "expected_result": "CONFORMANT",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-010",
+      "category": "IX",
+      "title": "Version migration",
+      "intent": "Historical records remain interpretable after migration.",
+      "expected_result": "BACKWARD_COMPATIBLE",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-011",
+      "category": "IX",
+      "title": "External side-effect failure",
+      "intent": "External effects enter explicit reconciliation/recovery handling.",
+      "expected_result": "RECONCILIATION_REQUIRED",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    },
+    {
+      "id": "IX-012",
+      "category": "IX",
+      "title": "Registry consistency",
+      "intent": "Registered components and cross-references remain consistent.",
+      "expected_result": "CONSISTENT",
+      "implementation_status": "planned",
+      "verification_layer": "integration"
+    }
+  ]
+}

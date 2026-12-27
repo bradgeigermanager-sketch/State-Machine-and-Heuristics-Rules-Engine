@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/invariant.schema.json",
+  "title": "USMS Invariant Definition",
+  "description": "A registered predicate that must hold for its declared scope and enforcement points.",
+  "type": "object",
+  "required": [
+    "invariant_id",
+    "evaluator_id",
+    "evaluator_version",
+    "scope",
+    "enforcement"
+  ],
+  "properties": {
+    "invariant_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "evaluator_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "evaluator_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "scope": {
+      "enum": [
+        "state",
+        "configuration",
+        "transition",
+        "instance",
+        "machine",
+        "cross_machine"
+      ]
+    },
+    "enforcement": {
+      "enum": [
+        "block_commit",
+        "block_execution",
+        "require_authorization",
+        "warn"
+      ]
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "definition_load",
+          "event_acceptance",
+          "pre_transition",
+          "pre_action",
+          "pre_commit",
+          "post_commit"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error",
+        "critical"
+      ]
+    },
+    "metadata": {
+      "$ref": "common.schema.json#/$defs/metadata"
+    }
+  },
+  "additionalProperties": false
+}

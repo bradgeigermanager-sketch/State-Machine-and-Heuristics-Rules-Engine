@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/shared-state-machine/schemas/execution.schema.json",
+  "title": "USMS Execution Record",
+  "description": "Auditable record of one event-processing attempt or transition execution.",
+  "type": "object",
+  "required": [
+    "execution_id",
+    "machine_id",
+    "machine_version",
+    "schema_version",
+    "instance_id",
+    "outcome",
+    "started_at"
+  ],
+  "properties": {
+    "execution_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "machine_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "machine_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "instance_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "event_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "command_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "source_configuration": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "candidate_transition_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "guard_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "guard_id",
+          "result"
+        ],
+        "properties": {
+          "guard_id": {
+            "$ref": "common.schema.json#/$defs/identifier"
+          },
+          "result": {
+            "enum": [
+              "true",
+              "false",
+              "unknown",
+              "error"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evaluator_version": {
+            "$ref": "common.schema.json#/$defs/version"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "selected_transition_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "target_configuration": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "action_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action_id",
+          "outcome"
+        ],
+        "properties": {
+          "action_id": {
+            "$ref": "common.schema.json#/$defs/identifier"
+          },
+          "outcome": {
+            "enum": [
+              "started",
+              "succeeded",
+              "failed",
+              "compensated",
+              "indeterminate",
+              "skipped"
+            ]
+          },
+          "result_ref": {
+            "$ref": "common.schema.json#/$defs/reference"
+          },
+          "error_code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "invariant_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "invariant_id",
+          "passed"
+        ],
+        "properties": {
+          "invariant_id": {
+            "$ref": "common.schema.json#/$defs/identifier"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "outcome": {
+      "enum": [
+        "eligible",
+        "selected",
+        "started",
+        "committed",
+        "rejected",
+        "failed",
+        "compensated",
+        "rolled_back",
+        "indeterminate"
+      ]
+    },
+    "failure_category": {
+      "enum": [
+        "input",
+        "definition",
+        "guard",
+        "invariant",
+        "conflict",
+        "action",
+        "timeout",
+        "concurrency",
+        "persistence",
+        "security"
+      ]
+    },
+    "actor": {
+      "$ref": "common.schema.json#/$defs/actor"
+    },
+    "context_version_before": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "context_version_after": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "started_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "committed_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "recorded_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "correlation_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "causation_execution_id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "provenance_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/reference"
+      }
+    }
+  },
+  "additionalProperties": false
+}

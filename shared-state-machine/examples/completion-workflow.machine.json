@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "machine_id": "example.completion-workflow",
+  "machine_version": "0.2.2",
+  "name": "Run-to-completion workflow",
+  "description": "An external event moves the machine to processing; an eventless completion transition then moves it to done within the same staged macrostep.",
+  "execution_policy": {
+    "processing_mode": "run_to_completion",
+    "selection_mode": "deterministic",
+    "unknown_guard_policy": "block",
+    "event_ordering": "instance_fifo",
+    "max_microsteps": 8
+  },
+  "initial_state_ids": [
+    "received"
+  ],
+  "states": [
+    {
+      "state_id": "received",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "processing",
+      "state_type": "atomic"
+    },
+    {
+      "state_id": "done",
+      "state_type": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": "begin-processing",
+      "source_state_ids": [
+        "received"
+      ],
+      "target_state_ids": [
+        "processing"
+      ],
+      "trigger": {
+        "kind": "event",
+        "event_type": "begin"
+      },
+      "action_ids": [],
+      "priority": 1
+    },
+    {
+      "transition_id": "complete-processing",
+      "source_state_ids": [
+        "processing"
+      ],
+      "target_state_ids": [
+        "done"
+      ],
+      "trigger": {
+        "kind": "eventless"
+      },
+      "action_ids": [],
+      "priority": 1
+    }
+  ],
+  "guard_ids": [],
+  "action_ids": [],
+  "invariant_ids": []
+}

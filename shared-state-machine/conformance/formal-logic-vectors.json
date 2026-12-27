@@ -1,0 +1,165 @@
+{
+  "logic_profile": "finite-propositional-kleene-v1",
+  "description": "Portable truth-table and three-valued logic conformance vectors. Expected results apply only to the declared formula and valuation.",
+  "vectors": [
+    {
+      "id": "PL-001",
+      "kind": "tautology",
+      "formula": [
+        "or",
+        "p",
+        [
+          "not",
+          "p"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "id": "PL-002",
+      "kind": "contradiction",
+      "formula": [
+        "and",
+        "p",
+        [
+          "not",
+          "p"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "id": "PL-003",
+      "kind": "satisfiable",
+      "formula": [
+        "and",
+        "p",
+        [
+          "or",
+          "q",
+          "r"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "id": "PL-004",
+      "kind": "entails",
+      "premises": [
+        "p",
+        [
+          "implies",
+          "p",
+          "q"
+        ]
+      ],
+      "conclusion": "q",
+      "expected": true
+    },
+    {
+      "id": "PL-005",
+      "kind": "entails",
+      "premises": [
+        [
+          "or",
+          "p",
+          "q"
+        ]
+      ],
+      "conclusion": "p",
+      "expected": false
+    },
+    {
+      "id": "PL-006",
+      "kind": "equivalent",
+      "left": [
+        "not",
+        [
+          "and",
+          "p",
+          "q"
+        ]
+      ],
+      "right": [
+        "or",
+        [
+          "not",
+          "p"
+        ],
+        [
+          "not",
+          "q"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "id": "PL-007",
+      "kind": "counterexample",
+      "premises": [
+        [
+          "or",
+          "p",
+          "q"
+        ]
+      ],
+      "conclusion": "p",
+      "expected": {
+        "p": false,
+        "q": true
+      }
+    },
+    {
+      "id": "PL-008",
+      "kind": "three_valued",
+      "formula": [
+        "and",
+        false,
+        "p"
+      ],
+      "valuation": {
+        "p": null
+      },
+      "expected": false
+    },
+    {
+      "id": "PL-009",
+      "kind": "three_valued",
+      "formula": [
+        "or",
+        false,
+        "p"
+      ],
+      "valuation": {
+        "p": null
+      },
+      "expected": "unknown"
+    },
+    {
+      "id": "PL-010",
+      "kind": "three_valued",
+      "formula": [
+        "implies",
+        "p",
+        true
+      ],
+      "valuation": {
+        "p": null
+      },
+      "expected": true
+    },
+    {
+      "id": "PL-011",
+      "kind": "three_valued",
+      "formula": [
+        "xor",
+        "p",
+        false
+      ],
+      "valuation": {
+        "p": null
+      },
+      "expected": "unknown"
+    }
+  ]
+}
