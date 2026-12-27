@@ -194,6 +194,35 @@ class TransitionGuardTests(unittest.TestCase):
         self.assertEqual(result.state, TransitionState.DEFER)
         self.assertIn("recovery plan for irreversible operation", result.missing_guards)
 
+    def test_authorization_checked_at_execution_not_request_time(self):
+        p, r = setup()
+        from dataclasses import replace
+        auth = replace(r.authorization, expires_at="2026-06-01T10:00:30Z")
+        r = replace(r, authorization=auth)
+        result = evaluate_transition(p, r, "2026-06-01T10:01:00Z")
+        self.assertEqual(result.state, TransitionState.DENY)
+
+    def test_revocation_between_request_and_execution_blocks(self):
+        p, r = setup()
+        from dataclasses import replace
+        auth = replace(r.authorization, revoked_at="2026-06-01T10:00:30Z")
+        r = replace(r, authorization=auth)
+        result = evaluate_transition(p, r, "2026-06-01T10:01:00Z")
+        self.assertEqual(result.state, TransitionState.DENY)
+
+    def test_duplicate_guard_observations_conflict(self):
+        p, r = setup()
+        from dataclasses import replace
+        duplicate = r.observations + (r.observations[0],)
+        r = replace(r, observations=duplicate)
+        self.assertEqual(evaluate_transition(p, r, "2026-06-01T10:01:00Z").state,
+                         TransitionState.CONFLICT)
+
+    def test_future_request_timestamp_defers(self):
+        p, r = setup(requested_at="2026-06-02T10:00:00Z")
+        self.assertEqual(evaluate_transition(p, r, "2026-06-01T10:01:00Z").state,
+                         TransitionState.DEFER)
+
 
 class LifecycleLedgerTests(unittest.TestCase):
     def event(self, source, target, event_id):
