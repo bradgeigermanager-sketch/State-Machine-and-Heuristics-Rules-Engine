@@ -1,0 +1,49 @@
+@prefix : <https://example.org/state-machine/drawback-assessment#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:DrawbackAssessmentOntology a owl:Ontology ;
+  rdfs:comment "Models drawbacks, distribution of benefits and burdens, attribution, mitigation, and separate legal-liability review." .
+
+:Action a owl:Class .
+:Drawback a owl:Class .
+:Benefit a owl:Class .
+:AffectedParty a owl:Class .
+:DecisionMaker a owl:Class .
+:Controller a owl:Class .
+:Evidence a owl:Class .
+:Baseline a owl:Class .
+:Alternative a owl:Class .
+:Mitigation a owl:Class .
+:ResidualEffect a owl:Class .
+:AuthorityBasis a owl:Class .
+:LegalRegime a owl:Class .
+:LegalDuty a owl:Class .
+:LiabilityElement a owl:Class .
+
+:createsDrawback a owl:ObjectProperty .
+:producesBenefit a owl:ObjectProperty .
+:affectsParty a owl:ObjectProperty .
+:benefitsParty a owl:ObjectProperty .
+:borneBy a owl:ObjectProperty .
+:decidedBy a owl:ObjectProperty .
+:controlledBy a owl:ObjectProperty .
+:causedBy a owl:ObjectProperty .
+:supportedBy a owl:ObjectProperty .
+:comparedWith a owl:ObjectProperty .
+:mitigatedBy a owl:ObjectProperty .
+:hasResidualEffect a owl:ObjectProperty .
+:authorizedBy a owl:ObjectProperty .
+:governedBy a owl:ObjectProperty .
+:subjectToDuty a owl:ObjectProperty .
+:hasLiabilityElement a owl:ObjectProperty .
+
+:Drawback rdfs:comment "A disadvantage or cost does not by itself entail wrongdoing, unfairness, causation, or legal liability." .
+:Benefit rdfs:comment "Aggregate benefits do not entail that each affected party benefits or that burden distribution is fair." .
+:AffectedParty rdfs:comment "Benefits and drawbacks must be recorded by affected party; aggregate netting must not erase concentrated or rights-affecting burdens." .
+:DecisionMaker rdfs:comment "Decision authority, causal contribution, control, and legal responsibility are distinct predicates." .
+:LegalRegime rdfs:comment "Liability requires an independently verified jurisdiction-specific regime and its elements; no universal duty to maximize others' benefits is asserted." .
+
+# No axiom derives liability from drawback existence, aggregate net loss, or beneficiary status.
+# No axiom derives intent, knowledge, or acceptance of risk from a projected or observed drawback.
+# No axiom assumes benefits and drawbacks are evenly distributed.
