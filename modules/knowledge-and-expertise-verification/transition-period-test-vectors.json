@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {"id":"TP-01","scenario":"No period record; context suggests onboarding","period_state":"NOT_ESTABLISHED","phase":"UNKNOWN","expected":"UNKNOWN"},
+    {"id":"TP-02","scenario":"Valid future-dated onboarding record","period_state":"SCHEDULED","phase":"DEFERRED","expected":"DEFERRED"},
+    {"id":"TP-03","scenario":"Active ramp-up with a communicated milestone","period_state":"ACTIVE","phase":"STAGED","expected":"STAGED"},
+    {"id":"TP-04","scenario":"Active onboarding; immediate safety duty","period_state":"ACTIVE","phase":"IMMEDIATE","expected":"IMMEDIATE"},
+    {"id":"TP-05","scenario":"Active cooldown explicitly restricts return to operation","period_state":"ACTIVE","phase":"RESTRICTED","expected":"RESTRICTED"},
+    {"id":"TP-06","scenario":"Paused obligation with explicit scope","period_state":"ACTIVE","phase":"PAUSED","expected":"PAUSED"},
+    {"id":"TP-07","scenario":"Period closed but confidentiality duty survives","period_state":"CLOSED","phase":"RESIDUAL","expected":"RESIDUAL"},
+    {"id":"TP-08","scenario":"No end date and no closure condition","period_state":"ACTIVE","phase":"UNKNOWN","expected":"UNKNOWN"},
+    {"id":"TP-09","scenario":"Uncommunicated staged threshold","period_state":"ACTIVE","phase":"STAGED","expected":"UNKNOWN"},
+    {"id":"TP-10","scenario":"Period has expired","period_state":"CLOSED","phase":"ACTIVE","expected":"UNKNOWN"},
+    {"id":"TP-11","scenario":"Conflicting applicable period rules","period_state":"CONFLICTED","phase":"UNKNOWN","expected":"CONFLICTED"},
+    {"id":"TP-12","scenario":"No transition record but immediate safety baseline exists","period_state":"NOT_ESTABLISHED","phase":"IMMEDIATE","expected":"IMMEDIATE"},
+    {"id":"TP-13","scenario":"Cooling-off label without identified purpose or legal basis","period_state":"NOT_ESTABLISHED","phase":"UNKNOWN","expected":"UNKNOWN"},
+    {"id":"TP-14","scenario":"Probation label without communicated criteria","period_state":"ACTIVE","phase":"UNKNOWN","expected":"UNKNOWN"},
+    {"id":"TP-15","scenario":"Grace period with documented deadline and remedy","period_state":"ACTIVE","phase":"REDUCED","expected":"REDUCED"}
+  ]
+}
