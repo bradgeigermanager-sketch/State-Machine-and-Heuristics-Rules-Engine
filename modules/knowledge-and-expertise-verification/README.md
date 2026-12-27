@@ -272,6 +272,6 @@ The reference evaluator is `python/direction_rationale.py`; regression tests are
 Run the added tests with:
 
 ```bash
-python -m unittest modules.knowledge-and-expertise-verification.python.test_direction_rationale
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_direction_rationale.py' -v
 ```
 
