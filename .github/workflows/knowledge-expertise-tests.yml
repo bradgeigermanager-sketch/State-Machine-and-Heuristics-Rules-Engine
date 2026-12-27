@@ -42,5 +42,6 @@ jobs:
           rules = Graph().parse(base + "inference-rules.ttl", format="turtle")
           converse = Graph().parse(base + "converse-rules.ttl", format="turtle")
           transitions = Graph().parse(base + "transition-period-rules.ttl", format="turtle")
-          print(f"Parsed {len(data)} ontology triples, {len(shapes)} shape triples, {len(rules)} inference-rule triples, {len(converse)} converse-rule triples, {len(transitions)} transition-rule triples")
+          governance = Graph().parse(base + "transition-governance-rules.ttl", format="turtle")
+          print(f"Parsed {len(data)} ontology triples, {len(shapes)} shape triples, {len(rules)} inference-rule triples, {len(converse)} converse-rule triples, {len(transitions)} transition-rule triples, {len(governance)} governance-rule triples")
           PY
