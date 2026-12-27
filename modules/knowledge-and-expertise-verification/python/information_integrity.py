@@ -111,6 +111,12 @@ def assess_information_integrity(r: InformationRecord) -> Assessment:
                           _NON_ENTAILMENTS)
 
     defects = []
+    if r.artifact_identified is False:
+        defects.append("artifact identity is not established")
+    if r.source_and_version_identified is False:
+        defects.append("source or version identity is not established")
+    if r.original_preserved_or_authorized_copy_located is False:
+        defects.append("original or authorized faithful copy is not located")
     if r.provenance_verified is False:
         defects.append("provenance is not verified")
     if r.integrity_checked is False:
