@@ -1,0 +1,17 @@
+@prefix : <https://example.org/knowledge-expertise/planned-reference#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://example.org/knowledge-expertise/planned-reference> a owl:Ontology .
+:PlannedReference a owl:Class . :ReferenceIntent a owl:Class . :AcquisitionTask a owl:Class .
+:ReadinessAssessment a owl:Class . :Dependency a owl:Class . :Milestone a owl:Class .
+:hasCandidateSource a owl:ObjectProperty . :requiresAcquisition a owl:ObjectProperty .
+:blocksMilestone a owl:ObjectProperty . :hasReadiness a owl:ObjectProperty .
+:requiredBy a owl:ObjectProperty . :earliestDependentActivity a owl:ObjectProperty .
+:hasVerifiedAlternative a owl:ObjectProperty . :hasApprovedException a owl:ObjectProperty .
+:plannedReferenceCreatesAcquisitionAssessment a owl:Class ; rdfs:comment "A planned material reference creates an explicit source-readiness assessment." .
+:CandidateIsNotVerified a owl:Class ; rdfs:comment "A candidate source or search result is not a verified reference." .
+:ReadinessPrecedesDependency a owl:Class ; rdfs:comment "Mandatory source readiness precedes the earliest dependent activity." .
+:UnavailableRequiresReplanning a owl:Class ; rdfs:comment "Unavailability requires documented block, alternative, scope change, or authorized exception." .
+:NoFabricatedCitation a owl:Class ; rdfs:comment "No source identity, pinpoint, or prior retrieval may be fabricated to meet a plan." .
+:ReadinessDoesNotEntailReliance a owl:Class ; rdfs:comment "A ready source does not prove a decision-maker actually relied on it." .
+:ReuseRequiresPurposeAndCoverage a owl:Class ; rdfs:comment "Reuse requires current purpose authorization and adequate version-matched coverage." .
