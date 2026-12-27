@@ -240,3 +240,10 @@ The executable reference evaluator is `python/purpose_verification.py`; regressi
 `non-intervention-and-non-endorsement.md` prevents silence, non-questioning, non-objection, non-intervention, non-prevention, or non-enforcement from being treated as affirmative support, endorsement, consent, agreement, authorization, awareness, capacity, opportunity, duty, or deliberate choice. It also prevents objections and interventions from being generalized into opposition to every related aim. Position and responsibility require independent, scoped evidence.
 
 The executable evaluator is `python/non_intervention.py`; regression tests are in `python/test_non_intervention.py`; RDF non-entailments are in `non-intervention-rules.ttl`. A possible breach of a duty to intervene is evaluated separately from endorsement of the underlying conduct.
+
+
+## Constructive challenge, reverification, and organizational support
+
+`constructive-challenge-and-organizational-support.md` treats questioning, dissent, re-verification, correction, and proportionate intervention as potentially constructive contributions to legitimate group and organizational aims—not inherently aggression, disloyalty, obstruction, or suppression. It covers goal alignment, changed conditions, additional perspectives, error correction, learning, coordination, continuity, risk protection, and resource alignment. It also guards against using claimed support as a pretext for retaliation, intimidation, arbitrary delay, unauthorized interference, or suppression.
+
+The framework distinguishes plural organizational aims and constraints, requires proportionate review and fair response, and reuses prior verification when still fit for purpose. The executable evaluator is `python/constructive_review.py`; regression tests are in `python/test_constructive_review.py`; RDF concepts and non-entailments are in `constructive-review-rules.ttl`.
