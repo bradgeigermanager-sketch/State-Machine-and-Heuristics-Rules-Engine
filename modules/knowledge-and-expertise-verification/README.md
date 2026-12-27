@@ -130,3 +130,8 @@ The result `BREACH_SUPPORTED` is strictly limited to the defined criterion. It d
 ## General decision-validity framework
 
 `decision-validity-framework.md` defines reusable validity gates across authorization, eligibility, access, suspension, termination, exceptions, appeals, and reversals. The Python reference implementation is `python/decision_validity.py`; regression tests are in `python/test_decision_validity.py`. Procedural validity and substantive support are separate dimensions. Appeals and reversals append linked records rather than rewriting original decisions.
+
+
+## Guarded state transitions
+
+The [guarded transition module](transition-guard-README.md) connects decision validity and scoped authorization to state changes. Its evaluator does not execute operations; adapters must atomically re-check authority and revision before side effects.
