@@ -84,6 +84,24 @@ Do not treat an anticipated benefit as a benefit already achieved. Do not treat 
 - Absence of realized benefit does not automatically make the acquisition unreasonable; the decision is assessed against information available at planning time.
 - A source's usefulness does not establish the planner's subject-matter expertise or knowledge of its contents.
 
+
+## Purpose, instrumental rationale, and motivation
+
+A planned source action should also be connected to the useful purpose of the work in the first place. Record the chain from the underlying work purpose, to why the particular source is expected to help, to why obtaining/copying/preserving/inspecting/verifying it is a useful step toward that purpose.
+
+These are distinct:
+1. **Underlying purpose:** what the planner is trying to accomplish.
+2. **Source-related reason:** why this source may help accomplish it.
+3. **Acquisition/verification reason:** why the specific action is needed to make the source accessible, stable, trustworthy, or suitable for use.
+4. **Actual reliance:** whether the source was actually consulted or relied upon.
+5. **Contribution/outcome:** what it changed or enabled and whether the work improved.
+
+A sufficiently specific contemporaneous plan may support an inference of anticipated instrumental usefulness. A bare acquisition task may not establish the underlying purpose. A recorded rationale is not conclusive proof of private motivation; claims about actual motivation require their own evidence. Later explanations must not be silently recast as contemporaneous reasons.
+
+Obtaining, copying/preserving, and verifying can serve different purposes: access, continuity, reproducibility, auditability, identity/version control, integrity, authority, currency, applicability, or suitability. Record the particular reason rather than assuming all purposes apply. Consider both the benefit of the action and the cost/risk of not taking it, alongside privacy, rights, security, delay, integration, and opportunity costs.
+
+The extended evaluator separately reports `motivation_state` and `reliance_state`. A purpose linkage requires evidence and a locator to be treated as supported; a claim about actual motivation requires its own evidence and locator. A plan alone cannot establish private motivation or actual reliance. See `planned-source-purpose-and-motivation.md` for the full framework.
+
 ## Implementation
 
 Reference evaluator: `python/planned_source_value.py`; tests: `python/test_planned_source_value.py`; ontology: `planned-source-value-rules.ttl`.
