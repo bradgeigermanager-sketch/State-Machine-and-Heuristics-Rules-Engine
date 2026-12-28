@@ -21,4 +21,4 @@
 
 :TransmissionShape a sh:NodeShape ;
   sh:targetClass :Transmission ;
-  sh:property [ sh:path :derivedFrom ; sh:class :Communication ; sh:minCount 1 ; sh:maxCount 1 ] .
+  sh:property [ sh:path :inputCommunication ; sh:class :Communication ; sh:minCount 1 ; sh:maxCount 1 ] .
