@@ -73,7 +73,7 @@ def initial_prior(claim: Claim, base_rate: Optional[float] = None,
                   base_rate_source: Optional[str] = None) -> PriorEstimate:
     """Accept numeric prior only with defined reference class and sourced base rate."""
     ready = all((claim.exact_text.strip(), claim.operational_definition,
-                 claim.reference_class, claim.time_scope, claim.population,
+                 claim.reference_class, claim.time_scope, claim.geography, claim.population,
                  base_rate_source))
     if not ready or base_rate is None:
         return PriorEstimate(PriorStatus.UNQUANTIFIED_PRIOR, None, None, None,
@@ -129,8 +129,14 @@ def assess_claim(claim: Claim, evidence: Tuple[Evidence, ...],
         verdict = Verdict.MIXED
         reasons = ("Material evidence exists in both directions; preserve and investigate the conflict.",)
     elif not support and contradiction:
-        verdict = Verdict.INSUFFICIENT_EVIDENCE
-        reasons = ("Only contradicting evidence was supplied; evaluate coverage and completeness before a contradiction verdict.",)
+        independent_contradiction = {e.independent_group for e in contradiction if e.independent_group.strip()}
+        direct_method = any(e.directness == "direct" and e.source_method_documented for e in contradiction)
+        if direct_method and len(independent_contradiction) >= 2:
+            verdict = Verdict.CONTRADICTED
+            reasons = ("Relevant direct evidence with documented method and multiple independent source groups contradicts the scoped claim.",)
+        else:
+            verdict = Verdict.INSUFFICIENT_EVIDENCE
+            reasons = ("Contradicting evidence lacks documented direct method and/or independent corroboration.",)
     elif support and not contradiction:
         independent_support = {e.independent_group for e in support if e.independent_group.strip()}
         direct_method = any(e.directness == "direct" and e.source_method_documented for e in support)
