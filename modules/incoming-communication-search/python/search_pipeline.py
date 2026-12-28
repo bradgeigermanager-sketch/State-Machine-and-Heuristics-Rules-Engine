@@ -1,6 +1,6 @@
 """Connector-agnostic research pipeline for incoming communications."""
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from enum import Enum
 from typing import Callable, Iterable, List, Optional, Protocol, Sequence, Tuple
 from urllib.parse import urlsplit, urlunsplit
@@ -102,8 +102,11 @@ def plan_queries(
     queries: List[SearchQuery] = []
     since = None
     if communication.received_at:
-        # The host may replace this with a policy-specific window.
-        since = communication.received_at[:10]
+        try:
+            received = datetime.fromisoformat(communication.received_at.replace("Z", "+00:00"))
+            since = (received - timedelta(days=policy.default_recency_days)).date().isoformat()
+        except ValueError:
+            since = None
 
     sender_allowed = (
         (communication.sender_class == SenderClass.VERIFIED_PUBLIC and policy.allow_verified_public_sender)
@@ -195,7 +198,7 @@ def execute_pipeline(
     for query in queries:
         for item in adapter.search(query.query, query.domains, query.since):
             canonical = _canonical_url(item.url)
-            key = (canonical, item.source_group or "")
+            key = canonical
             if key in seen:
                 continue
             seen.add(key)
