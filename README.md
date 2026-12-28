@@ -2,9 +2,10 @@
 
 ## Draft modules
 
-- [Communication Provenance and Trust Logic](modules/communication-provenance/README.md) — separates sender identity, message authentication, origin, authority, integrity, claim-level evidence, contextual risk, and purpose-specific reliance.
-- [Incoming Communication Research Pipeline](modules/incoming-communication-search/README.md) — plans bounded, auditable public-source searches from incoming communication metadata, topics, claims, and citations.
-- [Individual-Centered Context and Research Pipeline](modules/individual-context-research/README.md) — purpose-limited research into relevant public professional characteristics, roles, affiliations, communications, and documented circumstances.
-- [Location and Spatial Comparison Pipeline](modules/location-spatial-comparison/README.md) — validates coordinate systems and compares public/authorized geographic locations by geodesic distance, initial bearing, compass direction, relative offsets, and measurement uncertainty.
+- [Pipeline Logic Assurance and Evidence Integration Framework](modules/pipeline-logic-assurance/README.md) — shared invocation, inference, integration, non-entailment, and disregard tests for all pipelines.
+- [Communication Provenance and Trust Logic](modules/communication-provenance/README.md) — sender identity, origin, authentication, authority, integrity, and claim evidence.
+- [Incoming Communication Research Pipeline](modules/incoming-communication-search/README.md) — bounded research triggered by incoming communication metadata, topics, claims, and citations.
+- [Individual-Centered Context and Research Pipeline](modules/individual-context-research/README.md) — purpose-limited research into relevant public professional characteristics, roles, affiliations, public communications, and documented circumstances.
+- [Location and Spatial Comparison Pipeline](modules/location-spatial-comparison/README.md) — coordinate validation and comparison by distance, bearing, orientation, relative offsets, and uncertainty.
 
-These modules are drafts on separate branches and are not merged into the default branch.
+These modules are drafts on separate branches and are not merged into the default branch. The assurance framework currently provides a reference rule engine and tests; adapters must be integrated into each pipeline before these checks become mandatory at runtime.
