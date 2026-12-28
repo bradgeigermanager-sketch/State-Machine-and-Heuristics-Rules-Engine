@@ -45,6 +45,16 @@ class ThirdPartyAssociationTests(unittest.TestCase):
         self.assertIn("association does not establish participation or causation",
                       result.non_entailments)
 
+    def test_disproven_relationship_requires_correction(self):
+        result = assess_association(AssociationRecord(
+            relationship_exists=False, relationship_scope_verified=True,
+            relationship_dates_verified=True, communication_source_verified=True,
+            communicator_identified=True, association_framing_accurate=True,
+            context_and_qualifications_preserved=True,
+        ))
+        self.assertEqual(result.state, State.SUPPORTED)
+        self.assertIn(Action.CORRECT_OR_QUALIFY_FRAMING, result.actions)
+
     def test_material_conflict_requires_review(self):
         result = assess_association(AssociationRecord(material_conflict=True))
         self.assertEqual(result.state, State.CONFLICTED)
