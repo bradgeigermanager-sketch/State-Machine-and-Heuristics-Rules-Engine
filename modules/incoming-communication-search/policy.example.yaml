@@ -1,0 +1,49 @@
+schema_version: "1.0.0"
+module: incoming-communication-search
+status: illustrative-not-production
+
+triggers:
+  sender_only: true
+  topic_only: true
+  sender_and_topic: true
+  claim_check: true
+  manual_review: true
+
+sender_search:
+  allow_verified_public_identity: true
+  allow_public_organization_identity: true
+  allow_claimed_but_unverified_identity: false
+  allow_anonymous_or_unknown_identity_expansion: false
+  allow_private_person_dossier_search: false
+  allowed_subject_matter:
+    - public_role_or_official_affiliation
+    - official_publication_or_statement
+    - public_domain_or_account_authenticity
+    - public_organizational_history_relevant_to_message
+
+prohibited_personal_search_categories:
+  - home_address
+  - personal_phone_or_email
+  - family_or_associates
+  - precise_location_or_tracking
+  - sensitive_personal_traits
+  - private_accounts_or_credentials
+  - unrelated_personal_history
+  - deanonymization_of_confidential_sources
+
+search:
+  default_recency_days: 365
+  max_queries_per_communication: 12
+  max_results_per_query: 10
+  require_counter_evidence_queries: true
+  require_primary_source_preference: true
+  deduplicate_canonical_urls: true
+  cluster_syndicated_copies: true
+
+review:
+  require_human_review_for_high_impact: true
+  never_auto_authorize_actions: true
+  never_infer_truth_from_result_count: true
+  never_infer_dishonesty_from_absence_of_results: true
+  preserve_conflicting_evidence: true
+  preserve_query_and_retrieval_provenance: true
