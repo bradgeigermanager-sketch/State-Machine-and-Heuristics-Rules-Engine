@@ -1,0 +1,24 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/ontology/communication-provenance#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:CommunicationShape a sh:NodeShape ;
+  sh:targetClass :Communication ;
+  sh:property [ sh:path :assertsClaim ; sh:class :Claim ; sh:minCount 1 ] ;
+  sh:property [ sh:path :hasOrigin ; sh:class :Origin ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :hasMessageAuthentication ; sh:class :MessageAuthentication ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:TrustAssessmentShape a sh:NodeShape ;
+  sh:targetClass :TrustAssessment ;
+  sh:property [ sh:path :assessesCommunication ; sh:class :Communication ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :hasPurpose ; sh:class :Purpose ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :assessmentVerdict ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :reasonCode ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:EvidenceShape a sh:NodeShape ;
+  sh:targetClass :Evidence ;
+  sh:property [ sh:path :independenceGroup ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:TransmissionShape a sh:NodeShape ;
+  sh:targetClass :Transmission ;
+  sh:property [ sh:path :inputCommunication ; sh:class :Communication ; sh:minCount 1 ; sh:maxCount 1 ] .

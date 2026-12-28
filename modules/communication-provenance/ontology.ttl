@@ -1,0 +1,58 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/ontology/communication-provenance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:CommunicationProvenanceOntology a owl:Ontology ;
+  rdfs:label "Communication Provenance and Trust Logic" .
+
+:Communication a owl:Class .
+:Source a owl:Class .
+:IdentityClaim a owl:Class .
+:IdentityVerification a owl:Class .
+:MessageAuthentication a owl:Class .
+:Origin a owl:Class .
+:AuthorityGrant a owl:Class .
+:Claim a owl:Class .
+:Evidence a owl:Class .
+:Corroboration a owl:Class .
+:Transmission a owl:Class .
+:Transformation a owl:Class .
+:TrustAssessment a owl:Class .
+:Purpose a owl:Class .
+:Context a owl:Class .
+:RiskCondition a owl:Class .
+
+:AnonymousSource a owl:Class ; rdfs:subClassOf :Source .
+:ConfidentialSource a owl:Class ; rdfs:subClassOf :Source .
+:PseudonymousSource a owl:Class ; rdfs:subClassOf :Source .
+:UnidentifiedSource a owl:Class ; rdfs:subClassOf :Source .
+:AuthenticatedSource a owl:Class ; rdfs:subClassOf :Source .
+
+:hasClaimedSender a owl:ObjectProperty ; rdfs:domain :Communication ; rdfs:range :Source .
+:hasOrigin a owl:ObjectProperty ; rdfs:domain :Communication ; rdfs:range :Origin .
+:hasIdentityVerification a owl:ObjectProperty ; rdfs:domain :Source ; rdfs:range :IdentityVerification .
+:hasMessageAuthentication a owl:ObjectProperty ; rdfs:domain :Communication ; rdfs:range :MessageAuthentication .
+:hasAuthorityGrant a owl:ObjectProperty ; rdfs:domain :Source ; rdfs:range :AuthorityGrant .
+:assertsClaim a owl:ObjectProperty ; rdfs:domain :Communication ; rdfs:range :Claim .
+:supportedByEvidence a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :Evidence .
+:hasCorroboration a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :Corroboration .
+:hasTransmission a owl:ObjectProperty ; rdfs:domain :Communication ; rdfs:range :Transmission .
+:inputCommunication a owl:ObjectProperty ; rdfs:domain :Transmission ; rdfs:range :Communication .
+:outputCommunication a owl:ObjectProperty ; rdfs:domain :Transmission ; rdfs:range :Communication .
+:transforms a owl:ObjectProperty ; rdfs:domain :Transmission ; rdfs:range :Transformation .
+:derivedFrom a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:domain :Communication ; rdfs:range :Communication .
+:hasPurpose a owl:ObjectProperty ; rdfs:domain :TrustAssessment ; rdfs:range :Purpose .
+:assessesCommunication a owl:ObjectProperty ; rdfs:domain :TrustAssessment ; rdfs:range :Communication .
+:hasContext a owl:ObjectProperty ; rdfs:domain :TrustAssessment ; rdfs:range :Context .
+:hasRiskCondition a owl:ObjectProperty ; rdfs:domain :Context ; rdfs:range :RiskCondition .
+
+:senderAttributionEstablished a owl:DatatypeProperty .
+:contentIntegrityVerified a owl:DatatypeProperty .
+:authorityVerifiedForScope a owl:DatatypeProperty .
+:independenceGroup a owl:DatatypeProperty .
+:assessmentVerdict a owl:DatatypeProperty .
+:reasonCode a owl:DatatypeProperty .
+
+# Deliberately absent: rules equating anonymous/unknown with false, or
+# known/authenticated with true, competent, authorized, or endorsed.
