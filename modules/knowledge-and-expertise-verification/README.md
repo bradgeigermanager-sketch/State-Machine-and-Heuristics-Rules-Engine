@@ -407,3 +407,16 @@ Run focused tests:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_information_change.py' -v
 ```
+
+
+## Public-safety bulletins, wanted notices, and non-glorification
+
+`public-safety-bulletins-and-non-glorification.md` distinguishes the operational purpose of wanted posters, BOLOs, and police bulletins from celebrity, prestige, or status-conferring publicity. It prevents publicity, rewards, repetition, or notoriety from being treated as proof of guilt, power, success, competence, or admiration. It also requires issuer/status verification, precise procedural language, correction and withdrawal controls, proportionate disclosure, and safe public reporting that discourages confrontation or vigilantism.
+
+The reference evaluator is `python/public_safety_bulletins.py`; regression tests are in `python/test_public_safety_bulletins.py`. Machine-readable guardrails are `public-safety-bulletin-rules.ttl` and `public-safety-bulletin-test-vectors.json`. The framework is a decision-support safeguard, not a determination of guilt or legal validity.
+
+Run focused tests:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_public_safety_bulletins.py' -v
+```
