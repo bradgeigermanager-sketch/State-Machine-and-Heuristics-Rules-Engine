@@ -446,3 +446,16 @@ Run focused tests:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_third_party_association.py' -v
 ```
+
+
+## Third-party regime, domain, and implication associations
+
+`third-party-regime-domain-and-implication-associations.md` extends association safeguards to political or administrative regimes, jurisdictions, institutions, sectors, disciplines, technologies, platforms, and other domains. It distinguishes geographic presence, legal subjection, employment, expertise, use, participation, authority, endorsement, and ideological alignment. It also examines implied connections created through juxtaposition, labels, imagery, chronology, rankings, and repeated insinuation.
+
+The evaluator is `python/regime_domain_association.py`; regression tests are `python/test_regime_domain_association.py`; RDF guardrails are `regime-domain-association-rules.ttl`; scenario vectors are `regime-domain-association-test-vectors.json`.
+
+Run focused tests:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_regime_domain_association.py' -v
+```
