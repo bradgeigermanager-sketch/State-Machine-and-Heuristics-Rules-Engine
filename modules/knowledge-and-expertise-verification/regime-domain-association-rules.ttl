@@ -1,0 +1,33 @@
+@prefix rda: <https://example.org/state-machine/regime-domain-association#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://example.org/state-machine/regime-domain-association> a owl:Ontology ;
+  rdfs:label "Regime, domain, and implied-association guardrails" .
+
+rda:Subject a owl:Class .
+rda:Communicator a owl:Class .
+rda:Communication a owl:Class .
+rda:Regime a owl:Class .
+rda:Domain a owl:Class .
+rda:Relationship a owl:Class .
+rda:Role a owl:Class .
+rda:Implication a owl:Class .
+rda:Evidence a owl:Class .
+rda:TimeScope a owl:Class .
+
+rda:referencesSystem a owl:ObjectProperty .
+rda:assertsRelationship a owl:ObjectProperty .
+rda:impliesConclusion a owl:ObjectProperty .
+rda:hasEvidence a owl:ObjectProperty .
+rda:hasRole a owl:ObjectProperty .
+rda:hasTimeScope a owl:ObjectProperty .
+
+# Deliberately no entailments:
+# geographic presence -> endorsement;
+# jurisdictional subjection -> voluntary alignment;
+# domain expertise -> endorsement of all domain practices;
+# use of a system -> approval of its operator;
+# historical relationship -> current affiliation;
+# regime/domain association -> shared culpability for system conduct.
