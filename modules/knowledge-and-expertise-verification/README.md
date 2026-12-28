@@ -420,3 +420,16 @@ Run focused tests:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_public_safety_bulletins.py' -v
 ```
+
+
+## Public notoriety, media framing, and incentive effects
+
+`public-notoriety-media-framing-and-incentive-effects.md` distinguishes visibility, recognition, approval, status conferral, material benefit, and causal incentive effects. It evaluates media framing, rankings, monetization, platform amplification, victim/community impact, and public-interest functions without treating attention as admiration or publisher revenue as a benefit to the subject.
+
+The reference evaluator is `python/public_notoriety.py`; tests are in `python/test_public_notoriety.py`; RDF guardrails are in `public-notoriety-rules.ttl`; scenario vectors are in `public-notoriety-test-vectors.json`. Causal incentive claims require evidence of a pathway and are not inferred from visibility or later notoriety alone.
+
+Run focused tests:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_public_notoriety.py' -v
+```
