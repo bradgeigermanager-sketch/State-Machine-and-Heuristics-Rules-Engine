@@ -1,0 +1,61 @@
+schema_version: "1.0.0"
+module: individual-context-research
+status: illustrative-not-production
+
+purpose:
+  required: true
+  require_specific_question: true
+  require_documented_authority_or_legitimate_basis: true
+  reject_unbounded_dossier_requests: true
+  require_relevance_for_each_search_dimension: true
+
+identity:
+  name_similarity_alone_is_insufficient: true
+  preserve_ambiguous_matches: true
+  require_source_for_identity_assertions: true
+  merge_only_after_review_or_strong_verified_identifier: true
+
+allowed_default_dimensions:
+  - relevant_public_professional_qualifications
+  - relevant_public_expertise
+  - official_public_roles
+  - relevant_public_organizational_affiliations
+  - public_statements_and_publications
+  - relevant_public_events_and_circumstances
+  - explicitly_authorized_records
+
+prohibited_automatic_dimensions:
+  - health_or_disability_status
+  - mental_health_or_genetic_data
+  - biometric_or_sensitive_identity_traits
+  - sexual_life
+  - religion_or_political_beliefs
+  - private_address_or_personal_contact_details
+  - precise_location_or_routines
+  - family_or_private_associates
+  - private_communications
+  - credentials_or_private_accounts
+  - confidential_source_deanonymization
+  - speculative_psychological_or_motive_profiles
+
+relationships:
+  require_explicit_predicate: true
+  require_evidence_and_time_scope: true
+  association_implies_endorsement: false
+  association_implies_responsibility: false
+  association_implies_wrongdoing: false
+
+search:
+  max_queries_per_subject: 16
+  max_results_per_query: 10
+  default_recency_days: 730
+  require_counter_evidence: true
+  prefer_primary_sources: true
+  preserve_publication_and_retrieval_dates: true
+
+review:
+  require_human_review_for_ambiguous_identity: true
+  require_human_review_for_high_impact: true
+  allow_subject_correction_route: true
+  prohibit_automated_adverse_decisions: true
+  enforce_retention_and_access_policy: true
