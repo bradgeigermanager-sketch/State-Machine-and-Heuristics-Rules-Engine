@@ -123,6 +123,27 @@ class CommunicationTrustTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("LINEAGE_DISCONTINUITY", reasons)
 
+    def test_same_source_cannot_be_counted_twice_under_different_group_labels(self):
+        message = Communication("m11", ("claim-a",))
+        evidence = [
+            Evidence("e1", "claim-a", "same-source", "group-a", True),
+            Evidence("e2", "claim-a", "same-source", "group-b", True),
+        ]
+        result = assess_communication(message, evidence)
+        self.assertIn("claim-a", result.unsupported_claims)
+
+    def test_conflicting_verified_evidence_escalates_instead_of_being_averaged(self):
+        message = Communication("m12", ("claim-a",), risk=Risk.HIGH)
+        evidence = [
+            Evidence("e1", "claim-a", "source-a", "group-a", True, True),
+            Evidence("e2", "claim-a", "source-b", "group-b", True, True),
+            Evidence("e3", "claim-a", "source-c", "group-c", True, False),
+        ]
+        result = assess_communication(message, evidence)
+        self.assertEqual(result.verdict, Verdict.ESCALATE)
+        self.assertIn("claim-a", result.conflicting_claims)
+        self.assertIn("CLAIMS_HAVE_CONTRADICTORY_EVIDENCE", result.reason_codes)
+
     def test_verification_discouragement_on_consequential_action_escalates(self):
         message = Communication(
             "m10", ("instruction",), purpose=Purpose.OPERATIONAL_INSTRUCTION,
