@@ -1,0 +1,27 @@
+name: Information source adapters
+
+on:
+  push:
+    branches: ["draft/search-and-information-source-adapters-v1"]
+    paths:
+      - "modules/information-source-adapters/**"
+      - ".github/workflows/information-source-adapters.yml"
+  pull_request:
+    paths:
+      - "modules/information-source-adapters/**"
+      - ".github/workflows/information-source-adapters.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile reference implementation
+        run: python -m py_compile modules/information-source-adapters/python/information_sources.py
+      - name: Run deterministic tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -v
