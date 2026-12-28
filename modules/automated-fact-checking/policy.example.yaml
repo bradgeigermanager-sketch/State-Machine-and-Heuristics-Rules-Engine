@@ -1,0 +1,28 @@
+schema_version: "1.0.0"
+module: automated-fact-checking
+status: illustrative-not-production
+claim_processing:
+  preserve_exact_wording: true
+  atomize_compound_claims: true
+  require_time_geography_population_scope: true
+  classify_checkability_before_search: true
+initial_likelihood:
+  require_reference_class: true
+  require_defensible_base_rate_source: true
+  allow_unquantified_prior: true
+  fabricate_default_probability: false
+  arbitrary_source_reputation_weights: false
+  numeric_update_requires_defensible_likelihood_ratios: true
+  dependent_evidence_must_not_be_multiplied_as_independent: true
+research:
+  search_supporting_evidence: true
+  search_counterevidence: true
+  search_corrections_and_retractions: true
+  preserve_source_lineage: true
+  distinguish_primary_and_secondary_sources: true
+  no_results_means_false: false
+review:
+  preserve_material_conflicts: true
+  high_impact_requires_human_review: true
+  automated_adverse_decisions_allowed: false
+  retain_audit_trail: true
