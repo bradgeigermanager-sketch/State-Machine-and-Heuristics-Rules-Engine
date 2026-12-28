@@ -10,3 +10,5 @@
 - [Location and Spatial Comparison Pipeline](modules/location-spatial-comparison/README.md) — coordinate validation and comparison by distance, bearing, orientation, relative offsets, and uncertainty.
 
 These modules are drafts on separate branches and are not merged into the default branch. The assurance framework is a reference rule engine; adapter-level integration remains a separate task.
+
+- [Scientific and Mathematical Function Pipeline](modules/scientific-mathematical-pipeline/README.md) — safe expression evaluation, dimensional checks, formal contracts, and bounded logic tests.
