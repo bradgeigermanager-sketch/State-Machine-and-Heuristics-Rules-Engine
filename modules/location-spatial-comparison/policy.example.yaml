@@ -1,0 +1,33 @@
+schema_version: "1.0.0"
+module: location-spatial-comparison
+status: illustrative-not-production
+
+purpose:
+  required: true
+  require_authorized_geographic_data: true
+  reject_person_tracking_purposes: true
+
+coordinate_reference:
+  canonical_crs: "EPSG:4326"
+  canonical_datum: "WGS84"
+  require_source_crs: true
+  reject_untransformed_mixed_crs: true
+  preserve_original_coordinates: true
+
+calculations:
+  distance_unit: meters
+  bearing_reference: true_north
+  report_initial_bearing: true
+  report_compass_sector: true
+  report_local_offsets: true
+  require_uncertainty_metadata_when_available: true
+  elevation_requires_compatible_vertical_datum: true
+
+privacy:
+  allow_public_geographic_features: true
+  allow_authorized_facility_and_asset_locations: true
+  prohibit_private_person_location_inference: true
+  prohibit_real_time_person_tracking: true
+  prohibit_home_or_routine_profiling: true
+  prohibit_sensitive_location_history: true
+  minimize_coordinate_precision: true
