@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "module": "public-safety-bulletins-and-non-glorification",
+  "prohibited_inferences": [
+    "bulletin_implies_guilt",
+    "publicity_implies_power_or_success",
+    "repeated_coverage_implies_admiration",
+    "reward_amount_implies_capability_or_worth",
+    "official_appearance_implies_current_accuracy",
+    "report_or_resemblance_implies_proof"
+  ],
+  "cases": [
+    {
+      "id": "glamorizing-profile",
+      "input": {"glamorizing_or_status_conferring_framing": true},
+      "expected_action": "REMOVE_GLAMORIZING_FRAMING"
+    },
+    {
+      "id": "stale-copy",
+      "input": {"historical_copy": true},
+      "expected_action": "LABEL_HISTORICAL_OR_WITHDRAWN"
+    },
+    {
+      "id": "unsafe-public-response",
+      "input": {"safe_reporting_channel_present": false, "discourages_personal_confrontation": false},
+      "expected_action": "ADD_SAFE_RESPONSE_GUIDANCE"
+    },
+    {
+      "id": "unverified-issuer",
+      "input": {"issuer_identified": true, "issuer_authority_verified": null},
+      "expected_action": "VERIFY_ISSUER_AND_STATUS"
+    },
+    {
+      "id": "conflicting-identity-or-status",
+      "input": {"material_conflict": true},
+      "expected_state": "CONFLICTED",
+      "expected_action": "COMPETENT_REVIEW"
+    }
+  ]
+}
