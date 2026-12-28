@@ -38,6 +38,8 @@
 :supportedByEvidence a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :Evidence .
 :hasCorroboration a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :Corroboration .
 :hasTransmission a owl:ObjectProperty ; rdfs:domain :Communication ; rdfs:range :Transmission .
+:inputCommunication a owl:ObjectProperty ; rdfs:domain :Transmission ; rdfs:range :Communication .
+:outputCommunication a owl:ObjectProperty ; rdfs:domain :Transmission ; rdfs:range :Communication .
 :transforms a owl:ObjectProperty ; rdfs:domain :Transmission ; rdfs:range :Transformation .
 :derivedFrom a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:domain :Communication ; rdfs:range :Communication .
 :hasPurpose a owl:ObjectProperty ; rdfs:domain :TrustAssessment ; rdfs:range :Purpose .
