@@ -95,7 +95,7 @@ class FeedTests(unittest.TestCase):
         <link href="https://example.test/release"/><summary>New release</summary>
         <updated>2026-12-01T00:00:00Z</updated></entry></feed>'''
         adapter = FeedAdapter("feed", frozenset({"feeds.example.test"}),
-                              transport=fake_transport(xml))
+                              transport=fake_transport(xml, final_url="https://feeds.example.test/releases.xml"))
         result = adapter.poll("https://feeds.example.test/releases.xml")
         self.assertEqual(result.status, Outcome.SUCCESS)
         self.assertEqual(result.items[0].provider_record_id, "tag:example,1")
