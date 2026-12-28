@@ -1,0 +1,45 @@
+@prefix : <https://example.org/pipeline-assurance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/pipeline-assurance> a owl:Ontology .
+
+:Pipeline a owl:Class .
+:Purpose a owl:Class .
+:Finding a owl:Class .
+:SourceLineage a owl:Class .
+:Entity a owl:Class .
+:Relationship a owl:Class .
+:Proposition a owl:Class .
+:AssuranceDecision a owl:Class .
+:Limitation a owl:Class .
+
+:hasPurpose a owl:ObjectProperty ; rdfs:domain :Pipeline ; rdfs:range :Purpose .
+:producesFinding a owl:ObjectProperty ; rdfs:domain :Pipeline ; rdfs:range :Finding .
+:hasSourceLineage a owl:ObjectProperty ; rdfs:domain :Finding ; rdfs:range :SourceLineage .
+:relatesEntity a owl:ObjectProperty ; rdfs:domain :Relationship ; rdfs:range :Entity .
+:supportsProposition a owl:ObjectProperty ; rdfs:domain :Finding ; rdfs:range :Proposition .
+:hasLimitation a owl:ObjectProperty ; rdfs:domain :Finding ; rdfs:range :Limitation .
+:hasDecision a owl:ObjectProperty ; rdfs:domain :Finding ; rdfs:range :AssuranceDecision .
+
+:independentOf a owl:ObjectProperty, owl:SymmetricProperty .
+:derivedFrom a owl:ObjectProperty, owl:TransitiveProperty .
+:validDuring a owl:DatatypeProperty .
+:retrievedAt a owl:DatatypeProperty .
+:identityResolved a owl:DatatypeProperty .
+:temporallyAdequate a owl:DatatypeProperty .
+:relevantToPurpose a owl:DatatypeProperty .
+:claimSupported a owl:DatatypeProperty .
+:materialConflict a owl:DatatypeProperty .
+
+# These are integrity/validation rules for SHACL or application-level tests,
+# not OWL entailments. They must not be treated as axioms about the real world.
+:AssociationDoesNotEntailEndorsement a owl:Class ;
+  rdfs:comment "An association relation alone does not entail endorsement." .
+:ProximityDoesNotEntailContact a owl:Class ;
+  rdfs:comment "Spatial proximity alone does not entail contact or coordination." .
+:UnknownDoesNotEntailFalse a owl:Class ;
+  rdfs:comment "Unknown or missing information does not entail falsity or nonexistence." .
+:AuthenticationDoesNotEntailTruth a owl:Class ;
+  rdfs:comment "Authentication of origin does not entail factual accuracy." .
