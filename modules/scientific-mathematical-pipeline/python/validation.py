@@ -103,11 +103,11 @@ class Dimension:
         if not self.exponents or any(not isinstance(x, int) for x in self.exponents):
             raise ValidationError("Dimension must be a non-empty integer exponent vector.")
 
-    def __add__(self, other):
+    def multiply(self, other):
         self._same_basis(other)
         return Dimension(tuple(a + b for a, b in zip(self.exponents, other.exponents)))
 
-    def __sub__(self, other):
+    def divide(self, other):
         self._same_basis(other)
         return Dimension(tuple(a - b for a, b in zip(self.exponents, other.exponents)))
 
