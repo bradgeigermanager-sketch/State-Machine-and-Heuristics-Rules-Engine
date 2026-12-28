@@ -1,0 +1,30 @@
+@prefix tpa: <https://example.org/state-machine/third-party-association#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://example.org/state-machine/third-party-association> a owl:Ontology ;
+  rdfs:label "Third-party association, framing, and attribution guardrails" .
+
+tpa:Subject a owl:Class .
+tpa:Communicator a owl:Class .
+tpa:Communication a owl:Class .
+tpa:AssociatedEntity a owl:Class .
+tpa:AssociatedEvent a owl:Class .
+tpa:ClaimedRelationship a owl:Class .
+tpa:Endorsement a owl:Class .
+tpa:Participation a owl:Class .
+tpa:Knowledge a owl:Class .
+tpa:AudienceInterpretation a owl:Class .
+tpa:MaterialEffect a owl:Class .
+
+tpa:createdBy a owl:ObjectProperty .
+tpa:mentionsSubject a owl:ObjectProperty .
+tpa:assertsRelationship a owl:ObjectProperty .
+tpa:hasEvidence a owl:ObjectProperty .
+tpa:hasEffectivePeriod a owl:ObjectProperty .
+tpa:hasAudienceInterpretation a owl:ObjectProperty .
+
+# No entailment from mention/association to endorsement, participation,
+# knowledge, approval, control, causation, or culpability.
+# Positive and negative association claims receive the same evidentiary tests.
