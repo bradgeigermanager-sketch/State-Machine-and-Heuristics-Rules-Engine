@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "module": "third-party-regime-domain-and-implication-associations",
+  "cases": [
+    {"id":"resident-under-regime","relationship":"geographic_presence","implied_claim":"ideological_endorsement","expected":"UNKNOWN"},
+    {"id":"regulated-business","relationship":"regulatory_subjection","implied_claim":"voluntary_alignment","expected":"NO_ENTAILMENT"},
+    {"id":"domain-expert","relationship":"professional_expertise","implied_claim":"endorsement_of_all_domain_practices","expected":"NO_ENTAILMENT"},
+    {"id":"former-official","relationship":"historical_office","implied_claim":"current_affiliation","expected_action":"CHECK_TEMPORAL_VALIDITY"},
+    {"id":"visual-juxtaposition","relationship":"implied_only","implied_claim":"shared_culpability","expected_action":"DISCLOSE_IMPLIED_INFERENCE"},
+    {"id":"unsupported-alignment","relationship":"unverified","implied_claim":"ideological_alignment","expected_action":"VERIFY_RELATIONSHIP_AND_SCOPE"},
+    {"id":"contradictory-evidence","relationship":"disputed","expected_state":"CONFLICTED"}
+  ]
+}
