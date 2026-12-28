@@ -286,6 +286,13 @@ class JSONSearchAdapter:
             return SearchOutcome(_http_outcome(status), c.source_id, c.adapter_id,
                                  request.request_id, _now(), http_status=status,
                                  error_code=f"http_{status}")
+        final = urllib.parse.urlparse(final_url)
+        if final.scheme != "https" or not final.hostname or final.hostname.lower() not in {
+            h.lower() for h in c.allowed_hosts
+        }:
+            return SearchOutcome(Outcome.BLOCKED_BY_POLICY, c.source_id, c.adapter_id,
+                                 request.request_id, _now(), http_status=status,
+                                 error_code="redirect_host_not_allowlisted")
         if len(body) > c.max_response_bytes:
             return SearchOutcome(Outcome.TRUNCATED, c.source_id, c.adapter_id,
                                  request.request_id, _now(), http_status=status)
@@ -308,8 +315,9 @@ class JSONSearchAdapter:
                     _str(_path(record, c.record_id_path)) or None, rank))
         cursor = _str(_path(payload, c.next_cursor_path)) or None
         warnings = ("provider returned more records than requested",) if len(raw) > request.limit else ()
-        if final_url and not final_url.startswith("https://"):
-            warnings += ("final URL is not HTTPS; host policy review required",)
+        retry_after = response_headers.get("Retry-After") or response_headers.get("retry-after")
+        if retry_after:
+            warnings += (f"provider Retry-After: {retry_after}",)
         return SearchOutcome(Outcome.SUCCESS if items else Outcome.NO_RESULTS,
                              c.source_id, c.adapter_id, request.request_id, _now(),
                              tuple(items), cursor, status, warnings)
@@ -344,6 +352,11 @@ class FeedAdapter:
         if not 200 <= status < 300:
             return SearchOutcome(_http_outcome(status), self.source_id, self.adapter_id,
                                  request_id, _now(), http_status=status)
+        final = urllib.parse.urlparse(final_url)
+        if final.scheme != "https" or not final.hostname or final.hostname.lower() not in self.allowed_hosts:
+            return SearchOutcome(Outcome.BLOCKED_BY_POLICY, self.source_id, self.adapter_id,
+                                 request_id, _now(), http_status=status,
+                                 error_code="redirect_host_not_allowlisted")
         if len(body) > self.max_response_bytes:
             return SearchOutcome(Outcome.TRUNCATED, self.source_id, self.adapter_id,
                                  request_id, _now(), http_status=status)
@@ -358,13 +371,15 @@ class FeedAdapter:
                 continue
             fields = {child.tag.rsplit("}", 1)[-1]: child for child in list(node)}
             title = _str(fields.get("title").text if fields.get("title") is not None else "")
-            summary_node = fields.get("description") or fields.get("summary") or fields.get("content")
+            summary_node = next((fields[k] for k in ("description", "summary", "content")
+                                 if fields.get(k) is not None), None)
             summary = "".join(summary_node.itertext()).strip() if summary_node is not None else ""
             link_node = fields.get("link")
             link = (link_node.attrib.get("href", "") or _str(link_node.text)) if link_node is not None else ""
-            id_node = fields.get("id") or fields.get("guid")
+            id_node = next((fields[k] for k in ("id", "guid") if fields.get(k) is not None), None)
             record_id = _str(id_node.text) if id_node is not None else ""
-            date_node = fields.get("published") or fields.get("pubDate") or fields.get("updated")
+            date_node = next((fields[k] for k in ("published", "pubDate", "updated")
+                              if fields.get(k) is not None), None)
             published = _str(date_node.text) if date_node is not None else ""
             items.append(SearchItem(self.source_id, title, link, summary, published or None,
                                     record_id or None, len(items) + 1))
