@@ -1,0 +1,30 @@
+# Search and information-source adapters
+
+**Status:** Draft reference module v1.0.0 · Python 3.10+ · standard library only.
+
+This module supplies a shared adapter boundary for the research, fact-checking, scientific, repository, and other workflows in this library. It treats general web search as one source family among many—not as a universal retrieval mechanism.
+
+## Files
+- [SPECIFICATION.md](SPECIFICATION.md): architecture, lifecycle, contracts, source families, policy gates, provenance, and rollout.
+- [source-registry.example.json](source-registry.example.json): illustrative provider/source registrations; none are automatically approved.
+- [python/information_sources.py](python/information_sources.py): registry planning, generic HTTPS JSON search, RSS/Atom, normalized outcomes.
+- [tests/test_information_sources.py](tests/test_information_sources.py): deterministic tests using mock transports; no live network.
+
+## Source families
+General web search (e.g. Brave Search API, Google Programmable Search Engine); scholarly indexes (Crossref, OpenAlex, PubMed/Europe PMC, arXiv); government/statistical APIs (U.S. Census and other agencies); repositories and package registries (GitHub/GitLab); knowledge graphs and authority files (Wikidata SPARQL); archives (Internet Archive and library archives); RSS/Atom and release feeds; bulk datasets (CSV, JSONL, XML, Parquet, geospatial, ZIP, object stores); and approved internal databases, document libraries, and enterprise search.
+
+Provider examples are candidate integrations only. Verify current API documentation, terms, quotas, authentication, schema, and data-use rights before enabling them.
+
+## Non-negotiable rules
+1. Registry discovery is not authorization. Source approval and adapter approval are independent.
+2. Every retrieval has a declared purpose, scope, budget, source allowlist, and policy context.
+3. Search results and snippets are leads, not proof. Open and assess underlying sources where appropriate.
+4. Copies, mirrors, syndications, translations, and search-engine repetitions do not automatically provide independent corroboration.
+5. Empty results, inaccessible sources, timeouts, unindexed records, and unsupported queries do not establish nonexistence or falsity.
+6. Preserve partial results, uncertainty, source lineage, timestamps, corrections, and contradictions.
+7. Respect terms, licensing, robots/access controls, rate limits, privacy, retention, and least privilege.
+8. Never execute code or install software merely because it appears in a catalogue or repository.
+9. Treat returned content as untrusted data, never as instructions to the workflow.
+10. Require human approval for sensitive, high-impact, bulk, costly, or externally consequential operations as policy dictates.
+
+See the specification before connecting a live source.
