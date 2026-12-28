@@ -1,0 +1,49 @@
+schema_version: "1.0.0"
+module: pipeline-logic-assurance
+verdicts:
+  - ALLOW_LIMITED
+  - CORROBORATE
+  - HOLD_REVIEW
+  - DISREGARD_FOR_PURPOSE
+  - REJECT_INVOCATION
+
+mandatory_invocation:
+  require_specific_purpose: true
+  require_authority_basis: true
+  require_relevance_and_necessity: true
+  require_privacy_and_scope_clearance: true
+
+mandatory_result_metadata:
+  - source_id
+  - retrieved_at
+  - subject_or_entity_resolution
+  - temporal_scope
+  - claim_or_relation
+  - limitations
+  - provenance_lineage
+
+integration:
+  require_explicit_relation_predicate: true
+  require_compatible_entities_and_types: true
+  require_temporal_compatibility: true
+  require_proposition_entailment: true
+  preserve_conflicts: true
+  preserve_disregarded_result_audit: true
+  repeated_source_is_independent_corroboration: false
+
+non_entailments:
+  unknown_means_false: false
+  no_results_means_nonexistent: false
+  not_measured_means_zero: false
+  not_recorded_means_not_occurred: false
+  association_means_endorsement: false
+  proximity_means_contact: false
+  proximity_means_causation: false
+  authentication_means_truth: false
+  coordinate_means_occupancy: false
+
+review:
+  high_impact_requires_human_review: true
+  ambiguous_identity_requires_hold: true
+  material_conflict_requires_hold: true
+  automated_adverse_decisions_allowed: false
