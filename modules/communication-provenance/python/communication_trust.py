@@ -94,6 +94,7 @@ class Assessment:
     reason_codes: Tuple[str, ...]
     independently_supported_claims: FrozenSet[str]
     unsupported_claims: FrozenSet[str]
+    conflicting_claims: FrozenSet[str]
     conditions: Tuple[str, ...]
     sender_attribution_established: bool
     content_truth_determined: bool = False
@@ -113,12 +114,17 @@ class Transmission:
 
 def independent_support(claim_id: str, evidence: Iterable[Evidence]) -> bool:
     """Require two verified, distinct independence groups; repeats do not count."""
-    groups = {
-        item.independence_group
-        for item in evidence
-        if item.claim_id == claim_id and item.verified and item.supports_claim
-    }
-    return len(groups) >= 2
+    independent_items = [item for item in evidence if item.claim_id == claim_id and item.verified and item.supports_claim]
+    groups = {item.independence_group for item in independent_items}
+    sources = {item.source_id for item in independent_items}
+    return len(groups) >= 2 and len(sources) >= 2
+
+
+def has_conflicting_evidence(claim_id: str, evidence: Iterable[Evidence]) -> bool:
+    verified = [item for item in evidence if item.claim_id == claim_id and item.verified]
+    supporting = {item.source_id for item in verified if item.supports_claim}
+    opposing = {item.source_id for item in verified if not item.supports_claim}
+    return bool(supporting and opposing and supporting != opposing)
 
 
 def assess_communication(
@@ -131,7 +137,9 @@ def assess_communication(
         claim for claim in communication.claim_ids
         if independent_support(claim, evidence)
     )
-    unsupported = frozenset(communication.claim_ids) - supported
+    conflicting = frozenset(claim for claim in communication.claim_ids if has_conflicting_evidence(claim, evidence))
+    supported = supported - conflicting
+    unsupported = frozenset(communication.claim_ids) - supported - conflicting
     reasons = []
     conditions = []
 
@@ -163,6 +171,8 @@ def assess_communication(
 
     if unsupported:
         reasons.append("CLAIMS_LACK_INDEPENDENT_CORROBORATION")
+    if conflicting:
+        reasons.append("CLAIMS_HAVE_CONTRADICTORY_EVIDENCE")
     if communication.discourages_verification:
         reasons.append("VERIFICATION_DISCOURAGED")
     if communication.unusual_urgency:
@@ -189,6 +199,9 @@ def assess_communication(
     if compromised:
         verdict = Verdict.REJECT_ACTION
         conditions.append("Do not rely on this message for action; verify through a separately established channel.")
+    elif conflicting:
+        verdict = Verdict.ESCALATE
+        conditions.append("Preserve both supporting and opposing evidence; resolve the conflict before consequential reliance.")
     elif sensitive_request or (high_impact and consequential and not sender_attributed):
         verdict = Verdict.HOLD_VERIFY
         conditions.append("Do not perform the consequential action until identity, message origin, and authority are independently verified.")
@@ -221,6 +234,7 @@ def assess_communication(
         reason_codes=tuple(dict.fromkeys(reasons)),
         independently_supported_claims=supported,
         unsupported_claims=unsupported,
+        conflicting_claims=conflicting,
         conditions=tuple(conditions),
         sender_attribution_established=sender_attributed,
         content_truth_determined=False,
