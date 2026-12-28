@@ -89,9 +89,11 @@ def assess_association(r: AssociationRecord) -> Assessment:
     if r.communication_source_verified is not True or r.communicator_identified is not True:
         actions.append(Action.DISCLOSE_AUTHORSHIP_AND_SOURCE)
         reasons.append("communication provenance or authorship is not established")
-    if r.association_framing_accurate is False or r.context_and_qualifications_preserved is False:
+    if (r.association_framing_accurate is False
+            or r.context_and_qualifications_preserved is False
+            or r.relationship_exists is False):
         actions.append(Action.CORRECT_OR_QUALIFY_FRAMING)
-        reasons.append("association is inaccurate, overstated, or stripped of material context")
+        reasons.append("association is unsupported, inaccurate, overstated, or stripped of material context")
     if r.subject_created_or_commissioned is None or r.subject_authorized_or_approved is None:
         # Unknown agency must not be silently converted into endorsement or denial.
         actions.append(Action.SEEK_RESPONSE_WHERE_APPROPRIATE)
@@ -106,7 +108,7 @@ def assess_association(r: AssociationRecord) -> Assessment:
     if actions:
         defect = (r.association_framing_accurate is False
                   or r.context_and_qualifications_preserved is False
-                  or r.relationship_exists is False and r.association_framing_accurate is False)
+                  or r.relationship_exists is False)
         return Assessment(State.SUPPORTED if defect else State.UNKNOWN,
                           tuple(dict.fromkeys(actions)), tuple(reasons), NON_ENTAILMENTS)
 
