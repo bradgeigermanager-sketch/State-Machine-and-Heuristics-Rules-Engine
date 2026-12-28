@@ -1,0 +1,28 @@
+schema_version: "1.0.0"
+module: scientific-mathematical-pipeline
+status: illustrative-not-production
+specification:
+  require_explicit_domain_and_codomain: true
+  require_assumptions_and_preconditions: true
+  require_units_and_reference_systems: true
+  preserve_derivation_and_provenance: true
+validation:
+  safe_expression_subset_only: true
+  reject_unresolved_symbols: true
+  require_dimensional_consistency: true
+  check_domain_and_singularities: true
+  test_boundary_and_exceptional_cases: true
+  distinguish_exact_from_approximate: true
+formal_logic:
+  require_preconditions_postconditions: true
+  require_invariant_tests_when_stateful: true
+  test_converse_separately: true
+  preserve_counterexamples: true
+  sampled_tests_are_not_proofs: true
+scientific:
+  distinguish_mathematical_validity_from_empirical_validity: true
+  report_uncertainty_and_external_validity: true
+  require_independent_verification_when_consequential: true
+governance:
+  human_review_for_high_impact: true
+  automatic_adverse_decisions_allowed: false
