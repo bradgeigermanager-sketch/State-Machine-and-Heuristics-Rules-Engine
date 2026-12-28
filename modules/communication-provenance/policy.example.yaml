@@ -1,0 +1,74 @@
+schema_version: "1.0.0"
+module: communication-provenance
+policy_id: example-communication-reliance
+status: illustrative-not-production
+
+principles:
+  no_single_trust_score: true
+  unknown_source_means_false: false
+  known_source_means_true: false
+  authentication_implies_authorization: false
+  forwarding_implies_endorsement: false
+  preserve_original_and_lineage: true
+  require_claim_level_evidence: true
+
+risk_profiles:
+  low:
+    consequential_action_requires_verification: false
+    corroboration_recommended: true
+  moderate:
+    consequential_action_requires_verification: true
+    corroboration_recommended: true
+  high:
+    consequential_action_requires_verification: true
+    independent_verification_required: true
+  critical:
+    consequential_action_requires_verification: true
+    independent_verification_required: true
+    fail_closed_for_unverified_authority: true
+
+contextual_escalators:
+  - credential_or_secret_request
+  - money_or_asset_transfer
+  - access_or_privilege_change
+  - secrecy_or_verification_discouragement
+  - unusual_urgency
+  - suspected_account_or_channel_compromise
+  - sensitive_personal_or_protected_information
+
+source_disclosure_classes:
+  - known
+  - claimed
+  - pseudonymous
+  - confidential
+  - anonymous
+  - unknown
+
+authentication_states:
+  - verified
+  - unverified
+  - failed
+  - not_applicable
+
+origin_states:
+  - verified
+  - claimed
+  - unknown
+  - compromised
+
+integrity_states:
+  - verified
+  - unknown
+  - altered
+
+decision_states:
+  - allow_limited
+  - hold_verify
+  - reject_action
+  - escalate
+
+notes:
+  - Anonymous protective warnings may justify reversible precautions without authenticating the sender.
+  - High-impact instructions require verification through a separately established channel.
+  - Corroboration must be independent in origin, not merely repeated through a common source.
+  - Policy profiles must be calibrated to the domain, consequences, law, and available verification mechanisms.
