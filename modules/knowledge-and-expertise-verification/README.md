@@ -433,3 +433,16 @@ Run focused tests:
 ```bash
 python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_public_notoriety.py' -v
 ```
+
+
+## Third-party association, framing, and attribution
+
+`third-party-association-framing-and-attribution.md` covers positive and negative associations created or amplified by third-party communications. It distinguishes the existence and scope of a relationship from the communicator's framing, the subject's authorship/authorization/endorsement/participation/knowledge, audience interpretation, and consequential effects. It applies symmetric standards to favorable halo effects and unfavorable guilt-by-association effects.
+
+The reference evaluator is `python/third_party_association.py`; tests are in `python/test_third_party_association.py`; RDF guardrails are in `third-party-association-rules.ttl`; scenario vectors are in `third-party-association-test-vectors.json`.
+
+Run focused tests:
+
+```bash
+python -m unittest discover -s modules/knowledge-and-expertise-verification/python -p 'test_third_party_association.py' -v
+```
