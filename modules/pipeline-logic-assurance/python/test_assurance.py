@@ -108,6 +108,9 @@ class AssuranceTests(unittest.TestCase):
     def test_source_provenance_missing_holds(self):
         self.assertEqual(assess_finding(self.valid_finding(source_characterized=False), 3).verdict, Verdict.HOLD_REVIEW)
 
+    def test_out_of_scope_invocation_rejected(self):
+        self.assertEqual(assess_invocation(self.valid_invocation(permitted_scope=False)).verdict, Verdict.REJECT_INVOCATION)
+
 
 if __name__ == "__main__":
     unittest.main()
