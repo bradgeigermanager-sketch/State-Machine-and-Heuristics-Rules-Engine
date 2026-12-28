@@ -66,6 +66,18 @@ class SearchPipelineTests(unittest.TestCase):
         result = execute_pipeline(msg, adapter)
         self.assertEqual(len(result["results"]), 1)
 
+    def test_recency_window_is_based_on_policy_days_before_receipt(self):
+        msg = IncomingCommunication("c9", "2026-12-27T12:00:00Z", "hash", topics=("topic",))
+        queries = plan_queries(msg, policy=PipelinePolicy(default_recency_days=30))
+        self.assertEqual(queries[0].since, "2026-11-27")
+
+    def test_url_deduplication_does_not_depend_on_source_group_label(self):
+        msg = IncomingCommunication("c10", "2026-12-27T12:00:00Z", "hash", topics=("topic",))
+        a = SearchResult("q1", "https://example.org/report", "Report", "Example", None, "now", "A", source_group="group-a")
+        b = SearchResult("q2", "https://example.org/report?ref=copy", "Report", "Example", None, "now", "B", source_group="group-b")
+        result = execute_pipeline(msg, FakeSearch([a, b]))
+        self.assertEqual(len(result["results"]), 1)
+
     def test_query_budget_is_enforced(self):
         msg = IncomingCommunication("c8", "2026-12-27T12:00:00Z", "hash", topics=("a", "b", "c"), claims=("x", "y"))
         queries = plan_queries(msg, policy=PipelinePolicy(max_queries=3))
