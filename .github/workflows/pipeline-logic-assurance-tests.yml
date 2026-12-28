@@ -1,0 +1,25 @@
+name: Pipeline Logic Assurance Tests
+
+on:
+  push:
+    paths:
+      - "modules/pipeline-logic-assurance/**"
+      - ".github/workflows/pipeline-logic-assurance-tests.yml"
+  pull_request:
+    paths:
+      - "modules/pipeline-logic-assurance/**"
+      - ".github/workflows/pipeline-logic-assurance-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s modules/pipeline-logic-assurance/python -v
