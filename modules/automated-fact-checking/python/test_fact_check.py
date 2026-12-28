@@ -82,6 +82,11 @@ class FactCheckTests(unittest.TestCase):
         result = assess_claim(self.claim, (self.evidence("e1", "contradicts"),), self.prior)
         self.assertEqual(result.verdict, Verdict.INSUFFICIENT_EVIDENCE)
 
+    def test_independent_direct_contradiction_can_contradict(self):
+        items = (self.evidence("e1", "contradicts", "A", "L1"),
+                 self.evidence("e2", "contradicts", "B", "L2"))
+        self.assertEqual(assess_claim(self.claim, items, self.prior).verdict, Verdict.CONTRADICTED)
+
     def test_high_impact_requires_human_review(self):
         result = assess_claim(self.claim, (), self.prior, high_impact=True)
         self.assertTrue(result.human_review_required)
