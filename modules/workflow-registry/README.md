@@ -1,0 +1,75 @@
+# Universal workflow and registry foundation
+
+**Status:** Draft reference implementation v1.0.0. This module is a reusable foundation, not a production authorization service.
+
+## Purpose
+
+Provide common workflow infrastructure for all repository domains. Domain modules supply their own vocabulary, states, transition rules, requirements, tests, and adapters; they reuse this module for versioned definitions, workflow instances, evidence, authorization records, append-only events, and transition-gate evaluation.
+
+## Contents
+
+- `UNIVERSAL-WORKFLOW-MODEL.md` — architecture, lifecycle, semantics, and integration contract.
+- `workflow-definition.example.json` — domain-neutral declarative definition.
+- `python/workflow_registry.py` — SQLite-backed reference registry and deterministic transition evaluator.
+- `tests/test_workflow_registry.py` — persistence, evidence, gate, authorization, and integrity tests.
+
+## Design rules
+
+1. Definitions, instances, policies, evidence, authorizations, and events have separate identities and lifecycles.
+2. Every event records the definition and policy version in force.
+3. Events and evidence are append-only in the reference database; corrections are new records that supersede or qualify earlier records.
+4. Missing, unavailable, not performed, not applicable, inconclusive, contradictory, and supporting evidence remain distinct.
+5. Evidence only applies to its declared workflow, requirement, and exact scope.
+6. Contradictory evidence blocks a transition; unresolved evidence cannot be silently treated as support.
+7. Authorization is separate from assessment and execution. Authorization is scoped and expires.
+8. Role separation is declared by each transition policy and evaluated against actor identities.
+9. A successful gate evaluation is not itself execution or proof that the resulting state is factually true.
+10. Hash chaining detects some accidental or unauthorized changes; it is not tamper-proof storage and does not replace access control, protected backups, signatures, or trusted timestamps.
+
+## Quick start
+
+Set `PYTHONPATH=modules/workflow-registry/python`, then:
+
+```python
+from workflow_registry import (
+    WorkflowRegistry, WorkflowDefinition, TransitionRule,
+    EvidenceRequirement,
+)
+
+definition = WorkflowDefinition(
+    definition_id="example.review",
+    version="1.0.0",
+    initial_state="DRAFT",
+    states=("DRAFT", "REVIEWED", "BLOCKED"),
+    transitions=(
+        TransitionRule(
+            from_state="DRAFT",
+            to_state="REVIEWED",
+            required_roles=("reviewer",),
+            evidence_requirements=(EvidenceRequirement("scope-check"),),
+        ),
+    ),
+)
+registry = WorkflowRegistry("workflow-registry.sqlite3")
+registry.register_definition(definition)
+registry.create_instance(
+    "instance-001", definition.definition_id, definition.version,
+    scope="dataset snapshot 2026-01", actor_ref="user:requester",
+    occurred_at="2026-01-01T12:00:00Z",
+)
+registry.add_evidence(
+    evidence_id="evidence-001", workflow_id="instance-001",
+    requirement_id="scope-check", scope="dataset snapshot 2026-01",
+    disposition="SUPPORTS", source_ref="source:inspection",
+    actor_ref="user:reviewer", observed_at="2026-01-01T12:01:00Z",
+    captured_at="2026-01-01T12:02:00Z",
+)
+result = registry.transition(
+    workflow_id="instance-001", to_state="REVIEWED",
+    actor_ref="user:reviewer", actor_roles=("reviewer",),
+    occurred_at="2026-01-01T12:03:00Z",
+)
+assert result.outcome == "ALLOW"
+```
+
+The reference implementation uses Python's standard-library SQLite support. It does not authenticate identities, sign approvals, provide distributed consensus, protect the database file from its administrator, or execute domain actions.
