@@ -37,6 +37,17 @@ class RubricRegistryTests(unittest.TestCase):
  def test_hash_chains_verify(self):
   self.add_case(); self.r.approve_rubric("approve","rubric:alpha@1.0","approver",NOW,"review:1")
   self.assertTrue(self.r.verify_integrity()["valid"])
+ def test_payload_tampering_is_detected(self):
+  self.add_case()
+  with self.r._connect() as db:
+   db.execute("UPDATE rubric_records SET payload_json=? WHERE record_ref=?",
+     ('{"tampered":true}',"rubric:alpha@1.0"))
+  result=self.r.verify_integrity()
+  self.assertFalse(result["valid"])
+  self.assertEqual("CONTENT_HASH_MISMATCH",result["reason"])
+ def test_unapproved_rubric_cannot_be_retired(self):
+  with self.assertRaises(RubricRegistryError):
+   self.r.retire_rubric("retire","rubric:alpha@1.0","reviewer",NOW,"reason:1")
  def test_criterion_applicability_must_be_explicit(self):
   with self.assertRaises(RubricRegistryError):
    self.r.register_rubric_version("rubric:bad","1","d","Bad",[{"criterion_ref":"x","description":"x","response_type":"BOOLEAN","applicability":{}}],"a",NOW)
