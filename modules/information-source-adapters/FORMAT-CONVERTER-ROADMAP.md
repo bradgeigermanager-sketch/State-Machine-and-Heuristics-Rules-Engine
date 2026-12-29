@@ -3,7 +3,7 @@
 **Status:** Draft. The registry is a planning and policy layer. A listed format does not mean a parser/converter is implemented or approved.
 
 ## Converter states
-- READY: implementation exists, is tested, has a reviewed capability profile, and can be considered by route planning.
+- READY: implementation exists, is tested, has a reviewed capability profile and a concrete implementation reference, and can be considered by route planning.
 - PLANNED: desired integration; never selected for execution.
 - NEEDS_REVIEW: implementation or semantics require review.
 - DISABLED: deliberately unavailable.
