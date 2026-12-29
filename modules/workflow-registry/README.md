@@ -73,3 +73,10 @@ assert result.outcome == "ALLOW"
 ```
 
 The reference implementation uses Python's standard-library SQLite support. It does not authenticate identities, sign approvals, provide distributed consensus, protect the database file from its administrator, or execute domain actions.
+
+## Decision trees
+
+- `DECISION-TREE-FRAMEWORK.md` defines the universal decision-node contract, answer vocabulary, evaluation sequence, validation requirements, and the initial border/travel workflow catalog.
+- `domain-packs/border-arrival-decision-tree.example.json` is an illustrative arrival-process tree. It is not an operational or legal eligibility algorithm.
+- Decision trees preserve `UNKNOWN`, `CONFLICTING`, `NOT_ASSESSED`, `UNAVAILABLE`, and `INCONCLUSIVE` as distinct outcomes. They cannot silently map these to `NO`.
+- Domain packs must version their legal/policy references, scope, authorized roles, safeguards, and effective periods independently. A shared tree engine does not make legal standards interchangeable.
