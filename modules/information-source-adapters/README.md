@@ -48,3 +48,7 @@ Provider examples are candidate integrations only. Verify current API documentat
 10. Require human approval for sensitive, high-impact, bulk, costly, or externally consequential operations as policy dictates.
 
 See the specification before connecting a live source.
+
+- [STORAGE-EQUIVALENCE-MODEL.md](STORAGE-EQUIVALENCE-MODEL.md): independent byte, structural, schema, semantic, operational, and physical equivalence claims with translation evidence requirements.
+- [python/equivalence_model.py](python/equivalence_model.py): reference claim/translation validators; no automatic equivalence certification.
+- [tests/test_equivalence_model.py](tests/test_equivalence_model.py): deterministic tests for evidence and no-cross-dimension-promotion rules.
