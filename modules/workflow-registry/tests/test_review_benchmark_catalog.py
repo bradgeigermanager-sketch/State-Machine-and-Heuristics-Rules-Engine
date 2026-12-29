@@ -14,7 +14,7 @@ class CrossDomainBenchmarkCatalogTests(unittest.TestCase):
  def test_catalog_loads_seven_domains_as_drafts(self):
   result=seed_catalog(self.registry,ROOT,"catalog-loader",NOW)
   self.assertEqual(7,result["rubric_count"])
-  self.assertEqual(7,result["benchmark_count"])
+  self.assertEqual(14,result["benchmark_count"])
   self.assertEqual("DRAFT_REQUIRES_INDEPENDENT_APPROVAL",result["governance_status"])
   for case in result["benchmarks"]:
    item=self.registry.get_benchmark_case(case["case_ref"])
@@ -30,6 +30,19 @@ class CrossDomainBenchmarkCatalogTests(unittest.TestCase):
   case_files={p.name.removesuffix(".case.json") for p in ROOT.glob("*.case.json")}
   self.assertEqual(rubric_files,case_files)
   self.assertEqual(7,len(rubric_files))
+ def test_challenge_matrix_covers_all_difficulty_and_ambiguity_metadata(self):
+  result=seed_catalog(self.registry,ROOT,"catalog-loader",NOW)
+  self.assertEqual({"INTRODUCTORY":0,"INTERMEDIATE":5,"ADVANCED":2},result["difficulty_counts"])
+  matrix=__import__("json").loads((ROOT/"cross-domain-challenge-matrix.case-matrix.json").read_text())
+  self.assertEqual(7,len(matrix["cases"]))
+  for case in matrix["cases"]:
+   meta=case["benchmark_metadata"]
+   self.assertTrue(meta["challenge_tags"])
+   self.assertTrue(meta["acceptable_alternatives"])
+   self.assertIn("dissent",meta["dissent_policy"].lower())
+   self.assertEqual(set(case["reference_answers"]),{c for c in case["reference_answers"]})
+   stored=self.registry.get_benchmark_case(case["case_ref"],include_reference=True)
+   self.assertEqual(meta,stored["payload"]["benchmark_metadata"])
  def test_reseeding_is_rejected_as_immutable_duplicate(self):
   seed_catalog(self.registry,ROOT,"catalog-loader",NOW)
   with self.assertRaises(RubricRegistryError):
