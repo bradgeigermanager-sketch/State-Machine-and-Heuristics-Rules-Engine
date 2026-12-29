@@ -118,7 +118,7 @@ At minimum, an authorization record identifies:
 - approval evidence references;
 - revocation/supersession status, represented by later events.
 
-A host must authenticate actors and enforce authorization at the actual execution boundary. The registry's identity strings are references, not proof of identity.
+Authorization revocation is recorded as a separate append-only record and event; the original authorization is never overwritten. Revoked, expired, wrong-scope, wrong-recipient, or not-yet-issued authorizations cannot satisfy a transition gate. A host must authenticate actors and enforce authorization at the actual execution boundary. The registry's identity strings are references, not proof of identity.
 
 Role separation is configurable. Common patterns include requester ≠ approver, executor ≠ approver, verifier ≠ executor, and assessor ≠ final approver. The policy must state which constraints apply; the engine must not assume one separation pattern fits every task.
 
@@ -135,7 +135,7 @@ Events contain:
 - canonical payload and previous-event hash;
 - current event hash.
 
-The SQLite reference implementation uses transactions, uniqueness constraints, immutable-table triggers, and a SHA-256 previous-hash chain. This provides tamper-evidence only when the chain is later checked against a trusted checkpoint. An administrator able to rewrite the entire database can recompute the chain. Production systems should add protected backups, external checkpoints, authenticated identities, signed approvals, key management, and append-only/WORM storage where appropriate.
+The registry also supports generic domain events that append observations, review notes, and decisions without changing workflow state. Authorization revocation is separately recorded and never overwrites the original grant. The SQLite reference implementation uses transactions, uniqueness constraints, immutable-table triggers, and a SHA-256 previous-hash chain. This provides tamper-evidence only when the chain is later checked against a trusted checkpoint. An administrator able to rewrite the entire database can recompute the chain. Production systems should add protected backups, external checkpoints, authenticated identities, signed approvals, key management, and append-only/WORM storage where appropriate.
 
 ## 8. Universal integration contract
 
