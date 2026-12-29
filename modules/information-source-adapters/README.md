@@ -14,11 +14,14 @@ This module supplies a shared adapter boundary for the research, fact-checking, 
 - [python/database_interop.py](python/database_interop.py): storage capability profiles and evidence-aware backend identification.
 - [python/schema_discovery.py](python/schema_discovery.py): conservative sample-based JSON and CSV schema discovery.
 - [python/conversion_verification.py](python/conversion_verification.py): round-trip checks and semantic invariants.
+- [python/conversion_registry.py](python/conversion_registry.py): reviewed converter catalog and bounded loss-aware route planner.
 - [schema-registry.schema.json](schema-registry.schema.json): JSON Schema for registry descriptors.
 - [schema-registry.example.json](schema-registry.example.json): illustrative versioned bibliographic record schema.
 - [CONVERSION-POLICY.md](CONVERSION-POLICY.md): conversion classes, semantic dimensions, validation gates, and state-machine lifecycle.
 - [DATABASE-INTEROPERABILITY.md](DATABASE-INTEROPERABILITY.md): database families, capability matching, backend evidence, and safe access gates.
 - [SCHEMA-DISCOVERY.md](SCHEMA-DISCOVERY.md): schema discovery, confidence, and drift handling.
+- [FORMAT-CONVERTER-ROADMAP.md](FORMAT-CONVERTER-ROADMAP.md): specialized format converter priorities and safety contracts.
+- [conversion-registry.example.json](conversion-registry.example.json): planned converter catalog; planned entries are not executable.
 - [database-capability-registry.example.json](database-capability-registry.example.json): illustrative storage capability profiles.
 - [tests/test_information_sources.py](tests/test_information_sources.py): deterministic adapter tests using mock transports; no live network.
 - [tests/test_schema_interop.py](tests/test_schema_interop.py) and [tests/test_interoperability.py](tests/test_interoperability.py): schema, database, discovery, and conversion verification tests.
