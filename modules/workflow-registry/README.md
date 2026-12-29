@@ -88,3 +88,11 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - `tests/test_decision_tree_compiler.py` tests unknown-vs-no preservation, complete branches, unsafe unresolved routes, reachability, cycles, and explicit answer requirements.
 - `domain-packs/border-primary-secondary-inspection.example.json` is the first more detailed inspection workflow tree. It separates context, legal authority, scope/duration, referral basis, additional-step authority, safeguards, and human disposition.
 - The compiler does not infer legal answers, execute actions, or authorize decisions. The examples are illustrative and require current jurisdiction-specific legal review before operational use.
+
+
+## Multi-path workflow foundation (experimental)
+
+- `MULTI-PATH-WORKFLOW.md` defines the first executable primitives for branch joins, bounded-loop declarations, subprocess contracts, and asynchronous event correlation.
+- `python/multi_path_workflow.py` provides deterministic validators and a join evaluator; it is separate from the v1 DAG compiler.
+- `tests/test_multi_path_workflow.py` verifies join thresholds, missing and conflicting branch handling, loop bounds, subprocess authority isolation, and event correlation/expiry.
+- This is not yet an orchestration runtime: it does not launch parallel branches, persist instances, execute loops, invoke subprocesses, authenticate events, or enforce permissions.
