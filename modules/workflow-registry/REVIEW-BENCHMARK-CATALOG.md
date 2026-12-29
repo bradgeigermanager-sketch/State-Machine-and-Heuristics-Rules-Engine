@@ -2,7 +2,7 @@
 
 ## Scope
 
-This first catalog is a deliberately small, synthetic smoke-test and calibration seed set. It is not a representative evaluation dataset, an externally validated gold standard, a performance ranking, or a personnel assessment. Each domain has one versioned rubric and one synthetic benchmark case. That is enough to exercise registry binding, candidate/reference separation, criterion coverage, and lifecycle governance; it is not enough to estimate stable reviewer performance.
+This catalog is a deliberately small, synthetic smoke-test and curation seed set. It is not a representative evaluation dataset, an externally validated gold standard, a performance ranking, or a personnel assessment. It now contains one introductory seed case and one additional challenge case per domain (14 total across seven domains). This is enough to exercise multiple case records, difficulty metadata, candidate/reference separation, criterion coverage, and lifecycle governance; it is not enough to estimate stable reviewer performance.
 
 ## Domain inventory
 
@@ -42,13 +42,13 @@ Candidate packets contain only the task prompt and supplied synthetic materials.
 - A missing source, unperformed test, unavailable record, or absent measurement is not a negative finding.
 - A correct arithmetic result does not validate an unsupported premise; soundness and calculation should remain distinct.
 - A procedural record that says unavailable, skipped, or not assessed cannot silently become completed.
-- Cases are intentionally simple. Future versions should include ambiguous, contradictory, incomplete, multi-source, and multi-step examples with multiple defensible paths.
+- Cases are intentionally simple. Continue expanding each domain with balanced introductory, intermediate, and advanced cases, including unknown, conflicting, unavailable, not assessed, not applicable, and inconclusive states. The current challenge matrix includes explicit examples of several of these states, but not every state in every domain.
 - Do not compare reviewers on one case or use these cases to infer competence. Calibration needs a broader, balanced, independently adjudicated sample and domain-specific interpretation.
 
 ## Future expansion gates
 
 Before treating any domain collection as operational, add:
-1. multiple cases across difficulty levels and subskills;
+1. balanced multiple cases across difficulty levels and subskills in every domain;
 2. edge cases for unknown, conflicting, unavailable, not assessed, not applicable, and inconclusive states;
 3. source provenance and reproducible evidence packages;
 4. independent adjudication by qualified domain reviewers;
@@ -59,3 +59,14 @@ Before treating any domain collection as operational, add:
 9. explicit human approval of every rubric and benchmark version.
 
 The initial catalog is a registry integration fixture and a starting point for governed curation—not a claim that these domains have been comprehensively benchmarked.
+
+## Challenge matrix v1.0.0
+
+The file `examples/review-benchmarks/cross-domain-challenge-matrix.case-matrix.json` adds one case for each of the seven domains. Matrix cases carry evaluator-only `benchmark_metadata`:
+- `difficulty`: INTRODUCTORY, INTERMEDIATE, or ADVANCED;
+- `challenge_tags`: explicit dimensions under test;
+- `acceptable_alternatives`: examples of defensible interpretations;
+- `adjudication_notes`: boundaries against overclaiming;
+- `dissent_policy`: preserve reasoned disagreement rather than forcing a single answer.
+
+The loader accepts individual `*.case.json` files and `*.case-matrix.json` bundles. Evaluator metadata is removed from default candidate reads together with reference positions and rationales. This is still data shaping, not an access-control boundary. The current expansion is intentionally uneven (two advanced cases and five intermediate cases); it does not yet provide a balanced difficulty distribution or full state coverage across all domains.
