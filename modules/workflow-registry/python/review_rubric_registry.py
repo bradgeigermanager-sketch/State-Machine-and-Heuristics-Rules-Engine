@@ -183,7 +183,7 @@ class ReviewRubricRegistry:
             approvals=db.execute("SELECT action,actor_ref,occurred_at,reason_ref FROM governance_events WHERE target_ref=? ORDER BY event_seq",(case_ref,)).fetchall()
         payload=json.loads(row["payload_json"])
         if not include_reference:
-            payload.pop("reference_answers",None); payload.pop("rationale_refs",None)
+            payload.pop("reference_answers",None); payload.pop("rationale_refs",None); payload.pop("benchmark_metadata",None)
         return {"case_ref":case_ref,"payload":payload,"content_hash":row["content_hash"],
           "record_hash":row["record_hash"],"governance":[dict(x) for x in approvals],"status":self._status(approvals)}
 
