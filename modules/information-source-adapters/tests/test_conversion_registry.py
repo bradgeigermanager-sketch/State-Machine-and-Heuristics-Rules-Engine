@@ -19,7 +19,7 @@ class ConverterPlanningTests(unittest.TestCase):
   self.assertIsNone(r)
  def test_required_semantic_loss_blocks_route(self):
   c=ConverterSpec("a","gpkg","csv",ConverterStatus.READY,ConversionClass.LOSSLESS,
-                  frozenset({"attributes"}),destroys=frozenset({"geometry"}))
+                  frozenset({"attributes"}),destroys=frozenset({"geometry"}),implementation_ref="test://a")
   self.assertIsNone(ConverterRegistry([c]).plan("gpkg","csv",required_semantics={"geometry"}))
  def test_route_prefers_lossless_over_conditional(self):
   a=self.spec("conditional","a","c",ConversionClass.CONDITIONALLY_LOSSLESS)
