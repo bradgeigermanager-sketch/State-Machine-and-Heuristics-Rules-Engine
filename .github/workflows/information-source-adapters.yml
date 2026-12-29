@@ -36,6 +36,11 @@ jobs:
           python -m json.tool modules/information-source-adapters/translation-workflow.example.json > /dev/null
           python -m json.tool modules/workflow-registry/domain-packs/border-arrival-decision-tree.example.json > /dev/null
           python -m json.tool modules/workflow-registry/domain-packs/border-primary-secondary-inspection.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/domain-packs/acute-safety-screen.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/domain-packs/pain-assessment.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/domain-packs/stress-distress-assessment.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/domain-packs/sickness-systemic-symptoms.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/domain-packs/discomfort-environmental-context.example.json > /dev/null
       - name: Run deterministic tests
         env:
           PYTHONPATH: modules/information-source-adapters/python
@@ -80,3 +85,7 @@ jobs:
         env:
           PYTHONPATH: modules/workflow-registry/python
         run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_multi_path_workflow.py' -v
+      - name: Run wellbeing decision tree tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_wellbeing_decision_trees.py' -v
