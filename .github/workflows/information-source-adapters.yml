@@ -101,3 +101,8 @@ jobs:
         env:
           PYTHONPATH: modules/workflow-registry/python
         run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_wellbeing_longitudinal.py' -v
+
+      - name: Run wellbeing reassessment policy tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_wellbeing_reassessment.py' -v
