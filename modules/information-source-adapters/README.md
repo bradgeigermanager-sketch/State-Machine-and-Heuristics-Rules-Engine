@@ -8,6 +8,10 @@ This module supplies a shared adapter boundary for the research, fact-checking, 
 - [SPECIFICATION.md](SPECIFICATION.md): architecture, lifecycle, contracts, source families, policy gates, provenance, and rollout.
 - [source-registry.example.json](source-registry.example.json): illustrative provider/source registrations; none are automatically approved.
 - [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md): format taxonomy, database/storage types, source-family mapping, preservation, ingestion, and selection tests.
+- [STORAGE-ENCODING-ARCHITECTURE.md](STORAGE-ENCODING-ARCHITECTURE.md): layered storage encoding, sector/block distinctions, filesystem families, database physical layouts, and cross-layer translation.
+- [storage-encoding-registry.example.json](storage-encoding-registry.example.json): machine-readable filesystem, device-unit, and database storage taxonomy.
+- [python/storage_encoding.py](python/storage_encoding.py): evidence-aware storage-layer descriptors and unit validation.
+- [tests/test_storage_encoding.py](tests/test_storage_encoding.py): deterministic tests preventing layer/unit conflation.
 - [data-format-registry.example.json](data-format-registry.example.json): machine-readable format/database taxonomy and cautious source profiles.
 - [python/information_sources.py](python/information_sources.py): source/adapter registry planning, generic HTTPS JSON search, RSS/Atom.
 - [python/schema_interop.py](python/schema_interop.py): immutable schema versions, schema comparison, and semantic conversion-risk assessment.
