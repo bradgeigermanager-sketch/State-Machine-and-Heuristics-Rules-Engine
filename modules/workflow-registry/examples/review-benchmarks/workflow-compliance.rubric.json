@@ -1,0 +1,38 @@
+{
+  "rubric_ref": "rubric:workflow-compliance",
+  "version": "1.0.0",
+  "domain_ref": "domain:workflow-compliance",
+  "title": "Workflow compliance benchmark rubric (illustrative)",
+  "source_refs": [
+    "source:synthetic-benchmark-design-v1"
+  ],
+  "criteria": [
+    {
+      "criterion_ref": "required-steps",
+      "description": "Are required workflow steps evidenced as completed or explicitly dispositioned?",
+      "response_type": "EVIDENCE_CHECK",
+      "applicability": {
+        "when": "A workflow definition specifies required steps.",
+        "otherwise": "INDETERMINATE if the governing workflow version is unavailable."
+      }
+    },
+    {
+      "criterion_ref": "authority-scope",
+      "description": "Were actions performed within declared authority and scope?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "An action or approval occurred.",
+        "otherwise": "INDETERMINATE if actor authority or scope evidence is unavailable."
+      }
+    },
+    {
+      "criterion_ref": "exception-state",
+      "description": "Are skipped, unavailable, failed, and not-applicable steps distinguished from completion?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "Any step was not completed normally or its status is unclear.",
+        "otherwise": "NOT_APPLICABLE only when no exception or omission exists."
+      }
+    }
+  ]
+}
