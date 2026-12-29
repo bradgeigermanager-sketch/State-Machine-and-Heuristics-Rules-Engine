@@ -207,3 +207,35 @@ class ReviewRubricRegistry:
                     previous=row[hashcol]
                 results.append(table)
         return {"valid":True,"verified_tables":results}
+
+
+def calculate_pairwise_agreement(left: dict, right: dict,
+        excluded=("UNKNOWN","CONFLICTING","NOT_ASSESSED","UNAVAILABLE","INCONCLUSIVE","NOT_APPLICABLE")) -> dict:
+    """Calculate descriptive raw agreement and Cohen's kappa for paired nominal ratings.
+
+    Keys must identify the exact same case-version/criterion pairs. Excluded states
+    are reported, not treated as negative answers. This statistic is not a skill score.
+    """
+    if set(left) != set(right):
+        raise RubricRegistryError("raters must have matching case-version/criterion keys")
+    pairs=list(left)
+    usable=[k for k in pairs if left[k] not in excluded and right[k] not in excluded]
+    n=len(usable)
+    if not n:
+        return {"sample_size":0,"excluded_pair_count":len(pairs),
+                "raw_agreement":None,"chance_agreement":None,"cohens_kappa":None,
+                "interpretation":"INSUFFICIENT_COMPARABLE_RATINGS"}
+    categories=set(left[k] for k in usable)|set(right[k] for k in usable)
+    observed=sum(left[k]==right[k] for k in usable)/n
+    left_counts={c:sum(left[k]==c for k in usable) for c in categories}
+    right_counts={c:sum(right[k]==c for k in usable) for c in categories}
+    expected=sum((left_counts[c]/n)*(right_counts[c]/n) for c in categories)
+    kappa=None if expected==1 else (observed-expected)/(1-expected)
+    return {"sample_size":n,"excluded_pair_count":len(pairs)-n,
+            "raw_agreement":observed,"chance_agreement":expected,"cohens_kappa":kappa,
+            "interpretation":"DESCRIPTIVE_ONLY",
+            "limitations":["Only two raters and nominal categories are supported.",
+              "Kappa is sensitive to category prevalence and marginal distributions.",
+              "Small or selected samples are unstable and may not represent task difficulty.",
+              "Agreement is not accuracy, truth, competence, or proof of independent reasoning.",
+              "Compare only identical case versions, criteria, rubric versions, and conditions."]}
