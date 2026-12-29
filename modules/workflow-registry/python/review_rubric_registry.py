@@ -145,6 +145,9 @@ class ReviewRubricRegistry:
                 author=db.execute("SELECT actor_ref FROM benchmark_records WHERE case_ref=?",(target_ref,)).fetchone()
             if not exists: raise RubricRegistryError("target record does not exist")
             if author[0]==actor_ref: raise RubricRegistryError("independent approver/reviewer required")
+            if action=="RETIRED":
+                approved=db.execute("SELECT 1 FROM governance_events WHERE target_ref=? AND action='APPROVED'",(target_ref,)).fetchone()
+                if not approved: raise RubricRegistryError("only an approved record can be retired")
             previous=self._last_hash(db,"governance_events","event_hash")
             eh=_hash(_canonical({"event_ref":event_ref,"target_type":target_type,"target_ref":target_ref,
               "action":action,"actor_ref":actor_ref,"occurred_at":occurred_at,"reason_ref":reason_ref,"previous_hash":previous}))
@@ -198,8 +201,12 @@ class ReviewRubricRegistry:
                 previous=None
                 for row in db.execute(f"SELECT * FROM {table} ORDER BY {seqcol}"):
                     if table=="rubric_records":
+                        if _hash(row["payload_json"])!=row["content_hash"]:
+                            return {"valid":False,"table":table,"record":row[seqcol],"reason":"CONTENT_HASH_MISMATCH"}
                         expected=self._record_hash(row["record_type"],row["record_ref"],row["content_hash"],previous,row["created_at"],row["actor_ref"])
                     elif table=="benchmark_records":
+                        if _hash(row["payload_json"])!=row["content_hash"]:
+                            return {"valid":False,"table":table,"record":row[seqcol],"reason":"CONTENT_HASH_MISMATCH"}
                         expected=self._record_hash("BENCHMARK_CASE",row["case_ref"],row["content_hash"],previous,row["created_at"],row["actor_ref"])
                     else:
                         expected=_hash(_canonical({"event_ref":row["event_ref"],"target_type":row["target_type"],"target_ref":row["target_ref"],"action":row["action"],"actor_ref":row["actor_ref"],"occurred_at":row["occurred_at"],"reason_ref":row["reason_ref"],"previous_hash":previous}))
