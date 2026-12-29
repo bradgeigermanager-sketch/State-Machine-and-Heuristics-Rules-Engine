@@ -438,6 +438,10 @@ class WorkflowRegistry:
                 raise RegistryError("authorization scope must match workflow scope exactly")
             if inst["policy_version"] != policy_version:
                 raise RegistryError("authorization policy version does not match instance policy")
+            if issuer_ref == inst["requester_ref"]:
+                raise RegistryError("requester cannot issue their own authorization")
+            if issuer_ref == recipient_ref:
+                raise RegistryError("authorization issuer and recipient must be distinct")
             try:
                 db.execute("INSERT INTO authorizations VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                            (authorization_id, workflow_id, scope, to_state, issuer_ref,
