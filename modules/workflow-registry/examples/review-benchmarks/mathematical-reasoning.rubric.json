@@ -1,0 +1,38 @@
+{
+  "rubric_ref": "rubric:mathematical-reasoning",
+  "version": "1.0.0",
+  "domain_ref": "domain:mathematical-reasoning",
+  "title": "Mathematical reasoning benchmark rubric (illustrative)",
+  "source_refs": [
+    "source:synthetic-benchmark-design-v1"
+  ],
+  "criteria": [
+    {
+      "criterion_ref": "method-fit",
+      "description": "Is the selected mathematical method appropriate to the stated quantities and question?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "A quantitative conclusion is requested.",
+        "otherwise": "INDETERMINATE if quantities or target are underspecified."
+      }
+    },
+    {
+      "criterion_ref": "calculation",
+      "description": "Are operations and numerical results correct?",
+      "response_type": "EVIDENCE_CHECK",
+      "applicability": {
+        "when": "Sufficient numeric inputs are supplied.",
+        "otherwise": "INDETERMINATE if required inputs are missing."
+      }
+    },
+    {
+      "criterion_ref": "units-assumptions",
+      "description": "Are units, rounding, and assumptions handled explicitly?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "Units or assumptions affect interpretation.",
+        "otherwise": "NOT_APPLICABLE only when dimensionless and assumption-free."
+      }
+    }
+  ]
+}
