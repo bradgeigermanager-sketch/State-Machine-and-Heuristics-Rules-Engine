@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile reference implementation
-        run: python -m py_compile modules/information-source-adapters/python/information_sources.py modules/information-source-adapters/python/schema_interop.py modules/information-source-adapters/python/database_interop.py modules/information-source-adapters/python/schema_discovery.py modules/information-source-adapters/python/conversion_verification.py modules/information-source-adapters/python/conversion_registry.py
+        run: python -m py_compile modules/information-source-adapters/python/information_sources.py modules/information-source-adapters/python/schema_interop.py modules/information-source-adapters/python/database_interop.py modules/information-source-adapters/python/schema_discovery.py modules/information-source-adapters/python/conversion_verification.py modules/information-source-adapters/python/conversion_registry.py modules/information-source-adapters/python/storage_encoding.py
       - name: Validate example registries
         run: |
           python -m json.tool modules/information-source-adapters/source-registry.example.json > /dev/null
@@ -29,6 +29,7 @@ jobs:
           python -m json.tool modules/information-source-adapters/schema-registry.example.json > /dev/null
           python -m json.tool modules/information-source-adapters/database-capability-registry.example.json > /dev/null
           python -m json.tool modules/information-source-adapters/conversion-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/storage-encoding-registry.example.json > /dev/null
       - name: Run deterministic tests
         env:
           PYTHONPATH: modules/information-source-adapters/python
@@ -45,3 +46,7 @@ jobs:
         env:
           PYTHONPATH: modules/information-source-adapters/python
         run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_conversion_registry.py' -v
+      - name: Run storage encoding tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_storage_encoding.py' -v
