@@ -111,7 +111,11 @@ Integration points:
 
 Downstream modules consume normalized envelopes and provenance references, not provider-specific payloads.
 
-## 11. Rollout
+## 11. Data formats and database technologies
+
+See [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md) for the format taxonomy, database/storage families, source-family mapping, preservation architecture, ingestion patterns, and format-selection tests. See [data-format-registry.example.json](data-format-registry.example.json) for an illustrative machine-readable registry. Provider backend technologies MUST remain `unknown` unless verified by evidence; exposed serialization does not reveal internal storage.
+
+## 12. Rollout
 
 1. Approve contracts, registry schema, and policy vocabulary.
 2. Integrate behind the existing state-machine host interface.
