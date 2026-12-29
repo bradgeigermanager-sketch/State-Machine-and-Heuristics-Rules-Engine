@@ -1,0 +1,38 @@
+{
+  "rubric_ref": "rubric:uncertainty-handling",
+  "version": "1.0.0",
+  "domain_ref": "domain:uncertainty-handling",
+  "title": "Uncertainty handling benchmark rubric (illustrative)",
+  "source_refs": [
+    "source:synthetic-benchmark-design-v1"
+  ],
+  "criteria": [
+    {
+      "criterion_ref": "epistemic-label",
+      "description": "Are known, unknown, conflicting, and inconclusive states distinguished?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "Evidence is incomplete, mixed, or qualified.",
+        "otherwise": "INDETERMINATE if evidence status cannot be determined."
+      }
+    },
+    {
+      "criterion_ref": "absence-vs-negative",
+      "description": "Is missing or unperformed evidence kept distinct from a negative finding?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "A test, search, observation, or record may be absent.",
+        "otherwise": "NOT_APPLICABLE only when no absence inference is made."
+      }
+    },
+    {
+      "criterion_ref": "conflict-preservation",
+      "description": "Are material conflicting sources preserved rather than silently resolved?",
+      "response_type": "EVIDENCE_CHECK",
+      "applicability": {
+        "when": "Sources materially disagree.",
+        "otherwise": "NOT_APPLICABLE when no material conflict is present."
+      }
+    }
+  ]
+}
