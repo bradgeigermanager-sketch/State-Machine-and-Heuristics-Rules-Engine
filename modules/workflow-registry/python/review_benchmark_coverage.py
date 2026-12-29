@@ -63,7 +63,7 @@ def build_coverage_report(examples_dir, coverage_spec_path=None) -> dict:
         }
         criterion_status = {
             criterion: ("NOT_COVERED" if count == 0 else
-                        "PARTIAL" if count < spec["minimum_cases_per_difficulty"] else
+                        "PARTIAL" if count < spec["minimum_cases_per_coverage_dimension"] else
                         "SEED_COVERED")
             for criterion, count in criterion_counts.items()
         }
@@ -83,7 +83,7 @@ def build_coverage_report(examples_dir, coverage_spec_path=None) -> dict:
         refs = [case["case_ref"] for case in cases
                 if tags.intersection((case.get("benchmark_metadata") or {}).get("challenge_tags", []))]
         status = ("NOT_COVERED" if not refs else
-                  "PARTIAL" if len(refs) < spec["minimum_cases_per_difficulty"] else
+                  "PARTIAL" if len(refs) < spec["minimum_cases_per_coverage_dimension"] else
                   "SEED_COVERED")
         if status != "SEED_COVERED":
             gaps.append(f"STATE:{state}:{status}")
