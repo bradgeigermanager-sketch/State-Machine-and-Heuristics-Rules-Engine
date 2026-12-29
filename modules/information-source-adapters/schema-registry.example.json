@@ -52,5 +52,6 @@
       "unit": null,
       "description": "Rights statement if known."
     }
-  ]
+  ],
+  "unknown_field_policy": "UNKNOWN"
 }
