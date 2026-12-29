@@ -115,7 +115,7 @@ Downstream modules consume normalized envelopes and provenance references, not p
 
 See [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md) for the format taxonomy, database/storage families, source-family mapping, preservation architecture, ingestion patterns, and format-selection tests. See [data-format-registry.example.json](data-format-registry.example.json) for an illustrative machine-readable registry. Provider backend technologies MUST remain `unknown` unless verified by evidence; exposed serialization does not reveal internal storage.
 
-## 12. Rollout
+## 12. Schema and conversion interoperability\n\nSee [CONVERSION-POLICY.md](CONVERSION-POLICY.md) for immutable schema-versioning, directional compatibility, semantic conversion classes, validation gates, and state-machine lifecycle. The reference primitives are in [python/schema_interop.py](python/schema_interop.py). They assess declared metadata only; they do not parse or convert payloads, execute code, or authorize access. Schema descriptors are validated against [schema-registry.schema.json](schema-registry.schema.json).\n\n## 13. Rollout
 
 1. Approve contracts, registry schema, and policy vocabulary.
 2. Integrate behind the existing state-machine host interface.
