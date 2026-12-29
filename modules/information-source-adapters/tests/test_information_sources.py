@@ -1,4 +1,5 @@
 import json
+import pathlib
 import unittest
 
 from information_sources import (
@@ -11,6 +12,20 @@ def fake_transport(payload, status=200, final_url="https://api.example.test/sear
     def transport(url, headers, timeout, max_bytes):
         return status, payload, {}, final_url
     return transport
+
+
+class FormatRegistryTests(unittest.TestCase):
+    def test_format_registry_is_valid_and_backend_unknown_is_explicit(self):
+        path = pathlib.Path(__file__).parents[1] / "data-format-registry.example.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(data["schema_version"], "1.0.0")
+        self.assertGreater(len(data["format_families"]), 0)
+        self.assertGreater(len(data["database_families"]), 0)
+        for source in data["provider_profiles"]:
+            self.assertIn("exchange_formats", source)
+            self.assertIn("storage_profile", source)
+            self.assertIn("technology", source["storage_profile"])
+            self.assertIn("confidence", source["storage_profile"])
 
 
 class RegistryTests(unittest.TestCase):
