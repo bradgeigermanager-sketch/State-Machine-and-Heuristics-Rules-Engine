@@ -1,0 +1,53 @@
+{
+  "template_id": "storage-translation-governed-v1",
+  "status": "DRAFT_REFERENCE",
+  "purpose_required": true,
+  "scope_required": true,
+  "states": [
+    "DRAFT",
+    "READY_FOR_REVIEW",
+    "CONDITIONAL_REVIEW",
+    "NEEDS_EVIDENCE",
+    "BLOCKED",
+    "AUTHORIZED",
+    "EXECUTION_RECORDED",
+    "VERIFYING",
+    "VERIFIED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "assessment_mapping": {
+    "READY": "READY_FOR_REVIEW",
+    "CONDITIONAL": "CONDITIONAL_REVIEW",
+    "NEEDS_EVIDENCE": "NEEDS_EVIDENCE",
+    "BLOCKED": "BLOCKED"
+  },
+  "guardrails": {
+    "assessment_is_authorization": false,
+    "authorization_is_execution": false,
+    "execution_success_is_verification": false,
+    "blocked_can_be_approved": false,
+    "additional_evidence_requires_reassessment": true,
+    "conditional_requires_explicit_acceptance": true,
+    "approver_distinct_from_requester": true,
+    "executor_distinct_from_requester_and_approver": true,
+    "verifier_distinct_from_requester_approver_and_executor": true,
+    "verified_requires_all_approved_dimensions_passed": true,
+    "events_append_only": true
+  },
+  "verification_dimensions": [
+    "physical",
+    "byte",
+    "structural",
+    "schema",
+    "semantic",
+    "operational"
+  ],
+  "limitations": [
+    "No converter execution",
+    "No storage API access",
+    "No persistent event store",
+    "No authentication or signed approvals",
+    "No automatic rollback"
+  ]
+}
