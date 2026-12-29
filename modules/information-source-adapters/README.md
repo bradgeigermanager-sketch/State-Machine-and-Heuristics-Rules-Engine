@@ -52,3 +52,8 @@ See the specification before connecting a live source.
 - [STORAGE-EQUIVALENCE-MODEL.md](STORAGE-EQUIVALENCE-MODEL.md): independent byte, structural, schema, semantic, operational, and physical equivalence claims with translation evidence requirements.
 - [python/equivalence_model.py](python/equivalence_model.py): reference claim/translation validators; no automatic equivalence certification.
 - [tests/test_equivalence_model.py](tests/test_equivalence_model.py): deterministic tests for evidence and no-cross-dimension-promotion rules.
+
+- [STORAGE-TRANSLATION-MATRIX.md](STORAGE-TRANSLATION-MATRIX.md): source-to-target compatibility assessment, property-loss inventory, equivalence-dimension test planning, and authorization boundary.
+- [storage-translation-matrix.example.json](storage-translation-matrix.example.json): illustrative routes across databases, formats, scientific arrays, RDF, and storage systems; all examples remain PLANNED.
+- [python/translation_planner.py](python/translation_planner.py): non-executing, evidence-aware direct-route planner.
+- [tests/test_translation_planner.py](tests/test_translation_planner.py): deterministic route, loss, unknown-capability, version/configuration, and test-generation guardrails.
