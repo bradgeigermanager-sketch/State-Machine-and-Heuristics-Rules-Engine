@@ -291,6 +291,13 @@ class WorkflowRegistry:
               status TEXT NOT NULL, evidence_refs_json TEXT NOT NULL,
               FOREIGN KEY(workflow_id) REFERENCES instances(workflow_id)
             );
+            CREATE TABLE IF NOT EXISTS authorization_revocations (
+              revocation_id TEXT PRIMARY KEY, authorization_id TEXT NOT NULL,
+              workflow_id TEXT NOT NULL, actor_ref TEXT NOT NULL,
+              occurred_at TEXT NOT NULL, reason_ref TEXT NOT NULL,
+              FOREIGN KEY(authorization_id) REFERENCES authorizations(authorization_id),
+              FOREIGN KEY(workflow_id) REFERENCES instances(workflow_id)
+            );
             CREATE TABLE IF NOT EXISTS events (
               workflow_id TEXT NOT NULL, sequence INTEGER NOT NULL,
               event_id TEXT NOT NULL UNIQUE, event_type TEXT NOT NULL,
@@ -306,6 +313,10 @@ class WorkflowRegistry:
               BEFORE UPDATE ON evidence BEGIN SELECT RAISE(ABORT, 'evidence is append-only'); END;
             CREATE TRIGGER IF NOT EXISTS evidence_no_delete
               BEFORE DELETE ON evidence BEGIN SELECT RAISE(ABORT, 'evidence is append-only'); END;
+            CREATE TRIGGER IF NOT EXISTS authorization_revocations_no_update
+              BEFORE UPDATE ON authorization_revocations BEGIN SELECT RAISE(ABORT, 'revocations are append-only'); END;
+            CREATE TRIGGER IF NOT EXISTS authorization_revocations_no_delete
+              BEFORE DELETE ON authorization_revocations BEGIN SELECT RAISE(ABORT, 'revocations are append-only'); END;
             CREATE TRIGGER IF NOT EXISTS events_no_update
               BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT, 'events are append-only'); END;
             CREATE TRIGGER IF NOT EXISTS events_no_delete
@@ -521,6 +532,13 @@ class WorkflowRegistry:
                         "expires_at": auth["expires_at"],
                         "recipient_ref": auth["recipient_ref"],
                     }
+                    revoked = db.execute(
+                        "SELECT 1 FROM authorization_revocations WHERE authorization_id=?",
+                        (authorization_id,)
+                    ).fetchone()
+                    if revoked:
+                        authorization["status"] = "REVOKED"
+                    }
             elif rule.requires_authorization:
                 authorization = None
             result = evaluate_transition(
@@ -541,6 +559,74 @@ class WorkflowRegistry:
                                event_id=event_id, correlation_id=correlation_id,
                                causation_id=causation_id)
             return result
+
+    def revoke_authorization(self, authorization_id: str, workflow_id: str,
+                             revocation_id: str, actor_ref: str,
+                             occurred_at: str, reason_ref: str) -> None:
+        for value, name in ((authorization_id, "authorization_id"),
+                            (workflow_id, "workflow_id"), (revocation_id, "revocation_id"),
+                            (actor_ref, "actor_ref"), (reason_ref, "reason_ref")):
+            _required(value, name)
+        _iso(occurred_at, "occurred_at")
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            auth = db.execute(
+                "SELECT * FROM authorizations WHERE authorization_id=? AND workflow_id=?",
+                (authorization_id, workflow_id)
+            ).fetchone()
+            if not auth:
+                raise RegistryError("authorization does not exist for this workflow")
+            if occurred_at < auth["issued_at"]:
+                raise RegistryError("revocation cannot precede authorization issue time")
+            existing = db.execute(
+                "SELECT 1 FROM authorization_revocations WHERE authorization_id=?",
+                (authorization_id,)
+            ).fetchone()
+            if existing:
+                raise RegistryError("authorization is already revoked")
+            inst = db.execute("SELECT * FROM instances WHERE workflow_id=?",
+                              (workflow_id,)).fetchone()
+            try:
+                db.execute("INSERT INTO authorization_revocations VALUES (?, ?, ?, ?, ?, ?)",
+                           (revocation_id, authorization_id, workflow_id, actor_ref,
+                            occurred_at, reason_ref))
+            except sqlite3.IntegrityError as exc:
+                raise RegistryError("revocation reference already exists") from exc
+            self._append_event(db, workflow_id, "AUTHORIZATION_REVOKED", occurred_at,
+                               actor_ref, inst["definition_id"], inst["definition_version"],
+                               inst["policy_version"], inst["state"], inst["state"],
+                               {"authorization_id": authorization_id,
+                                "reason_ref": reason_ref, "revocation_id": revocation_id})
+
+    def record_workflow_event(self, workflow_id: str, event_id: str,
+                              event_type: str, actor_ref: str,
+                              occurred_at: str, payload: Mapping,
+                              correlation_id: str | None = None,
+                              causation_id: str | None = None) -> None:
+        """Append a domain event without changing the workflow state."""
+        for value, name in ((workflow_id, "workflow_id"), (event_id, "event_id"),
+                            (event_type, "event_type"), (actor_ref, "actor_ref")):
+            _required(value, name)
+        if event_type in {"WORKFLOW_CREATED", "STATE_TRANSITIONED",
+                          "AUTHORIZATION_RECORDED", "AUTHORIZATION_REVOKED",
+                          "EVIDENCE_RECORDED"}:
+            raise RegistryError("reserved event type is managed by a dedicated registry operation")
+        _iso(occurred_at, "occurred_at")
+        if not isinstance(payload, Mapping):
+            raise RegistryError("event payload must be a mapping")
+        # Ensure payload can be canonically serialized before opening a transaction.
+        _canonical(dict(payload))
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            inst = db.execute("SELECT * FROM instances WHERE workflow_id=?",
+                              (workflow_id,)).fetchone()
+            if not inst:
+                raise RegistryError("workflow instance does not exist")
+            self._append_event(db, workflow_id, event_type, occurred_at, actor_ref,
+                               inst["definition_id"], inst["definition_version"],
+                               inst["policy_version"], inst["state"], inst["state"],
+                               dict(payload), event_id=event_id,
+                               correlation_id=correlation_id, causation_id=causation_id)
 
     def get_instance(self, workflow_id: str) -> dict:
         with self._connect() as db:
