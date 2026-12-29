@@ -1,0 +1,190 @@
+{
+  "registry_version": "1.0.0-draft",
+  "status": "planning_catalog_not_execution_authorization",
+  "converters": [
+    {
+      "converter_id": "json-to-jsonl",
+      "source_format": "application/json",
+      "target_format": "application/x-ndjson",
+      "status": "PLANNED",
+      "conversion_class": "CONDITIONALLY_LOSSLESS",
+      "preserves": [
+        "record_order",
+        "field_values"
+      ],
+      "may_preserve": [
+        "numeric_lexical_representation"
+      ],
+      "destroys": [],
+      "preconditions": [
+        "top-level JSON array of objects",
+        "duplicate object keys rejected",
+        "number and null semantics validated"
+      ],
+      "deterministic": true,
+      "reversible": true
+    },
+    {
+      "converter_id": "csv-to-parquet",
+      "source_format": "text/csv",
+      "target_format": "application/vnd.apache.parquet",
+      "status": "PLANNED",
+      "conversion_class": "CONDITIONALLY_LOSSLESS",
+      "preserves": [
+        "row_order_if_explicit",
+        "field_values"
+      ],
+      "may_preserve": [
+        "types",
+        "decimal_precision"
+      ],
+      "destroys": [],
+      "preconditions": [
+        "explicit dialect",
+        "explicit schema",
+        "null/empty policy",
+        "decimal and timezone policy"
+      ],
+      "deterministic": true,
+      "reversible": true
+    },
+    {
+      "converter_id": "xlsx-to-csv",
+      "source_format": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "target_format": "text/csv",
+      "status": "PLANNED",
+      "conversion_class": "LOSSY",
+      "preserves": [
+        "selected_sheet_cell_values"
+      ],
+      "may_preserve": [
+        "formula_text"
+      ],
+      "destroys": [
+        "multiple_sheets",
+        "styles",
+        "merged_cells",
+        "data_validation"
+      ],
+      "preconditions": [
+        "sheet selection",
+        "formula/cache policy"
+      ],
+      "deterministic": true,
+      "reversible": false
+    },
+    {
+      "converter_id": "geopackage-to-geojson",
+      "source_format": "application/geopackage+sqlite3",
+      "target_format": "application/geo+json",
+      "status": "PLANNED",
+      "conversion_class": "CONDITIONALLY_LOSSLESS",
+      "preserves": [
+        "feature_geometry",
+        "feature_properties"
+      ],
+      "may_preserve": [
+        "crs",
+        "feature_identifiers"
+      ],
+      "destroys": [
+        "spatial_indexes"
+      ],
+      "preconditions": [
+        "CRS and axis order verified",
+        "geometry types supported"
+      ],
+      "deterministic": true,
+      "reversible": false
+    },
+    {
+      "converter_id": "rdf-dataset-serialization",
+      "source_format": "application/n-quads",
+      "target_format": "application/trig",
+      "status": "PLANNED",
+      "conversion_class": "CONDITIONALLY_LOSSLESS",
+      "preserves": [
+        "rdf_terms",
+        "named_graphs",
+        "language_tags",
+        "datatype_tags"
+      ],
+      "preconditions": [
+        "dataset semantics supported",
+        "blank-node scope preserved"
+      ],
+      "deterministic": true,
+      "reversible": true
+    },
+    {
+      "converter_id": "netcdf-to-csv",
+      "source_format": "application/x-netcdf",
+      "target_format": "text/csv",
+      "status": "PLANNED",
+      "conversion_class": "LOSSY",
+      "preserves": [
+        "selected_scalar_values"
+      ],
+      "destroys": [
+        "multidimensional_shape",
+        "coordinate_metadata",
+        "global_attributes"
+      ],
+      "preconditions": [
+        "variable and dimension selection",
+        "units and fill-value policy"
+      ],
+      "deterministic": true,
+      "reversible": false
+    },
+    {
+      "converter_id": "pdf-text-extraction",
+      "source_format": "application/pdf",
+      "target_format": "text/plain",
+      "status": "PLANNED",
+      "conversion_class": "LOSSY",
+      "preserves": [
+        "extracted_text"
+      ],
+      "destroys": [
+        "page_layout",
+        "images",
+        "typography",
+        "spatial_coordinates"
+      ],
+      "may_preserve": [
+        "page_boundaries"
+      ],
+      "preconditions": [
+        "retain source PDF",
+        "record page and extraction method",
+        "OCR confidence where applicable"
+      ],
+      "deterministic": false,
+      "reversible": false
+    },
+    {
+      "converter_id": "archive-inspection",
+      "source_format": "application/zip",
+      "target_format": "application/vnd.chatgpt.archive-manifest+json",
+      "status": "PLANNED",
+      "conversion_class": "CONDITIONALLY_LOSSLESS",
+      "preserves": [
+        "member_names",
+        "member_sizes",
+        "checksums_if_available"
+      ],
+      "may_preserve": [
+        "timestamps",
+        "permissions"
+      ],
+      "preconditions": [
+        "no extraction by default",
+        "path traversal checks",
+        "decompression limits"
+      ],
+      "deterministic": true,
+      "reversible": false
+    }
+  ]
+}
