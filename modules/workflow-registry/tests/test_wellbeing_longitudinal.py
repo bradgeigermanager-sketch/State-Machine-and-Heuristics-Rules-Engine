@@ -3,7 +3,7 @@ import json
 import pathlib
 import unittest
 
-from wellbeing_longitudinal import compare_assessments, validate_assessment_history
+from wellbeing_longitudinal import compare_assessments, validate_assessment_history, classify_assessment_changes
 from wellbeing_assessment_model import validate_assessment
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -71,6 +71,78 @@ class WellbeingLongitudinalTests(unittest.TestCase):
         codes = {x["code"] for x in validate_assessment_history(history)}
         self.assertIn("DUPLICATE_REFERENCE", codes)
         self.assertIn("ORDER", codes)
+
+
+    # Explicit correction metadata is descriptive, never automatic adjudication.
+    def test_new_information_about_earlier_event_is_distinguished(self):
+        prior = copy.deepcopy(self.prior)
+        current = copy.deepcopy(self.current)
+        current["evidence"] = [{
+            "evidence_id": "late-evidence", "evidence_type": "SELF_REPORT",
+            "proposition": "Earlier symptom report", "episode_ref": prior["episodes"][0]["episode_id"],
+            "source": {"source_ref": "source:synthetic"}, "event_time": "2026-12-27T09:00:00Z",
+            "collected_at": "2026-12-29T11:00:00Z", "disposition": "SUPPORTS"
+        }]
+        result = classify_assessment_changes(prior, current)
+        event = next(x for x in result["events"] if x.get("evidence_ref") == "late-evidence")
+        self.assertEqual("NEWLY_OBTAINED_INFORMATION_ABOUT_EARLIER_EVENT", event["classification"])
+
+    def test_explicit_correction_requires_human_review(self):
+        prior = copy.deepcopy(self.prior)
+        current = copy.deepcopy(self.current)
+        current["evidence"] = [{
+            "evidence_id": "corrected-evidence", "evidence_type": "RECORD_EXTRACT",
+            "proposition": "Correction to earlier record", "source": {"source_ref": "source:synthetic"},
+            "event_time": "2026-12-29T10:00:00Z", "collected_at": "2026-12-29T11:00:00Z",
+            "disposition": "SUPPORTS", "record_relation": "CORRECTION",
+            "supersedes_evidence_refs": ["old-evidence"]
+        }]
+        result = classify_assessment_changes(prior, current)
+        event = next(x for x in result["events"] if x.get("evidence_ref") == "corrected-evidence")
+        self.assertEqual("EXPLICIT_CORRECTION", event["classification"])
+        self.assertTrue(result["review_required"])
+
+    def test_conflicting_source_dispositions_are_flagged_not_resolved(self):
+        prior = copy.deepcopy(self.prior)
+        current = copy.deepcopy(self.current)
+        episode = prior["episodes"][0]["episode_id"]
+        prior["evidence"] = [{
+            "evidence_id": "ev-a", "evidence_type": "SELF_REPORT",
+            "proposition": "Same proposition", "episode_ref": episode,
+            "source": {"source_ref": "source:a"}, "collected_at": "2026-12-28T12:00:00Z",
+            "disposition": "SUPPORTS"
+        }]
+        current["evidence"] = [{
+            "evidence_id": "ev-b", "evidence_type": "THIRD_PARTY_REPORT",
+            "proposition": "Same proposition", "episode_ref": episode,
+            "source": {"source_ref": "source:b"}, "collected_at": "2026-12-29T11:00:00Z",
+            "disposition": "CONTRADICTS"
+        }]
+        result = classify_assessment_changes(prior, current)
+        event = next(x for x in result["events"] if x["kind"] == "CONFLICTING_EVIDENCE_DISPOSITIONS")
+        self.assertEqual("HUMAN_REVIEW", event["review"])
+        self.assertIn("does not determine", event["interpretation_limit"])
+
+    def test_measurement_method_change_is_not_a_trend(self):
+        prior = copy.deepcopy(self.prior)
+        current = copy.deepcopy(self.current)
+        prior["evidence"] = [{
+            "evidence_id": "m1", "evidence_type": "INSTRUMENT_MEASUREMENT",
+            "proposition": "measurement", "episode_ref": "episode-x",
+            "source": {"source_ref": "device:a"}, "collected_at": "2026-12-28T12:00:00Z",
+            "disposition": "SUPPORTS",
+            "measurement": {"value": 4, "unit": "unit", "method": "method-a", "conditions": "rest"}
+        }]
+        current["evidence"] = [{
+            "evidence_id": "m2", "evidence_type": "INSTRUMENT_MEASUREMENT",
+            "proposition": "measurement", "episode_ref": "episode-x",
+            "source": {"source_ref": "device:b"}, "collected_at": "2026-12-29T11:00:00Z",
+            "disposition": "SUPPORTS",
+            "measurement": {"value": 8, "unit": "unit", "method": "method-b", "conditions": "after activity"}
+        }]
+        result = classify_assessment_changes(prior, current)
+        event = next(x for x in result["events"] if x["kind"] == "MEASUREMENT_COMPARABILITY_CHANGED")
+        self.assertEqual("METHOD_OR_CONTEXT_CHANGED", event["comparison"]["state"])
 
 
 if __name__ == "__main__":
