@@ -168,6 +168,42 @@ class WorkflowRegistryTests(unittest.TestCase):
                                      role_actors={"requester": "requester-1"},
                                      event_id="fixed-event")
 
+    def test_support_plus_not_performed_does_not_satisfy_requirement(self):
+        self.registry.add_evidence(self.evidence("e-1", "scope-defined", "SUPPORTS"))
+        self.registry.add_evidence(self.evidence("e-2", "scope-defined", "NOT_PERFORMED"))
+        result = self.registry.transition("wf-1", "READY", "assessor-1",
+                                          ("assessor",), LATER)
+        self.assertEqual(result.outcome, "NEEDS_EVIDENCE")
+
+    def test_authorization_must_name_the_acting_recipient(self):
+        rule = TransitionRule("A", "B", requires_authorization=True)
+        result = evaluate_transition(
+            rule, scope="s", actor_ref="executor-A", actor_roles=(), role_actors={},
+            evidence=[], authorization={"scope": "s", "to_state": "B",
+            "status": "ACTIVE", "issued_at": NOW, "expires_at": "2026-01-01T13:00:00Z",
+            "recipient_ref": "executor-B"}, occurred_at=LATER)
+        self.assertEqual(result.outcome, "BLOCKED")
+
+    def test_future_issued_authorization_cannot_be_used(self):
+        rule = TransitionRule("A", "B", requires_authorization=True)
+        result = evaluate_transition(
+            rule, scope="s", actor_ref="executor", actor_roles=(), role_actors={},
+            evidence=[], authorization={"scope": "s", "to_state": "B",
+            "status": "ACTIVE", "issued_at": "2026-01-01T13:00:00Z",
+            "expires_at": "2026-01-01T14:00:00Z",
+            "recipient_ref": "executor"}, occurred_at=LATER)
+        self.assertEqual(result.outcome, "BLOCKED")
+
+    def test_event_chain_detects_payload_tampering(self):
+        self.registry.add_evidence(self.evidence("e-1", "scope-defined"))
+        events = self.registry.list_events("wf-1")
+        self.assertTrue(self.registry.verify_event_chain("wf-1"))
+        import sqlite3
+        with sqlite3.connect(self.db) as db:
+            db.execute("DROP TRIGGER events_no_update")
+            db.execute("UPDATE events SET payload_json='{}' WHERE workflow_id='wf-1' AND sequence=1")
+        self.assertFalse(self.registry.verify_event_chain("wf-1"))
+
     def test_policy_version_is_captured_on_instance_and_events(self):
         events = self.registry.list_events("wf-1")
         self.assertTrue(all(e["policy_version"] == "1" for e in events))
