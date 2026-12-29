@@ -26,6 +26,13 @@ class ConverterSpec:
     max_input_bytes:int|None=None
     deterministic:bool=False
     reversible:bool=False
+    def __post_init__(self):
+        if not self.converter_id or not self.source_format or not self.target_format:
+            raise ValueError("converter ID and format identifiers are required")
+        if self.status==ConverterStatus.READY and not self.implementation_ref:
+            raise ValueError("READY converters require a concrete implementation_ref")
+        if self.max_input_bytes is not None and self.max_input_bytes<=0:
+            raise ValueError("max_input_bytes must be positive")
 
 @dataclass(frozen=True)
 class ConversionRoute:
