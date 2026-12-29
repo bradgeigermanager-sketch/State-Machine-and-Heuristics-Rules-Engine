@@ -1,0 +1,135 @@
+{
+  "tree_id": "wellbeing.delayed-onset-and-change",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Delayed-onset symptoms and post-event change",
+  "purpose": "Ensure symptom assessment accounts for latency, delayed worsening, recurrence, and changes after an initial reassuring assessment.",
+  "jurisdiction": "General educational framework; local clinical and emergency pathways require verification",
+  "entry_node": "Q_PRIOR_EVENT",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_PRIOR_EVENT",
+      "kind": "assessment",
+      "question": "Was there a potentially relevant event, exposure, exertion, injury, procedure, medication change, or illness before symptom onset?",
+      "scope": "person,event_history,symptom_onset",
+      "evidence_requirements": [
+        "event and symptom timeline",
+        "person's account",
+        "records where available"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "Q_DELAYED_ONSET",
+        "NO": "Q_CHANGE_AFTER_ASSESSMENT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "Q_CHANGE_AFTER_ASSESSMENT",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_DELAYED_ONSET",
+      "kind": "assessment",
+      "question": "Did symptoms begin or materially change after a delay following that event or exposure?",
+      "scope": "person,event_time,symptom_onset_time",
+      "evidence_requirements": [
+        "event time",
+        "first symptom time",
+        "subsequent progression"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_DELAYED_REVIEW",
+        "NO": "Q_CHANGE_AFTER_ASSESSMENT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "Q_CHANGE_AFTER_ASSESSMENT",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_CHANGE_AFTER_ASSESSMENT",
+      "kind": "assessment",
+      "question": "Have symptoms appeared, recurred, or worsened since the last assessment?",
+      "scope": "person,prior_assessment,current_time",
+      "evidence_requirements": [
+        "prior assessment time and scope",
+        "current report",
+        "change timeline"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_REASSESS",
+        "NO": "T_MONITOR",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_MONITOR",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "T_DELAYED_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "DELAYED_ONSET_HUMAN_ASSESSMENT",
+      "description": "Record the time gap without assuming or excluding causation. Obtain qualified advice appropriate to the event or exposure; escalate urgently if warning signs are present."
+    },
+    {
+      "node_id": "T_REASSESS",
+      "kind": "terminal",
+      "terminal_behavior": "REASSESS_CHANGED_CONDITION",
+      "description": "The prior assessment may no longer describe the current condition. Reassess using current symptoms and safety criteria."
+    },
+    {
+      "node_id": "T_MONITOR",
+      "kind": "terminal",
+      "terminal_behavior": "NO_CHANGE_REPORTED_CONTINUE_CONTEXTUAL_REASSESSMENT",
+      "description": "Record the limited finding and its time. It is not proof that delayed symptoms cannot develop; provide an appropriate reassessment route."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "The information is unknown, conflicting, unavailable, inconclusive, or not assessed. Preserve the limitation and obtain qualified human assessment; do not infer safety or absence."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "accessibility_review_required": true,
+    "privacy_review_required": true,
+    "immutable_versions": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, treatment plan, or substitute for emergency services or qualified clinical assessment.",
+    "Do not delay emergency assistance to complete this tree.",
+    "Clinical interpretation, causal attribution, and treatment decisions remain with qualified professionals.",
+    "Adaptation requires qualified clinical, accessibility, privacy, and jurisdiction-specific review."
+  ]
+}
