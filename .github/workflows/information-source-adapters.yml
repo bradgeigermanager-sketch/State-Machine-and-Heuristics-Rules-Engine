@@ -21,6 +21,10 @@ jobs:
           python-version: "3.11"
       - name: Compile reference implementation
         run: python -m py_compile modules/information-source-adapters/python/information_sources.py
+      - name: Validate example registries
+        run: |
+          python -m json.tool modules/information-source-adapters/source-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/data-format-registry.example.json > /dev/null
       - name: Run deterministic tests
         env:
           PYTHONPATH: modules/information-source-adapters/python
