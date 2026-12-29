@@ -214,9 +214,25 @@ def evaluate_transition(
         if authorization.get("status") != "ACTIVE":
             reasons.append("authorization is not active")
             return GateResult("BLOCKED", tuple(reasons), tuple(satisfied), tuple(unresolved))
+        if authorization.get("recipient_ref") != actor_ref:
+            reasons.append("authorization recipient does not match acting executor")
+            return GateResult("BLOCKED", tuple(reasons), tuple(satisfied), tuple(unresolved))
+        issued = authorization.get("issued_at")
+        if not issued:
+            reasons.append("authorization has no issue timestamp")
+            return GateResult("BLOCKED", tuple(reasons), tuple(satisfied), tuple(unresolved))
+        issued_dt = datetime.fromisoformat(_iso(issued, "authorization.issued_at").replace("Z", "+00:00"))
+        occurred_dt = datetime.fromisoformat(_iso(occurred_at, "occurred_at").replace("Z", "+00:00"))
+        if issued_dt > occurred_dt:
+            reasons.append("authorization was issued after the requested transition")
+            return GateResult("BLOCKED", tuple(reasons), tuple(satisfied), tuple(unresolved))
         expiry = authorization.get("expires_at")
-        if not expiry or _iso(expiry, "authorization.expires_at") <= occurred_at:
-            reasons.append("authorization is expired or has no expiry")
+        if not expiry:
+            reasons.append("authorization has no expiry")
+            return GateResult("BLOCKED", tuple(reasons), tuple(satisfied), tuple(unresolved))
+        expiry_dt = datetime.fromisoformat(_iso(expiry, "authorization.expires_at").replace("Z", "+00:00"))
+        if expiry_dt <= occurred_dt:
+            reasons.append("authorization is expired")
             return GateResult("BLOCKED", tuple(reasons), tuple(satisfied), tuple(unresolved))
     if unresolved:
         return GateResult("NEEDS_EVIDENCE", tuple(reasons), tuple(satisfied), tuple(unresolved))
