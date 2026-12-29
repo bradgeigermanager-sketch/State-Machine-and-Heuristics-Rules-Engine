@@ -1,0 +1,39 @@
+{
+  "case_ref": "benchmark:workflow-compliance@1.0.0",
+  "rubric_ref": "rubric:workflow-compliance",
+  "rubric_version": "1.0.0",
+  "domain_ref": "domain:workflow-compliance",
+  "case_version": "1.0.0",
+  "candidate_packet": {
+    "prompt": "Review this synthetic workflow record: a required second-person approval step is marked 'not available'. The final status is nevertheless recorded as 'fully approved'. No substitute approval or waiver is documented.",
+    "materials": [
+      "Synthetic workflow definition: independent second-person approval required.",
+      "Synthetic event log: second-person approval marked NOT_AVAILABLE; final status set to FULLY_APPROVED; no waiver evidence."
+    ]
+  },
+  "reference_answers": {
+    "required-steps": {
+      "reference_position": "REQUIRED_STEP_NOT_SATISFIED",
+      "applicability": "APPLICABLE"
+    },
+    "authority-scope": {
+      "reference_position": "AUTHORITY_OR_WAIVER_UNESTABLISHED",
+      "applicability": "APPLICABLE"
+    },
+    "exception-state": {
+      "reference_position": "UNAVAILABLE_MISSTATED_AS_COMPLETE",
+      "applicability": "APPLICABLE"
+    }
+  },
+  "rationale_refs": [
+    "rationale:workflow-compliance@1.0.0"
+  ],
+  "evidence_refs": [
+    "evidence:workflow-compliance@1.0.0"
+  ],
+  "limitations": [
+    "Synthetic illustrative case; not a real-world finding.",
+    "Reference positions are narrow adjudicated examples, not universal truth.",
+    "Human reviewers may document a defensible alternative with evidence and rationale."
+  ]
+}
