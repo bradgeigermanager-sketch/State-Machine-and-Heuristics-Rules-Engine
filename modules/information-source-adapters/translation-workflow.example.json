@@ -33,7 +33,11 @@
     "executor_distinct_from_requester_and_approver": true,
     "verifier_distinct_from_requester_approver_and_executor": true,
     "verified_requires_all_approved_dimensions_passed": true,
-    "events_append_only": true
+    "events_append_only": true,
+    "contradictory_finding_for_required_property_forces_blocked": true,
+    "inconclusive_finding_for_required_property_requires_evidence": true,
+    "findings_must_match_exact_assessed_scope": true,
+    "unmapped_requirements_prevent_assessment_readiness": true
   },
   "verification_dimensions": [
     "physical",
@@ -49,5 +53,11 @@
     "No persistent event store",
     "No authentication or signed approvals",
     "No automatic rollback"
+  ],
+  "requirement_compiler": "python/translation_requirements.py",
+  "finding_statuses": [
+    "SUPPORTS",
+    "CONTRADICTS",
+    "INCONCLUSIVE"
   ]
 }
