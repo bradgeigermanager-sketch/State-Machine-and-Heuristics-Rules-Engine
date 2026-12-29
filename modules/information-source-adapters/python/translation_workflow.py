@@ -29,6 +29,25 @@ class WorkflowError(ValueError):
     pass
 
 
+
+class FindingStatus(str, Enum):
+    SUPPORTS = "SUPPORTS"
+    CONTRADICTS = "CONTRADICTS"
+    INCONCLUSIVE = "INCONCLUSIVE"
+
+
+@dataclass(frozen=True)
+class AssessmentFinding:
+    property_id: str
+    scope: str
+    status: FindingStatus
+    evidence_ref: str
+
+    def __post_init__(self):
+        if not self.property_id.strip() or not self.scope.strip() or not self.evidence_ref.strip():
+            raise WorkflowError("finding property, scope, and evidence reference are required")
+
+
 @dataclass(frozen=True)
 class WorkflowEvent:
     event_type: str
@@ -85,7 +104,8 @@ def _event(event_type: str, event_ref: str, actor_ref: str,
 
 def record_assessment(record: TranslationWorkflow, plan: TranslationPlan,
                       assessment_ref: str, assessor_ref: str,
-                      evidence_refs: Iterable[str] = ()) -> TranslationWorkflow:
+                      evidence_refs: Iterable[str] = (),
+                      findings: Iterable[AssessmentFinding] = ()) -> TranslationWorkflow:
     allowed = {WorkflowState.DRAFT, WorkflowState.NEEDS_EVIDENCE,
                WorkflowState.CONDITIONAL_REVIEW, WorkflowState.READY_FOR_REVIEW,
                WorkflowState.BLOCKED}
@@ -103,12 +123,36 @@ def record_assessment(record: TranslationWorkflow, plan: TranslationPlan,
         PlanStatus.BLOCKED: WorkflowState.BLOCKED,
     }
     state = state_by_status[plan.status]
+    required_properties = (set(plan.preserved_properties) |
+                           set(plan.loss_risks) |
+                           set(plan.unresolved_properties))
+    findings = tuple(findings)
+    contradictions = [f for f in findings if f.status == FindingStatus.CONTRADICTS]
+    inconclusive = [f for f in findings if f.status == FindingStatus.INCONCLUSIVE]
+    for finding in findings:
+        if finding.scope != plan.scope:
+            raise WorkflowError("finding scope must match the assessed scope exactly")
+        if finding.property_id not in required_properties:
+            raise WorkflowError("finding property is outside the assessed requirements")
+    if contradictions:
+        state = WorkflowState.BLOCKED
+    elif inconclusive and state in {WorkflowState.READY_FOR_REVIEW,
+                                    WorkflowState.CONDITIONAL_REVIEW}:
+        state = WorkflowState.NEEDS_EVIDENCE
+    finding_refs = tuple(f.evidence_ref for f in findings)
     event = _event("ASSESSMENT_RECORDED", assessment_ref, assessor_ref,
-                   evidence_refs, route_id=plan.route_id or "none",
-                   plan_status=plan.status.value, purpose=plan.purpose,
-                   scope=plan.scope)
+                   tuple(evidence_refs) + finding_refs,
+                   route_id=plan.route_id or "none",
+                   plan_status=plan.status.value, effective_state=state.value,
+                   purpose=plan.purpose, scope=plan.scope,
+                   contradiction_count=len(contradictions),
+                   inconclusive_count=len(inconclusive))
+    effective_plan_status = {
+        WorkflowState.BLOCKED: PlanStatus.BLOCKED,
+        WorkflowState.NEEDS_EVIDENCE: PlanStatus.NEEDS_EVIDENCE,
+    }.get(state, plan.status)
     return _append(record, state, event, route_id=plan.route_id,
-                   plan_status=plan.status, required_dimensions=dimensions,
+                   plan_status=effective_plan_status, required_dimensions=dimensions,
                    authorization_ref=None, approver_ref=None)
 
 
