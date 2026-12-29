@@ -204,6 +204,35 @@ class WorkflowRegistryTests(unittest.TestCase):
             db.execute("UPDATE events SET payload_json='{}' WHERE workflow_id='wf-1' AND sequence=1")
         self.assertFalse(self.registry.verify_event_chain("wf-1"))
 
+    def test_revoked_authorization_cannot_be_used(self):
+        self.registry.add_evidence(self.evidence("e-1", "scope-defined"))
+        self.registry.transition("wf-1", "READY", "assessor-1", ("assessor",), LATER)
+        self.registry.transition("wf-1", "AUTHORIZED", "approver-1",
+                                 ("approver",), "2026-01-01T12:06:00Z",
+                                 role_actors={"requester": "requester-1"})
+        self.registry.record_authorization(
+            "auth-revoke", "wf-1", "scope-A", "EXECUTING",
+            "approver-1", "executor-1", "2026-01-01T12:07:00Z",
+            "2026-01-01T13:00:00Z", "1")
+        self.registry.revoke_authorization(
+            "auth-revoke", "wf-1", "revoke-1", "approver-1",
+            "2026-01-01T12:08:00Z", "reason:withdrawn")
+        result = self.registry.transition(
+            "wf-1", "EXECUTING", "executor-1", ("executor",),
+            "2026-01-01T12:09:00Z",
+            role_actors={"approver": "approver-1"},
+            authorization_id="auth-revoke")
+        self.assertEqual(result.outcome, "BLOCKED")
+
+    def test_generic_domain_event_is_append_only_and_does_not_change_state(self):
+        self.registry.record_workflow_event(
+            "wf-1", "review-note-1", "REVIEW_NOTE_RECORDED", "reviewer-1",
+            LATER, {"note_ref": "note:1", "classification": "OBSERVATION"})
+        self.assertEqual(self.registry.get_instance("wf-1")["state"], "DRAFT")
+        self.assertEqual(self.registry.list_events("wf-1")[-1]["event_type"],
+                         "REVIEW_NOTE_RECORDED")
+        self.assertTrue(self.registry.verify_event_chain("wf-1"))
+
     def test_policy_version_is_captured_on_instance_and_events(self):
         events = self.registry.list_events("wf-1")
         self.assertTrue(all(e["policy_version"] == "1" for e in events))
