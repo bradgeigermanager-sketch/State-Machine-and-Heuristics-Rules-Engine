@@ -172,6 +172,6 @@ The reference implementation uses Python's standard-library SQLite support. It d
 ## Review quality and calibration
 
 - `REVIEW-QUALITY-AND-CALIBRATION.md` defines evidence-linked review observations, disagreement handling, reviewer competence evidence, calibration safeguards, and descriptive reporting.
-- `python/review_quality.py` provides a structured observation taxonomy, rubric/domain-scoped descriptive summaries, separate competence-evidence validation, and reviewer-finding comparison that does not infer credibility or fault from disagreement.
+- `python/review_quality.py` provides a structured observation taxonomy, an append-only `ReviewQualityLedger`, rubric/domain-scoped descriptive summaries, separate competence-evidence validation, and reviewer-finding comparison that does not infer credibility or fault from disagreement.
 - `tests/test_review_quality.py` covers scope, denominators, self-assessment, duplicate records, non-applicable criteria, competence evidence, and disagreement classification.
 - No composite reviewer score, leaderboard, automatic competence determination, or personnel decision is produced.
