@@ -57,3 +57,8 @@ See the specification before connecting a live source.
 - [storage-translation-matrix.example.json](storage-translation-matrix.example.json): illustrative routes across databases, formats, scientific arrays, RDF, and storage systems; all examples remain PLANNED.
 - [python/translation_planner.py](python/translation_planner.py): non-executing, evidence-aware direct-route planner.
 - [tests/test_translation_planner.py](tests/test_translation_planner.py): deterministic route, loss, unknown-capability, version/configuration, and test-generation guardrails.
+
+- [TRANSLATION-WORKFLOW.md](TRANSLATION-WORKFLOW.md): governed lifecycle from assessment through review, authorization, execution recording, and independent verification.
+- [translation-workflow.example.json](translation-workflow.example.json): declarative lifecycle template and formal guardrails.
+- [python/translation_workflow.py](python/translation_workflow.py): append-only reference state transitions; no external execution or permission granting.
+- [tests/test_translation_workflow.py](tests/test_translation_workflow.py): deterministic lifecycle, role separation, reassessment, and verification tests.
