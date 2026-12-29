@@ -1,0 +1,50 @@
+@prefix : <https://example.org/state-machine/harm-liability#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:HarmLiabilityOntology a owl:Ontology ;
+  rdfs:comment "Separates harm, conduct classification, duties, risk acceptance, prevention, and liability." .
+
+:Harm a owl:Class .
+:PotentialHarm a owl:Class .
+:DeliberateHarm a owl:Class .
+:KnowingRiskTaking a owl:Class .
+:CarelessConduct a owl:Class .
+:AccidentalEvent a owl:Class .
+:UnavoidableDespiteCare a owl:Class .
+:LegalRegime a owl:Class .
+:Jurisdiction a owl:Class .
+:LegalDuty a owl:Class .
+:LiabilityElement a owl:Class .
+:RiskAcceptance a owl:Class .
+:PreventiveAction a owl:Class .
+:RemedialAction a owl:Class .
+:NonPrevention a owl:Class .
+:Capacity a owl:Class .
+:Opportunity a owl:Class .
+:CausalEvidence a owl:Class .
+
+:causedHarm a owl:ObjectProperty .
+:mayCauseHarm a owl:ObjectProperty .
+:classifiedAs a owl:ObjectProperty .
+:subjectToDuty a owl:ObjectProperty .
+:governedBy a owl:ObjectProperty .
+:hasElement a owl:ObjectProperty .
+:acceptedRisk a owl:ObjectProperty .
+:tookPreventiveAction a owl:ObjectProperty .
+:tookRemedialAction a owl:ObjectProperty .
+:didNotPrevent a owl:ObjectProperty .
+:hadCapacity a owl:ObjectProperty .
+:hadOpportunity a owl:ObjectProperty .
+:hasCausalEvidence a owl:ObjectProperty .
+
+:Harm rdfs:comment "Harm does not by itself entail intent, recklessness, carelessness, causation, or liability." .
+:AccidentalEvent rdfs:comment "Accident does not by itself entail unavoidable harm or absence of liability." .
+:RiskAcceptance rdfs:comment "Risk awareness and non-prevention do not by themselves entail acceptance, consent, or waiver." .
+:PreventiveAction rdfs:comment "Prevention, warning, investigation, aid, or remediation does not by itself entail admission of liability." .
+:NonPrevention rdfs:comment "An omission is legally relevant only where an applicable duty and required elements are independently established." .
+:LegalRegime rdfs:comment "Liability conclusions require a jurisdiction-specific applicable rule and its elements; this vocabulary does not encode universal legal conclusions." .
+
+# Deliberate, careless, accidental, and unavoidable classifications are not declared disjoint:
+# mixed causes and multiple contributing actors can coexist.
+# No OWL axiom maps harm to liability, inaction to risk acceptance, or remediation to admission.

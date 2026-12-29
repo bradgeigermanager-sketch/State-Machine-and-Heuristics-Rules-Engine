@@ -1,0 +1,29 @@
+@prefix pn: <https://example.org/state-machine/public-notoriety#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://example.org/state-machine/public-notoriety> a owl:Ontology ;
+  rdfs:label "Public notoriety, media framing, and incentive effects" .
+
+pn:Communication a owl:Class .
+pn:Visibility a owl:Class .
+pn:Approval a owl:Class .
+pn:StatusConferral a owl:Class .
+pn:PublisherBenefit a owl:Class .
+pn:SubjectBenefit a owl:Class .
+pn:IncentiveEffect a owl:Class .
+pn:PublicInterestPurpose a owl:Class .
+pn:VictimCommunityImpact a owl:Class .
+
+pn:hasVisibility a owl:ObjectProperty .
+pn:expressesApproval a owl:ObjectProperty .
+pn:confersStatus a owl:ObjectProperty .
+pn:producesPublisherBenefit a owl:ObjectProperty .
+pn:producesSubjectBenefit a owl:ObjectProperty .
+pn:hasIncentiveEffect a owl:ObjectProperty .
+pn:servesPurpose a owl:ObjectProperty .
+
+# Deliberately no entailments from visibility to approval/status, from publisher
+# benefit to subject benefit, or from subject benefit to causal incentive effect.
+# Any causal claim requires independently evaluated evidence and scope.

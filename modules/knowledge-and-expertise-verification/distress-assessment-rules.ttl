@@ -1,0 +1,44 @@
+@prefix : <https://example.org/state-machine/distress-assessment#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:DistressAssessmentOntology a owl:Ontology ;
+  rdfs:comment "Models reported distress, conduct, causation, foreseeability, safeguards, and separate jurisdiction-specific liability review." .
+
+:DistressReport a owl:Class .
+:AffectedPerson a owl:Class .
+:Conduct a owl:Class .
+:Condition a owl:Class .
+:Actor a owl:Class .
+:Notice a owl:Class .
+:Purpose a owl:Class .
+:AuthorityBasis a owl:Class .
+:Safeguard a owl:Class .
+:Alternative a owl:Class .
+:Evidence a owl:Class .
+:LegalRegime a owl:Class .
+:LegalDuty a owl:Class .
+:LiabilityElement a owl:Class .
+
+:reportsDistress a owl:ObjectProperty .
+:affectsPerson a owl:ObjectProperty .
+:causedOrContributedBy a owl:ObjectProperty .
+:maintainedBy a owl:ObjectProperty .
+:noticeReceivedBy a owl:ObjectProperty .
+:hasPurpose a owl:ObjectProperty .
+:authorizedBy a owl:ObjectProperty .
+:mitigatedBy a owl:ObjectProperty .
+:hasAlternative a owl:ObjectProperty .
+:supportedBy a owl:ObjectProperty .
+:governedBy a owl:ObjectProperty .
+:subjectToDuty a owl:ObjectProperty .
+:hasLiabilityElement a owl:ObjectProperty .
+
+:DistressReport rdfs:comment "A report of distress merits respectful consideration but does not alone establish cause, intent, misconduct, diagnosis, or liability." .
+:Conduct rdfs:comment "Intent to perform conduct does not entail intent to cause distress; foreseeability, knowledge, and purpose are distinct." .
+:Notice rdfs:comment "Notice may change prospective expectations but does not by itself establish a universal duty or legal liability." .
+:LegalRegime rdfs:comment "Legal thresholds vary by jurisdiction and cause of action; no universal severity threshold or diagnosis requirement is asserted." .
+
+# No axiom derives diagnosis, fault, intent, or liability from a distress report.
+# No axiom treats lack of diagnosis or documentation as proof that distress did not occur.
+# No axiom derives consent from silence or delayed complaint.

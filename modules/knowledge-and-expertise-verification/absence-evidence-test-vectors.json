@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "principle": "Absence, non-performance, non-applicability, and non-detection are not automatically negative evidence.",
+  "cases": [
+    {
+      "id": "not-performed",
+      "state": "NOT_PERFORMED",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "not-applicable",
+      "state": "NOT_APPLICABLE",
+      "applicable": false,
+      "expected": "NOT_APPLICABLE"
+    },
+    {
+      "id": "not-applicable-conflict",
+      "state": "NOT_APPLICABLE",
+      "applicable": true,
+      "expected": "CONFLICTED"
+    },
+    {
+      "id": "not-required",
+      "state": "NOT_REQUIRED",
+      "required": false,
+      "expected": "NOT_APPLICABLE"
+    },
+    {
+      "id": "not-required-conflict",
+      "state": "NOT_REQUIRED",
+      "required": true,
+      "expected": "CONFLICTED"
+    },
+    {
+      "id": "not-recorded",
+      "state": "NOT_RECORDED",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "not-available",
+      "state": "NOT_AVAILABLE",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "not-detected-valid",
+      "state": "NOT_DETECTED",
+      "methodValid": true,
+      "applicable": true,
+      "sensitivity": true,
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "negative-valid",
+      "state": "NEGATIVE_RESULT",
+      "methodValid": true,
+      "applicable": true,
+      "sensitivity": true,
+      "scope": true,
+      "time": true,
+      "reliable": true,
+      "provenance": true,
+      "expected": "REFUTED"
+    },
+    {
+      "id": "negative-no-sensitivity",
+      "state": "NEGATIVE_RESULT",
+      "methodValid": true,
+      "applicable": true,
+      "scope": true,
+      "time": true,
+      "reliable": true,
+      "provenance": true,
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "positive-valid",
+      "state": "OBSERVED_POSITIVE",
+      "methodValid": true,
+      "applicable": true,
+      "scope": true,
+      "time": true,
+      "reliable": true,
+      "provenance": true,
+      "expected": "SUPPORTED"
+    },
+    {
+      "id": "conflicting",
+      "state": "CONFLICTED",
+      "expected": "CONFLICTED"
+    }
+  ]
+}

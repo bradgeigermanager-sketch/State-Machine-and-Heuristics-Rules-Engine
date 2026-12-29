@@ -1,0 +1,22 @@
+@prefix : <https://example.org/state-machine/transition-taxonomy#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:TransitionShape a sh:NodeShape ;
+  sh:targetClass :Transition ;
+  sh:property [ sh:path :transitionId ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :hasTransitionClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :TransitionClass ] ;
+  sh:property [ sh:path :fromState ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :toState ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:PreconditionShape a sh:NodeShape ;
+  sh:targetClass :Precondition ;
+  sh:property [ sh:path :conditionId ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:InvariantShape a sh:NodeShape ;
+  sh:targetClass :Invariant ;
+  sh:property [ sh:path :invariantId ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:TemporalPropertyShape a sh:NodeShape ;
+  sh:targetClass :TemporalProperty ;
+  sh:property [ sh:path :ruleId ; sh:datatype xsd:string ; sh:minCount 1 ] .

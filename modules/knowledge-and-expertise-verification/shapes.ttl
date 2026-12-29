@@ -1,0 +1,101 @@
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ExpectationShape a sh:NodeShape ;
+  sh:targetClass :KnowledgeExpectation ;
+  sh:property [ sh:path :expectationTopic ; sh:class :Topic ; sh:minCount 1 ] ;
+  sh:property [ sh:path :expectationLevel ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :expectationBasis ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:AssessmentShape a sh:NodeShape ;
+  sh:targetClass :FamiliarityAssessment, :CompetenceAssessment, :ExpertiseAssessment ;
+  sh:property [ sh:path :assessmentTopic ; sh:class :Topic ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessmentLevel ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessmentStandard ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessmentMethod ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessmentEvidence ; sh:minCount 1 ] ;
+  sh:property [ sh:path :assessedBy ; sh:minCount 1 ] ;
+  sh:property [ sh:path :collectedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] ;
+  sh:property [ sh:path :evidenceSource ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:EvidenceShape a sh:NodeShape ;
+  sh:targetClass :Evidence ;
+  sh:property [ sh:path :evidenceLimitations ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+:AuthorityGrantShape a sh:NodeShape ;
+  sh:targetClass :AuthorityGrant ;
+  sh:property [ sh:path :authorizedAction ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :grantExpiresAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] .
+
+
+:TransitionPeriodShape a sh:NodeShape ;
+  sh:targetClass :TransitionPeriod ;
+  sh:property [ sh:path :periodKind ; sh:minCount 1 ] ;
+  sh:property [ sh:path :periodPurpose ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :periodBasis ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :periodStartsAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] ;
+  sh:property [ sh:path :affectsExpectation ; sh:minCount 1 ] ;
+  sh:property [ sh:path :plannedEndsAt ; sh:datatype xsd:dateTime ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :closureCondition ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+:ExpectationPhaseShape a sh:NodeShape ;
+  sh:targetSubjectsOf :expectationPhase ;
+  sh:property [ sh:path :expectationPhase ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+
+:ExpectationDeclarationShape a sh:NodeShape ;
+  sh:targetClass :ExpectationDeclaration ;
+  sh:property [ sh:path :expectationExplicit ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationScopeDefined ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:PeriodAdjustmentShape a sh:NodeShape ;
+  sh:targetClass :PeriodAdjustment ;
+  sh:property [ sh:path :adjustmentKind ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :adjustmentAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] ;
+  sh:property [ sh:path :adjustmentBasis ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :adjustmentReason ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :adjustmentAffects ; sh:minCount 1 ] .
+
+:AdverseFindingShape a sh:NodeShape ;
+  sh:targetClass :AllegedBreachAssessment ;
+  sh:property [ sh:path :explicitExpectation ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationEstablished ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationApplicable ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :expectationCommunicated ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :criterionDefined ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :effectiveFrom ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :reasonableOpportunityEstablished ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :transitionPhaseResolved ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :evidenceReliable ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :evidenceProvenanceRecorded ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :assessmentMethodValid ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :assessorImpartial ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :subjectResponseConsidered ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :materialExceptionsConsidered ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+
+
+:DecisionRecordShape a sh:NodeShape ;
+  sh:targetClass :DecisionRecord ;
+  sh:property [ sh:path :decisionSubject ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionScope ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionPurpose ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionMaker ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionAuthorityBasis ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :decisionAuthorized ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :decisionEffectiveFrom ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :decisionRecordedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :decisionRequirement ; sh:minCount 1 ] .
+
+:DecisionRequirementShape a sh:NodeShape ;
+  sh:targetClass :DecisionRequirement ;
+  sh:property [ sh:path :requirementMandatory ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :requirementApplies ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:DecisionReviewEventShape a sh:NodeShape ;
+  sh:targetClass :DecisionReviewEvent ;
+  sh:property [ sh:path :reviewTargetsDecision ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :reviewIndependent ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :reviewAuthorityBasis ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :reviewRecordedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] .

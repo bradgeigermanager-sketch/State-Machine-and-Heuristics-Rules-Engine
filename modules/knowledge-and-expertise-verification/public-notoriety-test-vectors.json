@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "module": "public-notoriety-media-framing-and-incentive-effects",
+  "cases": [
+    {"id":"high-views-no-approval-evidence","input":{"visibility":true,"approval":null},"expected":"UNKNOWN_APPROVAL"},
+    {"id":"publisher-profit-no-subject-benefit","input":{"publisher_benefit":true,"subject_benefit":null},"expected":"NO_ENTAILMENT"},
+    {"id":"later-fame-no-prior-motive","input":{"later_publicity":true,"prior_motive":null},"expected":"NO_ENTAILMENT"},
+    {"id":"status-conferring-portrayal","input":{"status_conferring_framing_present":true},"expected_action":"REMOVE_STATUS_CONFERRING_FRAMING"},
+    {"id":"possible-incentive-without-causation","input":{"subject_benefit_evidence":true,"subject_sought_or_responded_to_benefit":true,"incentive_causal_evidence":null},"expected_state":"UNKNOWN"},
+    {"id":"supported-incentive-pathway","input":{"subject_benefit_evidence":true,"subject_sought_or_responded_to_benefit":true,"incentive_causal_evidence":true},"expected_state":"SUPPORTED"},
+    {"id":"documentary-public-interest","input":{"public_interest_purpose_defined":true},"expected":"DO_NOT_INFER_ENDORSEMENT"}
+  ]
+}

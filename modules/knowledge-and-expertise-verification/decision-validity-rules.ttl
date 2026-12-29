@@ -1,0 +1,66 @@
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:DecisionRecord a owl:Class .
+:DecisionRequirement a owl:Class .
+:DecisionEvidence a owl:Class .
+:DecisionProfile a owl:Class .
+:DecisionReviewEvent a owl:Class .
+:DecisionHistory a owl:Class .
+:DecisionKind a owl:Class .
+:DecisionState a owl:Class .
+:ProceduralValidity a owl:Class .
+:SubstantiveSupport a owl:Class .
+
+:AuthorizationDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:EligibilityDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:AccessDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:SuspensionDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:TerminationDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:ExceptionDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:AppealDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:ReversalDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+
+:decisionSubject a owl:ObjectProperty .
+:decisionScope a owl:DatatypeProperty ; rdfs:range xsd:string .
+:decisionPurpose a owl:DatatypeProperty ; rdfs:range xsd:string .
+:decisionMaker a owl:ObjectProperty .
+:decisionAuthorityBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+:decisionAuthorized a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionImpartialityChecked a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionNoticeGiven a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionResponseOpportunity a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionEffectiveFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:decisionEffectiveUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:decisionRecordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:decisionRequirement a owl:ObjectProperty ; rdfs:range :DecisionRequirement .
+:requirementMandatory a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:requirementApplies a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionEvidence a owl:ObjectProperty ; rdfs:range :DecisionEvidence .
+:evidenceRequirement a owl:ObjectProperty ; rdfs:domain :DecisionEvidence ; rdfs:range :DecisionRequirement .
+:evidenceReliable a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceProvenanceRecorded a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceWithinScope a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceCurrent a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionSubstantiveState a owl:ObjectProperty ; rdfs:range :SubstantiveSupport .
+:decisionProceduralState a owl:ObjectProperty ; rdfs:range :ProceduralValidity .
+:supersedesDecision a owl:ObjectProperty ; rdfs:domain :DecisionRecord ; rdfs:range :DecisionRecord .
+:reviewTargetsDecision a owl:ObjectProperty ; rdfs:domain :DecisionReviewEvent ; rdfs:range :DecisionRecord .
+:reviewIndependent a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reviewAuthorityBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+:reviewRecordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:reviewOutcome a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+:VALID_FOR_RELIANCE a :DecisionState .
+:INVALID a :DecisionState .
+:INCOMPLETE a :DecisionState .
+:CONFLICTED a :DecisionState .
+:EXPIRED a :DecisionState .
+:SUPERSEDED a :DecisionState .
+:REQUIRES_REVIEW a :DecisionState .
+
+# Deliberately no OWL axiom makes procedural validity imply substantive correctness,
+# or makes a decision record itself grant operational permission.

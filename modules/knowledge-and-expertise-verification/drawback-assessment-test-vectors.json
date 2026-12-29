@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"DRAW-01","case":"less harmful alternative exists","less_harmful_alternative_available":true,"expected_action":"REDESIGN"},
+    {"id":"DRAW-02","case":"disproportionate burden","proportionate":false,"expected_action":"REDUCE"},
+    {"id":"DRAW-03","case":"distribution not assessed","distribution_fairness_reviewed":null,"expected_state":"UNKNOWN"},
+    {"id":"DRAW-04","case":"benefit aggregate conceals group burden","benefits_and_drawbacks_mapped_by_party":null,"expected_state":"UNKNOWN"},
+    {"id":"DRAW-05","case":"actor causation not supported","causal_contribution_supported":false,"expected_action":"NO_ATTRIBUTED_DRAWBACK"},
+    {"id":"DRAW-06","case":"changed conditions after notice","changed_conditions_or_new_notice":true,"expected_action":"MONITOR"},
+    {"id":"DRAW-07","case":"mitigation available but not taken","mitigation_available":true,"mitigation_taken":false,"expected_action":"SUPPORT_OR_RESTORE"},
+    {"id":"DRAW-08","case":"high-impact unknown residual effects","high_impact_or_irreversible":true,"residual_effects_monitored":null,"expected_action":"PAUSE_AND_REVIEW"},
+    {"id":"DRAW-09","case":"drawback alone does not establish liability","legal_basis":null,"expected_liability":"UNKNOWN"},
+    {"id":"DRAW-10","case":"no immediate monetary loss but opportunity reduced","drawback_category":"OPPORTUNITY_OR_AUTONOMY","expected_handling":"ASSESS_SCOPE_AND_EVIDENCE"}
+  ]
+}

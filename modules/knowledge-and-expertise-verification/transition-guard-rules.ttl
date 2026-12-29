@@ -1,0 +1,76 @@
+@prefix : <https://example.org/state-machine/transition-guard#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/state-machine/transition-guard> a owl:Ontology ;
+  rdfs:label "Guarded State Transition Ontology" ;
+  rdfs:comment "Describes transition requests, prerequisites, authorization scope, lifecycle events, and recovery. Operational gates are evaluated by explicit closed-world code." .
+
+:TransitionPolicy a owl:Class .
+:TransitionRequest a owl:Class .
+:TransitionEvaluation a owl:Class .
+:GuardRequirement a owl:Class .
+:GuardObservation a owl:Class .
+:AuthorizationContext a owl:Class .
+:LifecycleEvent a owl:Class .
+:TransitionHistory a owl:Class .
+:RecoveryPlan a owl:Class .
+
+:PROPOSED a owl:NamedIndividual .
+:EVALUATED a owl:NamedIndividual .
+:AUTHORIZED a owl:NamedIndividual .
+:COMMITTED a owl:NamedIndividual .
+:VERIFIED a owl:NamedIndividual .
+:FAILED a owl:NamedIndividual .
+:COMPENSATING a owl:NamedIndividual .
+:COMPENSATED a owl:NamedIndividual .
+:RECOVERY_REQUIRED a owl:NamedIndividual .
+:ABORTED a owl:NamedIndividual .
+
+:ALLOW a owl:NamedIndividual .
+:DENY a owl:NamedIndividual .
+:DEFER a owl:NamedIndividual .
+:CONFLICT a owl:NamedIndividual .
+:STALE a owl:NamedIndividual .
+
+:transitionFrom a owl:ObjectProperty .
+:transitionTo a owl:ObjectProperty .
+:requiresGuard a owl:ObjectProperty ; rdfs:range :GuardRequirement .
+:hasObservation a owl:ObjectProperty ; rdfs:range :GuardObservation .
+:hasAuthorization a owl:ObjectProperty ; rdfs:range :AuthorizationContext .
+:hasDecisionRecord a owl:ObjectProperty .
+:hasRecoveryPlan a owl:ObjectProperty ; rdfs:range :RecoveryPlan .
+:hasCompensationTransition a owl:ObjectProperty .
+:forEntity a owl:ObjectProperty .
+:requestedBy a owl:ObjectProperty .
+:hasLifecycleEvent a owl:ObjectProperty ; rdfs:range :LifecycleEvent .
+:targetsRequest a owl:ObjectProperty ; rdfs:range :TransitionRequest .
+:fromLifecycleState a owl:ObjectProperty .
+:toLifecycleState a owl:ObjectProperty .
+:evaluatedState a owl:ObjectProperty .
+
+:transitionId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:requestId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:entityId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:action a owl:DatatypeProperty ; rdfs:range xsd:string .
+:resource a owl:DatatypeProperty ; rdfs:range xsd:string .
+:purpose a owl:DatatypeProperty ; rdfs:range xsd:string .
+:expectedRevision a owl:DatatypeProperty ; rdfs:range xsd:integer .
+:actualRevision a owl:DatatypeProperty ; rdfs:range xsd:integer .
+:effectiveFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:effectiveUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:revokedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:minimumApprovals a owl:DatatypeProperty ; rdfs:range xsd:integer .
+:independentApprovalRequired a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reversible a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:notBefore a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:deadline a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:guardState a owl:DatatypeProperty ; rdfs:range xsd:string .
+:guardEvidence a owl:DatatypeProperty ; rdfs:range xsd:string .
+:eventId a owl:DatatypeProperty ; rdfs:range xsd:string .
+:occurredAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:authorityBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# No OWL axiom turns an ALLOW evaluation into a state mutation or permission grant.

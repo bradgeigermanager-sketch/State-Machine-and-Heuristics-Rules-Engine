@@ -1,0 +1,45 @@
+@prefix : <https://example.org/state-machine/hindrance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:HindranceOntology a owl:Ontology ;
+  rdfs:comment "Models burdens imposed on others, attribution, proportionality, alternatives, and independent legal liability." .
+
+:Hindrance a owl:Class .
+:AffectedParty a owl:Class .
+:Burden a owl:Class .
+:BurdenCreator a owl:Class .
+:BurdenController a owl:Class .
+:BurdenBearer a owl:Class .
+:Beneficiary a owl:Class .
+:Purpose a owl:Class .
+:AuthorityBasis a owl:Class .
+:Alternative a owl:Class .
+:Mitigation a owl:Class .
+:ReviewRoute a owl:Class .
+:LegalRegime a owl:Class .
+:LegalDuty a owl:Class .
+:LiabilityElement a owl:Class .
+:ProtectedActivity a owl:Class .
+
+:imposesBurdenOn a owl:ObjectProperty .
+:createdBy a owl:ObjectProperty .
+:controlledBy a owl:ObjectProperty .
+:benefits a owl:ObjectProperty .
+:borneBy a owl:ObjectProperty .
+:servesPurpose a owl:ObjectProperty .
+:hasAuthorityBasis a owl:ObjectProperty .
+:hasAlternative a owl:ObjectProperty .
+:mitigatedBy a owl:ObjectProperty .
+:hasReviewRoute a owl:ObjectProperty .
+:governedBy a owl:ObjectProperty .
+:subjectToDuty a owl:ObjectProperty .
+
+:Hindrance rdfs:comment "A burden or obstacle does not by itself entail wrongfulness, breach of duty, causation, or legal liability." .
+:ProtectedActivity rdfs:comment "Protected disagreement, reporting, review, or proportionate safety action is not wrongful obstruction merely because it delays another activity." .
+:BurdenCreator rdfs:comment "Attribution requires evidence of creation, control, maintenance, or causal contribution; visibility or communication alone is insufficient." .
+:LegalRegime rdfs:comment "Legal liability requires a jurisdiction-specific rule and independently established elements." .
+
+# No axiom infers liability from burden existence or burden-bearing.
+# No axiom equates delay, inconvenience, or disagreement with wrongful interference.
+# No axiom transfers responsibility solely from the person communicating a restriction.

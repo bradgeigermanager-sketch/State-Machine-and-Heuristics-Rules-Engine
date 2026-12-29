@@ -1,0 +1,246 @@
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/state-machine/knowledge-expertise> a owl:Ontology ;
+  rdfs:label "Knowledge and Expertise Verification Ontology" ;
+  rdfs:comment "An evidence-aware vocabulary. Normative expectations are not assertions of descriptive knowledge." .
+
+:Subject a owl:Class .
+:HumanSubject a owl:Class ; rdfs:subClassOf :Subject .
+:AgentSubject a owl:Class ; rdfs:subClassOf :Subject .
+:KnowledgeDomain a owl:Class .
+:Topic a owl:Class .
+:Task a owl:Class .
+:KnowledgeExpectation a owl:Class ;
+  rdfs:comment "A normative expectation; not evidence that its subject knows the topic." .
+:ExposureRecord a owl:Class .
+:FamiliarityAssessment a owl:Class .
+:CompetenceAssessment a owl:Class .
+:ExpertiseAssessment a owl:Class .
+:Evidence a owl:Class .
+:Credential a owl:Class .
+:AssessmentStandard a owl:Class .
+:AssessmentMethod a owl:Class .
+:Assessor a owl:Class .
+:OpportunityToLearn a owl:Class .
+:FreshnessPolicy a owl:Class .
+:AuthorityGrant a owl:Class ;
+  rdfs:comment "Explicit permission, modeled independently from knowledge and expertise." .
+:EvidenceStatus a owl:Class .
+
+:SUPPORTED a :EvidenceStatus .
+:REFUTED a :EvidenceStatus .
+:UNKNOWN a :EvidenceStatus .
+:CONFLICTED a :EvidenceStatus .
+
+:expectsKnowledge a owl:ObjectProperty ;
+  rdfs:domain :Subject ; rdfs:range :KnowledgeExpectation .
+:expectationTopic a owl:ObjectProperty ;
+  rdfs:domain :KnowledgeExpectation ; rdfs:range :Topic .
+:expectationLevel a owl:DatatypeProperty ;
+  rdfs:domain :KnowledgeExpectation ; rdfs:range xsd:string .
+:expectationBasis a owl:DatatypeProperty ;
+  rdfs:domain :KnowledgeExpectation ; rdfs:range xsd:string .
+:hasExposure a owl:ObjectProperty ; rdfs:domain :Subject ; rdfs:range :ExposureRecord .
+:exposureTopic a owl:ObjectProperty ; rdfs:domain :ExposureRecord ; rdfs:range :Topic .
+:hasAssessment a owl:ObjectProperty ; rdfs:domain :Subject .
+:assessmentTopic a owl:ObjectProperty ; rdfs:range :Topic .
+:assessmentDomain a owl:ObjectProperty ; rdfs:range :KnowledgeDomain .
+:assessmentTask a owl:ObjectProperty ; rdfs:range :Task .
+:assessmentLevel a owl:DatatypeProperty ; rdfs:range xsd:string .
+:assessmentStandard a owl:ObjectProperty ; rdfs:range :AssessmentStandard .
+:assessmentMethod a owl:ObjectProperty ; rdfs:range :AssessmentMethod .
+:assessmentEvidence a owl:ObjectProperty ; rdfs:range :Evidence .
+:assessedBy a owl:ObjectProperty ; rdfs:range :Assessor .
+:assessmentStatus a owl:ObjectProperty ; rdfs:range :EvidenceStatus .
+:collectedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:verifiedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:validUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:evidenceSource a owl:DatatypeProperty ; rdfs:range xsd:string .
+:evidenceLimitations a owl:DatatypeProperty ; rdfs:range xsd:string .
+:hasOpportunity a owl:ObjectProperty ; rdfs:range :OpportunityToLearn .
+:reasonableOpportunity a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:credentialFor a owl:ObjectProperty ; rdfs:range :KnowledgeDomain .
+:hasAuthorityGrant a owl:ObjectProperty ; rdfs:range :AuthorityGrant .
+:authorizedAction a owl:DatatypeProperty ; rdfs:domain :AuthorityGrant ; rdfs:range xsd:string .
+:grantExpiresAt a owl:DatatypeProperty ; rdfs:domain :AuthorityGrant ; rdfs:range xsd:dateTime .
+
+:FamiliarityAssessment rdfs:subClassOf :Evidence .
+:CompetenceAssessment rdfs:subClassOf :Evidence .
+:ExpertiseAssessment rdfs:subClassOf :Evidence .
+
+# Deliberately absent: no property chain or class axiom converts an expectation,
+# exposure, credential, familiarity, competence, or expertise into another state
+# or into AuthorityGrant.
+
+
+# Transition periods and time-dependent expectation phases.
+:TransitionPeriod a owl:Class .
+:TransitionRule a owl:Class .
+:ExpectationPhase a owl:Class .
+:PeriodState a owl:Class .
+:periodKind a owl:ObjectProperty .
+:periodPurpose a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodTrigger a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodStartsAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:plannedEndsAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:closureCondition a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodReviewAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:periodState a owl:ObjectProperty ; rdfs:range :PeriodState .
+:affectsExpectation a owl:ObjectProperty ; rdfs:range :KnowledgeExpectation .
+:expectationPhase a owl:ObjectProperty ; rdfs:range :ExpectationPhase .
+:phaseThreshold a owl:DatatypeProperty ; rdfs:range xsd:string .
+:phaseMilestone a owl:DatatypeProperty ; rdfs:range xsd:string .
+:minimumSafeBaseline a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:periodDecisionMaker a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodNotice a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodVersion a owl:DatatypeProperty ; rdfs:range xsd:string .
+:periodClosedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+
+:OnboardingPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:WarmUpPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:AcclimationPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:TrainingPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:ProbationPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:GracePeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:CooldownPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:CoolingOffPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:SuspensionPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:ReentryPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:HandoverPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+:OffboardingPeriod a owl:Class ; rdfs:subClassOf :TransitionPeriod .
+
+
+# Expectation governance, adjustments and precedence vocabulary.
+:ExpectationDeclaration a owl:Class .
+:PeriodAdjustment a owl:Class .
+:InterruptionEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:ResumptionEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:ExtensionEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:ScopeChangeEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:EarlyClosureEvent a owl:Class ; rdfs:subClassOf :PeriodAdjustment .
+:RulePrecedence a owl:Class .
+:expectationExplicit a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationCommunicated a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reasonableAccess a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:consistentPractice a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reasonableOpportunity a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationScopeDefined a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationBasisState a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentKind a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:adjustmentBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentReason a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentApprovedBy a owl:DatatypeProperty ; rdfs:range xsd:string .
+:adjustmentCommunicated a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:adjustmentAffects a owl:ObjectProperty ; rdfs:range :KnowledgeExpectation .
+:revisedPeriodEnd a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:pauseClockExplicitly a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:precedenceRank a owl:DatatypeProperty ; rdfs:range xsd:integer .
+:specificityRank a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+# Adverse-finding safeguards: a breach finding is distinct from culpability.
+:AllegedBreachAssessment a owl:Class .
+:ExpectationValidityRecord a owl:Class .
+:OpportunityRecord a owl:Class .
+:ConductEvidenceRecord a owl:Class .
+:ProceduralReviewRecord a owl:Class .
+:FindingState a owl:Class .
+:BREACH_SUPPORTED a :FindingState .
+:NO_BREACH_SUPPORTED a :FindingState .
+:NOT_ASSESSABLE a :FindingState .
+:UNKNOWN_FINDING a :FindingState .
+:CONFLICTED_FINDING a :FindingState .
+:explicitExpectation a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationEstablished a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationApplicable a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:expectationCommunicated a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:criterionDefined a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:effectiveFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:effectiveUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:reasonableOpportunityEstablished a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:accessAvailable a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:instructionAdequate a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:accommodationsConsidered a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:transitionPhaseResolved a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceReliable a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceProvenanceRecorded a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceWithinScope a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:assessmentMethodValid a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:assessorImpartial a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:subjectResponseConsidered a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:materialExceptionsConsidered a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:culpabilityDetermined a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:hasFindingState a owl:ObjectProperty ; rdfs:range :FindingState .
+
+
+@prefix : <https://example.org/state-machine/knowledge-expertise#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:DecisionRecord a owl:Class .
+:DecisionRequirement a owl:Class .
+:DecisionEvidence a owl:Class .
+:DecisionProfile a owl:Class .
+:DecisionReviewEvent a owl:Class .
+:DecisionHistory a owl:Class .
+:DecisionKind a owl:Class .
+:DecisionState a owl:Class .
+:ProceduralValidity a owl:Class .
+:SubstantiveSupport a owl:Class .
+
+:AuthorizationDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:EligibilityDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:AccessDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:SuspensionDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:TerminationDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:ExceptionDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:AppealDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+:ReversalDecision a owl:Class ; rdfs:subClassOf :DecisionRecord .
+
+:decisionSubject a owl:ObjectProperty .
+:decisionScope a owl:DatatypeProperty ; rdfs:range xsd:string .
+:decisionPurpose a owl:DatatypeProperty ; rdfs:range xsd:string .
+:decisionMaker a owl:ObjectProperty .
+:decisionAuthorityBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+:decisionAuthorized a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionImpartialityChecked a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionNoticeGiven a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionResponseOpportunity a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionEffectiveFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:decisionEffectiveUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:decisionRecordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:decisionRequirement a owl:ObjectProperty ; rdfs:range :DecisionRequirement .
+:requirementMandatory a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:requirementApplies a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionEvidence a owl:ObjectProperty ; rdfs:range :DecisionEvidence .
+:evidenceRequirement a owl:ObjectProperty ; rdfs:domain :DecisionEvidence ; rdfs:range :DecisionRequirement .
+:evidenceReliable a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceProvenanceRecorded a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceWithinScope a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:evidenceCurrent a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:decisionSubstantiveState a owl:ObjectProperty ; rdfs:range :SubstantiveSupport .
+:decisionProceduralState a owl:ObjectProperty ; rdfs:range :ProceduralValidity .
+:supersedesDecision a owl:ObjectProperty ; rdfs:domain :DecisionRecord ; rdfs:range :DecisionRecord .
+:reviewTargetsDecision a owl:ObjectProperty ; rdfs:domain :DecisionReviewEvent ; rdfs:range :DecisionRecord .
+:reviewIndependent a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+:reviewAuthorityBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+:reviewRecordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:reviewOutcome a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+:VALID_FOR_RELIANCE a :DecisionState .
+:INVALID a :DecisionState .
+:INCOMPLETE a :DecisionState .
+:CONFLICTED a :DecisionState .
+:EXPIRED a :DecisionState .
+:SUPERSEDED a :DecisionState .
+:REQUIRES_REVIEW a :DecisionState .
+
+# Deliberately no OWL axiom makes procedural validity imply substantive correctness,
+# or makes a decision record itself grant operational permission.

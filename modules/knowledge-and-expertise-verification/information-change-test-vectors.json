@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"IC-01","case":"validated equivalent substitution","equivalence":"EQUIVALENT_FOR_DECLARED_PURPOSE","expected_state":"REFUTED","expected_action":"NO_SPECIFIED_CHANGE_DEFECT"},
+    {"id":"IC-02","case":"proxy is not equivalent","equivalence":"PROXY_NOT_EQUIVALENT","expected_action":"QUALIFY_SUBSTITUTION"},
+    {"id":"IC-03","case":"equivalence unassessed","equivalence":"UNASSESSED","expected_state":"UNKNOWN"},
+    {"id":"IC-04","case":"mapping not documented","mapping_and_conversion_documented":false,"expected_state":"SUPPORTED"},
+    {"id":"IC-05","case":"missingness collapsed into observed value","missingness_state_preserved":false,"expected_state":"SUPPORTED"},
+    {"id":"IC-06","case":"known inaccurate value retained in unqualified use","known_inaccuracy":true,"evidence_of_inaccuracy_reliable":true,"actor_knowledge_supported":true,"actor_control_or_ability_to_correct":true,"reasonable_opportunity_to_correct":true,"continued_unqualified_use":true,"expected_action":"CORRECT_OR_DISCLOSE"},
+    {"id":"IC-07","case":"knowledge but no control to correct","known_inaccuracy":true,"evidence_of_inaccuracy_reliable":true,"actor_knowledge_supported":true,"actor_control_or_ability_to_correct":false,"expected_state":"UNKNOWN"},
+    {"id":"IC-08","case":"audit retention with visible restrictions","audit_retention_needed":true,"reason_for_retention_documented":true,"continued_unqualified_use":true,"expected_action":"LABEL_AND_RESTRICT"},
+    {"id":"IC-09","case":"correction not propagated","correction_or_restriction_propagated":false,"expected_action":"TRACE_DOWNSTREAM_USE"},
+    {"id":"IC-10","case":"conflicting equivalence evidence","equivalence":"CONFLICTED","expected_state":"CONFLICTED"}
+  ]
+}

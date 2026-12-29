@@ -1,0 +1,20 @@
+@prefix : <https://example.org/knowledge-expertise/documentation-basis#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://example.org/knowledge-expertise/documentation-basis> a owl:Ontology .
+:DocumentarySource a owl:Class . :BasisClaim a owl:Class . :SourceReference a owl:Class .
+:RetrievalAttempt a owl:Class . :Verification a owl:Class . :OperativeReason a owl:Class .
+:invokesSource a owl:ObjectProperty . :identifiesSource a owl:ObjectProperty .
+:hasVersion a owl:ObjectProperty . :hasLocator a owl:ObjectProperty .
+:hasRetrievalAttempt a owl:ObjectProperty . :hasVerification a owl:ObjectProperty .
+:supportsProposition a owl:ObjectProperty . :preservedAt a owl:DatatypeProperty .
+:availableAtDecisionTime a owl:DatatypeProperty . :consideredAtDecisionTime a owl:DatatypeProperty .
+:InvokedSourceRequiresIdentification a owl:Class ; rdfs:comment "An invoked source must be identified or explicitly marked unverified." .
+:PriorCopyRequiresPreservedLocation a owl:Class ; rdfs:comment "A claimed prior copy requires a traceable location and identity/version." .
+:ExistenceDoesNotEntailApplicability a owl:Class ; rdfs:comment "Existence does not establish applicability." .
+:ExistenceDoesNotEntailReliance a owl:Class ; rdfs:comment "Existence does not establish actual reliance." .
+:LaterExplanationDoesNotEntailContemporaneousReason a owl:Class ; rdfs:comment "A later explanation does not establish the earlier operative rationale." .
+:NotSoughtDoesNotEntailNotLocated a owl:Class ; rdfs:comment "No retrieval attempt is not a negative search result." .
+:BoundedSearchDoesNotEntailUniversalAbsence a owl:Class ; rdfs:comment "Non-location in searched sources does not establish universal nonexistence." .
+:UnavailableDoesNotEntailConcealment a owl:Class ; rdfs:comment "Unavailability alone does not establish concealment or fault." .
+:UnverifiedBasisDoesNotEntailMerits a owl:Class ; rdfs:comment "An unverified basis establishes neither justification nor wrongdoing." .

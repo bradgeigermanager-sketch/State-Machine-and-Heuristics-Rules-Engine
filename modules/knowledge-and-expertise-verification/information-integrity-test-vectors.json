@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"II-01","case":"modification not disclosed","modifications_disclosed":false,"expected_state":"SUPPORTED","expected_action":"LABEL_AND_DISCLOSE"},
+    {"id":"II-02","case":"derivative has no source link","derivative_linked_to_source":false,"expected_state":"SUPPORTED"},
+    {"id":"II-03","case":"high-impact accuracy not checked","substantive_accuracy_checked":false,"high_impact_use":true,"expected_action":"QUALIFY_OR_WITHDRAW"},
+    {"id":"II-04","case":"stale effective date not checked","currency_and_effective_date_checked":false,"expected_state":"SUPPORTED"},
+    {"id":"II-05","case":"material inaccuracy with reliable evidence and unpropagated correction","material_inaccuracy_detected":true,"inaccuracy_evidence_reliable":true,"correction_needed":true,"correction_propagated":false,"expected_action":"CORRECT_AND_PROPAGATE"},
+    {"id":"II-06","case":"inaccuracy allegation unreliable","material_inaccuracy_detected":true,"inaccuracy_evidence_reliable":false,"expected_state":"UNKNOWN"},
+    {"id":"II-07","case":"conflicting versions","material_conflict":true,"expected_state":"CONFLICTED","expected_action":"INDEPENDENT_REVIEW"},
+    {"id":"II-08","case":"actor knows inaccuracy and has relevant control","material_inaccuracy_detected":true,"inaccuracy_evidence_reliable":true,"inaccurate_status_known_to_actor":true,"actor_control_or_responsibility_supported":true,"expected_state":"SUPPORTED"},
+    {"id":"II-09","case":"warning signs but actual knowledge unresolved","material_inaccuracy_detected":true,"inaccuracy_evidence_reliable":true,"inaccurate_status_known_to_actor":false,"actor_had_reasonable_notice":true,"expected_state":"UNKNOWN"},
+    {"id":"II-10","case":"no supported knowledge or reasonable notice on assessed record","material_inaccuracy_detected":true,"inaccuracy_evidence_reliable":true,"inaccurate_status_known_to_actor":false,"actor_had_reasonable_notice":false,"expected_state":"REFUTED"}
+  ]
+}

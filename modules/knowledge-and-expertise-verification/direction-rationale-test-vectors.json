@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"DR-01","case":"withheld rationale alone","disclosure":"NOT_PROVIDED","expected":"UNKNOWN"},
+    {"id":"DR-02","case":"restricted with narrow basis and safe essentials","disclosure":"RESTRICTED","restriction_basis":true,"restriction_narrow_and_time_limited":true,"safe_essentials_provided":true,"expected":"SUPPORTED"},
+    {"id":"DR-03","case":"restricted without basis","disclosure":"RESTRICTED","restriction_basis":false,"expected":"UNKNOWN"},
+    {"id":"DR-04","case":"misrepresented rationale","disclosure":"MISREPRESENTED","expected":"REFUTED"},
+    {"id":"DR-05","case":"one-time action not expected to repeat","recipient_expected_to_repeat":false,"expected":"REPEATABILITY_NOT_REQUIRED"},
+    {"id":"DR-06","case":"recurring action without method or learning support","recipient_expected_to_repeat":true,"method_repeatable":false,"learning_support_provided":false,"expected":"CLARIFY"},
+    {"id":"DR-07","case":"unsound rationale","rationale_sound":false,"expected":"NARROW_OR_STOP"},
+    {"id":"DR-08","case":"claimed benefit not verified","utility_evidence":null,"expected":"UNKNOWN"},
+    {"id":"DR-09","case":"unsafe direction","safe":false,"expected":"NARROW_OR_STOP"},
+    {"id":"DR-10","case":"urgent safe authorized direction with bounded explanation","urgency":true,"safe":true,"authorized":true,"safe_essentials_provided":true,"expected":"PROCEED_WITH_BOUNDED_EXPLANATION"}
+  ]
+}

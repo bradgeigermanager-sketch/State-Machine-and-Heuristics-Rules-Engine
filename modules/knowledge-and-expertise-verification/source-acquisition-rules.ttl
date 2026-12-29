@@ -1,0 +1,21 @@
+@prefix : <https://example.org/knowledge-expertise/source-acquisition#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://example.org/knowledge-expertise/source-acquisition> a owl:Ontology .
+:SourcePackage a owl:Class . :OriginalArtifact a owl:Class . :DerivativeArtifact a owl:Class .
+:AcquisitionRequest a owl:Class . :VerificationRecord a owl:Class . :ReuseAuthorization a owl:Class .
+:SourceVersion a owl:Class . :SourceLocator a owl:Class . :Extraction a owl:Class .
+:hasOriginal a owl:ObjectProperty . :hasDerivative a owl:ObjectProperty .
+:derivedFrom a owl:ObjectProperty . :mapsToSourceLocation a owl:ObjectProperty .
+:hasVerification a owl:ObjectProperty . :authorizedForPurpose a owl:ObjectProperty .
+:hasVersion a owl:ObjectProperty . :coversSegment a owl:ObjectProperty .
+:hasLimitation a owl:ObjectProperty . :supersedes a owl:ObjectProperty .
+:reuseRequiresVersionMatch a owl:DatatypeProperty .
+:OriginalAndDerivativeRemainDistinct a owl:Class ; rdfs:comment "Original sources and extracted, normalized, summarized, or annotated derivatives remain distinct artifacts." .
+:DerivativeRequiresSourceMapping a owl:Class ; rdfs:comment "Every derivative claim or field must map to a source location." .
+:ReuseRequiresVerificationAndAuthorization a owl:Class ; rdfs:comment "Reuse requires adequate verification, matching identity/version, coverage, and purpose authorization." .
+:ReuseDoesNotEntailReliance a owl:Class ; rdfs:comment "Making a source available to a workflow does not prove that a decision-maker considered it." .
+:SummaryDoesNotReplaceSource a owl:Class ; rdfs:comment "A summary is not a substitute for the original source." .
+:NewVersionPreservesHistory a owl:Class ; rdfs:comment "New versions are additive; historical artifacts and citations remain resolvable." .
+:PartialCoverageMustBeVisible a owl:Class ; rdfs:comment "Missing segments and extraction limitations remain explicit." .
+:CopyingRequiresPermission a owl:Class ; rdfs:comment "Copying and redistribution remain bounded by applicable rights and access controls." .

@@ -1,0 +1,29 @@
+@prefix : <https://example.org/state-machine/transition-guard#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:TransitionRequestShape a sh:NodeShape ;
+  sh:targetClass :TransitionRequest ;
+  sh:property [ sh:path :requestId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :entityId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :action ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :resource ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :purpose ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path :expectedRevision ; sh:datatype xsd:integer ; sh:minCount 1 ] ;
+  sh:property [ sh:path :actualRevision ; sh:datatype xsd:integer ; sh:minCount 1 ] ;
+  sh:property [ sh:path :hasAuthorization ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:TransitionPolicyShape a sh:NodeShape ;
+  sh:targetClass :TransitionPolicy ;
+  sh:property [ sh:path :transitionId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :transitionFrom ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :transitionTo ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :minimumApprovals ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:minCount 1 ] ;
+  sh:property [ sh:path :reversible ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+:LifecycleEventShape a sh:NodeShape ;
+  sh:targetClass :LifecycleEvent ;
+  sh:property [ sh:path :eventId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :targetsRequest ; sh:class :TransitionRequest ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :occurredAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path :authorityBasis ; sh:datatype xsd:string ; sh:minCount 1 ] .

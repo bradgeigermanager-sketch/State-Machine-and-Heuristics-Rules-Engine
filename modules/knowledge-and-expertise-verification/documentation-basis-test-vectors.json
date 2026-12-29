@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "invariants": [
+    "invoked_source_identified",
+    "prior_copy_located",
+    "existence_not_applicability",
+    "existence_not_reliance",
+    "later_reason_not_contemporaneous",
+    "not_sought_not_not_located",
+    "bounded_search_not_universal_absence",
+    "unavailable_not_concealment",
+    "unverified_basis_not_merits"
+  ],
+  "cases": [
+    {
+      "id": "not-sought",
+      "expected": "NOT_SEEKED"
+    },
+    {
+      "id": "requested",
+      "expected": "REQUESTED"
+    },
+    {
+      "id": "missing-reference",
+      "expected": "RETRIEVED_UNVERIFIED"
+    },
+    {
+      "id": "missing-pinpoint",
+      "expected": "RETRIEVED_UNVERIFIED"
+    },
+    {
+      "id": "prior-copy-unlocated",
+      "expected": "RETRIEVED_UNVERIFIED"
+    },
+    {
+      "id": "verified-source-and-reliance",
+      "expected": "VERIFIED"
+    },
+    {
+      "id": "source-not-considered",
+      "expected": "RETRIEVED_UNVERIFIED"
+    },
+    {
+      "id": "later-reason",
+      "expected": "RETRIEVED_UNVERIFIED"
+    },
+    {
+      "id": "incomplete-search",
+      "expected": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "bounded-no-hit",
+      "expected": "NOT_LOCATED_IN_SCOPE"
+    },
+    {
+      "id": "unavailable",
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "id": "conflicting-versions",
+      "expected": "CONFLICTED"
+    },
+    {
+      "id": "independent-basis",
+      "expected": "VERIFIED"
+    }
+  ]
+}

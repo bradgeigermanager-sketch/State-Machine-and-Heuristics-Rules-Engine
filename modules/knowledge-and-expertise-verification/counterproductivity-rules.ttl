@@ -1,0 +1,49 @@
+@prefix : <https://example.org/state-machine/counterproductivity#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:CounterproductivityOntology a owl:Ontology ;
+  rdfs:comment "Vocabulary and non-entailment guardrails for intended outcomes, observed effects, causal attribution, system impact, and reassessment." .
+
+:Action a owl:Class .
+:LegitimateObjective a owl:Class .
+:ExpectedBenefit a owl:Class .
+:ObservedOutcome a owl:Class .
+:DirectEffect a owl:Class .
+:IndirectEffect a owl:Class .
+:UnintendedConsequence a owl:Class .
+:Baseline a owl:Class .
+:Alternative a owl:Class .
+:CausalEvidence a owl:Class .
+:OpportunityCost a owl:Class .
+:DistributionalImpact a owl:Class .
+:TimeHorizon a owl:Class .
+:CapabilityImpact a owl:Class .
+:FeedbackCriterion a owl:Class .
+:CounterproductiveEffect a owl:Class .
+:Reassessment a owl:Class .
+
+:servesObjective a owl:ObjectProperty .
+:predictsBenefit a owl:ObjectProperty .
+:hasObservedOutcome a owl:ObjectProperty .
+:hasDirectEffect a owl:ObjectProperty .
+:hasIndirectEffect a owl:ObjectProperty .
+:hasUnintendedConsequence a owl:ObjectProperty .
+:comparedWithBaseline a owl:ObjectProperty .
+:comparedWithAlternative a owl:ObjectProperty .
+:supportedByCausalEvidence a owl:ObjectProperty .
+:hasOpportunityCost a owl:ObjectProperty .
+:hasDistributionalImpact a owl:ObjectProperty .
+:assessedOverHorizon a owl:ObjectProperty .
+:affectsCapability a owl:ObjectProperty .
+:hasFeedbackCriterion a owl:ObjectProperty .
+:triggersReassessment a owl:ObjectProperty .
+
+:ExpectedBenefit rdfs:comment "An anticipated benefit is not an observed outcome or demonstrated causal contribution." .
+:ObservedOutcome rdfs:comment "An outcome following an action does not alone establish that the action caused it." .
+:CounterproductiveEffect rdfs:comment "A scoped finding about effects does not entail deception, malice, incompetence, or culpability." .
+:Alternative rdfs:comment "Comparison should consider feasible alternatives and a reasonable baseline; local optimization does not entail net system benefit." .
+
+# No axiom equates intention, completion, or compliance with beneficial outcome.
+# No property chain infers causation from temporal sequence.
+# No counterproductive-effect relation infers motive or culpability.

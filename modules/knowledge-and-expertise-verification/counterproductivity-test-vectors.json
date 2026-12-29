@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {"id":"CPD-01","case":"good intention without outcome evidence","expected_state":"UNKNOWN","expected_action":"MONITOR"},
+    {"id":"CPD-02","case":"material harm with causal link","material_unintended_harm":true,"harm_causally_linked":true,"expected_state":"REFUTED","expected_action":"MODIFY"},
+    {"id":"CPD-03","case":"harm observed but causation unresolved","material_unintended_harm":true,"harm_causally_linked":null,"expected_state":"UNKNOWN","expected_action":"MONITOR"},
+    {"id":"CPD-04","case":"high stakes linked harm and safe pause","material_unintended_harm":true,"harm_causally_linked":true,"high_stakes":true,"safe_to_pause":true,"expected_action":"PAUSE_AND_REVIEW"},
+    {"id":"CPD-05","case":"feasible better alternative","material_unintended_harm":true,"harm_causally_linked":true,"feasible_better_alternative":true,"expected_action":"STOP_OR_REPLACE"},
+    {"id":"CPD-06","case":"conflicting evidence","material_conflict":true,"expected_state":"CONFLICTED"},
+    {"id":"CPD-07","case":"urgent protective need","urgent_protective_need":true,"within_authority":true,"expected_action":"ESCALATE"},
+    {"id":"CPD-08","case":"local benefit but system costs unassessed","dependencies_and_displacement_assessed":null,"expected_state":"UNKNOWN"},
+    {"id":"CPD-09","case":"distributional impacts unassessed","distribution_assessed":null,"expected_state":"UNKNOWN"},
+    {"id":"CPD-10","case":"learning and capability effects unassessed","learning_and_capability_assessed":null,"expected_state":"UNKNOWN"}
+  ]
+}

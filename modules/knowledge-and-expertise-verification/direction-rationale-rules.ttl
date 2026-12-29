@@ -1,0 +1,47 @@
+@prefix : <https://example.org/state-machine/direction-rationale#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:DirectionRationaleOntology a owl:Ontology ;
+  rdfs:comment "Vocabulary and non-entailment guardrails for instructions, rationale disclosure, repeatability, learning, and utility." .
+
+:Direction a owl:Class .
+:ActionSpecification a owl:Class .
+:Purpose a owl:Class .
+:Rationale a owl:Class .
+:RationaleEvidence a owl:Class .
+:DisclosureState a owl:Class .
+:DisclosureRestriction a owl:Class .
+:ApplicabilityCondition a owl:Class .
+:RepeatableMethod a owl:Class .
+:LearningSupport a owl:Class .
+:SuccessCriterion a owl:Class .
+:UtilityAssessment a owl:Class .
+:Alternative a owl:Class .
+:CostRiskAssessment a owl:Class .
+:OutcomeVerification a owl:Class .
+
+:hasAction a owl:ObjectProperty .
+:servesPurpose a owl:ObjectProperty .
+:hasRationale a owl:ObjectProperty .
+:hasRationaleEvidence a owl:ObjectProperty .
+:hasDisclosureState a owl:ObjectProperty .
+:hasRestrictionBasis a owl:ObjectProperty .
+:hasApplicabilityCondition a owl:ObjectProperty .
+:hasRepeatableMethod a owl:ObjectProperty .
+:hasLearningSupport a owl:ObjectProperty .
+:hasSuccessCriterion a owl:ObjectProperty .
+:hasUtilityAssessment a owl:ObjectProperty .
+:considersAlternative a owl:ObjectProperty .
+:hasCostRiskAssessment a owl:ObjectProperty .
+:hasOutcomeVerification a owl:ObjectProperty .
+
+:Direction rdfs:comment "Issuing a direction does not entail that its purpose or rationale was disclosed, verified, or sound." .
+:DisclosureRestriction rdfs:comment "A restriction requires a specific basis and proportionate scope; it does not itself prove deception." .
+:RepeatableMethod rdfs:comment "A repeatable method supports later performance but does not by itself prove understanding or competence." .
+:UtilityAssessment rdfs:comment "Claimed utility does not entail demonstrated benefit; lack of immediate benefit does not entail zero utility." .
+:Rationale rdfs:comment "A rationale may be stated, unavailable, restricted, or unknown; existence does not entail truth or applicability." .
+
+# Deliberately no OWL property chain from instruction to understanding,
+# compliance to competence, rationale assertion to factual validity, or
+# rationale withholding to deceptive intent.

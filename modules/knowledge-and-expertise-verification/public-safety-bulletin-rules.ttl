@@ -1,0 +1,29 @@
+@prefix psb: <https://example.org/state-machine/public-safety-bulletins#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://example.org/state-machine/public-safety-bulletins> a owl:Ontology ;
+  rdfs:label "Public-safety bulletins and non-glorification guardrails" .
+
+psb:Bulletin a owl:Class .
+psb:IssuingAuthority a owl:Class .
+psb:OperationalPurpose a owl:Class .
+psb:ProceduralStatus a owl:Class .
+psb:Claim a owl:Class .
+psb:Publicity a owl:Class .
+psb:Prestige a owl:Class .
+psb:VerifiedCurrentStatus a owl:Class .
+psb:SafeReportingChannel a owl:Class .
+psb:HistoricalCopy a owl:Class .
+
+psb:issuedBy a owl:ObjectProperty .
+psb:servesPurpose a owl:ObjectProperty .
+psb:hasProceduralStatus a owl:ObjectProperty .
+psb:containsClaim a owl:ObjectProperty .
+psb:hasCurrentStatus a owl:ObjectProperty .
+psb:providesReportingChannel a owl:ObjectProperty .
+
+# Explicitly prohibited inferences: no rules or axioms entail guilt, prestige,
+# competence, admiration, or legal validity from a bulletin or its publicity.
+# Publicity is not prestige; issuance is not proof; a lead is not a finding.

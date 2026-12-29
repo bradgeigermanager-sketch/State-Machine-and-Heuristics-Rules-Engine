@@ -1,0 +1,41 @@
+@prefix : <https://example.org/state-machine/non-intervention#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:NonInterventionOntology a owl:Ontology ;
+  rdfs:comment "Vocabulary and non-entailment guardrails for silence, non-objection, non-intervention, and non-endorsement." .
+
+:Silence a owl:Class .
+:NonQuestioning a owl:Class .
+:NonObjection a owl:Class .
+:NonIntervention a owl:Class .
+:NonPrevention a owl:Class .
+:NonEnforcement a owl:Class .
+:Awareness a owl:Class .
+:Opportunity a owl:Class .
+:Capacity a owl:Class .
+:ApplicableDuty a owl:Class .
+:DeliberateChoice a owl:Class .
+:AffirmativePositionEvidence a owl:Class .
+:Support a owl:Class .
+:Endorsement a owl:Class .
+:Consent a owl:Class .
+:Authorization a owl:Class .
+:Opposition a owl:Class .
+:Breach a owl:Class .
+
+:hasAwareness a owl:ObjectProperty .
+:hasOpportunity a owl:ObjectProperty .
+:hasCapacity a owl:ObjectProperty .
+:hasApplicableDuty a owl:ObjectProperty .
+:hasDeliberateChoice a owl:ObjectProperty .
+:hasAffirmativePositionEvidence a owl:ObjectProperty .
+:hasScope a owl:DatatypeProperty .
+
+# Deliberately no property chains or subclass axioms infer position/duty from inaction.
+:NonIntervention rdfs:comment "Does not entail Support, Endorsement, Consent, Authorization, Awareness, Opportunity, Capacity, ApplicableDuty, or DeliberateChoice." .
+:Silence rdfs:comment "Does not entail agreement, consent, waiver, or endorsement." .
+:NonObjection rdfs:comment "Does not entail approval or acquiescence." .
+:NonPrevention rdfs:comment "Does not entail ability, opportunity, duty, or responsibility to prevent." .
+:Breach rdfs:comment "Requires independent evidence of each applicable duty and breach element; does not entail endorsement of the underlying conduct." .
+:Opposition rdfs:comment "Must be scoped to the object actually opposed; does not entail opposition to all related aims." .

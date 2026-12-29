@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "module": "third-party-association-framing-and-attribution",
+  "non_entailments": [
+    "praise_to_merit_or_endorsement",
+    "criticism_to_guilt_or_culpability",
+    "association_to_participation_or_causation",
+    "proximity_to_approval_or_coordination",
+    "membership_to_knowledge_of_every_act",
+    "funding_to_control",
+    "silence_to_consent_or_knowledge",
+    "communicator_intent_to_subject_intent"
+  ],
+  "cases": [
+    {"id":"third-party-praise","input":{"association_type":"prestigious_institution","subject_authorized_or_approved":null},"expected_attribution":"UNKNOWN"},
+    {"id":"third-party-accusation","input":{"association_type":"negative_event","relationship_exists":null},"expected_association":"UNKNOWN"},
+    {"id":"proximity-only","input":{"association_type":"proximity","subject_participation_in_underlying_matter":false},"expected":"NO_PARTICIPATION_ENTAILMENT"},
+    {"id":"misleading-juxtaposition","input":{"association_framing_accurate":false,"context_and_qualifications_preserved":false},"expected_action":"CORRECT_OR_QUALIFY_FRAMING"},
+    {"id":"historical-relationship-presented-as-current","input":{"relationship_dates_verified":false},"expected_action":"CLARIFY_ASSOCIATION_TYPE_AND_DATES"},
+    {"id":"conflicting-relationship-evidence","input":{"material_conflict":true},"expected_state":"CONFLICTED"}
+  ]
+}

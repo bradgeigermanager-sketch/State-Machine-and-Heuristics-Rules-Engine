@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "no-candidate",
+      "expected_readiness": "PLANNED"
+    },
+    {
+      "id": "candidate-not-verified",
+      "expected_readiness": "ACQUISITION_REQUIRED"
+    },
+    {
+      "id": "matching-package",
+      "expected_readiness": "VERIFIED_READY"
+    },
+    {
+      "id": "partial-package",
+      "expected_readiness": "PARTIALLY_READY"
+    },
+    {
+      "id": "missing-acquisition-task",
+      "expected_readiness": "ACQUISITION_REQUIRED"
+    },
+    {
+      "id": "missing-milestone",
+      "expected_readiness": "REQUESTED"
+    },
+    {
+      "id": "unavailable",
+      "expected_readiness": "BLOCKED"
+    },
+    {
+      "id": "alternative",
+      "expected_readiness": "ALTERNATIVE_REQUIRED"
+    },
+    {
+      "id": "authorized-exception",
+      "expected_readiness": "BLOCKED"
+    },
+    {
+      "id": "removed-claim",
+      "expected_readiness": "NO_LONGER_NEEDED"
+    }
+  ]
+}

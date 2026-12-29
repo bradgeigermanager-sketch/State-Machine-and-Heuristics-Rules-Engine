@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "decision_states": ["SUPPORTED", "REFUTED", "UNKNOWN", "CONFLICTED"],
+  "cases": [
+    {"id":"KE-001","claim":"familiarity","expected_knowledge":true,"evidence":[],"expected":"UNKNOWN","reason":"Normative expectation does not prove descriptive familiarity."},
+    {"id":"KE-002","claim":"competence","exposure":true,"evidence":[],"expected":"UNKNOWN","reason":"Exposure does not establish competence."},
+    {"id":"KE-003","claim":"competence","familiarity":true,"evidence":[],"expected":"UNKNOWN","reason":"Familiarity does not establish task performance."},
+    {"id":"KE-004","claim":"expertise","competence":true,"evidence":[],"expected":"UNKNOWN","reason":"Competence in a task does not by itself establish expertise."},
+    {"id":"KE-005","claim":"authority","expertise":true,"authority_grant":false,"expected":"REFUTED","reason":"Expertise does not create permission."},
+    {"id":"KE-006","claim":"expertise","credential":true,"evidence":[],"expected":"UNKNOWN","reason":"Credential alone is not conclusive expertise evidence."},
+    {"id":"KE-007","claim":"expertise","evidence":[{"domain":"statistics","level":"advanced","result":"pass","age_days":10}],"requested_domain":"law","requested_level":"advanced","expected":"UNKNOWN","reason":"Evidence outside the requested domain is inapplicable."},
+    {"id":"KE-008","claim":"competence","evidence":[{"domain":"data-entry","level":"basic","result":"pass","age_days":400}],"requested_domain":"data-entry","requested_level":"basic","max_age_days":180,"expected":"UNKNOWN","reason":"Stale evidence cannot establish current competence under this policy."},
+    {"id":"KE-009","claim":"competence","evidence":[{"domain":"data-entry","level":"basic","result":"pass","age_days":5},{"domain":"data-entry","level":"basic","result":"fail","age_days":5}],"expected":"CONFLICTED","reason":"Contradictory applicable evidence is preserved."},
+    {"id":"KE-010","claim":"competence","evidence":[{"domain":"data-entry","level":"basic","result":"pass","age_days":5}],"requested_domain":"data-entry","requested_level":"basic","max_age_days":180,"expected":"SUPPORTED","reason":"Applicable current passing evidence supports the scoped claim."},
+    {"id":"KE-011","claim":"competence","evidence":[{"domain":"data-entry","level":"basic","result":"fail","age_days":5}],"requested_domain":"data-entry","requested_level":"basic","max_age_days":180,"expected":"REFUTED","reason":"Applicable current failing evidence refutes the criterion."},
+    {"id":"KE-012","claim":"familiarity","previously_discussed":true,"current_verification":false,"evidence":[],"expected":"UNKNOWN","reason":"Prior discussion does not establish current verified familiarity."},
+    {"id":"KE-013","claim":"expectation_fairness","expectation_defined":true,"required_level_defined":false,"evidence_standard_defined":false,"reasonable_opportunity":false,"expected":"UNKNOWN","reason":"An unsupported expectation is not a negative knowledge finding."},
+    {"id":"KE-014","claim":"expertise","evidence":[{"domain":"robotics","level":"expert","result":"pass","age_days":2}],"requested_domain":"robotics","requested_level":"expert","max_age_days":30,"expected":"SUPPORTED","reason":"Scope- and level-matched current evidence supports the claim."}
+  ]
+}

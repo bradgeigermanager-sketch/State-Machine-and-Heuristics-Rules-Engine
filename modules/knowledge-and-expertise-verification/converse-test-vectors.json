@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "classifications": ["VALID", "CONDITIONAL", "INVALID", "ORTHOGONAL"],
+  "cases": [
+    {"id":"CP-T01","rule":"CP-01","classification":"CONDITIONAL","guards":{"demonstrated":true,"scope_match":true,"level_match":true,"current":true,"proportionate":true},"expected":"SUPPORTED","reason":"All stated guards permit a bounded future expectation."},
+    {"id":"CP-T02","rule":"CP-01","classification":"CONDITIONAL","guards":{"demonstrated":true,"scope_match":false,"level_match":true,"current":true,"proportionate":true},"expected":"UNKNOWN","reason":"Evidence cannot support an expectation outside its scope."},
+    {"id":"CP-T03","rule":"CP-02","classification":"INVALID","guards":{"familiarity":true},"expected":"UNKNOWN","reason":"Familiarity does not identify a particular exposure event."},
+    {"id":"CP-T04","rule":"CP-03","classification":"CONDITIONAL","guards":{"performance_demonstrated":true,"knowledge_necessary_to_task":true,"assessment_valid":true},"expected":"SUPPORTED","reason":"Performance supports only task-specific knowledge."},
+    {"id":"CP-T05","rule":"CP-03","classification":"CONDITIONAL","guards":{"performance_demonstrated":true,"knowledge_necessary_to_task":false,"assessment_valid":true},"expected":"UNKNOWN","reason":"The task does not establish the proposed knowledge claim."},
+    {"id":"CP-T06","rule":"CP-04","classification":"CONDITIONAL","guards":{"expertise_supported":true,"standard_defines_competence":true},"expected":"SUPPORTED","reason":"Expertise entails only competence dimensions in its declared standard."},
+    {"id":"CP-T07","rule":"CP-04","classification":"CONDITIONAL","guards":{"expertise_supported":true,"standard_defines_competence":false},"expected":"UNKNOWN","reason":"No defined entailment without an explicit standard."},
+    {"id":"CP-T08","rule":"CP-05","classification":"ORTHOGONAL","guards":{"authority_granted":true,"expertise_evidence":false},"expected":"UNKNOWN","reason":"Authority does not establish expertise."},
+    {"id":"CP-T09","rule":"CP-06","classification":"INVALID","guards":{"credential_absent":true,"alternate_evidence":true},"expected":"UNKNOWN","reason":"Credential absence alone cannot refute expertise."},
+    {"id":"CP-T10","rule":"CP-07","classification":"CONDITIONAL","guards":{"verified":true,"scope_match":true,"reliable":true,"current":true,"non_conflicting":true},"expected":"SUPPORTED","reason":"Current verification supports a bounded present claim."},
+    {"id":"CP-T11","rule":"CP-07","classification":"CONDITIONAL","guards":{"verified":true,"scope_match":true,"reliable":true,"current":false,"non_conflicting":true},"expected":"UNKNOWN","reason":"Stale verification does not support a current claim."},
+    {"id":"CP-T12","rule":"CP-08","classification":"CONDITIONAL","guards":{"failed":true,"valid":true,"fair":true,"reliable":true,"scope_match":true},"expected":"REFUTED","reason":"A valid failure refutes only the scoped criterion."},
+    {"id":"CP-T13","rule":"CP-08","classification":"CONDITIONAL","guards":{"failed":true,"valid":false,"fair":true,"reliable":true,"scope_match":true},"expected":"UNKNOWN","reason":"Invalid assessment cannot support a negative finding."},
+    {"id":"CP-T14","rule":"CP-09","classification":"CONDITIONAL","guards":{"expectation_imposed":true,"reasonable_access":true,"opportunity_to_demonstrate":true},"expected":"SUPPORTED","reason":"A fair opportunity condition is satisfied."},
+    {"id":"CP-T15","rule":"CP-09","classification":"CONDITIONAL","guards":{"expectation_imposed":true,"reasonable_access":false,"opportunity_to_demonstrate":false},"expected":"UNKNOWN","reason":"Unmet expectation is not evidence of fault absent fair opportunity."}
+  ]
+}
