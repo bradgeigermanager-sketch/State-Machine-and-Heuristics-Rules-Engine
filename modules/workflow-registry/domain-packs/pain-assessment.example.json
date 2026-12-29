@@ -1,0 +1,136 @@
+{
+  "tree_id": "wellbeing.pain-assessment",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Pain assessment and change-over-time",
+  "purpose": "Structure a non-diagnostic description of pain, its course, associated warning signs, and functional impact.",
+  "jurisdiction": "General educational framework; local emergency and clinical pathways must be verified",
+  "entry_node": "Q_PAIN_EMERGENCY",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_PAIN_EMERGENCY",
+      "kind": "safety_assessment",
+      "question": "Is the pain accompanied by emergency warning signs, severe sudden onset, major injury, fainting, breathing difficulty, new weakness/confusion, or another immediate danger?",
+      "scope": "person,pain_episode,now",
+      "evidence_requirements": [
+        "person's report",
+        "observed signs",
+        "injury/context history"
+      ],
+      "outcomes": {
+        "YES": "T_EMERGENCY",
+        "NO": "Q_PAIN_CHANGE",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "Q_PAIN_CHANGE",
+      "kind": "safety_assessment",
+      "question": "Is the pain new and severe, rapidly worsening, persistent beyond expected recovery, or materially different from the person's usual pattern?",
+      "scope": "person,pain_episode,time_course,baseline",
+      "evidence_requirements": [
+        "onset and duration",
+        "severity in person's own terms",
+        "comparison with baseline"
+      ],
+      "outcomes": {
+        "YES": "T_PROMPT",
+        "NO": "Q_PAIN_FUNCTION",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "Q_PAIN_FUNCTION",
+      "kind": "safety_assessment",
+      "question": "Does the pain substantially interfere with movement, sleep, eating/drinking, communication, usual activities, or caring for oneself?",
+      "scope": "person,pain_episode,function",
+      "evidence_requirements": [
+        "reported functional impact",
+        "specific affected activities",
+        "accommodation needs"
+      ],
+      "outcomes": {
+        "YES": "T_PROMPT",
+        "NO": "T_ROUTINE",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not equate a numeric pain score with the whole experience or with credibility.",
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "T_EMERGENCY",
+      "kind": "terminal",
+      "terminal_behavior": "EMERGENCY_SERVICES_NOW",
+      "description": "Seek local emergency assistance now; do not delay for scoring or completing pain details."
+    },
+    {
+      "node_id": "T_PROMPT",
+      "kind": "terminal",
+      "terminal_behavior": "PROMPT_HUMAN_CLINICAL_ASSESSMENT",
+      "description": "Seek prompt assessment by a qualified healthcare professional, especially if symptoms are changing or function is impaired."
+    },
+    {
+      "node_id": "T_ROUTINE",
+      "kind": "terminal",
+      "terminal_behavior": "ROUTINE_HUMAN_ASSESSMENT",
+      "description": "Consider routine clinical assessment if pain persists, recurs, has no clear explanation, or concerns the person. Record the person's description and reassess if it changes."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Pain characteristics or safety status are not established. Clarify with the person or obtain qualified assessment; do not infer 'no pain' or low severity."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "immutable_versions": true,
+    "change_requires_regression_tests": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, substitute for professional assessment, or treatment plan.",
+    "Use current local emergency guidance. If a person appears to be in immediate danger, seek emergency help rather than completing the tree.",
+    "Questions are prompts for human assessment; answers may be self-reported, observed, or unavailable and must retain provenance.",
+    "The trees do not establish cause, severity, prognosis, contagiousness, fitness for work, or treatment.",
+    "Clinical review, accessibility review, privacy review, and jurisdiction-specific adaptation are required before operational use."
+  ]
+}
