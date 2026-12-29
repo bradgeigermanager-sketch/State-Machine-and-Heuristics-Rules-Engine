@@ -112,3 +112,12 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - These complement the initial five symptom/safety trees. They are not a mandatory sequence and must not delay emergency assistance.
 - They explicitly avoid causal inference, credibility judgments, and treating lack of visible signs as lack of symptoms.
 - `tests/test_wellbeing_crosscutting_trees.py` checks compiler validity, uncertainty routing, non-diagnostic governance, and key anti-inference safeguards.
+
+
+## Shared wellbeing assessment data model
+
+- `WELLBEING-ASSESSMENT-DATA-MODEL.md` documents the common record contract used to connect the eleven illustrative wellbeing trees.
+- `schemas/wellbeing-assessment.schema.json` defines the versioned JSON Schema; `examples/wellbeing-assessment.example.json` is synthetic only.
+- `python/wellbeing_assessment_model.py` validates structural requirements, explicit state vocabulary, timestamps, identifiers, measurement context, and references. It does not interpret clinical meaning.
+- `tests/test_wellbeing_assessment_model.py` covers valid examples, unresolved states, invalid severity, missing measurement context, dangling evidence, timezone requirements, and duplicate identifiers.
+- Reports, observations, measurements, professional findings, interventions, and possible contributors remain separate records. Structural validity is not clinical validity.
