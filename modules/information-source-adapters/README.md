@@ -7,6 +7,8 @@ This module supplies a shared adapter boundary for the research, fact-checking, 
 ## Files
 - [SPECIFICATION.md](SPECIFICATION.md): architecture, lifecycle, contracts, source families, policy gates, provenance, and rollout.
 - [source-registry.example.json](source-registry.example.json): illustrative provider/source registrations; none are automatically approved.
+- [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md): format taxonomy, database/storage types, source-family mapping, preservation, ingestion, and selection tests.
+- [data-format-registry.example.json](data-format-registry.example.json): machine-readable format/database taxonomy and cautious source profiles.
 - [python/information_sources.py](python/information_sources.py): registry planning, generic HTTPS JSON search, RSS/Atom, normalized outcomes.
 - [tests/test_information_sources.py](tests/test_information_sources.py): deterministic tests using mock transports; no live network.
 
