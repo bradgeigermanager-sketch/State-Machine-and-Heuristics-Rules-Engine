@@ -155,3 +155,10 @@ See [TRANSLATION-WORKFLOW.md](TRANSLATION-WORKFLOW.md) for the lifecycle that co
 A planner result maps to a workflow state; it does not authorize action. BLOCKED routes cannot be approved around, but a changed route or revised requirements may be submitted for a new assessment. NEEDS_EVIDENCE accepts additional evidence without changing the old assessment; reassessment is required. Conditional assumptions require explicit acceptance by an approver distinct from the requester. Execution is separately recorded and successful execution moves only to VERIFYING. VERIFIED requires an independent verifier, evidence references, and explicit passing results for every dimension in the approved test plan.
 
 The reference event log is immutable in memory only. Production integration must provide durable append-only storage, authenticated identities, signed/traceable approvals, policy-version snapshots, authorization expiry, connector-side enforcement, and rollback/recovery controls. No external operation is performed by this state-machine module.
+
+
+## 19. Requirements compiler and contradictory findings
+
+See [REQUIREMENTS-TO-TESTS.md](REQUIREMENTS-TO-TESTS.md) and [python/translation_requirements.py](python/translation_requirements.py). Declared preservation properties and operational requirements compile into the required independent equivalence dimensions and named tests. Unknown properties or operations remain unresolved and prevent assessment readiness unless explicitly classified with a documented rationale.
+
+The governed workflow accepts scoped evidence findings alongside an assessment. A contradiction concerning a requested property forces BLOCKED, even if the route planner reports READY. An inconclusive finding downgrades an otherwise reviewable result to NEEDS_EVIDENCE. Findings must identify the exact assessed scope, a requested property, and an evidence reference. Supportive evidence does not by itself prove other dimensions or authorize progression. The relevant tests are in [tests/test_translation_requirements.py](tests/test_translation_requirements.py) and [tests/test_translation_workflow.py](tests/test_translation_workflow.py).
