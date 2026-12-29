@@ -175,3 +175,12 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - `python/review_quality.py` provides a structured observation taxonomy, an append-only `ReviewQualityLedger`, rubric/domain-scoped descriptive summaries, separate competence-evidence validation, and reviewer-finding comparison that does not infer credibility or fault from disagreement.
 - `tests/test_review_quality.py` covers scope, denominators, self-assessment, duplicate records, non-applicable criteria, competence evidence, and disagreement classification.
 - No composite reviewer score, leaderboard, automatic competence determination, or personnel decision is produced.
+
+
+## Versioned review rubric and benchmark registry
+
+- `REVIEW-RUBRIC-AND-BENCHMARK-REGISTRY.md` defines versioned rubrics, immutable benchmark cases, governance approvals, candidate/reference separation, calibration constraints, and deployment safeguards.
+- `python/review_rubric_registry.py` stores immutable rubric versions and benchmark cases in SQLite, records independent approval/retirement events, computes content hashes and append-only hash chains, and verifies registry integrity.
+- `schemas/review-rubric.schema.json` and `examples/review-rubric.example.json` define and illustrate the rubric structure.
+- `tests/test_review_rubric_registry.py` covers immutability, versioning, approval separation, benchmark-reference hiding by default, domain/criterion binding, and integrity verification.
+- Benchmark reference answers are not protected by the default read method; production access control must protect them. This reference implementation does not authenticate actors or establish truth of benchmark answers.
