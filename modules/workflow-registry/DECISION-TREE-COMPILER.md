@@ -56,3 +56,9 @@ The deterministic test suite covers complete branch coverage, unknown-vs-no sepa
 ## Limits and future extensions
 
 This initial compiler accepts DAGs only; bounded loops, parallel joins, temporal guards, external policy resolution, formal model checking, graphical rendering, and live registry integration are future work. Decision outcomes are not themselves authorization to perform an action.
+
+## Extended framework
+
+The companion `DECISION-TREE-FRAMEWORK.md` now defines conformance levels D0–D4, the canonical v1 data contract, question design, evidence and contradiction models, temporal validity, future multi-path constructs, action preconditions/invariants/postconditions, authority and role separation, accessibility and procedural safeguards, expertise/familiarity assumptions, traceability, formal test families, risk tiers, migration governance, and deployment readiness.
+
+These sections are normative design requirements or future capability specifications where stated. They do not imply that the current compiler implements them. In particular, the current compiler remains a single-entry DAG validator and answer router; it does not execute loops, joins, subprocesses, temporal checks, authorization enforcement, or external policy resolution.
