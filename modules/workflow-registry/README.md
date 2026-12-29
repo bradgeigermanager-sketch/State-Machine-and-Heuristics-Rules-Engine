@@ -167,3 +167,11 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - `tests/test_review_accountability.py` covers backup activation, role separation, review thresholds, independent verification, disputes, extensions, and hash-chain integrity.
 - A backup cannot participate until explicitly reassigned. Role labels and approver references are caller-supplied assertions, not authenticated identity or authority. Notifications, staffing schedules, and automatic escalation are outside this adapter.
 - Review events do not change the underlying workflow state; independent verification is a recorded outcome, not proof of competence or truth.
+
+
+## Review quality and calibration
+
+- `REVIEW-QUALITY-AND-CALIBRATION.md` defines evidence-linked review observations, disagreement handling, reviewer competence evidence, calibration safeguards, and descriptive reporting.
+- `python/review_quality.py` provides a structured observation taxonomy, rubric/domain-scoped descriptive summaries, separate competence-evidence validation, and reviewer-finding comparison that does not infer credibility or fault from disagreement.
+- `tests/test_review_quality.py` covers scope, denominators, self-assessment, duplicate records, non-applicable criteria, competence evidence, and disagreement classification.
+- No composite reviewer score, leaderboard, automatic competence determination, or personnel decision is produced.
