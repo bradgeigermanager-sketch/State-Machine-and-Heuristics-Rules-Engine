@@ -1,0 +1,29 @@
+name: Universal workflow registry
+
+on:
+  push:
+    branches: ["draft/search-and-information-source-adapters-v1"]
+    paths:
+      - "modules/workflow-registry/**"
+      - ".github/workflows/universal-workflow-registry.yml"
+  pull_request:
+    paths:
+      - "modules/workflow-registry/**"
+      - ".github/workflows/universal-workflow-registry.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile registry and adapters
+        run: python -m py_compile modules/workflow-registry/python/workflow_registry.py modules/workflow-registry/adapters/translation_workflow_adapter.py
+      - name: Validate declarative workflow example
+        run: python -m json.tool modules/workflow-registry/workflow-definition.example.json > /dev/null
+      - name: Run universal registry and adapter tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python:modules/workflow-registry
+        run: python -m unittest discover -s modules/workflow-registry/tests -v
