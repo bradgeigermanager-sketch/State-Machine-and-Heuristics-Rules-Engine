@@ -1,0 +1,38 @@
+{
+  "rubric_ref": "rubric:research-evaluation",
+  "version": "1.0.0",
+  "domain_ref": "domain:research-evaluation",
+  "title": "Research evaluation benchmark rubric (illustrative)",
+  "source_refs": [
+    "source:synthetic-benchmark-design-v1"
+  ],
+  "criteria": [
+    {
+      "criterion_ref": "question-fit",
+      "description": "Does the analysis address the declared research question and scope?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "The question and scope are stated.",
+        "otherwise": "INDETERMINATE if the question or scope cannot be established."
+      }
+    },
+    {
+      "criterion_ref": "evidence-support",
+      "description": "Are material conclusions supported by the supplied evidence?",
+      "response_type": "EVIDENCE_CHECK",
+      "applicability": {
+        "when": "A conclusion relies on evidence.",
+        "otherwise": "NOT_APPLICABLE only when no evidentiary conclusion is made."
+      }
+    },
+    {
+      "criterion_ref": "limitations",
+      "description": "Are material limitations and alternative explanations disclosed?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "Limitations could affect interpretation.",
+        "otherwise": "INDETERMINATE if the relevant context is unavailable."
+      }
+    }
+  ]
+}
