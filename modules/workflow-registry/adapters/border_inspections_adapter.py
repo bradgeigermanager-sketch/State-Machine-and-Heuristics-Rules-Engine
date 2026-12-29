@@ -80,12 +80,14 @@ def build_border_workflow_definition(domain: str) -> WorkflowDefinition:
         if source not in {
             "INDEPENDENTLY_VERIFIED", "CLOSED_WITHOUT_DISPOSITION", "CANCELLED",
         }:
-            rules.extend((
-                TransitionRule(source, "PAUSED_PENDING_EVIDENCE", ("assessor",)),
-                TransitionRule(source, "REFERRED_FOR_COMPETENT_REVIEW", ("supervisor",)),
-                TransitionRule(source, "CLOSED_WITHOUT_DISPOSITION", ("workflow-owner",)),
-                TransitionRule(source, "CANCELLED", ("workflow-owner",)),
-            ))
+            for target, roles in (
+                ("PAUSED_PENDING_EVIDENCE", ("assessor",)),
+                ("REFERRED_FOR_COMPETENT_REVIEW", ("supervisor",)),
+                ("CLOSED_WITHOUT_DISPOSITION", ("workflow-owner",)),
+                ("CANCELLED", ("workflow-owner",)),
+            ):
+                if source != target:
+                    rules.append(TransitionRule(source, target, roles))
     return WorkflowDefinition(
         cfg["definition_id"], "1.0.0", "DRAFT", COMMON_STATES, tuple(rules),
         cfg["description"],
