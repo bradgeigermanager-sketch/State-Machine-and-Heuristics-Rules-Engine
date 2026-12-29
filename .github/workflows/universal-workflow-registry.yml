@@ -27,6 +27,7 @@ jobs:
           python -m json.tool modules/workflow-registry/domain-packs/border-inspections/workflow-catalog.example.json > /dev/null
           python -m json.tool modules/workflow-registry/schemas/review-rubric.schema.json > /dev/null
           python -m json.tool modules/workflow-registry/examples/review-rubric.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/examples/review-benchmark-case.example.json > /dev/null
       - name: Run universal registry and adapter tests
         env:
           PYTHONPATH: modules/workflow-registry/python:modules/workflow-registry
