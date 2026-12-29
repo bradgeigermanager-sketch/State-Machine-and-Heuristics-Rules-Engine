@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - "modules/information-source-adapters/**"
+      - "modules/workflow-registry/**"
       - ".github/workflows/information-source-adapters.yml"
 
 jobs:
@@ -21,7 +22,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile reference implementation
-        run: python -m py_compile modules/information-source-adapters/python/information_sources.py modules/information-source-adapters/python/schema_interop.py modules/information-source-adapters/python/database_interop.py modules/information-source-adapters/python/schema_discovery.py modules/information-source-adapters/python/conversion_verification.py modules/information-source-adapters/python/conversion_registry.py modules/information-source-adapters/python/storage_encoding.py modules/information-source-adapters/python/equivalence_model.py modules/information-source-adapters/python/translation_planner.py modules/information-source-adapters/python/translation_workflow.py modules/information-source-adapters/python/translation_requirements.py
+        run: python -m py_compile modules/information-source-adapters/python/information_sources.py modules/information-source-adapters/python/schema_interop.py modules/information-source-adapters/python/database_interop.py modules/information-source-adapters/python/schema_discovery.py modules/information-source-adapters/python/conversion_verification.py modules/information-source-adapters/python/conversion_registry.py modules/information-source-adapters/python/storage_encoding.py modules/information-source-adapters/python/equivalence_model.py modules/information-source-adapters/python/translation_planner.py modules/information-source-adapters/python/translation_workflow.py modules/information-source-adapters/python/translation_requirements.py modules/workflow-registry/python/decision_tree_compiler.py
       - name: Validate example registries
         run: |
           python -m json.tool modules/information-source-adapters/source-registry.example.json > /dev/null
@@ -34,6 +35,7 @@ jobs:
           python -m json.tool modules/information-source-adapters/storage-translation-matrix.example.json > /dev/null
           python -m json.tool modules/information-source-adapters/translation-workflow.example.json > /dev/null
           python -m json.tool modules/workflow-registry/domain-packs/border-arrival-decision-tree.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/domain-packs/border-primary-secondary-inspection.example.json > /dev/null
       - name: Run deterministic tests
         env:
           PYTHONPATH: modules/information-source-adapters/python
@@ -70,3 +72,8 @@ jobs:
         env:
           PYTHONPATH: modules/information-source-adapters/python
         run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_equivalence_model.py' -v
+
+      - name: Run decision tree compiler tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_decision_tree_compiler.py' -v
