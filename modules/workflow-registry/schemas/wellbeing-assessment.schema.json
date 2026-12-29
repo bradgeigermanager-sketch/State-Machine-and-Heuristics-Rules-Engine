@@ -258,6 +258,14 @@
             "type": "string",
             "format": "date-time"
           },
+          "record_relation": {
+            "enum": ["ORIGINAL", "CORRECTION", "ADDENDUM", "RETRACTION"],
+            "description": "Explicitly declared relationship to prior evidence; never inferred."
+          },
+          "supersedes_evidence_refs": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          },
           "disposition": {
             "enum": [
               "SUPPORTS",
