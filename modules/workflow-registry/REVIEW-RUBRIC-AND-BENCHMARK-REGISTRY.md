@@ -31,3 +31,7 @@ The helper `calculate_pairwise_agreement` computes raw agreement and Cohen's kap
 
 ## Integrity and limitations
 The implementation uses SQLite and SHA-256 hash chains for change detection. Hash chains do not protect against a privileged database administrator rewriting all records; use protected storage, signed exports, backups, access controls, and trusted timestamps for production. No authentication, authorization, encryption, hidden benchmark access, or automated personnel decisions are implemented.
+
+
+## Initial cross-domain collection
+The initial catalog supplies separate rubric and benchmark JSON files for seven domains: research evaluation, source verification, factual accuracy, logical reasoning, mathematical reasoning, workflow compliance, and uncertainty handling. Each case includes a candidate-facing prompt/material packet and criterion-level reference positions, rationale/evidence references, and explicit limitations. All cases are synthetic and illustrative. The loader `python/review_benchmark_catalog.py` imports the collection as DRAFT records; it does not approve or publish them. The collection and test contract are described in `REVIEW-BENCHMARK-CATALOG.md`.
