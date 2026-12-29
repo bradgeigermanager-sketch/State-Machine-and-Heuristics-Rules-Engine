@@ -538,7 +538,6 @@ class WorkflowRegistry:
                     ).fetchone()
                     if revoked:
                         authorization["status"] = "REVOKED"
-                    }
             elif rule.requires_authorization:
                 authorization = None
             result = evaluate_transition(
