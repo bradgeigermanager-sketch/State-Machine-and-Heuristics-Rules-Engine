@@ -1,5 +1,3 @@
-markdown
-'''
 Each Part still stands alone, but this is the full arc: **Border → Inspection → Court → Cargo → Outbound → Human → Agriculture → Index.**
 
 ---
@@ -1428,4 +1426,3 @@ Traveler / Cargo / Mail Arrives → Primary: "Any food, plants, animals, soil?"
 | *Taken* | Hague, Habitual Residence, Wrongful Removal, Consent Letter, NCIC, AMBER Alert |
 | *Missing in Brooks County* | Rescue Beacon, 911 Marker, BORSTAR, Falfurrias, Sign-Cutting |
 | *The Land of Open Graves* | BORSTAR, Rescue Beacon, Sign-Cutting, Brooks County |
-'''
