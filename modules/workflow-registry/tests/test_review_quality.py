@@ -1,4 +1,6 @@
-import unittest
+import unittest, os, tempfile
+from workflow_registry import WorkflowDefinition, WorkflowRegistry
+from review_quality import ReviewQualityLedger
 from review_quality import (QualityObservation, ReviewQualityError,
     summarize_reviewer_observations, validate_competence_evidence, compare_review_findings)
 
@@ -40,5 +42,25 @@ class ReviewQualityTests(unittest.TestCase):
         result=compare_review_findings({"finding_ref":"f1","reviewer_ref":"a","criterion_ref":"c1","position":"YES","evidence_refs":["e1"]},
           {"finding_ref":"f2","reviewer_ref":"b","criterion_ref":"c2","position":"NO","evidence_refs":["e2"]})
         self.assertEqual("CRITERION_MISMATCH",result["classification"])
+
+class ReviewQualityLedgerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.registry=WorkflowRegistry(os.path.join(self.tmp.name,"quality.sqlite"))
+        definition=WorkflowDefinition("quality.test","1.0","OPEN",("OPEN",),())
+        self.registry.register_definition(definition,"2026-01-01T00:00:00Z")
+        self.registry.create_instance("wf","quality.test","1.0","scope","creator","2026-01-01T00:00:00Z")
+        self.ledger=ReviewQualityLedger(self.registry)
+    def tearDown(self):
+        self.tmp.cleanup()
+    def test_observations_are_persisted_and_summarized(self):
+        self.ledger.record_observation("wf","event:1","2026-01-01T00:01:00Z",obs())
+        result=self.ledger.summarize("wf","r1","domain:law","rubric:1")
+        self.assertEqual(1,result["observation_count"])
+        self.assertTrue(self.registry.verify_event_chain("wf"))
+    def test_duplicate_observation_ref_rejected(self):
+        self.ledger.record_observation("wf","event:1","2026-01-01T00:01:00Z",obs())
+        with self.assertRaises(Exception):
+            self.ledger.record_observation("wf","event:2","2026-01-01T00:02:00Z",obs())
 
 if __name__=="__main__": unittest.main()
