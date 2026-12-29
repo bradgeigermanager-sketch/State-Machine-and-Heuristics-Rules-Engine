@@ -127,7 +127,11 @@ See [DATABASE-INTEROPERABILITY.md](DATABASE-INTEROPERABILITY.md) for storage fam
 
 See [FORMAT-CONVERTER-ROADMAP.md](FORMAT-CONVERTER-ROADMAP.md) and [conversion-registry.example.json](conversion-registry.example.json) for specialized converter priorities and declared loss profiles. The route planner in [python/conversion_registry.py](python/conversion_registry.py) selects only READY converters, respects required semantic dimensions and allowed loss classes, and does not execute them. PLANNED entries are never selectable.
 
-## 16. Rollout
+## 16. Storage-layer encoding and filesystem interoperability
+
+See [STORAGE-ENCODING-ARCHITECTURE.md](STORAGE-ENCODING-ARCHITECTURE.md) for the distinction between volatile memory, persistent media, logical/physical sectors, filesystem allocation units, database pages, and application-level chunks. It also defines filesystem-family and database-engine crosswalks, evidence grades, safe read-only inspection boundaries, and formal inference guardrails. The machine-readable taxonomy is [storage-encoding-registry.example.json](storage-encoding-registry.example.json); the reference descriptor validator is [python/storage_encoding.py](python/storage_encoding.py). This module does not parse raw disks or claim physical placement from logical offsets.
+
+## 17. Rollout
 
 1. Approve contracts, registry schema, and policy vocabulary.
 2. Integrate behind the existing state-machine host interface.
