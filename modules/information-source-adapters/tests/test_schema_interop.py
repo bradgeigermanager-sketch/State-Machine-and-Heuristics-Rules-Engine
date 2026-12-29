@@ -20,6 +20,12 @@ class SchemaRegistryTests(unittest.TestCase):
             SchemaField("label", "string", False),))
         self.assertTrue(compare_schemas(old, new).backward_compatible)
 
+    def test_optional_addition_forward_compatibility_requires_unknown_field_policy(self):
+        old = SchemaDescriptor("records", "1.0", "application/json", (), unknown_field_policy="IGNORE")
+        new = SchemaDescriptor("records", "1.1", "application/json", (
+            SchemaField("label", "string", False),))
+        self.assertTrue(compare_schemas(old, new).fully_compatible)
+
     def test_required_field_addition(self):
         old = SchemaDescriptor("records", "1.0", "application/json", ())
         new = SchemaDescriptor("records", "2.0", "application/json", (
