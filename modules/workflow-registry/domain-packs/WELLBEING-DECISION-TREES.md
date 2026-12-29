@@ -36,3 +36,19 @@ The trees deliberately do not produce diagnoses, prescribe treatment, determine 
 ## Test coverage
 
 `tests/test_wellbeing_decision_trees.py` validates every tree with the existing decision-tree compiler, checks that unresolved answers route to pause/escalation, and confirms that the examples do not claim diagnostic or automated treatment authority.
+
+
+## Cross-cutting assessment trees
+
+The companion `WELLBEING-CROSS-CUTTING-TREES.md` adds six further trees:
+
+6. `contributing-context.example.json` — possible physical, psychological, environmental, social, medication-related, and situational contributors, without causal assumptions.
+7. `severity-and-visibility.example.json` — reported experience and functional impact versus outward signs or measurements.
+8. `cumulative-symptom-burden.example.json` — multiple symptoms and combined/interacting effects.
+9. `delayed-onset-and-change.example.json` — delayed onset, recurrence, worsening, and stale prior assessments.
+10. `evidence-type-and-findings.example.json` — self-report, direct observation, measurement, and other sourced findings kept distinct.
+11. `intervention-response.example.json` — whether an intervention occurred and what response followed, without assuming causation or refusal.
+
+These trees complement the initial five; they are not a required linear questionnaire. The acute safety screen remains the first safety gate where immediate danger may be present. All trees are illustrative and non-diagnostic, preserve uncertainty, and require qualified clinical review before operational use.
+
+Tests: `tests/test_wellbeing_crosscutting_trees.py`.
