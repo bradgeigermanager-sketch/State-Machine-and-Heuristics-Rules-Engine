@@ -80,3 +80,11 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - `domain-packs/border-arrival-decision-tree.example.json` is an illustrative arrival-process tree. It is not an operational or legal eligibility algorithm.
 - Decision trees preserve `UNKNOWN`, `CONFLICTING`, `NOT_ASSESSED`, `UNAVAILABLE`, and `INCONCLUSIVE` as distinct outcomes. They cannot silently map these to `NO`.
 - Domain packs must version their legal/policy references, scope, authorized roles, safeguards, and effective periods independently. A shared tree engine does not make legal standards interchangeable.
+
+## Decision-tree compiler
+
+- `DECISION-TREE-COMPILER.md` documents validation, branch test generation, traversal semantics, and limitations.
+- `python/decision_tree_compiler.py` validates decision-tree definitions, compiles branch-coverage test cases, and traverses using caller-supplied answers only.
+- `tests/test_decision_tree_compiler.py` tests unknown-vs-no preservation, complete branches, unsafe unresolved routes, reachability, cycles, and explicit answer requirements.
+- `domain-packs/border-primary-secondary-inspection.example.json` is the first more detailed inspection workflow tree. It separates context, legal authority, scope/duration, referral basis, additional-step authority, safeguards, and human disposition.
+- The compiler does not infer legal answers, execute actions, or authorize decisions. The examples are illustrative and require current jurisdiction-specific legal review before operational use.
