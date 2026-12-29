@@ -55,11 +55,21 @@ class ReviewAccountability:
              "due_at":due_at,"independent_verifier_ref":independent_verifier_ref,
              "role_separation":[list(x) for x in role_separation],"source_refs":list(source_refs)})
 
+    def _active_reviewers(self, events):
+        opened=self._payload(events[0])
+        active=set(opened["primary_reviewers"])
+        for event in events:
+            if event["event_type"]=="REVIEW_REASSIGNED":
+                p=self._payload(event)
+                active.discard(p["from_reviewer"])
+                active.add(p["to_reviewer"])
+        return active
+
     def acknowledge(self, workflow_id, review_ref, event_id, actor_ref, occurred_at):
         events=self._events(workflow_id,review_ref)
         if not events or events[0]["event_type"]!="REVIEW_OPENED": raise RegistryError("review does not exist")
         opened=self._payload(events[0])
-        if actor_ref not in opened["primary_reviewers"] and actor_ref not in opened["backup_reviewers"]: raise RegistryError("actor is not assigned")
+        if actor_ref not in self._active_reviewers(events): raise RegistryError("actor is not active; backups require reassignment")
         if _dt(occurred_at,"occurred_at") < _dt(events[0]["occurred_at"],"opened_at"): raise RegistryError("acknowledgment cannot precede review opening")
         if any(e["event_type"]=="REVIEW_ACKNOWLEDGED" and self._payload(e)["reviewer_ref"]==actor_ref for e in events): raise RegistryError("reviewer has already acknowledged")
         self._append(workflow_id,event_id,"REVIEW_ACKNOWLEDGED",actor_ref,occurred_at,
@@ -80,7 +90,7 @@ class ReviewAccountability:
         if not events: raise RegistryError("review does not exist")
         opened=self._payload(events[0])
         if to_reviewer not in opened["backup_reviewers"]: raise RegistryError("replacement must be a declared backup reviewer")
-        if from_reviewer not in opened["primary_reviewers"] and from_reviewer not in opened["backup_reviewers"]: raise RegistryError("from_reviewer is not assigned")
+        if from_reviewer not in self._active_reviewers(events): raise RegistryError("from_reviewer is not active")
         if from_reviewer==to_reviewer or not reason_ref.strip(): raise RegistryError("reassignment requires distinct reviewers and a reason")
         if any(e["event_type"]=="REVIEW_REASSIGNED" and self._payload(e)["to_reviewer"]==to_reviewer for e in events): raise RegistryError("backup reviewer already assigned")
         self._append(workflow_id,event_id,"REVIEW_REASSIGNED",actor_ref,occurred_at,
@@ -106,10 +116,7 @@ class ReviewAccountability:
     def record_review(self, workflow_id, review_ref, event_id, actor_ref, occurred_at, outcome, evidence_refs, role_labels):
         events=self._events(workflow_id,review_ref)
         if not events: raise RegistryError("review does not exist")
-        opened=self._payload(events[0]); assigned=set(opened["primary_reviewers"])|set(opened["backup_reviewers"])
-        reassigned={self._payload(e)["to_reviewer"] for e in events if e["event_type"]=="REVIEW_REASSIGNED"}
-        removed={self._payload(e)["from_reviewer"] for e in events if e["event_type"]=="REVIEW_REASSIGNED"}
-        if actor_ref not in ((assigned-removed)|reassigned): raise RegistryError("actor is not active reviewer")
+        opened=self._payload(events[0]); if actor_ref not in self._active_reviewers(events): raise RegistryError("actor is not active reviewer")
         if outcome not in REVIEW_OUTCOMES: raise RegistryError("unsupported review outcome")
         if not evidence_refs: raise RegistryError("review outcome requires evidence or artifact reference")
         if any(e["event_type"]=="REVIEW_RECORDED" and self._payload(e)["reviewer_ref"]==actor_ref for e in events): raise RegistryError("review already recorded")
