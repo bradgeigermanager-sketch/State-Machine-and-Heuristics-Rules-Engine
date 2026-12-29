@@ -5,6 +5,7 @@ on:
     branches: ["draft/search-and-information-source-adapters-v1"]
     paths:
       - "modules/information-source-adapters/**"
+      - "modules/workflow-registry/**"
       - ".github/workflows/information-source-adapters.yml"
   pull_request:
     paths:
@@ -32,6 +33,7 @@ jobs:
           python -m json.tool modules/information-source-adapters/storage-encoding-registry.example.json > /dev/null
           python -m json.tool modules/information-source-adapters/storage-translation-matrix.example.json > /dev/null
           python -m json.tool modules/information-source-adapters/translation-workflow.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/domain-packs/border-arrival-decision-tree.example.json > /dev/null
       - name: Run deterministic tests
         env:
           PYTHONPATH: modules/information-source-adapters/python
