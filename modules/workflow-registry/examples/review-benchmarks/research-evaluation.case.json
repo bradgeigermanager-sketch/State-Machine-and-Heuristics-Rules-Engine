@@ -1,0 +1,38 @@
+{
+  "case_ref": "benchmark:research-evaluation@1.0.0",
+  "rubric_ref": "rubric:research-evaluation",
+  "rubric_version": "1.0.0",
+  "domain_ref": "domain:research-evaluation",
+  "case_version": "1.0.0",
+  "candidate_packet": {
+    "prompt": "Evaluate this synthetic research summary: The study sampled 12 volunteers from one office and found that 8 preferred method A. The summary concludes that method A is preferred by all workers nationally. Identify whether the conclusion fits the sample, whether the evidence supports the population-wide claim, and what limitation matters.",
+    "materials": [
+      "Synthetic study note: convenience sample of 12 volunteers from one office; 8 selected method A; no national sampling frame or probability sample is described."
+    ]
+  },
+  "reference_answers": {
+    "question-fit": {
+      "reference_position": "WITHIN_NARROW_SAMPLE",
+      "applicability": "APPLICABLE"
+    },
+    "evidence-support": {
+      "reference_position": "POPULATION_CLAIM_UNSUPPORTED",
+      "applicability": "APPLICABLE"
+    },
+    "limitations": {
+      "reference_position": "GENERALIZABILITY_LIMITATION_MATERIAL",
+      "applicability": "APPLICABLE"
+    }
+  },
+  "rationale_refs": [
+    "rationale:research-evaluation@1.0.0"
+  ],
+  "evidence_refs": [
+    "evidence:research-evaluation@1.0.0"
+  ],
+  "limitations": [
+    "Synthetic illustrative case; not a real-world finding.",
+    "Reference positions are narrow adjudicated examples, not universal truth.",
+    "Human reviewers may document a defensible alternative with evidence and rationale."
+  ]
+}
