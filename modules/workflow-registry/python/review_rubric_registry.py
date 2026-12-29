@@ -100,7 +100,8 @@ class ReviewRubricRegistry:
 
     def register_benchmark_case(self, case_ref, rubric_ref, rubric_version, domain_ref,
                                 case_version, candidate_packet, reference_answers,
-                                rationale_refs, evidence_refs, limitations, actor_ref, created_at):
+                                rationale_refs, evidence_refs, limitations, actor_ref, created_at,
+                                benchmark_metadata=None):
         for k,v in (("case_ref",case_ref),("rubric_ref",rubric_ref),("rubric_version",rubric_version),
                     ("domain_ref",domain_ref),("case_version",case_version),("actor_ref",actor_ref)):
             _need(v,k)
@@ -120,7 +121,8 @@ class ReviewRubricRegistry:
         payload={"case_ref":case_ref,"rubric_ref":rubric_ref,"rubric_version":rubric_version,
           "domain_ref":domain_ref,"case_version":case_version,"candidate_packet":candidate_packet,
           "reference_answers":reference_answers,"rationale_refs":list(rationale_refs),
-          "evidence_refs":list(evidence_refs),"limitations":list(limitations)}
+          "evidence_refs":list(evidence_refs),"limitations":list(limitations),
+          "benchmark_metadata":dict(benchmark_metadata or {})}
         encoded=_canonical(payload); digest=_hash(encoded)
         with self._connect() as db:
             if db.execute("SELECT 1 FROM benchmark_records WHERE case_ref=?",(case_ref,)).fetchone():
