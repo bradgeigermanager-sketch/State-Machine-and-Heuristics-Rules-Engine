@@ -181,6 +181,6 @@ The reference implementation uses Python's standard-library SQLite support. It d
 
 - `REVIEW-RUBRIC-AND-BENCHMARK-REGISTRY.md` defines versioned rubrics, immutable benchmark cases, governance approvals, candidate/reference separation, calibration constraints, and deployment safeguards.
 - `python/review_rubric_registry.py` stores immutable rubric versions and benchmark cases in SQLite, records independent approval/retirement events, computes content hashes and append-only hash chains, and verifies registry integrity.
-- `schemas/review-rubric.schema.json` and `examples/review-rubric.example.json` define and illustrate the rubric structure.
-- `tests/test_review_rubric_registry.py` covers immutability, versioning, approval separation, benchmark-reference hiding by default, domain/criterion binding, and integrity verification.
+- `schemas/review-rubric.schema.json` and `examples/review-rubric.example.json` and `examples/review-benchmark-case.example.json` define and illustrate rubric and benchmark structures.
+- `tests/test_review_rubric_registry.py` covers immutability, versioning, approval separation, benchmark-reference hiding by default, domain/criterion binding, and integrity verification. `calculate_pairwise_agreement` reports raw agreement and two-rater Cohen's kappa while excluding unknown, conflicting, not-assessed, unavailable, inconclusive, and not-applicable states from agreement calculations.
 - Benchmark reference answers are not protected by the default read method; production access control must protect them. This reference implementation does not authenticate actors or establish truth of benchmark answers.
