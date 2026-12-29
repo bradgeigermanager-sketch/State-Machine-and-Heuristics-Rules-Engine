@@ -36,7 +36,7 @@ class TranslationRequirementTests(unittest.TestCase):
         ))
         self.assertFalse(compiled.ready_for_assessment)
         self.assertEqual(compiled.unresolved_requirement_ids, ("r1",))
-        self.assertNotIn("custom_domain_property", compiled.required_properties)
+        self.assertIn("custom_domain_property", compiled.required_properties)
 
     def test_explicit_dimension_can_classify_custom_property(self):
         compiled = compile_requirements((
