@@ -1,0 +1,103 @@
+{
+  "coverage_ref": "review-benchmark-coverage-v1",
+  "version": "1.0.0",
+  "description": "Declared coverage requirements for the synthetic review benchmark seed set. Coverage counts are descriptive, not a validation or competence metric.",
+  "minimum_cases_per_difficulty": 2,
+  "domains": [
+    {
+      "domain_ref": "domain:research-evaluation",
+      "rubric_ref": "rubric:research-evaluation",
+      "required_criteria": [
+        "question-fit",
+        "evidence-support",
+        "limitations"
+      ]
+    },
+    {
+      "domain_ref": "domain:source-verification",
+      "rubric_ref": "rubric:source-verification",
+      "required_criteria": [
+        "identity-provenance",
+        "claim-location",
+        "version-context"
+      ]
+    },
+    {
+      "domain_ref": "domain:factual-accuracy",
+      "rubric_ref": "rubric:factual-accuracy",
+      "required_criteria": [
+        "proposition-precision",
+        "corroboration",
+        "time-sensitivity"
+      ]
+    },
+    {
+      "domain_ref": "domain:logical-reasoning",
+      "rubric_ref": "rubric:logical-reasoning",
+      "required_criteria": [
+        "inference-validity",
+        "premise-support",
+        "alternative-explanations"
+      ]
+    },
+    {
+      "domain_ref": "domain:mathematical-reasoning",
+      "rubric_ref": "rubric:mathematical-reasoning",
+      "required_criteria": [
+        "method-fit",
+        "calculation",
+        "units-assumptions"
+      ]
+    },
+    {
+      "domain_ref": "domain:workflow-compliance",
+      "rubric_ref": "rubric:workflow-compliance",
+      "required_criteria": [
+        "required-steps",
+        "authority-scope",
+        "exception-state"
+      ]
+    },
+    {
+      "domain_ref": "domain:uncertainty-handling",
+      "rubric_ref": "rubric:uncertainty-handling",
+      "required_criteria": [
+        "epistemic-label",
+        "absence-vs-negative",
+        "conflict-preservation"
+      ]
+    }
+  ],
+  "required_evidence_states": [
+    "UNKNOWN",
+    "CONFLICTING",
+    "UNAVAILABLE",
+    "NOT_ASSESSED",
+    "NOT_APPLICABLE",
+    "INCONCLUSIVE"
+  ],
+  "state_tag_map": {
+    "UNKNOWN": [
+      "UNKNOWN_VS_NEGATIVE",
+      "STATUS_UNKNOWN"
+    ],
+    "CONFLICTING": [
+      "CONFLICTING_EVIDENCE",
+      "MULTI_SOURCE_CONFLICT",
+      "VERSION_MISMATCH"
+    ],
+    "UNAVAILABLE": [
+      "UNAVAILABLE_RECORD"
+    ],
+    "NOT_ASSESSED": [
+      "NOT_ASSESSED"
+    ],
+    "NOT_APPLICABLE": [
+      "NOT_APPLICABLE"
+    ],
+    "INCONCLUSIVE": [
+      "INCONCLUSIVE"
+    ]
+  },
+  "interpretation": "A state is only counted when an individual case explicitly tags it. Generic metadata listing states_to_test does not count as evidence that a scenario tests those states. Any state represented by fewer than two independent cases is PARTIAL; zero cases is NOT_COVERED. Even two synthetic cases do not establish validity or domain adequacy."
+}
