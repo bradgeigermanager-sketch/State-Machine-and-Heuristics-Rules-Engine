@@ -1,0 +1,151 @@
+{
+  "tree_id": "wellbeing.cumulative-symptom-burden",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Cumulative and interacting symptom burden",
+  "purpose": "Assess multiple symptoms and their combined effects without assuming that each symptom is minor because it is individually mild.",
+  "jurisdiction": "General educational framework; local clinical and emergency pathways require verification",
+  "entry_node": "Q_MULTIPLE_SYMPTOMS",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_MULTIPLE_SYMPTOMS",
+      "kind": "assessment",
+      "question": "Are two or more symptoms or discomforts occurring within the relevant period?",
+      "scope": "person,defined_time_window,symptom_set",
+      "evidence_requirements": [
+        "symptom inventory in person's terms",
+        "onset and duration for each"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "Q_COMBINED_IMPACT",
+        "NO": "Q_SINGLE_IMPACT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "Q_SINGLE_IMPACT",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_COMBINED_IMPACT",
+      "kind": "assessment",
+      "question": "Do the symptoms together create greater functional impact, distress, or difficulty than considering each separately would suggest?",
+      "scope": "person,symptom_set,function",
+      "evidence_requirements": [
+        "combined effect on daily activities",
+        "sleep, mobility, eating, communication, self-care where relevant"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_CUMULATIVE_REVIEW",
+        "NO": "Q_INTERACTION",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "Q_INTERACTION",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_INTERACTION",
+      "kind": "assessment",
+      "question": "Is there a possible temporal or practical interaction among symptoms that needs assessment?",
+      "scope": "person,symptom_set,timeline",
+      "evidence_requirements": [
+        "overlapping timelines",
+        "person's account of interaction",
+        "relevant clinical assessment"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_CUMULATIVE_REVIEW",
+        "NO": "T_SEPARATE_TRACKING",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_SEPARATE_TRACKING",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_SINGLE_IMPACT",
+      "kind": "assessment",
+      "question": "Does the single symptom materially affect function, persist, worsen, or concern the person?",
+      "scope": "person,symptom_episode,function",
+      "evidence_requirements": [
+        "person's report",
+        "duration and functional impact"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_CUMULATIVE_REVIEW",
+        "NO": "T_SEPARATE_TRACKING",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_SEPARATE_TRACKING",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "T_CUMULATIVE_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "COMBINED_BURDEN_HUMAN_REVIEW",
+      "description": "Present symptoms together with individual timelines and functional effects for human assessment. Do not average away a severe component or infer a diagnosis from symptom count."
+    },
+    {
+      "node_id": "T_SEPARATE_TRACKING",
+      "kind": "terminal",
+      "terminal_behavior": "TRACK_AND_REASSESS",
+      "description": "Track relevant symptoms separately and reassess if number, severity, duration, or combined impact changes."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "The information is unknown, conflicting, unavailable, inconclusive, or not assessed. Preserve the limitation and obtain qualified human assessment; do not infer safety or absence."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "accessibility_review_required": true,
+    "privacy_review_required": true,
+    "immutable_versions": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, treatment plan, or substitute for emergency services or qualified clinical assessment.",
+    "Do not delay emergency assistance to complete this tree.",
+    "Clinical interpretation, causal attribution, and treatment decisions remain with qualified professionals.",
+    "Adaptation requires qualified clinical, accessibility, privacy, and jurisdiction-specific review."
+  ]
+}
