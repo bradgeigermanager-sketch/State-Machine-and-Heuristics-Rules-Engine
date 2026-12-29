@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "registry_version": "1.0.0-draft",
+  "notice": "Illustrative compatibility starting points only. No profile guarantees compatibility or authorizes execution.",
+  "equivalence_dimensions": [
+    "physical",
+    "byte",
+    "structural",
+    "schema",
+    "semantic",
+    "operational"
+  ],
+  "routes": [
+    {
+      "route_id": "postgresql-to-sqlite-logical",
+      "source_id": "postgresql",
+      "target_id": "sqlite",
+      "implementation_status": "PLANNED",
+      "preserves": [
+        "selected_rows",
+        "declared_primary_keys"
+      ],
+      "loses": [
+        "engine_specific_procedures",
+        "extension_runtime"
+      ],
+      "unknown": [
+        "acl_permissions",
+        "transaction_history",
+        "collations",
+        "concurrency_semantics"
+      ],
+      "prerequisites": [
+        "inventory schemas, extensions, constraints, triggers, sequences, roles, and transaction requirements",
+        "define explicit type, collation, and identity mappings"
+      ],
+      "required_tests": [
+        "schema",
+        "semantic",
+        "operational"
+      ]
+    },
+    {
+      "route_id": "json-to-parquet",
+      "source_id": "json",
+      "target_id": "parquet",
+      "implementation_status": "PLANNED",
+      "preserves": [
+        "declared_record_values"
+      ],
+      "loses": [],
+      "unknown": [
+        "duplicate_key_behavior",
+        "numeric_precision",
+        "null_and_absent_distinction",
+        "field_order"
+      ],
+      "prerequisites": [
+        "declare JSON duplicate-key and number policies",
+        "declare Parquet schema and null mapping"
+      ],
+      "required_tests": [
+        "structural",
+        "schema",
+        "semantic"
+      ]
+    },
+    {
+      "route_id": "hdf5-to-zarr",
+      "source_id": "hdf5",
+      "target_id": "zarr",
+      "implementation_status": "PLANNED",
+      "preserves": [
+        "selected_array_values"
+      ],
+      "loses": [],
+      "unknown": [
+        "dimension_scales",
+        "attributes",
+        "filters",
+        "chunk_layout",
+        "references"
+      ],
+      "prerequisites": [
+        "inventory groups, datasets, attributes, dimension scales, filters, and references"
+      ],
+      "required_tests": [
+        "structural",
+        "schema",
+        "semantic"
+      ]
+    },
+    {
+      "route_id": "rdf-to-relational",
+      "source_id": "rdf_dataset",
+      "target_id": "relational_database",
+      "implementation_status": "PLANNED",
+      "preserves": [
+        "mapped_triples"
+      ],
+      "loses": [],
+      "unknown": [
+        "blank_node_scope",
+        "named_graphs",
+        "language_tags",
+        "datatype_identity",
+        "open_world_semantics"
+      ],
+      "prerequisites": [
+        "declare graph-to-table mapping and RDF term identity strategy"
+      ],
+      "required_tests": [
+        "structural",
+        "schema",
+        "semantic"
+      ]
+    },
+    {
+      "route_id": "filesystem-to-object-storage",
+      "source_id": "filesystem",
+      "target_id": "object_storage",
+      "implementation_status": "PLANNED",
+      "preserves": [
+        "object_bytes"
+      ],
+      "loses": [],
+      "unknown": [
+        "acl_permissions",
+        "hard_links",
+        "sparse_extents",
+        "locking",
+        "rename_atomicity",
+        "xattrs",
+        "alternate_streams",
+        "snapshot_history"
+      ],
+      "prerequisites": [
+        "define object key mapping, metadata mapping, access policy, and consistency expectations"
+      ],
+      "required_tests": [
+        "byte",
+        "structural",
+        "semantic",
+        "operational"
+      ]
+    },
+    {
+      "route_id": "ntfs-to-ext4",
+      "source_id": "ntfs",
+      "target_id": "ext4",
+      "implementation_status": "PLANNED",
+      "preserves": [
+        "selected_file_bytes"
+      ],
+      "loses": [],
+      "unknown": [
+        "acl_permissions",
+        "alternate_streams",
+        "hard_links",
+        "case_sensitivity",
+        "sparse_extents",
+        "reparse_points",
+        "timestamps"
+      ],
+      "prerequisites": [
+        "inventory filesystem features and metadata; map or explicitly waive each required property"
+      ],
+      "required_tests": [
+        "byte",
+        "structural",
+        "semantic",
+        "operational"
+      ]
+    },
+    {
+      "route_id": "ext4-to-apfs",
+      "source_id": "ext4",
+      "target_id": "apfs",
+      "implementation_status": "PLANNED",
+      "preserves": [
+        "selected_file_bytes"
+      ],
+      "loses": [],
+      "unknown": [
+        "acl_permissions",
+        "hard_links",
+        "sparse_extents",
+        "snapshots",
+        "compression",
+        "case_sensitivity",
+        "extended_attributes"
+      ],
+      "prerequisites": [
+        "inventory source and target filesystem versions and feature configuration"
+      ],
+      "required_tests": [
+        "byte",
+        "structural",
+        "semantic",
+        "operational"
+      ]
+    }
+  ]
+}
