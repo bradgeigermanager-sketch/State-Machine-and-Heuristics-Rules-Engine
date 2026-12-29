@@ -34,7 +34,7 @@
       ],
       "outcomes": {
         "YES": "Q_IDENTITY",
-        "NO": "T_AUTHORITY_REVIEW",
+        "NO": "T_NO_AUTHORITY",
         "UNKNOWN": "T_AUTHORITY_REVIEW",
         "CONFLICTING": "T_AUTHORITY_REVIEW",
         "NOT_ASSESSED": "T_AUTHORITY_REVIEW",
@@ -206,6 +206,12 @@
       "kind": "terminal",
       "terminal_behavior": "PAUSE_AND_REASSESS",
       "description": "Do not perform the unapproved step; identify a lawful alternative or close under documented authority."
+    },
+    {
+      "node_id": "T_NO_AUTHORITY",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_REASSESS",
+      "description": "The proposed action is not established as authorized; do not perform it and route to a lawful alternative or qualified review."
     }
   ],
   "governance": {
