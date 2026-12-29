@@ -96,3 +96,11 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - `python/multi_path_workflow.py` provides deterministic validators and a join evaluator; it is separate from the v1 DAG compiler.
 - `tests/test_multi_path_workflow.py` verifies join thresholds, missing and conflicting branch handling, loop bounds, subprocess authority isolation, and event correlation/expiry.
 - This is not yet an orchestration runtime: it does not launch parallel branches, persist instances, execute loops, invoke subprocesses, authenticate events, or enforce permissions.
+
+
+## Wellbeing and symptom-assessment decision trees
+
+- `domain-packs/WELLBEING-DECISION-TREES.md` describes the five-tree pack and its safeguards.
+- The examples cover acute safety, pain, stress/distress, sickness/systemic symptoms, and discomfort/environmental context.
+- These are illustrative, non-diagnostic decision aids for human assessment. They do not prescribe treatment or make automated clinical decisions; qualified clinical review is required before operational use.
+- `tests/test_wellbeing_decision_trees.py` validates each tree and checks uncertainty-preservation safeguards.
