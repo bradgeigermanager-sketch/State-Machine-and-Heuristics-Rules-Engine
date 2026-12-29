@@ -1,5 +1,5 @@
 import os,tempfile,unittest
-from review_rubric_registry import ReviewRubricRegistry,RubricRegistryError
+from review_rubric_registry import ReviewRubricRegistry,RubricRegistryError,calculate_pairwise_agreement
 NOW="2026-01-01T12:00:00Z"
 CRITERIA=[{"criterion_ref":"scope","description":"Evaluate declared scope","response_type":"CATEGORICAL","applicability":{"when":"scope is present","otherwise":"INDETERMINATE"}}]
 class RubricRegistryTests(unittest.TestCase):
@@ -40,4 +40,26 @@ class RubricRegistryTests(unittest.TestCase):
  def test_criterion_applicability_must_be_explicit(self):
   with self.assertRaises(RubricRegistryError):
    self.r.register_rubric_version("rubric:bad","1","d","Bad",[{"criterion_ref":"x","description":"x","response_type":"BOOLEAN","applicability":{}}],"a",NOW)
+class AgreementStatisticsTests(unittest.TestCase):
+ def test_pairwise_raw_agreement_and_kappa(self):
+  a={"case1|criterion1":"YES","case2|criterion1":"NO","case3|criterion1":"YES","case4|criterion1":"NO"}
+  b={"case1|criterion1":"YES","case2|criterion1":"NO","case3|criterion1":"NO","case4|criterion1":"NO"}
+  result=calculate_pairwise_agreement(a,b)
+  self.assertEqual(4,result["sample_size"])
+  self.assertEqual(0.75,result["raw_agreement"])
+  self.assertIsNotNone(result["cohens_kappa"])
+  self.assertEqual("DESCRIPTIVE_ONLY",result["interpretation"])
+ def test_unknown_and_unassessed_not_scored_as_no(self):
+  result=calculate_pairwise_agreement({"x":"UNKNOWN","y":"YES"},{"x":"NO","y":"YES"})
+  self.assertEqual(1,result["sample_size"])
+  self.assertEqual(1,result["excluded_pair_count"])
+  self.assertEqual(1.0,result["raw_agreement"])
+ def test_mismatched_case_sets_rejected(self):
+  with self.assertRaises(RubricRegistryError):
+   calculate_pairwise_agreement({"case1":"YES"},{"case2":"YES"})
+ def test_all_unknown_returns_insufficient(self):
+  result=calculate_pairwise_agreement({"x":"UNKNOWN"},{"x":"INCONCLUSIVE"})
+  self.assertIsNone(result["cohens_kappa"])
+  self.assertEqual("INSUFFICIENT_COMPARABLE_RATINGS",result["interpretation"])
+
 if __name__=="__main__": unittest.main()
