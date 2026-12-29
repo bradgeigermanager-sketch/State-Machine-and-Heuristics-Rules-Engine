@@ -38,7 +38,12 @@ def seed_catalog(registry: ReviewRubricRegistry, examples_dir, actor_ref: str,
             item["case_ref"],item["rubric_ref"],item["rubric_version"],
             item["domain_ref"],item["case_version"],item["candidate_packet"],
             item["reference_answers"],item["rationale_refs"],item["evidence_refs"],
-            item["limitations"],actor_ref,created_at,item.get("benchmark_metadata")))
+            item["limitations"],actor_ref,created_at,item.get("benchmark_metadata") or {
+                "difficulty":"INTRODUCTORY","challenge_tags":["FOUNDATIONAL"],
+                "acceptable_alternatives":["A reviewer may provide a defensible alternative with evidence and rationale."],
+                "adjudication_notes":"Foundational seed case; assess only the supplied scope and materials.",
+                "dissent_policy":"Preserve evidence-backed disagreement; do not force a universal answer."
+            }))
     return {"rubric_count":len(rubric_results),"benchmark_count":len(case_results),
             "difficulty_counts":{level:sum(1 for item in cases if item.get("benchmark_metadata",{}).get("difficulty")==level) for level in ("INTRODUCTORY","INTERMEDIATE","ADVANCED")},
             "rubrics":rubric_results,"benchmarks":case_results,
