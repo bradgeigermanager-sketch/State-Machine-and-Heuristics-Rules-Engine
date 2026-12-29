@@ -150,3 +150,11 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - Missing verification times, unknown information types, missing context, and invalid timestamps remain explicit review states. Stale information is preserved rather than deleted or treated as false.
 - No policy trigger does not certify an assessment. The evaluator makes no diagnosis, urgency, risk score, treatment recommendation, or clinical disposition.
 - `tests/test_wellbeing_reassessment.py` covers freshness boundaries, unknowns, trigger priority, and context invalidation.
+
+
+## Wellbeing reassessment workflow integration
+
+- `WELLBEING-REASSESSMENT-WORKFLOW-INTEGRATION.md` documents the bridge from policy evaluations to the universal registry's append-only event stream.
+- `python/wellbeing_reassessment_workflow.py` records trigger, owner acknowledgment, outcome, and explicit deadline escalation events, and derives task status from event history.
+- `tests/test_wellbeing_reassessment_workflow.py` tests owner acknowledgment, outcome prerequisites, due-time handling, explicit escalation, duplicate prevention, and event-chain integrity.
+- Reassessment events do not change the underlying workflow state. Deadlines do not trigger automatic notifications or escalation; an actor must explicitly record escalation. The adapter does not authenticate actor identities.
