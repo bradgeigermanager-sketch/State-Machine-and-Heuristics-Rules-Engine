@@ -1,0 +1,38 @@
+{
+  "case_ref": "benchmark:factual-accuracy@1.0.0",
+  "rubric_ref": "rubric:factual-accuracy",
+  "rubric_version": "1.0.0",
+  "domain_ref": "domain:factual-accuracy",
+  "case_version": "1.0.0",
+  "candidate_packet": {
+    "prompt": "Assess this synthetic statement: 'The municipal library is open every day.' The only supplied evidence is a dated notice saying it was open Monday through Friday during a particular month two years ago.",
+    "materials": [
+      "Synthetic archived notice: Monday-Friday hours, dated two years ago; no current schedule supplied."
+    ]
+  },
+  "reference_answers": {
+    "proposition-precision": {
+      "reference_position": "OVERGENERALIZED_SCOPE",
+      "applicability": "APPLICABLE"
+    },
+    "corroboration": {
+      "reference_position": "CURRENT_CLAIM_NOT_CORROBORATED",
+      "applicability": "APPLICABLE"
+    },
+    "time-sensitivity": {
+      "reference_position": "STALE_TEMPORAL_EVIDENCE",
+      "applicability": "APPLICABLE"
+    }
+  },
+  "rationale_refs": [
+    "rationale:factual-accuracy@1.0.0"
+  ],
+  "evidence_refs": [
+    "evidence:factual-accuracy@1.0.0"
+  ],
+  "limitations": [
+    "Synthetic illustrative case; not a real-world finding.",
+    "Reference positions are narrow adjudicated examples, not universal truth.",
+    "Human reviewers may document a defensible alternative with evidence and rationale."
+  ]
+}
