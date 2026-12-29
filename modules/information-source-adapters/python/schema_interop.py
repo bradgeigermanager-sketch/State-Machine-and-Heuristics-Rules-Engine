@@ -34,6 +34,7 @@ class SchemaDescriptor:
     schema_uri: str | None = None
     fingerprint: str | None = None
     compatibility_policy: str = "BACKWARD"
+    unknown_field_policy: str = "UNKNOWN"
     status: str = "DRAFT"
     def __post_init__(self):
         if not self.schema_id.strip() or not self.version.strip() or not self.media_type.strip():
@@ -42,6 +43,8 @@ class SchemaDescriptor:
             raise ValueError("field names must be unique")
         if self.compatibility_policy not in {"BACKWARD", "FORWARD", "FULL", "NONE"}:
             raise ValueError("invalid compatibility policy")
+        if self.unknown_field_policy not in {"UNKNOWN", "IGNORE", "PRESERVE", "REJECT"}:
+            raise ValueError("invalid unknown_field_policy")
 
 
 class SchemaRegistry:
@@ -95,11 +98,13 @@ def compare_schemas(old: SchemaDescriptor, new: SchemaDescriptor) -> SchemaCompa
     for name in sorted(before.keys() | after.keys()):
         a, b = before.get(name), after.get(name)
         if a is None:
-            changes.append(SchemaChange(name, "ADDED", not b.required, True,
-                                        "new required fields can break old writers"))
+            old_accepts_unknown = old.unknown_field_policy in {"IGNORE", "PRESERVE"}
+            changes.append(SchemaChange(name, "ADDED", not b.required, old_accepts_unknown,
+                                        "backward compatibility requires optionality; forward compatibility requires old-reader unknown-field tolerance"))
         elif b is None:
-            changes.append(SchemaChange(name, "REMOVED", True, False,
-                                        "new readers may no longer accept old fields"))
+            new_accepts_unknown = new.unknown_field_policy in {"IGNORE", "PRESERVE"}
+            changes.append(SchemaChange(name, "REMOVED", new_accepts_unknown, not a.required,
+                                        "new-reader tolerance and old-reader requiredness determine direction"))
         elif a != b:
             ok = (a.data_type == b.data_type and a.nullable == b.nullable
                   and a.unit == b.unit and a.semantic_role == b.semantic_role)
