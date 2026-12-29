@@ -123,7 +123,11 @@ See [DATABASE-INTEROPERABILITY.md](DATABASE-INTEROPERABILITY.md) for storage fam
 
 [python/conversion_verification.py](python/conversion_verification.py) provides deterministic round-trip and semantic-invariant helpers. It does not execute arbitrary converter plugins or connect to external systems. Conversion outputs must pass validation before acceptance.
 
-## 15. Rollout
+## 15. Specialized format conversion
+
+See [FORMAT-CONVERTER-ROADMAP.md](FORMAT-CONVERTER-ROADMAP.md) and [conversion-registry.example.json](conversion-registry.example.json) for specialized converter priorities and declared loss profiles. The route planner in [python/conversion_registry.py](python/conversion_registry.py) selects only READY converters, respects required semantic dimensions and allowed loss classes, and does not execute them. PLANNED entries are never selectable.
+
+## 16. Rollout
 
 1. Approve contracts, registry schema, and policy vocabulary.
 2. Integrate behind the existing state-machine host interface.
