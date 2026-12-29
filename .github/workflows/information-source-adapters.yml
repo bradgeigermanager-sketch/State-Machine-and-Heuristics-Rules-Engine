@@ -24,8 +24,14 @@ jobs:
       - name: Validate example registries
         run: |
           python -m json.tool modules/information-source-adapters/source-registry.example.json > /dev/null
-          python -m json.tool modules/information-source-adapters/data-format-registry.example.json > /dev/null\n          python -m json.tool modules/information-source-adapters/schema-registry.schema.json > /dev/null\n          python -m json.tool modules/information-source-adapters/schema-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/data-format-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/schema-registry.schema.json > /dev/null
+          python -m json.tool modules/information-source-adapters/schema-registry.example.json > /dev/null
       - name: Run deterministic tests
         env:
           PYTHONPATH: modules/information-source-adapters/python
-        run: python -m unittest discover -s modules/information-source-adapters/tests -v\n      - name: Run schema and conversion tests\n        env:\n          PYTHONPATH: modules/information-source-adapters/python\n        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_schema_interop.py' -v
+        run: python -m unittest discover -s modules/information-source-adapters/tests -v
+      - name: Run schema and conversion tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_schema_interop.py' -v
