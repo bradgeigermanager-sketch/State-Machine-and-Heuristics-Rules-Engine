@@ -107,7 +107,8 @@ def evaluate_reassessment(assessment: Mapping[str, Any],
 
     old_context = assessment.get("context_snapshot", {})
     new_context = assessment.get("current_context", {})
-    if isinstance(old_context, dict) and isinstance(new_context, dict):
+    # No context comparison supplied is distinct from an incomplete comparison.
+    if isinstance(old_context, dict) and isinstance(new_context, dict) and (old_context or new_context):
         for key in sorted(invalidating_keys):
             if key in old_context and key in new_context and old_context[key] != new_context[key]:
                 triggers.append({"trigger": "CONTEXT_CHANGED:" + key,
