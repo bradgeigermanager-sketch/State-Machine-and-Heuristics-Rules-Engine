@@ -1,0 +1,247 @@
+{
+  "tree_id": "border.primary-secondary-inspection-process",
+  "version": "0.1.0",
+  "status": "illustrative_not_authoritative",
+  "title": "Primary and secondary inspection process integrity",
+  "purpose": "Route procedural review questions about scope, referral, safeguards, and disposition without determining legal eligibility or directing enforcement.",
+  "jurisdiction": "Must be established for each instance; legal references require current jurisdiction-specific review",
+  "entry_node": "Q_CONTEXT",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_CONTEXT",
+      "kind": "applicability",
+      "question": "Is the encounter context, location, time, subject, and stated purpose sufficiently established?",
+      "scope": [
+        "subject",
+        "location",
+        "time",
+        "encounter",
+        "purpose"
+      ],
+      "evidence_requirements": [
+        "event record",
+        "source provenance",
+        "scope and limitations"
+      ],
+      "prohibited_inferences": [
+        "Do not infer authority solely from location labels or agency identity."
+      ],
+      "outcomes": {
+        "YES": "Q_AUTHORITY",
+        "NO": "T_REVIEW",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_AUTHORITY",
+      "kind": "authority",
+      "question": "Has the specific legal authority and applicable standard for this context and proposed action been verified?",
+      "scope": [
+        "actor",
+        "action",
+        "location",
+        "time",
+        "jurisdiction"
+      ],
+      "evidence_requirements": [
+        "current primary legal authority",
+        "effective date",
+        "context match",
+        "qualified legal/policy review"
+      ],
+      "prohibited_inferences": [
+        "Do not generalize one border or checkpoint doctrine to another context."
+      ],
+      "outcomes": {
+        "YES": "Q_SCOPE",
+        "NO": "T_NO_ACTION",
+        "UNKNOWN": "T_LEGAL_REVIEW",
+        "CONFLICTING": "T_LEGAL_REVIEW",
+        "NOT_APPLICABLE": "T_LEGAL_REVIEW",
+        "NOT_ASSESSED": "T_LEGAL_REVIEW",
+        "UNAVAILABLE": "T_LEGAL_REVIEW",
+        "INCONCLUSIVE": "T_LEGAL_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_SCOPE",
+      "kind": "procedural",
+      "question": "Is the proposed inspection step within the verified purpose, scope, duration, and limits of that authority?",
+      "scope": [
+        "action",
+        "purpose",
+        "duration",
+        "subject"
+      ],
+      "evidence_requirements": [
+        "documented purpose",
+        "proposed step",
+        "scope limits",
+        "duration record"
+      ],
+      "prohibited_inferences": [
+        "A prior authorized step does not automatically authorize a more intrusive or different step."
+      ],
+      "outcomes": {
+        "YES": "Q_REFERRAL_BASIS",
+        "NO": "T_NO_ACTION",
+        "UNKNOWN": "T_LEGAL_REVIEW",
+        "CONFLICTING": "T_LEGAL_REVIEW",
+        "NOT_APPLICABLE": "T_LEGAL_REVIEW",
+        "NOT_ASSESSED": "T_LEGAL_REVIEW",
+        "UNAVAILABLE": "T_LEGAL_REVIEW",
+        "INCONCLUSIVE": "T_LEGAL_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_REFERRAL_BASIS",
+      "kind": "evidentiary",
+      "question": "If secondary review is proposed, is its stated reason documented, attributable, relevant, and reviewable?",
+      "scope": [
+        "referral",
+        "evidence",
+        "subject",
+        "time"
+      ],
+      "evidence_requirements": [
+        "specific reason",
+        "source and provenance",
+        "limitations",
+        "contrary information"
+      ],
+      "prohibited_inferences": [
+        "Referral is not proof of wrongdoing.",
+        "A tool alert or database hit is not self-authenticating proof."
+      ],
+      "outcomes": {
+        "YES": "Q_ADDITIONAL_STEP",
+        "NO": "T_REFERRAL_REVIEW",
+        "UNKNOWN": "T_REFERRAL_REVIEW",
+        "CONFLICTING": "T_REFERRAL_REVIEW",
+        "NOT_APPLICABLE": "Q_ADDITIONAL_STEP",
+        "NOT_ASSESSED": "T_REFERRAL_REVIEW",
+        "UNAVAILABLE": "T_REFERRAL_REVIEW",
+        "INCONCLUSIVE": "T_REFERRAL_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_ADDITIONAL_STEP",
+      "kind": "authority",
+      "question": "Does each proposed additional examination or action have its own verified authority, scope, and required approval?",
+      "scope": [
+        "specific_action",
+        "actor",
+        "subject",
+        "location",
+        "time"
+      ],
+      "evidence_requirements": [
+        "action-specific authority",
+        "required approvals",
+        "scope and safeguards"
+      ],
+      "prohibited_inferences": [
+        "Authorization for referral does not automatically authorize every examination."
+      ],
+      "outcomes": {
+        "YES": "Q_SAFEGUARDS",
+        "NO": "T_NO_ACTION",
+        "UNKNOWN": "T_LEGAL_REVIEW",
+        "CONFLICTING": "T_LEGAL_REVIEW",
+        "NOT_APPLICABLE": "Q_SAFEGUARDS",
+        "NOT_ASSESSED": "T_LEGAL_REVIEW",
+        "UNAVAILABLE": "T_LEGAL_REVIEW",
+        "INCONCLUSIVE": "T_LEGAL_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_SAFEGUARDS",
+      "kind": "safety",
+      "question": "Have applicable medical, disability, language-access, child-safety, protection, privacy, and other procedural safeguards been assessed and addressed?",
+      "scope": [
+        "person",
+        "encounter",
+        "proposed_action"
+      ],
+      "evidence_requirements": [
+        "applicable safeguard checklist",
+        "referral or accommodation record",
+        "privacy controls"
+      ],
+      "prohibited_inferences": [
+        "No recorded need is not proof that no need exists."
+      ],
+      "outcomes": {
+        "YES": "T_HUMAN_DECISION",
+        "NO": "T_SAFEGUARD_REVIEW",
+        "UNKNOWN": "T_SAFEGUARD_REVIEW",
+        "CONFLICTING": "T_SAFEGUARD_REVIEW",
+        "NOT_APPLICABLE": "T_HUMAN_DECISION",
+        "NOT_ASSESSED": "T_SAFEGUARD_REVIEW",
+        "UNAVAILABLE": "T_SAFEGUARD_REVIEW",
+        "INCONCLUSIVE": "T_SAFEGUARD_REVIEW"
+      }
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Preserve the unresolved issue and route to the designated qualified reviewer."
+    },
+    {
+      "node_id": "T_LEGAL_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Preserve the unresolved issue and route to the designated qualified reviewer."
+    },
+    {
+      "node_id": "T_REFERRAL_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Preserve the unresolved issue and route to the designated qualified reviewer."
+    },
+    {
+      "node_id": "T_SAFEGUARD_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Preserve the unresolved issue and route to the designated qualified reviewer."
+    },
+    {
+      "node_id": "T_NO_ACTION",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_REASSESS",
+      "description": "Do not perform the proposed step on this tree's authority; seek a lawful alternative or qualified review."
+    },
+    {
+      "node_id": "T_HUMAN_DECISION",
+      "kind": "terminal",
+      "terminal_behavior": "HUMAN_DECISION_REQUIRED",
+      "description": "A legally responsible human decision-maker determines the lawful disposition and records the basis, evidence, limitations, and review routes."
+    }
+  ],
+  "governance": {
+    "legal_review_required": true,
+    "immutable_versions": true,
+    "automated_adverse_decisions": false
+  },
+  "limitations": [
+    "Not legal advice or operational enforcement guidance.",
+    "No legal threshold or eligibility determination is encoded.",
+    "Current law, jurisdiction, agency policy, and effective date must be verified before use."
+  ]
+}
