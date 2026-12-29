@@ -605,3 +605,8 @@ The current compiler does NOT:
 - perform formal model checking or fairness audits.
 
 These future capabilities require separate specifications, implementations, tests, and deployment approval. Documentation of a capability is not evidence that it exists.
+
+
+## Additional domain pack: wellbeing and symptom assessment
+
+The `domain-packs/WELLBEING-DECISION-TREES.md` catalog defines five illustrative, non-diagnostic trees covering acute safety, pain, stress/distress, sickness/systemic symptoms, and discomfort/environmental context. They structure human assessment; they do not diagnose, prescribe treatment, assess credibility, or make automated care decisions. Emergency screening precedes routine symptom characterization. Unresolved information routes to human review. Qualified clinical, accessibility, privacy, and local emergency-pathway review is required before operational use.
