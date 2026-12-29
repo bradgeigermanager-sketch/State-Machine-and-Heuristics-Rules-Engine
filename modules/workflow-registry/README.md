@@ -158,3 +158,12 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - `python/wellbeing_reassessment_workflow.py` records trigger, owner acknowledgment, outcome, and explicit deadline escalation events, and derives task status from event history.
 - `tests/test_wellbeing_reassessment_workflow.py` tests owner acknowledgment, outcome prerequisites, due-time handling, explicit escalation, duplicate prevention, and event-chain integrity.
 - Reassessment events do not change the underlying workflow state. Deadlines do not trigger automatic notifications or escalation; an actor must explicitly record escalation. The adapter does not authenticate actor identities.
+
+
+## Review assignment, workload, and accountability
+
+- `REVIEW-ACCOUNTABILITY-FRAMEWORK.md` documents the domain-neutral review lifecycle.
+- `python/review_accountability.py` records multi-reviewer assignments, backup activation by reassignment, acknowledgment, unavailability, deadline extensions, review outcomes, disputes, and independent verification in the append-only event stream.
+- `tests/test_review_accountability.py` covers backup activation, role separation, review thresholds, independent verification, disputes, extensions, and hash-chain integrity.
+- A backup cannot participate until explicitly reassigned. Role labels and approver references are caller-supplied assertions, not authenticated identity or authority. Notifications, staffing schedules, and automatic escalation are outside this adapter.
+- Review events do not change the underlying workflow state; independent verification is a recorded outcome, not proof of competence or truth.
