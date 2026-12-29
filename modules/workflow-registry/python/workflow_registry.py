@@ -171,7 +171,10 @@ def evaluate_transition(
             first_actor = actor_ref
         if second == "current_actor":
             second_actor = actor_ref
-        if first_actor and second_actor and first_actor == second_actor:
+        if not first_actor or not second_actor:
+            reasons.append(f"role identity is missing for separation check: {first}, {second}")
+            return GateResult("BLOCKED", tuple(reasons))
+        if first_actor == second_actor:
             reasons.append(f"role separation violated: {first} must differ from {second}")
             return GateResult("BLOCKED", tuple(reasons))
     for requirement in rule.evidence_requirements:
@@ -494,6 +497,7 @@ class WorkflowRegistry:
                     authorization = {
                         "scope": auth["scope"], "to_state": auth["to_state"],
                         "status": auth["status"], "expires_at": auth["expires_at"],
+                        "recipient_ref": auth["recipient_ref"],
                     }
             elif rule.requires_authorization:
                 authorization = None
