@@ -30,6 +30,14 @@ class TranslationWorkflowTests(unittest.TestCase):
         self.assertEqual(assessed(PlanStatus.BLOCKED).state, WorkflowState.BLOCKED)
         self.assertEqual(assessed(PlanStatus.NEEDS_EVIDENCE).state, WorkflowState.NEEDS_EVIDENCE)
 
+    def test_blocked_route_can_only_reenter_review_through_new_assessment(self):
+        blocked = assessed(PlanStatus.BLOCKED)
+        reassessed = record_assessment(blocked, plan(PlanStatus.READY),
+                                       "assessment:revised", "assessor:2",
+                                       ("evidence:route-change",))
+        self.assertEqual(reassessed.state, WorkflowState.READY_FOR_REVIEW)
+        self.assertEqual(len(reassessed.event_log), 3)
+
     def test_evidence_addition_requires_reassessment(self):
         record = assessed(PlanStatus.NEEDS_EVIDENCE)
         updated = record_additional_evidence(record, "evidence:new", "analyst:2", "event:evidence")
