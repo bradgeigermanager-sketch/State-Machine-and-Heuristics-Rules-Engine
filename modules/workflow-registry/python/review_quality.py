@@ -5,7 +5,9 @@ judgment. It stores structured observations and reports denominators and limits.
 """
 from __future__ import annotations
 from collections import Counter
-from dataclasses import dataclass, asdict\nimport json\nfrom workflow_registry import RegistryError, WorkflowRegistry
+from dataclasses import dataclass, asdict
+import json
+from workflow_registry import RegistryError, WorkflowRegistry
 from typing import Iterable
 
 OBSERVATION_TYPES = {
