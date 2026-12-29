@@ -102,3 +102,15 @@ def build_coverage_report(examples_dir, coverage_spec_path=None) -> dict:
         "is_validation": False,
         "is_competence_measure": False
     }
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--examples-dir", required=True)
+    parser.add_argument("--coverage-spec")
+    args = parser.parse_args()
+    print(json.dumps(build_coverage_report(args.examples_dir, args.coverage_spec), indent=2))
+
+
+if __name__ == "__main__":
+    main()
