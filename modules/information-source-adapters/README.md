@@ -11,10 +11,17 @@ This module supplies a shared adapter boundary for the research, fact-checking, 
 - [data-format-registry.example.json](data-format-registry.example.json): machine-readable format/database taxonomy and cautious source profiles.
 - [python/information_sources.py](python/information_sources.py): source/adapter registry planning, generic HTTPS JSON search, RSS/Atom.
 - [python/schema_interop.py](python/schema_interop.py): immutable schema versions, schema comparison, and semantic conversion-risk assessment.
+- [python/database_interop.py](python/database_interop.py): storage capability profiles and evidence-aware backend identification.
+- [python/schema_discovery.py](python/schema_discovery.py): conservative sample-based JSON and CSV schema discovery.
+- [python/conversion_verification.py](python/conversion_verification.py): round-trip checks and semantic invariants.
 - [schema-registry.schema.json](schema-registry.schema.json): JSON Schema for registry descriptors.
 - [schema-registry.example.json](schema-registry.example.json): illustrative versioned bibliographic record schema.
 - [CONVERSION-POLICY.md](CONVERSION-POLICY.md): conversion classes, semantic dimensions, validation gates, and state-machine lifecycle.
-- [tests/test_information_sources.py](tests/test_information_sources.py): deterministic tests using mock transports; no live network.
+- [DATABASE-INTEROPERABILITY.md](DATABASE-INTEROPERABILITY.md): database families, capability matching, backend evidence, and safe access gates.
+- [SCHEMA-DISCOVERY.md](SCHEMA-DISCOVERY.md): schema discovery, confidence, and drift handling.
+- [database-capability-registry.example.json](database-capability-registry.example.json): illustrative storage capability profiles.
+- [tests/test_information_sources.py](tests/test_information_sources.py): deterministic adapter tests using mock transports; no live network.
+- [tests/test_schema_interop.py](tests/test_schema_interop.py) and [tests/test_interoperability.py](tests/test_interoperability.py): schema, database, discovery, and conversion verification tests.
 
 ## Source families
 General web search (e.g. Brave Search API, Google Programmable Search Engine); scholarly indexes (Crossref, OpenAlex, PubMed/Europe PMC, arXiv); government/statistical APIs (U.S. Census and other agencies); repositories and package registries (GitHub/GitLab); knowledge graphs and authority files (Wikidata SPARQL); archives (Internet Archive and library archives); RSS/Atom and release feeds; bulk datasets (CSV, JSONL, XML, Parquet, geospatial, ZIP, object stores); and approved internal databases, document libraries, and enterprise search.
