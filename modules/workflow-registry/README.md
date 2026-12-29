@@ -9,7 +9,7 @@ Provide common workflow infrastructure for all repository domains. Domain module
 ## Contents
 
 - `UNIVERSAL-WORKFLOW-MODEL.md` — architecture, lifecycle, semantics, and integration contract.
-- `workflow-definition.example.json` — domain-neutral declarative definition.
+- `workflow-definition.example.json` — domain-neutral declarative definition.\n- `domain-packs/border-inspections/` — first multi-domain pack, mapping the border/travel reference into separate traveler, cargo, and agriculture workflows with explicit legal-source and effective-date safeguards.\n- `adapters/border_inspections_adapter.py` — draft domain definitions over the shared lifecycle.
 - `python/workflow_registry.py` — SQLite-backed reference registry and deterministic transition evaluator.
 - `tests/test_workflow_registry.py` — persistence, evidence, gate, authorization, and integrity tests.
 
