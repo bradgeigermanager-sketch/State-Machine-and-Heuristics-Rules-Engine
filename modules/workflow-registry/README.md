@@ -184,3 +184,8 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - `schemas/review-rubric.schema.json` and `examples/review-rubric.example.json` and `examples/review-benchmark-case.example.json` define and illustrate rubric and benchmark structures.
 - `tests/test_review_rubric_registry.py` covers immutability, versioning, approval separation, benchmark-reference hiding by default, domain/criterion binding, and integrity verification. `calculate_pairwise_agreement` reports raw agreement and two-rater Cohen's kappa while excluding unknown, conflicting, not-assessed, unavailable, inconclusive, and not-applicable states from agreement calculations.
 - Benchmark reference answers are not protected by the default read method; production access control must protect them. This reference implementation does not authenticate actors or establish truth of benchmark answers.
+
+
+## Cross-domain review benchmark collection
+
+The initial synthetic benchmark collection covers research evaluation, source verification, factual accuracy, logical reasoning, mathematical reasoning, workflow compliance, and uncertainty handling. Each domain has a separate versioned rubric and a paired synthetic case with criterion-level reference positions, rationale/evidence references, and limitations under `examples/review-benchmarks/`. Load the collection into a SQLite registry with `PYTHONPATH=modules/workflow-registry/python python -m review_benchmark_catalog --database /path/to/review-benchmarks.sqlite --examples-dir modules/workflow-registry/examples/review-benchmarks --actor-ref catalog-loader --created-at 2026-12-28T12:00:00Z`. The loader creates DRAFT records only; independent approval is a separate operation. See `REVIEW-BENCHMARK-CATALOG.md`.
