@@ -1,0 +1,142 @@
+{
+  "tree_id": "wellbeing.discomfort-environmental-context",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Discomfort, exposure, and environmental context assessment",
+  "purpose": "Evaluate discomfort in context, including possible injury or environmental exposure, duration, and impact, without presuming a medical or behavioral cause.",
+  "jurisdiction": "General educational framework; local emergency and clinical pathways must be verified",
+  "entry_node": "Q_DISCOMFORT_DANGER",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_DISCOMFORT_DANGER",
+      "kind": "safety_assessment",
+      "question": "Is discomfort associated with immediate danger, severe allergic reaction, breathing difficulty, fainting, major injury, severe heat/cold effects, or another emergency warning sign?",
+      "scope": "person,discomfort_episode,environment,now",
+      "evidence_requirements": [
+        "person's report",
+        "observed condition",
+        "environmental context"
+      ],
+      "outcomes": {
+        "YES": "T_EMERGENCY",
+        "NO": "Q_EXPOSURE",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "Q_EXPOSURE",
+      "kind": "safety_assessment",
+      "question": "Was there a possible injury, medication/substance exposure, chemical exposure, extreme temperature exposure, unsafe environment, or other identifiable recent change?",
+      "scope": "person,discomfort_episode,exposure,event_time",
+      "evidence_requirements": [
+        "exposure or injury account",
+        "product/substance details if known",
+        "time and duration"
+      ],
+      "outcomes": {
+        "YES": "T_PROMPT",
+        "NO": "Q_DISCOMFORT_IMPACT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer that an exposure is harmless because symptoms are initially mild or delayed.",
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "Q_DISCOMFORT_IMPACT",
+      "kind": "safety_assessment",
+      "question": "Does the discomfort persist, recur, worsen, disrupt sleep or daily function, or remain unexplained to the person?",
+      "scope": "person,discomfort_episode,time_course,function",
+      "evidence_requirements": [
+        "duration and recurrence",
+        "functional impact",
+        "person's own explanation or uncertainty"
+      ],
+      "outcomes": {
+        "YES": "T_ROUTINE",
+        "NO": "T_SUPPORT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "T_EMERGENCY",
+      "kind": "terminal",
+      "terminal_behavior": "EMERGENCY_SERVICES_NOW",
+      "description": "Seek local emergency assistance now. For suspected poisoning or hazardous exposure, contact the appropriate local poison or emergency service; do not wait for symptoms to progress."
+    },
+    {
+      "node_id": "T_PROMPT",
+      "kind": "terminal",
+      "terminal_behavior": "PROMPT_HUMAN_ASSESSMENT",
+      "description": "Seek prompt professional assessment or appropriate exposure-specific advice; preserve available details about the event and substance without delaying care."
+    },
+    {
+      "node_id": "T_ROUTINE",
+      "kind": "terminal",
+      "terminal_behavior": "ROUTINE_HUMAN_ASSESSMENT",
+      "description": "Arrange routine assessment if discomfort persists, recurs, worsens, or affects function."
+    },
+    {
+      "node_id": "T_SUPPORT",
+      "kind": "terminal",
+      "terminal_behavior": "SUPPORT_AND_REASSESS",
+      "description": "Ask what environmental or practical changes may help and agree on reassessment. This route does not establish that the cause is harmless."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Cause, exposure, or safety status is unknown or not assessed. Obtain qualified human assessment and do not assume the absence of risk."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "immutable_versions": true,
+    "change_requires_regression_tests": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, substitute for professional assessment, or treatment plan.",
+    "Use current local emergency guidance. If a person appears to be in immediate danger, seek emergency help rather than completing the tree.",
+    "Questions are prompts for human assessment; answers may be self-reported, observed, or unavailable and must retain provenance.",
+    "The trees do not establish cause, severity, prognosis, contagiousness, fitness for work, or treatment.",
+    "Clinical review, accessibility review, privacy review, and jurisdiction-specific adaptation are required before operational use."
+  ]
+}
