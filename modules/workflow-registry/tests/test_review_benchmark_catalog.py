@@ -20,6 +20,7 @@ class CrossDomainBenchmarkCatalogTests(unittest.TestCase):
    item=self.registry.get_benchmark_case(case["case_ref"])
    self.assertEqual("DRAFT",item["status"])
    self.assertNotIn("reference_answers",item["payload"])
+   self.assertNotIn("benchmark_metadata",item["payload"])
    full=self.registry.get_benchmark_case(case["case_ref"],include_reference=True)
    rubric=self.registry.get_rubric(full["payload"]["rubric_ref"],full["payload"]["rubric_version"])
    self.assertEqual(rubric["payload"]["domain_ref"],full["payload"]["domain_ref"])
