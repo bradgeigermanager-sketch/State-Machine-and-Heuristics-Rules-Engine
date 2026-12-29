@@ -9,7 +9,7 @@ This module supplies a shared adapter boundary for the research, fact-checking, 
 - [source-registry.example.json](source-registry.example.json): illustrative provider/source registrations; none are automatically approved.
 - [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md): format taxonomy, database/storage types, source-family mapping, preservation, ingestion, and selection tests.
 - [data-format-registry.example.json](data-format-registry.example.json): machine-readable format/database taxonomy and cautious source profiles.
-- [python/information_sources.py](python/information_sources.py): registry planning, generic HTTPS JSON search, RSS/Atom, normalized outcomes.
+- [python/information_sources.py](python/information_sources.py): source/adapter registry planning, generic HTTPS JSON search, RSS/Atom.\n- [python/schema_interop.py](python/schema_interop.py): immutable schema versions, schema comparison, and semantic conversion-risk assessment.\n- [schema-registry.schema.json](schema-registry.schema.json): JSON Schema for registry descriptors.\n- [schema-registry.example.json](schema-registry.example.json): illustrative versioned bibliographic record schema.\n- [CONVERSION-POLICY.md](CONVERSION-POLICY.md): conversion classes, semantic dimensions, validation gates, and state-machine lifecycle.
 - [tests/test_information_sources.py](tests/test_information_sources.py): deterministic tests using mock transports; no live network.
 
 ## Source families
