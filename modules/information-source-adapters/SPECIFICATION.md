@@ -141,3 +141,8 @@ See [STORAGE-ENCODING-ARCHITECTURE.md](STORAGE-ENCODING-ARCHITECTURE.md) for the
 6. Add persistent provenance/lineage storage.
 7. Add scheduled retrieval only after rate limits, corrections, retention, cancellation, and audit are implemented.
 8. Enable further providers only after current terms, schema, and tests are reviewed.
+
+
+## Storage translation and equivalence
+
+See [STORAGE-EQUIVALENCE-MODEL.md](STORAGE-EQUIVALENCE-MODEL.md) for independent equivalence dimensions, bounded claim statuses, translation records, and cross-format/database examples. A successful byte comparison does not establish semantic or operational equivalence; a semantic mapping does not establish byte or physical identity. The reference validator is `python/equivalence_model.py` and is exercised by `tests/test_equivalence_model.py`. This is a claim-validation framework, not an automated certification engine.
