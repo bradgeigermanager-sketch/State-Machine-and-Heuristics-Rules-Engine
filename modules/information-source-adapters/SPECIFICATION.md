@@ -115,7 +115,15 @@ Downstream modules consume normalized envelopes and provenance references, not p
 
 See [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md) for the format taxonomy, database/storage families, source-family mapping, preservation architecture, ingestion patterns, and format-selection tests. See [data-format-registry.example.json](data-format-registry.example.json) for an illustrative machine-readable registry. Provider backend technologies MUST remain `unknown` unless verified by evidence; exposed serialization does not reveal internal storage.
 
-## 12. Schema and conversion interoperability\n\nSee [CONVERSION-POLICY.md](CONVERSION-POLICY.md) for immutable schema-versioning, directional compatibility, semantic conversion classes, validation gates, and state-machine lifecycle. The reference primitives are in [python/schema_interop.py](python/schema_interop.py). They assess declared metadata only; they do not parse or convert payloads, execute code, or authorize access. Schema descriptors are validated against [schema-registry.schema.json](schema-registry.schema.json).\n\n## 13. Rollout
+## 12. Schema and conversion interoperability\n\nSee [CONVERSION-POLICY.md](CONVERSION-POLICY.md) for immutable schema-versioning, directional compatibility, semantic conversion classes, validation gates, and state-machine lifecycle. The reference primitives are in [python/schema_interop.py](python/schema_interop.py). They assess declared metadata only; they do not parse or convert payloads, execute code, or authorize access. Schema descriptors are validated against [schema-registry.schema.json](schema-registry.schema.json).\n\n## 13. Database interoperability and schema discovery
+
+See [DATABASE-INTEROPERABILITY.md](DATABASE-INTEROPERABILITY.md) for storage families, capability matching, backend identification evidence, and safe connection gates. See [SCHEMA-DISCOVERY.md](SCHEMA-DISCOVERY.md) for sample-based discovery, confidence limits, and drift states. Reference implementations are in [python/database_interop.py](python/database_interop.py) and [python/schema_discovery.py](python/schema_discovery.py). Discovery remains provisional and does not change authoritative schemas.
+
+## 14. Conversion verification
+
+[python/conversion_verification.py](python/conversion_verification.py) provides deterministic round-trip and semantic-invariant helpers. It does not execute arbitrary converter plugins or connect to external systems. Conversion outputs must pass validation before acceptance.
+
+## 15. Rollout
 
 1. Approve contracts, registry schema, and policy vocabulary.
 2. Integrate behind the existing state-machine host interface.
