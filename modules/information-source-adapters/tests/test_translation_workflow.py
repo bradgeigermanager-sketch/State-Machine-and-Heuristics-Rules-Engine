@@ -2,7 +2,7 @@ import unittest
 
 from translation_planner import PlanStatus, TranslationPlan
 from translation_workflow import (
-    WorkflowError, WorkflowState, authorize_workflow, cancel_workflow,
+    AssessmentFinding, FindingStatus, WorkflowError, WorkflowState, authorize_workflow, cancel_workflow,
     create_workflow, record_additional_evidence, record_assessment,
     record_execution_result, record_execution_start, record_verification,
 )
@@ -25,6 +25,37 @@ class TranslationWorkflowTests(unittest.TestCase):
         record = assessed()
         self.assertEqual(record.state, WorkflowState.READY_FOR_REVIEW)
         self.assertIsNone(record.authorization_ref)
+
+    def test_contradictory_finding_overrides_ready_assessment(self):
+        finding = AssessmentFinding("rows", "snapshot S1", FindingStatus.CONTRADICTS,
+                                    "evidence:contradiction")
+        record = record_assessment(create_workflow("wf-c", "requester:1"),
+                                   plan(), "assessment:c", "assessor:1",
+                                   findings=(finding,))
+        self.assertEqual(record.state, WorkflowState.BLOCKED)
+        self.assertEqual(record.plan_status, PlanStatus.BLOCKED)
+
+    def test_inconclusive_finding_requires_more_evidence(self):
+        finding = AssessmentFinding("rows", "snapshot S1", FindingStatus.INCONCLUSIVE,
+                                    "evidence:uncertain")
+        record = record_assessment(create_workflow("wf-u", "requester:1"),
+                                   plan(), "assessment:u", "assessor:1",
+                                   findings=(finding,))
+        self.assertEqual(record.state, WorkflowState.NEEDS_EVIDENCE)
+
+    def test_finding_scope_must_match_exact_assessment_scope(self):
+        finding = AssessmentFinding("rows", "different snapshot", FindingStatus.SUPPORTS,
+                                    "evidence:scope")
+        with self.assertRaises(WorkflowError):
+            record_assessment(create_workflow("wf-s", "requester:1"),
+                              plan(), "assessment:s", "assessor:1", findings=(finding,))
+
+    def test_finding_must_refer_to_requested_property(self):
+        finding = AssessmentFinding("unrequested", "snapshot S1", FindingStatus.CONTRADICTS,
+                                    "evidence:scope")
+        with self.assertRaises(WorkflowError):
+            record_assessment(create_workflow("wf-p", "requester:1"),
+                              plan(), "assessment:p", "assessor:1", findings=(finding,))
 
     def test_blocked_and_needs_evidence_states(self):
         self.assertEqual(assessed(PlanStatus.BLOCKED).state, WorkflowState.BLOCKED)
