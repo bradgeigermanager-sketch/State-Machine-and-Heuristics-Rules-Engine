@@ -140,3 +140,13 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - Conflicting `SUPPORTS` and `CONTRADICTS` dispositions for the same episode and proposition require human review. The engine does not resolve the conflict.
 - Measurements are only treated as context-comparable when unit, method, instrument, and stated conditions match. Changed context is not treated as a trend.
 - Change classifications are review prompts only. They do not establish onset, resolution, causation, clinical significance, urgency, diagnosis, or treatment.
+
+
+## Wellbeing information freshness and reassessment policy
+
+- `WELLBEING-REASSESSMENT-POLICY.md` defines explicit freshness semantics and reassessment trigger handling.
+- `schemas/wellbeing-reassessment-policy.schema.json` defines a versioned policy contract; `examples/wellbeing-reassessment-policy.example.json` contains synthetic durations only, not clinical recommendations.
+- `python/wellbeing_reassessment.py` validates policies, evaluates item freshness, and matches change events/context changes to configured mandatory or optional triggers.
+- Missing verification times, unknown information types, missing context, and invalid timestamps remain explicit review states. Stale information is preserved rather than deleted or treated as false.
+- No policy trigger does not certify an assessment. The evaluator makes no diagnosis, urgency, risk score, treatment recommendation, or clinical disposition.
+- `tests/test_wellbeing_reassessment.py` covers freshness boundaries, unknowns, trigger priority, and context invalidation.
