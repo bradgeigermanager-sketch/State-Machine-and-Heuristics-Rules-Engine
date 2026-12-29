@@ -32,3 +32,16 @@ Temporal order, co-occurrence, a changed measurement, or a response after interv
 ## Validation boundary
 
 The code checks record differences and history-reference structure. It does not verify clinical validity, authenticate sources, prove immutability, calculate severity, determine resolution, or replace a qualified review. All use requires appropriate clinical, privacy, accessibility, security, and local governance.
+
+
+## Change detection and reassessment classification
+
+The longitudinal module also classifies record changes without claiming that the underlying condition changed:
+- Information collected after an assessment about an event timestamped before it is classified as newly obtained information about an earlier event.
+- Explicit correction, addendum, and retraction labels are preserved as source-declared relationships and routed to human review; the engine does not decide which account is true.
+- Conflicting SUPPORTS and CONTRADICTS dispositions for the same episode/proposition are flagged for human review, not reconciled automatically.
+- Measurements with different units, methods, instruments, or stated conditions are not treated as a like-for-like trend.
+- Changed contributor records are contextual changes, not causal findings.
+- Reuse of an evidence ID with changed content is an immutability/versioning concern; corrections should be new evidence records with explicit relation metadata.
+
+No universal reassessment interval is imposed. Freshness policy must be separately versioned for its purpose and data type. A change flag is a review prompt, not a clinical disposition.
