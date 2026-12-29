@@ -78,6 +78,17 @@ class WellbeingReassessmentWorkflowTests(unittest.TestCase):
         self.assertEqual("ESCALATED", status["state"])
         self.assertTrue(self.registry.verify_event_chain("wf"))
 
+    def test_acknowledgment_cannot_precede_trigger(self):
+        with self.assertRaises(RegistryError):
+            self.adapter.acknowledge("wf", "rr1", "ack-early", "reviewer",
+                                     "2026-01-01T11:59:00Z")
+
+    def test_outcome_cannot_precede_acknowledgment(self):
+        self.adapter.acknowledge("wf", "rr1", "ack1", "reviewer", NOW)
+        with self.assertRaises(RegistryError):
+            self.adapter.record_outcome("wf", "rr1", "out-early", "reviewer",
+                                        "2026-01-01T11:59:00Z", "UNABLE_TO_COMPLETE")
+
     def test_unknown_outcome_is_rejected(self):
         self.adapter.acknowledge("wf", "rr1", "ack1", "reviewer", NOW)
         with self.assertRaises(RegistryError):
