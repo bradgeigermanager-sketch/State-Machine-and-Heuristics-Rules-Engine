@@ -1,0 +1,136 @@
+{
+  "registry_version": "1.0.0-draft",
+  "status": "illustrative_capability_taxonomy",
+  "profiles": [
+    {
+      "profile_id": "relational_sql",
+      "family": "relational_sql",
+      "technologies": [
+        "PostgreSQL",
+        "MySQL",
+        "MariaDB",
+        "SQLite",
+        "SQL Server",
+        "Oracle"
+      ],
+      "capabilities": [
+        "transactions",
+        "constraints",
+        "joins",
+        "parameterized_queries",
+        "snapshot_reads"
+      ]
+    },
+    {
+      "profile_id": "document",
+      "family": "document",
+      "technologies": [
+        "MongoDB",
+        "CouchDB",
+        "Firestore"
+      ],
+      "capabilities": [
+        "document_queries",
+        "nested_records",
+        "key_lookup"
+      ]
+    },
+    {
+      "profile_id": "property_graph",
+      "family": "property_graph",
+      "technologies": [
+        "Neo4j",
+        "JanusGraph",
+        "Neptune"
+      ],
+      "capabilities": [
+        "graph_traversal",
+        "relationship_queries"
+      ]
+    },
+    {
+      "profile_id": "rdf_store",
+      "family": "rdf_triple_quad",
+      "technologies": [
+        "Jena/Fuseki",
+        "GraphDB",
+        "Virtuoso",
+        "RDF4J"
+      ],
+      "capabilities": [
+        "sparql",
+        "named_graphs",
+        "rdf_terms"
+      ]
+    },
+    {
+      "profile_id": "search_index",
+      "family": "search_index",
+      "technologies": [
+        "Elasticsearch",
+        "OpenSearch",
+        "Solr",
+        "Meilisearch"
+      ],
+      "capabilities": [
+        "full_text",
+        "relevance_ranking",
+        "facets"
+      ]
+    },
+    {
+      "profile_id": "object_storage",
+      "family": "object_storage",
+      "technologies": [
+        "S3-compatible",
+        "Azure Blob",
+        "Google Cloud Storage"
+      ],
+      "capabilities": [
+        "object_get",
+        "object_put",
+        "versioning",
+        "immutable_artifacts"
+      ]
+    },
+    {
+      "profile_id": "warehouse",
+      "family": "analytical_warehouse",
+      "technologies": [
+        "BigQuery",
+        "Snowflake",
+        "Redshift",
+        "Synapse"
+      ],
+      "capabilities": [
+        "analytical_scan",
+        "columnar_query",
+        "aggregations"
+      ]
+    },
+    {
+      "profile_id": "vector",
+      "family": "vector",
+      "technologies": [
+        "pgvector",
+        "Milvus",
+        "Qdrant",
+        "Weaviate",
+        "Pinecone"
+      ],
+      "capabilities": [
+        "vector_similarity",
+        "metadata_filter"
+      ]
+    }
+  ],
+  "backend_identification_policy": {
+    "default": "UNKNOWN",
+    "strong_evidence": [
+      "official_declaration",
+      "authenticated_server_handshake",
+      "verified_connection_metadata"
+    ],
+    "indirect_hints_are_not_identification": true
+  }
+}

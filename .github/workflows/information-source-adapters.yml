@@ -1,0 +1,108 @@
+name: Information source adapters
+
+on:
+  push:
+    branches: ["draft/search-and-information-source-adapters-v1"]
+    paths:
+      - "modules/information-source-adapters/**"
+      - "modules/workflow-registry/**"
+      - ".github/workflows/information-source-adapters.yml"
+  pull_request:
+    paths:
+      - "modules/information-source-adapters/**"
+      - "modules/workflow-registry/**"
+      - ".github/workflows/information-source-adapters.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile reference implementation
+        run: python -m py_compile modules/information-source-adapters/python/information_sources.py modules/information-source-adapters/python/schema_interop.py modules/information-source-adapters/python/database_interop.py modules/information-source-adapters/python/schema_discovery.py modules/information-source-adapters/python/conversion_verification.py modules/information-source-adapters/python/conversion_registry.py modules/information-source-adapters/python/storage_encoding.py modules/information-source-adapters/python/equivalence_model.py modules/information-source-adapters/python/translation_planner.py modules/information-source-adapters/python/translation_workflow.py modules/information-source-adapters/python/translation_requirements.py modules/workflow-registry/python/decision_tree_compiler.py modules/workflow-registry/python/multi_path_workflow.py modules/workflow-registry/python/wellbeing_assessment_model.py modules/workflow-registry/python/wellbeing_longitudinal.py
+      - name: Validate example registries and decision trees
+        run: |
+          python -m json.tool modules/information-source-adapters/source-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/data-format-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/schema-registry.schema.json > /dev/null
+          python -m json.tool modules/information-source-adapters/schema-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/database-capability-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/conversion-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/storage-encoding-registry.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/storage-translation-matrix.example.json > /dev/null
+          python -m json.tool modules/information-source-adapters/translation-workflow.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/domain-packs/border-arrival-decision-tree.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/domain-packs/border-primary-secondary-inspection.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/schemas/wellbeing-assessment.schema.json > /dev/null
+          python -m json.tool modules/workflow-registry/schemas/wellbeing-assessment-history.schema.json > /dev/null
+          python -m json.tool modules/workflow-registry/examples/wellbeing-assessment-history.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/examples/wellbeing-assessment.example.json > /dev/null
+          for file in modules/workflow-registry/domain-packs/{acute-safety-screen,pain-assessment,stress-distress-assessment,sickness-systemic-symptoms,discomfort-environmental-context,contributing-context,severity-and-visibility,cumulative-symptom-burden,delayed-onset-and-change,evidence-type-and-findings,intervention-response}.example.json; do python -m json.tool "$file" > /dev/null; done
+      - name: Run deterministic tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -v
+      - name: Run schema and conversion tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_schema_interop.py' -v
+      - name: Run database, discovery, and round-trip tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_interoperability.py' -v
+      - name: Run converter registry tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_conversion_registry.py' -v
+      - name: Run storage encoding tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_storage_encoding.py' -v
+      - name: Run storage translation planner tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_translation_planner.py' -v
+      - name: Run translation requirements compiler tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_translation_requirements.py' -v
+      - name: Run governed translation workflow tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_translation_workflow.py' -v
+      - name: Run storage equivalence tests
+        env:
+          PYTHONPATH: modules/information-source-adapters/python
+        run: python -m unittest discover -s modules/information-source-adapters/tests -p 'test_equivalence_model.py' -v
+      - name: Run decision tree compiler tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_decision_tree_compiler.py' -v
+      - name: Run multi-path workflow tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_multi_path_workflow.py' -v
+      - name: Run wellbeing decision tree tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_wellbeing_decision_trees.py' -v
+      - name: Run cross-cutting wellbeing tree tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_wellbeing_crosscutting_trees.py' -v
+      - name: Run wellbeing assessment model tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_wellbeing_assessment_model.py' -v
+      - name: Run wellbeing longitudinal comparison tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_wellbeing_longitudinal.py' -v
+
+      - name: Run wellbeing reassessment policy tests
+        env:
+          PYTHONPATH: modules/workflow-registry/python
+        run: python -m unittest discover -s modules/workflow-registry/tests -p 'test_wellbeing_reassessment.py' -v

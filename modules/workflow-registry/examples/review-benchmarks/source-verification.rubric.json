@@ -1,0 +1,38 @@
+{
+  "rubric_ref": "rubric:source-verification",
+  "version": "1.0.0",
+  "domain_ref": "domain:source-verification",
+  "title": "Source verification benchmark rubric (illustrative)",
+  "source_refs": [
+    "source:synthetic-benchmark-design-v1"
+  ],
+  "criteria": [
+    {
+      "criterion_ref": "identity-provenance",
+      "description": "Can the source identity and provenance be traced?",
+      "response_type": "EVIDENCE_CHECK",
+      "applicability": {
+        "when": "A source is cited or relied upon.",
+        "otherwise": "INDETERMINATE if no source artifact or metadata is available."
+      }
+    },
+    {
+      "criterion_ref": "claim-location",
+      "description": "Does the cited source passage directly support the specific claim?",
+      "response_type": "EVIDENCE_CHECK",
+      "applicability": {
+        "when": "A claim is attributed to a source.",
+        "otherwise": "NOT_APPLICABLE only when no source-based claim is made."
+      }
+    },
+    {
+      "criterion_ref": "version-context",
+      "description": "Are date, version, jurisdiction, and context relevant to the claim checked?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "The claim may vary over time, version, or jurisdiction.",
+        "otherwise": "INDETERMINATE when those attributes cannot be established."
+      }
+    }
+  ]
+}

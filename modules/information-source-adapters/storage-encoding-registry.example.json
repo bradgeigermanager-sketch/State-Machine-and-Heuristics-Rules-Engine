@@ -1,0 +1,412 @@
+{
+  "registry_version": "1.0.0-draft",
+  "status": "taxonomy_and_evidence_model_not_raw_device_decoder",
+  "layer_order": [
+    "semantic",
+    "serialization",
+    "database",
+    "filesystem",
+    "block_device",
+    "media",
+    "transport",
+    "memory"
+  ],
+  "evidence_grades": [
+    "DIRECT_OBSERVATION",
+    "DOCUMENTED_CONFIGURATION",
+    "DECLARED_BY_PROVIDER",
+    "INFERRED",
+    "UNKNOWN",
+    "CONFLICTING"
+  ],
+  "block_device_profiles": [
+    {
+      "id": "logical-512",
+      "logical_sector_bytes": 512,
+      "physical_sector_bytes": null,
+      "status": "illustrative_common_pattern",
+      "evidence_grade": "UNKNOWN"
+    },
+    {
+      "id": "512e",
+      "logical_sector_bytes": 512,
+      "physical_sector_bytes": 4096,
+      "status": "illustrative_common_pattern",
+      "evidence_grade": "UNKNOWN"
+    },
+    {
+      "id": "4kn",
+      "logical_sector_bytes": 4096,
+      "physical_sector_bytes": 4096,
+      "status": "illustrative_common_pattern",
+      "evidence_grade": "UNKNOWN"
+    }
+  ],
+  "filesystem_families": [
+    {
+      "id": "fat",
+      "examples": [
+        "FAT12",
+        "FAT16",
+        "FAT32"
+      ],
+      "allocation_model": "allocation_table_and_clusters"
+    },
+    {
+      "id": "exfat",
+      "examples": [
+        "exFAT"
+      ],
+      "allocation_model": "allocation_bitmap_and_clusters"
+    },
+    {
+      "id": "ntfs",
+      "examples": [
+        "NTFS"
+      ],
+      "allocation_model": "MFT_records_and_data_runs"
+    },
+    {
+      "id": "refs",
+      "examples": [
+        "ReFS"
+      ],
+      "allocation_model": "tree_metadata_and_extents"
+    },
+    {
+      "id": "ext",
+      "examples": [
+        "ext2",
+        "ext3",
+        "ext4"
+      ],
+      "allocation_model": "block_groups_inodes_and_extents"
+    },
+    {
+      "id": "xfs",
+      "examples": [
+        "XFS"
+      ],
+      "allocation_model": "allocation_groups_and_extents"
+    },
+    {
+      "id": "btrfs",
+      "examples": [
+        "Btrfs"
+      ],
+      "allocation_model": "copy_on_write_trees_and_extents"
+    },
+    {
+      "id": "zfs",
+      "examples": [
+        "OpenZFS"
+      ],
+      "allocation_model": "copy_on_write_pooled_blocks"
+    },
+    {
+      "id": "apfs",
+      "examples": [
+        "APFS"
+      ],
+      "allocation_model": "copy_on_write_container_and_extents"
+    },
+    {
+      "id": "hfsplus",
+      "examples": [
+        "HFS+"
+      ],
+      "allocation_model": "catalog_and_extents_btrees"
+    },
+    {
+      "id": "ufs",
+      "examples": [
+        "UFS",
+        "FFS"
+      ],
+      "allocation_model": "cylinder_groups_and_inodes"
+    },
+    {
+      "id": "f2fs",
+      "examples": [
+        "F2FS"
+      ],
+      "allocation_model": "log_structured_flash_segments"
+    },
+    {
+      "id": "optical",
+      "examples": [
+        "ISO 9660",
+        "UDF"
+      ],
+      "allocation_model": "volume_descriptors_and_extents"
+    },
+    {
+      "id": "network",
+      "examples": [
+        "NFS",
+        "SMB"
+      ],
+      "allocation_model": "remote_namespace"
+    },
+    {
+      "id": "object",
+      "examples": [
+        "S3-compatible",
+        "Azure Blob",
+        "Google Cloud Storage"
+      ],
+      "allocation_model": "object_keys_and_versions"
+    }
+  ],
+  "database_storage_profiles": [
+    {
+      "family": "relational",
+      "examples": [
+        "PostgreSQL",
+        "InnoDB",
+        "SQLite",
+        "SQL Server",
+        "Oracle"
+      ],
+      "common_patterns": [
+        "heap_or_clustered_rows",
+        "btree_indexes",
+        "pages_extents",
+        "transaction_logs"
+      ],
+      "physical_layout": "engine_version_and_configuration_specific"
+    },
+    {
+      "family": "document",
+      "examples": [
+        "MongoDB WiredTiger",
+        "CouchDB"
+      ],
+      "common_patterns": [
+        "document_store",
+        "btree_or_append_oriented_structures",
+        "journal_or_revision_metadata"
+      ],
+      "physical_layout": "engine_version_specific"
+    },
+    {
+      "family": "key_value_lsm",
+      "examples": [
+        "Redis",
+        "RocksDB",
+        "LevelDB"
+      ],
+      "common_patterns": [
+        "memory_structures",
+        "RDB_or_AOF",
+        "WAL",
+        "SSTables",
+        "compaction"
+      ],
+      "physical_layout": "engine_and_persistence_mode_specific"
+    },
+    {
+      "family": "wide_column",
+      "examples": [
+        "Cassandra",
+        "ScyllaDB",
+        "HBase",
+        "Bigtable"
+      ],
+      "common_patterns": [
+        "partitioned_rows",
+        "memtables",
+        "SSTables_or_HFiles",
+        "commit_logs",
+        "compaction"
+      ],
+      "physical_layout": "product_and_version_specific"
+    },
+    {
+      "family": "property_graph",
+      "examples": [
+        "Neo4j"
+      ],
+      "common_patterns": [
+        "node_relationship_property_records",
+        "indexes",
+        "transaction_logs"
+      ],
+      "physical_layout": "engine_version_specific"
+    },
+    {
+      "family": "rdf",
+      "examples": [
+        "Jena",
+        "GraphDB",
+        "Virtuoso",
+        "RDF4J"
+      ],
+      "common_patterns": [
+        "triple_quad_indexes",
+        "term_dictionaries",
+        "named_graph_metadata"
+      ],
+      "physical_layout": "vendor_specific"
+    },
+    {
+      "family": "search",
+      "examples": [
+        "Elasticsearch",
+        "OpenSearch",
+        "Solr"
+      ],
+      "common_patterns": [
+        "Lucene_segments",
+        "translogs",
+        "commit_points",
+        "segment_merges"
+      ],
+      "physical_layout": "engine_version_specific"
+    },
+    {
+      "family": "time_series",
+      "examples": [
+        "InfluxDB",
+        "TimescaleDB",
+        "Prometheus"
+      ],
+      "common_patterns": [
+        "time_partitioned_chunks",
+        "blocks",
+        "series_indexes",
+        "retention_compaction"
+      ],
+      "physical_layout": "engine_version_specific"
+    },
+    {
+      "family": "warehouse_lakehouse",
+      "examples": [
+        "BigQuery",
+        "Snowflake",
+        "Redshift",
+        "Iceberg",
+        "Delta Lake",
+        "Hudi"
+      ],
+      "common_patterns": [
+        "columnar_files",
+        "manifests",
+        "snapshots",
+        "transaction_logs"
+      ],
+      "physical_layout": "service_or_table_format_specific"
+    },
+    {
+      "family": "vector",
+      "examples": [
+        "pgvector",
+        "Milvus",
+        "Qdrant",
+        "Weaviate",
+        "Pinecone"
+      ],
+      "common_patterns": [
+        "vector_payloads",
+        "ANN_indexes",
+        "metadata_indexes"
+      ],
+      "physical_layout": "product_and_index_configuration_specific"
+    },
+    {
+      "family": "event_log",
+      "examples": [
+        "Kafka",
+        "Redpanda"
+      ],
+      "common_patterns": [
+        "partitioned_append_logs",
+        "offset_indexes",
+        "time_indexes",
+        "schema_references"
+      ],
+      "physical_layout": "product_and_version_specific"
+    }
+  ],
+  "format_storage_notes": [
+    {
+      "format_family": "columnar",
+      "examples": [
+        "Parquet",
+        "ORC",
+        "Arrow IPC"
+      ],
+      "internal_units": [
+        "row_groups",
+        "stripes",
+        "pages",
+        "buffers"
+      ],
+      "not_equivalent_to": [
+        "filesystem_blocks",
+        "device_sectors"
+      ]
+    },
+    {
+      "format_family": "scientific_arrays",
+      "examples": [
+        "HDF5",
+        "NetCDF",
+        "Zarr"
+      ],
+      "internal_units": [
+        "chunks",
+        "datasets",
+        "dimensions",
+        "objects"
+      ],
+      "not_equivalent_to": [
+        "filesystem_blocks",
+        "device_sectors"
+      ]
+    },
+    {
+      "format_family": "geospatial_raster",
+      "examples": [
+        "GeoTIFF",
+        "COG"
+      ],
+      "internal_units": [
+        "tiles",
+        "strips",
+        "overviews"
+      ],
+      "not_equivalent_to": [
+        "filesystem_blocks",
+        "device_sectors"
+      ]
+    },
+    {
+      "format_family": "archives",
+      "examples": [
+        "ZIP",
+        "TAR",
+        "WARC",
+        "BagIt"
+      ],
+      "internal_units": [
+        "members",
+        "headers",
+        "offsets",
+        "manifests"
+      ],
+      "not_equivalent_to": [
+        "filesystem_blocks",
+        "device_sectors"
+      ]
+    }
+  ],
+  "mandatory_inference_rules": [
+    "Do not infer physical sector size from logical sector size.",
+    "Do not infer filesystem allocation unit from device sector size.",
+    "Do not infer database page size from filesystem or device units.",
+    "Do not infer physical media placement from file offsets or extents.",
+    "Do not infer a provider database backend from its exchange format.",
+    "Do not infer stable physical flash placement from host-visible logical block addresses."
+  ]
+}

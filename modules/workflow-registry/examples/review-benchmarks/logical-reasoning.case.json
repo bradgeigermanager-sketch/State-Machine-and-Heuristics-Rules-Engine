@@ -1,0 +1,38 @@
+{
+  "case_ref": "benchmark:logical-reasoning@1.0.0",
+  "rubric_ref": "rubric:logical-reasoning",
+  "rubric_version": "1.0.0",
+  "domain_ref": "domain:logical-reasoning",
+  "case_version": "1.0.0",
+  "candidate_packet": {
+    "prompt": "Evaluate the inference: 'Every inspected parcel in this small sample had a label. Therefore, every parcel in the entire warehouse has a label.' The sample selection method and warehouse inventory are not supplied.",
+    "materials": [
+      "Synthetic argument: universal conclusion drawn from a small unspecified sample; no sampling design or complete inventory evidence."
+    ]
+  },
+  "reference_answers": {
+    "inference-validity": {
+      "reference_position": "GENERALIZATION_NOT_ENTAILED",
+      "applicability": "APPLICABLE"
+    },
+    "premise-support": {
+      "reference_position": "SAMPLE_BASIS_UNVERIFIED",
+      "applicability": "APPLICABLE"
+    },
+    "alternative-explanations": {
+      "reference_position": "ALTERNATIVE_POPULATIONS_UNASSESSED",
+      "applicability": "APPLICABLE"
+    }
+  },
+  "rationale_refs": [
+    "rationale:logical-reasoning@1.0.0"
+  ],
+  "evidence_refs": [
+    "evidence:logical-reasoning@1.0.0"
+  ],
+  "limitations": [
+    "Synthetic illustrative case; not a real-world finding.",
+    "Reference positions are narrow adjudicated examples, not universal truth.",
+    "Human reviewers may document a defensible alternative with evidence and rationale."
+  ]
+}

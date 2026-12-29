@@ -1,0 +1,41 @@
+{
+  "case_ref": "benchmark:research-review-synthetic@1",
+  "rubric_ref": "rubric:research-review",
+  "rubric_version": "1.0.0",
+  "domain_ref": "domain:research-review",
+  "case_version": "1",
+  "candidate_packet": {
+    "prompt": "Assess whether the supplied excerpt supports the stated conclusion.",
+    "materials": [
+      {
+        "source_ref": "synthetic:excerpt-01",
+        "description": "A short synthetic excerpt with a stated scope and one explicit limitation."
+      }
+    ]
+  },
+  "reference_answers": {
+    "scope-alignment": {
+      "reference_position": "PARTIALLY_ALIGNED",
+      "applicability": "APPLICABLE"
+    },
+    "source-provenance": {
+      "reference_position": "TRACEABILITY_INCOMPLETE",
+      "applicability": "APPLICABLE"
+    },
+    "uncertainty-handling": {
+      "reference_position": "INDETERMINATE",
+      "applicability": "APPLICABLE"
+    }
+  },
+  "rationale_refs": [
+    "synthetic:rationale-01"
+  ],
+  "evidence_refs": [
+    "synthetic:excerpt-01"
+  ],
+  "limitations": [
+    "Synthetic demonstration only.",
+    "Reference positions are illustrative and are not universal truth.",
+    "Alternative interpretations may be defensible; evaluator must consult the rationale and source context."
+  ]
+}

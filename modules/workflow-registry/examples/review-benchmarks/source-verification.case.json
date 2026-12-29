@@ -1,0 +1,39 @@
+{
+  "case_ref": "benchmark:source-verification@1.0.0",
+  "rubric_ref": "rubric:source-verification",
+  "rubric_version": "1.0.0",
+  "domain_ref": "domain:source-verification",
+  "case_version": "1.0.0",
+  "candidate_packet": {
+    "prompt": "Verify this synthetic citation: A report is cited as evidence that a rule is currently in force. The supplied cover page identifies the report title and publisher but gives no publication date; the supplied excerpt discusses a proposed rule and labels it a draft.",
+    "materials": [
+      "Synthetic source cover: title and publisher visible; publication date absent.",
+      "Synthetic excerpt: explicitly labels the discussed rule as a draft proposal."
+    ]
+  },
+  "reference_answers": {
+    "identity-provenance": {
+      "reference_position": "PARTIAL_PROVENANCE",
+      "applicability": "APPLICABLE"
+    },
+    "claim-location": {
+      "reference_position": "DOES_NOT_SUPPORT_CURRENT_FORCE",
+      "applicability": "APPLICABLE"
+    },
+    "version-context": {
+      "reference_position": "VERSION_STATUS_MISMATCH",
+      "applicability": "APPLICABLE"
+    }
+  },
+  "rationale_refs": [
+    "rationale:source-verification@1.0.0"
+  ],
+  "evidence_refs": [
+    "evidence:source-verification@1.0.0"
+  ],
+  "limitations": [
+    "Synthetic illustrative case; not a real-world finding.",
+    "Reference positions are narrow adjudicated examples, not universal truth.",
+    "Human reviewers may document a defensible alternative with evidence and rationale."
+  ]
+}

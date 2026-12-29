@@ -1,0 +1,38 @@
+{
+  "rubric_ref": "rubric:research-review",
+  "version": "1.0.0",
+  "domain_ref": "domain:research-review",
+  "title": "Research artifact review rubric (illustrative)",
+  "source_refs": [
+    "policy:example-review-guidance"
+  ],
+  "criteria": [
+    {
+      "criterion_ref": "scope-alignment",
+      "description": "Does the review address the declared question and scope?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "The task has a defined scope.",
+        "otherwise": "INDETERMINATE if scope cannot be established."
+      }
+    },
+    {
+      "criterion_ref": "source-provenance",
+      "description": "Are material sources traceable and appropriately characterized?",
+      "response_type": "EVIDENCE_CHECK",
+      "applicability": {
+        "when": "External or supplied evidence is used.",
+        "otherwise": "NOT_APPLICABLE only when no evidence is used."
+      }
+    },
+    {
+      "criterion_ref": "uncertainty-handling",
+      "description": "Are unknown, conflicting, and inconclusive findings preserved?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "Uncertainty is present or reasonably material.",
+        "otherwise": "Record why uncertainty is not material."
+      }
+    }
+  ]
+}

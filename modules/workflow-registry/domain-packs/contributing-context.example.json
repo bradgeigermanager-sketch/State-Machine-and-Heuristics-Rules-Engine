@@ -1,0 +1,127 @@
+{
+  "tree_id": "wellbeing.contributing-context",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Potential contributing factors and context",
+  "purpose": "Organize possible physical, psychological, environmental, social, medication-related, and situational contributors without assuming a single cause.",
+  "jurisdiction": "General educational framework; local clinical and emergency pathways require verification",
+  "entry_node": "Q_CONTEXT_CHANGE",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_CONTEXT_CHANGE",
+      "kind": "assessment",
+      "question": "Did the person identify a recent change in circumstances, routine, environment, activity, exposure, or stressor that may be relevant to the symptoms?",
+      "scope": "person,symptom_episode,relevant_time_window",
+      "evidence_requirements": [
+        "person's own account",
+        "event timeline",
+        "observed environmental change"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "Q_MULTIPLE_DOMAINS",
+        "NO": "Q_CONTEXT_OTHER",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "Q_CONTEXT_OTHER",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_MULTIPLE_DOMAINS",
+      "kind": "assessment",
+      "question": "Are multiple potentially relevant domains present at the same time (for example physical illness, stress, sleep disruption, environment, medication, or social circumstances)?",
+      "scope": "person,symptom_episode,concurrent_context",
+      "evidence_requirements": [
+        "separate descriptions for each domain",
+        "timing and possible interaction"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_MULTIFACTOR",
+        "NO": "T_CONTEXT_REVIEW",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_CONTEXT_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_CONTEXT_OTHER",
+      "kind": "assessment",
+      "question": "Are there other plausible contributors or relevant changes that have not yet been explored?",
+      "scope": "person,symptom_episode,assessment_scope",
+      "evidence_requirements": [
+        "open-ended account",
+        "relevant history where authorized"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_CONTEXT_REVIEW",
+        "NO": "T_CONTEXT_REVIEW",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_CONTEXT_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "T_MULTIFACTOR",
+      "kind": "terminal",
+      "terminal_behavior": "MULTIPLE_CONTRIBUTORS_FOR_HUMAN_REVIEW",
+      "description": "Record each possible contributor separately with its source and timing. Do not assume one explains the others; obtain appropriate human assessment of interactions."
+    },
+    {
+      "node_id": "T_CONTEXT_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "CONTEXTUAL_ASSESSMENT",
+      "description": "Record what was explored and what remains unknown. A temporal association does not establish causation; seek qualified assessment if symptoms persist or concern the person."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "The information is unknown, conflicting, unavailable, inconclusive, or not assessed. Preserve the limitation and obtain qualified human assessment; do not infer safety or absence."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "accessibility_review_required": true,
+    "privacy_review_required": true,
+    "immutable_versions": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, treatment plan, or substitute for emergency services or qualified clinical assessment.",
+    "Do not delay emergency assistance to complete this tree.",
+    "Clinical interpretation, causal attribution, and treatment decisions remain with qualified professionals.",
+    "Adaptation requires qualified clinical, accessibility, privacy, and jurisdiction-specific review."
+  ]
+}

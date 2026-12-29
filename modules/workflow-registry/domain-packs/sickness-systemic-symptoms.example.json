@@ -1,0 +1,136 @@
+{
+  "tree_id": "wellbeing.sickness-systemic-symptoms",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Sickness and systemic-symptom assessment",
+  "purpose": "Organize assessment of feeling sick, systemic symptoms, change over time, hydration/function, and contextual vulnerability without diagnosing illness.",
+  "jurisdiction": "General educational framework; local emergency and clinical pathways must be verified",
+  "entry_node": "Q_SICK_EMERGENCY",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_SICK_EMERGENCY",
+      "kind": "safety_assessment",
+      "question": "Are there emergency warning signs such as severe breathing difficulty, altered consciousness, new severe confusion, blue/grey coloration, seizure, severe dehydration/collapse, or another immediate danger?",
+      "scope": "person,illness_episode,now",
+      "evidence_requirements": [
+        "reported symptoms",
+        "observable signs",
+        "onset and progression"
+      ],
+      "outcomes": {
+        "YES": "T_EMERGENCY",
+        "NO": "Q_SICK_WORSENING",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "Q_SICK_WORSENING",
+      "kind": "safety_assessment",
+      "question": "Are symptoms rapidly worsening, unusually severe, or preventing the person from keeping fluids down, staying hydrated, or carrying out essential activities?",
+      "scope": "person,illness_episode,time_course,function",
+      "evidence_requirements": [
+        "symptom timeline",
+        "fluid intake/output where relevant",
+        "functional change"
+      ],
+      "outcomes": {
+        "YES": "T_PROMPT",
+        "NO": "Q_SICK_CONTEXT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "Q_SICK_CONTEXT",
+      "kind": "safety_assessment",
+      "question": "Is there a context that may warrant a lower threshold for professional assessment, such as very young or advanced age, pregnancy, immune suppression, significant chronic illness, recent procedure, or relevant exposure?",
+      "scope": "person,illness_episode,context",
+      "evidence_requirements": [
+        "context reported by person",
+        "relevant care instructions",
+        "exposure timeline"
+      ],
+      "outcomes": {
+        "YES": "T_PROMPT",
+        "NO": "T_ROUTINE",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a person's vulnerability from appearance or demographic assumptions.",
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "T_EMERGENCY",
+      "kind": "terminal",
+      "terminal_behavior": "EMERGENCY_SERVICES_NOW",
+      "description": "Seek local emergency assistance now; do not delay for further symptom collection."
+    },
+    {
+      "node_id": "T_PROMPT",
+      "kind": "terminal",
+      "terminal_behavior": "PROMPT_HUMAN_CLINICAL_ASSESSMENT",
+      "description": "Contact a qualified healthcare professional promptly for individualized assessment."
+    },
+    {
+      "node_id": "T_ROUTINE",
+      "kind": "terminal",
+      "terminal_behavior": "ROUTINE_HUMAN_ASSESSMENT",
+      "description": "Seek routine clinical advice if symptoms persist, recur, worsen, or remain unexplained; reassess when the condition changes."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "The safety/context assessment is incomplete or uncertain. Obtain qualified human assessment rather than assuming routine illness."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "immutable_versions": true,
+    "change_requires_regression_tests": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, substitute for professional assessment, or treatment plan.",
+    "Use current local emergency guidance. If a person appears to be in immediate danger, seek emergency help rather than completing the tree.",
+    "Questions are prompts for human assessment; answers may be self-reported, observed, or unavailable and must retain provenance.",
+    "The trees do not establish cause, severity, prognosis, contagiousness, fitness for work, or treatment.",
+    "Clinical review, accessibility review, privacy review, and jurisdiction-specific adaptation are required before operational use."
+  ]
+}

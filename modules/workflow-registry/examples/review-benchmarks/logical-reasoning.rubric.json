@@ -1,0 +1,38 @@
+{
+  "rubric_ref": "rubric:logical-reasoning",
+  "version": "1.0.0",
+  "domain_ref": "domain:logical-reasoning",
+  "title": "Logical reasoning benchmark rubric (illustrative)",
+  "source_refs": [
+    "source:synthetic-benchmark-design-v1"
+  ],
+  "criteria": [
+    {
+      "criterion_ref": "inference-validity",
+      "description": "Does the conclusion follow from the stated premises?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "An inference is made.",
+        "otherwise": "INDETERMINATE if premises or conclusion are missing."
+      }
+    },
+    {
+      "criterion_ref": "premise-support",
+      "description": "Are material premises themselves adequately supported?",
+      "response_type": "EVIDENCE_CHECK",
+      "applicability": {
+        "when": "A premise is empirical or otherwise evidence-dependent.",
+        "otherwise": "INDETERMINATE if premise support cannot be checked."
+      }
+    },
+    {
+      "criterion_ref": "alternative-explanations",
+      "description": "Are plausible alternative explanations considered when material?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "The conclusion is not deductively entailed or alternatives are material.",
+        "otherwise": "NOT_APPLICABLE only when alternatives cannot affect the inference."
+      }
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0.0",
+  "registry_status": "illustrative_taxonomy_not_provider_backend_assertions",
+  "format_families": [
+    {
+      "id": "text_markup",
+      "formats": [
+        "text/plain",
+        "text/markdown",
+        "text/html",
+        "application/xhtml+xml"
+      ]
+    },
+    {
+      "id": "structured_records",
+      "formats": [
+        "application/json",
+        "application/ld+json",
+        "application/xml",
+        "application/x-ndjson",
+        "application/yaml",
+        "application/cbor",
+        "application/protobuf"
+      ]
+    },
+    {
+      "id": "tabular",
+      "formats": [
+        "text/csv",
+        "text/tab-separated-values",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.oasis.opendocument.spreadsheet",
+        "text/fixed-width"
+      ]
+    },
+    {
+      "id": "columnar_analytics",
+      "formats": [
+        "application/vnd.apache.parquet",
+        "application/orc",
+        "application/vnd.apache.arrow.file",
+        "application/vnd.apache.arrow.stream"
+      ]
+    },
+    {
+      "id": "scientific_arrays",
+      "formats": [
+        "application/x-netcdf",
+        "application/x-hdf5",
+        "application/x-zarr",
+        "application/fits",
+        "application/grib",
+        "application/dicom"
+      ]
+    },
+    {
+      "id": "geospatial",
+      "formats": [
+        "application/geo+json",
+        "application/geopackage+sqlite3",
+        "application/vnd.google-earth.kml+xml",
+        "application/gml+xml",
+        "image/tiff; profile=cloud-optimized",
+        "application/vnd.las"
+      ]
+    },
+    {
+      "id": "semantic_graph",
+      "formats": [
+        "text/turtle",
+        "application/n-triples",
+        "application/n-quads",
+        "application/rdf+xml",
+        "application/trig",
+        "application/ld+json",
+        "application/owl+xml"
+      ]
+    },
+    {
+      "id": "documents",
+      "formats": [
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application/epub+zip",
+        "image/tiff",
+        "image/jpeg",
+        "image/png"
+      ]
+    },
+    {
+      "id": "media",
+      "formats": [
+        "audio/wav",
+        "audio/flac",
+        "audio/mpeg",
+        "video/mp4",
+        "video/webm",
+        "text/vtt",
+        "application/x-subrip"
+      ]
+    },
+    {
+      "id": "software_artifacts",
+      "formats": [
+        "application/vnd.oci.image.manifest.v1+json",
+        "application/vnd.cyclonedx+json",
+        "application/spdx+json",
+        "application/zip",
+        "application/x-tar"
+      ]
+    },
+    {
+      "id": "archives",
+      "formats": [
+        "application/zip",
+        "application/gzip",
+        "application/x-tar",
+        "application/warc"
+      ]
+    }
+  ],
+  "database_families": [
+    {
+      "id": "relational_sql",
+      "examples": [
+        "PostgreSQL",
+        "MySQL",
+        "MariaDB",
+        "SQLite",
+        "SQL Server",
+        "Oracle"
+      ]
+    },
+    {
+      "id": "document",
+      "examples": [
+        "MongoDB",
+        "CouchDB",
+        "Firestore"
+      ]
+    },
+    {
+      "id": "key_value",
+      "examples": [
+        "Redis",
+        "DynamoDB key-value patterns",
+        "RocksDB"
+      ]
+    },
+    {
+      "id": "wide_column",
+      "examples": [
+        "Cassandra",
+        "ScyllaDB",
+        "HBase",
+        "Bigtable"
+      ]
+    },
+    {
+      "id": "property_graph",
+      "examples": [
+        "Neo4j",
+        "JanusGraph",
+        "Amazon Neptune"
+      ]
+    },
+    {
+      "id": "rdf_triple_quad",
+      "examples": [
+        "Apache Jena/Fuseki",
+        "GraphDB",
+        "Virtuoso",
+        "RDF4J"
+      ]
+    },
+    {
+      "id": "search_index",
+      "examples": [
+        "Elasticsearch",
+        "OpenSearch",
+        "Solr",
+        "Meilisearch"
+      ]
+    },
+    {
+      "id": "time_series",
+      "examples": [
+        "InfluxDB",
+        "TimescaleDB",
+        "VictoriaMetrics",
+        "Prometheus"
+      ]
+    },
+    {
+      "id": "object_storage_data_lake",
+      "examples": [
+        "S3-compatible storage",
+        "Azure Blob",
+        "Google Cloud Storage"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "examples": [
+        "BigQuery",
+        "Snowflake",
+        "Redshift",
+        "Synapse"
+      ]
+    },
+    {
+      "id": "lakehouse_table_format",
+      "examples": [
+        "Apache Iceberg",
+        "Delta Lake",
+        "Apache Hudi"
+      ]
+    },
+    {
+      "id": "vector_index",
+      "examples": [
+        "pgvector",
+        "Milvus",
+        "Qdrant",
+        "Weaviate",
+        "Pinecone"
+      ]
+    },
+    {
+      "id": "event_log",
+      "examples": [
+        "Kafka",
+        "Redpanda",
+        "append-only event stores"
+      ]
+    },
+    {
+      "id": "proprietary_unknown",
+      "examples": []
+    }
+  ],
+  "provider_profiles": [
+    {
+      "source_id": "web.brave-search",
+      "family": "general_web_search",
+      "access_interfaces": [
+        "HTTPS REST"
+      ],
+      "exchange_formats": [
+        "application/json",
+        "text/html"
+      ],
+      "storage_profile": {
+        "technology": "unknown",
+        "confidence": "not_observed"
+      },
+      "data_model": [
+        "ranked_search_results",
+        "external_document_references"
+      ]
+    },
+    {
+      "source_id": "scholarly.crossref",
+      "family": "scholarly_metadata",
+      "access_interfaces": [
+        "HTTPS REST"
+      ],
+      "exchange_formats": [
+        "application/json",
+        "application/xml"
+      ],
+      "storage_profile": {
+        "technology": "unknown",
+        "confidence": "not_observed"
+      },
+      "data_model": [
+        "bibliographic_records",
+        "identifier_relationships"
+      ]
+    },
+    {
+      "source_id": "scholarly.arxiv",
+      "family": "scholarly_preprints",
+      "access_interfaces": [
+        "Atom API",
+        "HTTPS"
+      ],
+      "exchange_formats": [
+        "application/atom+xml",
+        "application/pdf",
+        "application/x-latex"
+      ],
+      "storage_profile": {
+        "technology": "unknown",
+        "confidence": "not_observed"
+      },
+      "data_model": [
+        "preprint_records",
+        "versioned_documents"
+      ]
+    },
+    {
+      "source_id": "government.census",
+      "family": "government_statistical",
+      "access_interfaces": [
+        "HTTPS API",
+        "bulk download"
+      ],
+      "exchange_formats": [
+        "application/json",
+        "text/csv",
+        "application/zip",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      ],
+      "storage_profile": {
+        "technology": "unknown",
+        "confidence": "not_observed"
+      },
+      "data_model": [
+        "statistical_tables",
+        "observations",
+        "geographies"
+      ]
+    },
+    {
+      "source_id": "knowledge.wikidata",
+      "family": "knowledge_graph",
+      "access_interfaces": [
+        "SPARQL over HTTPS",
+        "entity API"
+      ],
+      "exchange_formats": [
+        "application/sparql-results+json",
+        "text/turtle",
+        "application/ld+json"
+      ],
+      "storage_profile": {
+        "technology": "unknown",
+        "confidence": "not_observed"
+      },
+      "data_model": [
+        "RDF_quads",
+        "qualified_statements"
+      ]
+    },
+    {
+      "source_id": "code.github",
+      "family": "software_repository",
+      "access_interfaces": [
+        "Git smart HTTP/SSH",
+        "HTTPS REST",
+        "GraphQL"
+      ],
+      "exchange_formats": [
+        "Git objects",
+        "application/json",
+        "application/zip",
+        "application/gzip"
+      ],
+      "storage_profile": {
+        "technology": "unknown",
+        "confidence": "not_observed"
+      },
+      "data_model": [
+        "repositories",
+        "commits",
+        "trees",
+        "blobs",
+        "releases"
+      ]
+    },
+    {
+      "source_id": "archive.internet-archive",
+      "family": "archive",
+      "access_interfaces": [
+        "HTTPS API",
+        "bulk retrieval"
+      ],
+      "exchange_formats": [
+        "application/json",
+        "application/warc",
+        "application/pdf",
+        "text/html",
+        "media"
+      ],
+      "storage_profile": {
+        "technology": "unknown",
+        "confidence": "not_observed"
+      },
+      "data_model": [
+        "archive_items",
+        "captures",
+        "files"
+      ]
+    },
+    {
+      "source_id": "bulk.common-crawl",
+      "family": "large_web_dataset",
+      "access_interfaces": [
+        "HTTPS object retrieval",
+        "index API"
+      ],
+      "exchange_formats": [
+        "application/warc",
+        "application/json",
+        "application/parquet"
+      ],
+      "storage_profile": {
+        "technology": "object_storage_data_lake",
+        "confidence": "family_level_expected_not_provider_backend_claim"
+      },
+      "data_model": [
+        "crawl_records",
+        "WARC_records",
+        "partitioned_snapshots"
+      ]
+    }
+  ],
+  "registry_note": "Format/interface examples are candidates for provider documentation review. Backend storage technology is unknown unless supported by explicit evidence. Example products in database_families are technology taxonomy examples, not claims about provider internals."
+}

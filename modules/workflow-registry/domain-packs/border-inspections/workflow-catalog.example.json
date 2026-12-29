@@ -1,0 +1,28 @@
+{
+  "domain_pack_id": "border-inspections-immigration-emigration-travel",
+  "version": "1.0.0",
+  "source": {
+    "path": "border_inspections_for_immigration_emigration_and_travel_between_states.md",
+    "commit": "b7b5a21bed880297bba2781057ae6f86ce3dcd40"
+  },
+  "workflows": [
+    {"id": "border-inspection.traveler-review", "status": "IMPLEMENTED_DRAFT", "adapter": "adapters.border_inspections_adapter.build_border_workflow_definition", "domain": "traveler"},
+    {"id": "border-inspection.cargo-review", "status": "IMPLEMENTED_DRAFT", "adapter": "adapters.border_inspections_adapter.build_border_workflow_definition", "domain": "cargo"},
+    {"id": "border-inspection.agriculture-biosecurity-review", "status": "IMPLEMENTED_DRAFT", "adapter": "adapters.border_inspections_adapter.build_border_workflow_definition", "domain": "agriculture"},
+    {"id": "border-inspection.immigration-court-proceedings", "status": "PLANNED"},
+    {"id": "border-inspection.custody-transfer-and-referral", "status": "PLANNED"},
+    {"id": "border-inspection.vessel-crew-accounting", "status": "PLANNED"},
+    {"id": "border-inspection.outbound-declaration-and-export-review", "status": "PLANNED"},
+    {"id": "border-inspection.device-search-authority-and-evidence", "status": "PLANNED"},
+    {"id": "border-inspection.mail-and-express-examination", "status": "PLANNED"},
+    {"id": "border-inspection.emergency-rescue-and-medical-handoff", "status": "PLANNED"},
+    {"id": "border-inspection.interagency-referral-and-child-protection", "status": "PLANNED"}
+  ],
+  "guardrails": [
+    "Workflow definitions are not legal authorities or operational instructions.",
+    "No legal claim becomes executable without jurisdiction and effective-date review.",
+    "Traveler, cargo, and agriculture workflows are separate definitions.",
+    "A referral, hold, arrest, seizure, admission decision, adjudication, and final disposition are distinct outcomes.",
+    "Unknown, unavailable, not performed, not applicable, inconclusive, and contradicted evidence remain distinct."
+  ]
+}

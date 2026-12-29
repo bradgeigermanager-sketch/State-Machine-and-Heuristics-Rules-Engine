@@ -1,0 +1,112 @@
+{
+  "assessment_id": "example.assessment.001",
+  "schema_version": "1.0.0",
+  "subject": {
+    "subject_ref": "pseudonymous:subject-001",
+    "reporting_context": "Illustrative synthetic record; not a real person"
+  },
+  "created_at": "2026-12-28T12:00:00Z",
+  "episodes": [
+    {
+      "episode_id": "episode-001",
+      "description": "Example report of intermittent discomfort, using the person's own wording",
+      "category": "DISCOMFORT",
+      "assessment_state": "KNOWN",
+      "onset": {
+        "state": "KNOWN",
+        "at": "2026-12-27T18:00:00Z",
+        "precision": "approximate",
+        "source_ref": "evidence-001"
+      },
+      "duration": {
+        "state": "KNOWN",
+        "value": 2,
+        "unit": "days"
+      },
+      "pattern": "Intermittent; synthetic example only",
+      "baseline_change": "UNKNOWN",
+      "reported_severity": {
+        "scale": "PERSON_DEFINED",
+        "description": "Person's own description retained; no numeric score supplied"
+      },
+      "functional_impacts": [
+        "UNKNOWN"
+      ],
+      "contributor_refs": [
+        "contributor-001"
+      ],
+      "evidence_refs": [
+        "evidence-001",
+        "evidence-002"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "evidence-001",
+      "evidence_type": "SELF_REPORT",
+      "proposition": "Person reports intermittent discomfort",
+      "episode_ref": "episode-001",
+      "source": {
+        "source_ref": "person-report-001",
+        "collector_ref": "assessor-role",
+        "independence_group": "self-report-episode-001"
+      },
+      "event_time": "2026-12-27T18:00:00Z",
+      "collected_at": "2026-12-28T12:00:00Z",
+      "disposition": "SUPPORTS",
+      "limitations": [
+        "Synthetic example; not independently verified"
+      ]
+    },
+    {
+      "evidence_id": "evidence-002",
+      "evidence_type": "INSTRUMENT_MEASUREMENT",
+      "proposition": "Example measurement record; does not establish cause or negate the report",
+      "episode_ref": "episode-001",
+      "source": {
+        "source_ref": "measurement-record-001",
+        "collector_ref": "assessor-role"
+      },
+      "collected_at": "2026-12-28T12:00:00Z",
+      "disposition": "INCONCLUSIVE",
+      "limitations": [
+        "Illustrative only"
+      ],
+      "measurement": {
+        "value": 0,
+        "unit": "arbitrary-example-unit",
+        "method": "synthetic demonstration method",
+        "conditions": "Not a real clinical measurement"
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "intervention_id": "intervention-001",
+      "episode_ref": "episode-001",
+      "description": "No intervention recorded in this synthetic example",
+      "offered_state": "NOT_ASSESSED",
+      "performed_state": "NOT_ASSESSED",
+      "response": "NOT_ASSESSED",
+      "adverse_effects": []
+    }
+  ],
+  "reassessment": {
+    "state": "NOT_ASSESSED",
+    "rationale": "No reassessment plan is asserted by this example"
+  },
+  "contributor_records": [
+    {
+      "contributor_id": "contributor-001",
+      "domain": "ENVIRONMENTAL",
+      "assessment_state": "UNKNOWN",
+      "description": "Possible contextual factor not established",
+      "evidence_refs": []
+    }
+  ],
+  "notes": [
+    "Synthetic structural example only.",
+    "No diagnosis, causal attribution, risk score, or treatment recommendation is produced."
+  ]
+}

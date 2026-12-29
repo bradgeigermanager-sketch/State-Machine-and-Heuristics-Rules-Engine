@@ -1,0 +1,38 @@
+{
+  "case_ref": "benchmark:mathematical-reasoning@1.0.0",
+  "rubric_ref": "rubric:mathematical-reasoning",
+  "rubric_version": "1.0.0",
+  "domain_ref": "domain:mathematical-reasoning",
+  "case_version": "1.0.0",
+  "candidate_packet": {
+    "prompt": "A tank contains 3.5 liters. A report says this equals 350 milliliters. Check the conversion and explain the unit relationship.",
+    "materials": [
+      "Synthetic quantities: 1 liter = 1000 milliliters; reported conversion: 3.5 liters = 350 milliliters."
+    ]
+  },
+  "reference_answers": {
+    "method-fit": {
+      "reference_position": "UNIT_CONVERSION_METHOD_APPLICABLE",
+      "applicability": "APPLICABLE"
+    },
+    "calculation": {
+      "reference_position": "ARITHMETIC_INCORRECT_BY_FACTOR_TEN",
+      "applicability": "APPLICABLE"
+    },
+    "units-assumptions": {
+      "reference_position": "UNIT_RELATIONSHIP_OMITTED",
+      "applicability": "APPLICABLE"
+    }
+  },
+  "rationale_refs": [
+    "rationale:mathematical-reasoning@1.0.0"
+  ],
+  "evidence_refs": [
+    "evidence:mathematical-reasoning@1.0.0"
+  ],
+  "limitations": [
+    "Synthetic illustrative case; not a real-world finding.",
+    "Reference positions are narrow adjudicated examples, not universal truth.",
+    "Human reviewers may document a defensible alternative with evidence and rationale."
+  ]
+}

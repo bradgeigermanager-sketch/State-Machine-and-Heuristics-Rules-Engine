@@ -1,0 +1,58 @@
+{
+  "definition_id": "generic.review-and-verify",
+  "version": "1.0.0",
+  "description": "Illustrative domain-neutral review workflow; adapt states and gates to the actual domain.",
+  "initial_state": "DRAFT",
+  "states": ["DRAFT", "READY_FOR_REVIEW", "AUTHORIZED", "EXECUTING", "VERIFYING", "VERIFIED", "BLOCKED", "FAILED", "CANCELLED"],
+  "transitions": [
+    {
+      "from_state": "DRAFT",
+      "to_state": "READY_FOR_REVIEW",
+      "required_roles": ["assessor"],
+      "evidence_requirements": [
+        {
+          "requirement_id": "scope-defined",
+          "accepted_dispositions": ["SUPPORTS"],
+          "allow_not_applicable": false
+        }
+      ],
+      "requires_authorization": false,
+      "distinct_roles": []
+    },
+    {
+      "from_state": "READY_FOR_REVIEW",
+      "to_state": "AUTHORIZED",
+      "required_roles": ["approver"],
+      "evidence_requirements": [],
+      "requires_authorization": false,
+      "distinct_roles": [["requester", "approver"]]
+    },
+    {
+      "from_state": "AUTHORIZED",
+      "to_state": "EXECUTING",
+      "required_roles": ["executor"],
+      "evidence_requirements": [],
+      "requires_authorization": true,
+      "distinct_roles": [["approver", "executor"]]
+    },
+    {
+      "from_state": "VERIFYING",
+      "to_state": "VERIFIED",
+      "required_roles": ["verifier"],
+      "evidence_requirements": [
+        {
+          "requirement_id": "result-verified",
+          "accepted_dispositions": ["SUPPORTS"],
+          "allow_not_applicable": false
+        }
+      ],
+      "requires_authorization": false,
+      "distinct_roles": [["executor", "verifier"]]
+    }
+  ],
+  "notes": [
+    "Illustrative only; no workflow instance is created by this file.",
+    "Role names and transition gates must be adapted to the domain and risk.",
+    "An authorization-required transition must reference a separately recorded, unexpired authorization."
+  ]
+}

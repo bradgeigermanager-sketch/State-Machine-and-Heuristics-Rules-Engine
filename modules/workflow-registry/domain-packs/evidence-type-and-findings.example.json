@@ -1,0 +1,154 @@
+{
+  "tree_id": "wellbeing.evidence-type-and-findings",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Reported experience, observation, measurement, and established findings",
+  "purpose": "Keep subjective reports, observable signs, instrument measurements, and professionally established findings distinct.",
+  "jurisdiction": "General educational framework; local clinical and emergency pathways require verification",
+  "entry_node": "Q_REPORT_PRESENT",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_REPORT_PRESENT",
+      "kind": "assessment",
+      "question": "Has the person reported a symptom or concern in their own words or communication method?",
+      "scope": "person,report_time,symptom_scope",
+      "evidence_requirements": [
+        "verbatim or faithful summary",
+        "communication method",
+        "reporter and time"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "Q_OBSERVATION",
+        "NO": "Q_OTHER_EVIDENCE",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "Q_OTHER_EVIDENCE",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_OBSERVATION",
+      "kind": "assessment",
+      "question": "Has a relevant sign been directly observed and documented by an identified observer?",
+      "scope": "person,observation_time,sign_scope",
+      "evidence_requirements": [
+        "observer identity/role",
+        "description and time",
+        "observation limitations"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "Q_MEASUREMENT",
+        "NO": "Q_MEASUREMENT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "Q_MEASUREMENT",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_MEASUREMENT",
+      "kind": "assessment",
+      "question": "Has a relevant measurement been obtained using a documented method and suitable instrument?",
+      "scope": "person,measurement_time,parameter",
+      "evidence_requirements": [
+        "value and units",
+        "method/device",
+        "conditions and quality limitations"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_EVIDENCE_SEPARATE",
+        "NO": "T_EVIDENCE_SEPARATE",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_EVIDENCE_SEPARATE",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_OTHER_EVIDENCE",
+      "kind": "assessment",
+      "question": "Is there other relevant information, such as a third-party report or prior professional finding, whose source and scope can be identified?",
+      "scope": "person,source,record_time",
+      "evidence_requirements": [
+        "source identity and provenance",
+        "original context and date",
+        "scope and limitations"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_EVIDENCE_SEPARATE",
+        "NO": "T_EVIDENCE_LIMITED",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_EVIDENCE_LIMITED",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "T_EVIDENCE_SEPARATE",
+      "kind": "terminal",
+      "terminal_behavior": "PRESERVE_EVIDENCE_CATEGORIES",
+      "description": "Keep report, observation, measurement, and professional finding as separate records with provenance. One category does not automatically confirm or invalidate another."
+    },
+    {
+      "node_id": "T_EVIDENCE_LIMITED",
+      "kind": "terminal",
+      "terminal_behavior": "DOCUMENT_LIMITED_INFORMATION",
+      "description": "Record that no additional source was identified in this assessment. Do not infer that the symptom is absent or that no evidence exists elsewhere."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "The information is unknown, conflicting, unavailable, inconclusive, or not assessed. Preserve the limitation and obtain qualified human assessment; do not infer safety or absence."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "accessibility_review_required": true,
+    "privacy_review_required": true,
+    "immutable_versions": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, treatment plan, or substitute for emergency services or qualified clinical assessment.",
+    "Do not delay emergency assistance to complete this tree.",
+    "Clinical interpretation, causal attribution, and treatment decisions remain with qualified professionals.",
+    "Adaptation requires qualified clinical, accessibility, privacy, and jurisdiction-specific review."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "policy_ref": "example.policy.wellbeing-review",
+  "policy_version": "1.0.0",
+  "policy_scope": "Synthetic demonstration only; not a clinical standard or recommended interval.",
+  "effective_from": "2026-12-28T00:00:00Z",
+  "max_age_seconds": {
+    "self_report": 604800,
+    "instrument_measurement": 86400,
+    "environmental_observation": 43200
+  },
+  "mandatory_triggers": [
+    "EXPLICIT_CORRECTION",
+    "EXPLICIT_RETRACTION",
+    "CONFLICTING_EVIDENCE_DISPOSITIONS",
+    "MEASUREMENT_COMPARABILITY_CHANGED",
+    "CONTEXT_CHANGED:decision_environment"
+  ],
+  "optional_triggers": [
+    "EXPLICIT_ADDENDUM",
+    "NEWLY_OBTAINED_INFORMATION_ABOUT_EARLIER_EVENT",
+    "EPISODE_FIRST_RECORDED",
+    "SEVERITY_RECORD_CHANGED"
+  ],
+  "invalidating_context_keys": [
+    "decision_environment",
+    "measurement_protocol"
+  ],
+  "unknown_age_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,111 @@
+{
+  "tree_id": "wellbeing.acute-safety-screen",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Acute safety and urgent-warning-sign screen",
+  "purpose": "Identify indications that a person may need immediate emergency assistance before proceeding to routine symptom characterization.",
+  "jurisdiction": "General educational framework; local emergency and clinical pathways must be verified",
+  "entry_node": "Q_EMERGENCY",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_EMERGENCY",
+      "kind": "safety_assessment",
+      "question": "Are there signs of an immediate medical emergency, such as severe trouble breathing, chest pressure/pain with concerning symptoms, stroke-like changes, uncontrolled serious bleeding, seizure, loss of consciousness, severe allergic reaction, or sudden extreme symptoms?",
+      "scope": "person,current_event,now",
+      "evidence_requirements": [
+        "direct report",
+        "observable signs",
+        "time of onset"
+      ],
+      "outcomes": {
+        "YES": "T_EMERGENCY",
+        "NO": "Q_RAPID_CHANGE",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not use this list as exhaustive; absence of listed signs does not rule out an emergency.",
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "Q_RAPID_CHANGE",
+      "kind": "safety_assessment",
+      "question": "Is the person's condition rapidly worsening, unusually severe, or causing inability to remain safe or function?",
+      "scope": "person,current_event,time_course",
+      "evidence_requirements": [
+        "reported change from baseline",
+        "observed functional change",
+        "timeline"
+      ],
+      "outcomes": {
+        "YES": "T_URGENT",
+        "NO": "T_ASSESSMENT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "T_EMERGENCY",
+      "kind": "terminal",
+      "terminal_behavior": "EMERGENCY_SERVICES_NOW",
+      "description": "Seek local emergency assistance now. Do not delay for further questionnaire completion. Stay with the person when safe and follow dispatcher instructions."
+    },
+    {
+      "node_id": "T_URGENT",
+      "kind": "terminal",
+      "terminal_behavior": "PROMPT_HUMAN_CLINICAL_ASSESSMENT",
+      "description": "Arrange prompt clinical assessment or urgent medical advice; escalate to emergency services if danger becomes immediate."
+    },
+    {
+      "node_id": "T_ASSESSMENT",
+      "kind": "terminal",
+      "terminal_behavior": "HUMAN_CLINICAL_ASSESSMENT",
+      "description": "Continue with an appropriate symptom-specific assessment and qualified human judgment."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Information is unknown, conflicting, unavailable, or not assessed. Obtain qualified human assessment; do not downgrade urgency by default."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "immutable_versions": true,
+    "change_requires_regression_tests": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, substitute for professional assessment, or treatment plan.",
+    "Use current local emergency guidance. If a person appears to be in immediate danger, seek emergency help rather than completing the tree.",
+    "Questions are prompts for human assessment; answers may be self-reported, observed, or unavailable and must retain provenance.",
+    "The trees do not establish cause, severity, prognosis, contagiousness, fitness for work, or treatment.",
+    "Clinical review, accessibility review, privacy review, and jurisdiction-specific adaptation are required before operational use."
+  ]
+}
