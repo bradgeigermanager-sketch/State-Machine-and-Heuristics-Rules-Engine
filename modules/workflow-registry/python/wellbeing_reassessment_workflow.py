@@ -82,6 +82,8 @@ class WellbeingReassessmentWorkflow:
         if not events or events[0]["event_type"] != "REASSESSMENT_TRIGGERED":
             raise RegistryError("reassessment trigger does not exist")
         trigger = self._payload(events[0])
+        if _dt(occurred_at, "occurred_at") < _dt(events[0]["occurred_at"], "trigger.occurred_at"):
+            raise RegistryError("acknowledgment cannot precede trigger creation")
         if actor_ref != trigger["owner_ref"]:
             raise RegistryError("only the assigned owner may acknowledge this task")
         if any(e["event_type"] == "REASSESSMENT_ACKNOWLEDGED" for e in events):
@@ -102,8 +104,11 @@ class WellbeingReassessmentWorkflow:
         if not events or events[0]["event_type"] != "REASSESSMENT_TRIGGERED":
             raise RegistryError("reassessment trigger does not exist")
         trigger = self._payload(events[0])
-        if not any(e["event_type"] == "REASSESSMENT_ACKNOWLEDGED" for e in events):
+        acknowledgments = [e for e in events if e["event_type"] == "REASSESSMENT_ACKNOWLEDGED"]
+        if not acknowledgments:
             raise RegistryError("outcome cannot be recorded before acknowledgment")
+        if _dt(occurred_at, "occurred_at") < _dt(acknowledgments[0]["occurred_at"], "acknowledged_at"):
+            raise RegistryError("outcome cannot precede acknowledgment")
         if any(e["event_type"] == "REASSESSMENT_OUTCOME_RECORDED" for e in events):
             raise RegistryError("outcome is already recorded; append a new review cycle instead")
         if outcome not in OUTCOMES:
@@ -132,6 +137,8 @@ class WellbeingReassessmentWorkflow:
         due = _dt(trigger["due_at"], "due_at")
         if now < due:
             raise RegistryError("deadline-based escalation cannot precede due_at")
+        if now < _dt(events[0]["occurred_at"], "trigger.occurred_at"):
+            raise RegistryError("escalation cannot precede trigger creation")
         if not escalation_reason.strip() or not recipient_ref.strip():
             raise RegistryError("escalation reason and recipient are required")
         if any(e["event_type"] == "REASSESSMENT_ESCALATED" for e in events):
@@ -154,7 +161,7 @@ class WellbeingReassessmentWorkflow:
                         if e["event_type"] == "REASSESSMENT_OUTCOME_RECORDED"), None)
         escalated = any(e["event_type"] == "REASSESSMENT_ESCALATED" for e in events)
         acknowledged = any(e["event_type"] == "REASSESSMENT_ACKNOWLEDGED" for e in events)
-        overdue = now > _dt(trigger["due_at"], "due_at") and outcome is None
+        overdue = now >= _dt(trigger["due_at"], "due_at") and outcome is None
         if outcome:
             state = "OUTCOME_RECORDED"
         elif escalated:
