@@ -62,3 +62,7 @@ See the specification before connecting a live source.
 - [translation-workflow.example.json](translation-workflow.example.json): declarative lifecycle template and formal guardrails.
 - [python/translation_workflow.py](python/translation_workflow.py): append-only reference state transitions; no external execution or permission granting.
 - [tests/test_translation_workflow.py](tests/test_translation_workflow.py): deterministic lifecycle, role separation, reassessment, and verification tests.
+
+- [REQUIREMENTS-TO-TESTS.md](REQUIREMENTS-TO-TESTS.md): requirement taxonomy and compiler rules for deriving independent compatibility dimensions and named operational tests.
+- [python/translation_requirements.py](python/translation_requirements.py): compiles preservation/operation requirements into test dimensions; unresolved requirements prevent assessment readiness.
+- [tests/test_translation_requirements.py](tests/test_translation_requirements.py): tests mappings, custom properties, unknown operations, and incomplete requirement sets.
