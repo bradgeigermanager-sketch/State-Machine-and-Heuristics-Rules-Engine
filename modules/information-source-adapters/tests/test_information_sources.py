@@ -2,7 +2,12 @@ import json
 import pathlib
 import unittest
 
-from schema_interop import (\n    ConversionClass, ConversionProfile, SchemaDescriptor, SchemaField,\n    SchemaRegistry, assess_conversion, compare_schemas, require_conversion_approval,\n)\n\nfrom information_sources import (
+from schema_interop import (
+    ConversionClass, ConversionProfile, SchemaDescriptor, SchemaField,
+    SchemaRegistry, assess_conversion, compare_schemas, require_conversion_approval,
+)
+
+from information_sources import (
     AdapterRegistration, AdapterRegistry, FeedAdapter, JSONSearchAdapter,
     JSONSearchConfig, Outcome, SearchRequest, plan_search, same_underlying_source,
 )
