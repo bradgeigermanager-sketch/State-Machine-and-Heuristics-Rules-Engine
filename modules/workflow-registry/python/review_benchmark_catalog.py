@@ -45,7 +45,7 @@ def seed_catalog(registry: ReviewRubricRegistry, examples_dir, actor_ref: str,
                 "dissent_policy":"Preserve evidence-backed disagreement; do not force a universal answer."
             }))
     return {"rubric_count":len(rubric_results),"benchmark_count":len(case_results),
-            "difficulty_counts":{level:sum(1 for item in cases if item.get("benchmark_metadata",{}).get("difficulty")==level) for level in ("INTRODUCTORY","INTERMEDIATE","ADVANCED")},
+            "difficulty_counts":{level:sum(1 for item in cases if (item.get("benchmark_metadata") or {}).get("difficulty", "INTRODUCTORY")==level) for level in ("INTRODUCTORY","INTERMEDIATE","ADVANCED")},
             "rubrics":rubric_results,"benchmarks":case_results,
             "governance_status":"DRAFT_REQUIRES_INDEPENDENT_APPROVAL"}
 
