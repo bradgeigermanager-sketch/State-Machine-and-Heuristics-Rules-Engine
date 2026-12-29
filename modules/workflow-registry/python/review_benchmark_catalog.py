@@ -15,8 +15,17 @@ def seed_catalog(registry: ReviewRubricRegistry, examples_dir, actor_ref: str,
     root=Path(examples_dir)
     rubric_files=sorted(root.glob("*.rubric.json"))
     case_files=sorted(root.glob("*.case.json"))
-    if not rubric_files or len(rubric_files)!=len(case_files):
-        raise ValueError("catalog must contain matching rubric and case files")
+    matrix_files=sorted(root.glob("*.case-matrix.json"))
+    if not rubric_files or (not case_files and not matrix_files):
+        raise ValueError("catalog must contain rubric files and case records")
+    cases=[]
+    for path in case_files:
+        cases.append(json.loads(path.read_text(encoding="utf-8")))
+    for path in matrix_files:
+        matrix=json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(matrix,dict) or not isinstance(matrix.get("cases"),list):
+            raise ValueError(f"{path.name} must contain a cases array")
+        cases.extend(matrix["cases"])
     rubric_results=[]
     for path in rubric_files:
         item=json.loads(path.read_text(encoding="utf-8"))
@@ -24,14 +33,14 @@ def seed_catalog(registry: ReviewRubricRegistry, examples_dir, actor_ref: str,
             item["rubric_ref"],item["version"],item["domain_ref"],item["title"],
             item["criteria"],actor_ref,created_at,item.get("source_refs",[])))
     case_results=[]
-    for path in case_files:
-        item=json.loads(path.read_text(encoding="utf-8"))
+    for item in cases:
         case_results.append(registry.register_benchmark_case(
             item["case_ref"],item["rubric_ref"],item["rubric_version"],
             item["domain_ref"],item["case_version"],item["candidate_packet"],
             item["reference_answers"],item["rationale_refs"],item["evidence_refs"],
-            item["limitations"],actor_ref,created_at))
+            item["limitations"],actor_ref,created_at,item.get("benchmark_metadata")))
     return {"rubric_count":len(rubric_results),"benchmark_count":len(case_results),
+            "difficulty_counts":{level:sum(1 for item in cases if item.get("benchmark_metadata",{}).get("difficulty")==level) for level in ("INTRODUCTORY","INTERMEDIATE","ADVANCED")},
             "rubrics":rubric_results,"benchmarks":case_results,
             "governance_status":"DRAFT_REQUIRES_INDEPENDENT_APPROVAL"}
 
