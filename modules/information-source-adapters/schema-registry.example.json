@@ -1,0 +1,56 @@
+{
+  "schema_id": "research.bibliographic-record",
+  "version": "1.0.0",
+  "media_type": "application/json",
+  "schema_uri": null,
+  "fingerprint": null,
+  "compatibility_policy": "BACKWARD",
+  "status": "DRAFT",
+  "fields": [
+    {
+      "name": "record_id",
+      "data_type": "string",
+      "required": true,
+      "nullable": false,
+      "semantic_role": "stable_source_record_identifier",
+      "unit": null,
+      "description": "Provider-scoped identifier."
+    },
+    {
+      "name": "title",
+      "data_type": "string",
+      "required": true,
+      "nullable": false,
+      "semantic_role": "document_title",
+      "unit": null,
+      "description": "Title as supplied by source."
+    },
+    {
+      "name": "published_at",
+      "data_type": "date-time",
+      "required": false,
+      "nullable": true,
+      "semantic_role": "source_publication_time",
+      "unit": null,
+      "description": "Provider-declared publication time."
+    },
+    {
+      "name": "retrieved_at",
+      "data_type": "date-time",
+      "required": true,
+      "nullable": false,
+      "semantic_role": "retrieval_time",
+      "unit": null,
+      "description": "Time this representation was retrieved."
+    },
+    {
+      "name": "license",
+      "data_type": "string",
+      "required": false,
+      "nullable": true,
+      "semantic_role": "rights_statement",
+      "unit": null,
+      "description": "Rights statement if known."
+    }
+  ]
+}\n
