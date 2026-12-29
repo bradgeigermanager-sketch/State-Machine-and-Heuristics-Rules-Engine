@@ -116,7 +116,8 @@ class ReviewAccountability:
     def record_review(self, workflow_id, review_ref, event_id, actor_ref, occurred_at, outcome, evidence_refs, role_labels):
         events=self._events(workflow_id,review_ref)
         if not events: raise RegistryError("review does not exist")
-        opened=self._payload(events[0])\n        if actor_ref not in self._active_reviewers(events): raise RegistryError("actor is not active reviewer")
+        opened=self._payload(events[0])
+        if actor_ref not in self._active_reviewers(events): raise RegistryError("actor is not active reviewer")
         if outcome not in REVIEW_OUTCOMES: raise RegistryError("unsupported review outcome")
         if not evidence_refs: raise RegistryError("review outcome requires evidence or artifact reference")
         if any(e["event_type"]=="REVIEW_RECORDED" and self._payload(e)["reviewer_ref"]==actor_ref for e in events): raise RegistryError("review already recorded")
