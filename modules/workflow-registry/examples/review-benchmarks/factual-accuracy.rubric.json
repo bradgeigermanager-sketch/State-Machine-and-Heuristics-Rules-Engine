@@ -1,0 +1,38 @@
+{
+  "rubric_ref": "rubric:factual-accuracy",
+  "version": "1.0.0",
+  "domain_ref": "domain:factual-accuracy",
+  "title": "Factual accuracy benchmark rubric (illustrative)",
+  "source_refs": [
+    "source:synthetic-benchmark-design-v1"
+  ],
+  "criteria": [
+    {
+      "criterion_ref": "proposition-precision",
+      "description": "Is the proposition stated with the correct scope and qualifiers?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "A factual proposition is presented.",
+        "otherwise": "INDETERMINATE if the proposition cannot be isolated."
+      }
+    },
+    {
+      "criterion_ref": "corroboration",
+      "description": "Is the proposition supported by adequate independent or primary evidence?",
+      "response_type": "EVIDENCE_CHECK",
+      "applicability": {
+        "when": "The claim is material and verifiable.",
+        "otherwise": "INDETERMINATE when corroborating evidence is unavailable."
+      }
+    },
+    {
+      "criterion_ref": "time-sensitivity",
+      "description": "Are time-sensitive facts anchored to an appropriate date?",
+      "response_type": "CATEGORICAL",
+      "applicability": {
+        "when": "The fact can change over time.",
+        "otherwise": "NOT_APPLICABLE for facts not subject to temporal change."
+      }
+    }
+  ]
+}
