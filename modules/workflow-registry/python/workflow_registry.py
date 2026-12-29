@@ -188,11 +188,12 @@ def evaluate_transition(
         if "CONTRADICTS" in dispositions:
             reasons.append(f"contradictory evidence: {requirement.requirement_id}")
             return GateResult("BLOCKED", tuple(reasons), tuple(satisfied), tuple(unresolved))
-        if "SUPPORTS" in dispositions and "SUPPORTS" in requirement.accepted_dispositions:
+        accepted = set(requirement.accepted_dispositions)
+        if dispositions <= accepted and "SUPPORTS" in dispositions:
             satisfied.append(requirement.requirement_id)
             continue
-        if ("NOT_APPLICABLE" in dispositions and requirement.allow_not_applicable
-                and "NOT_APPLICABLE" in requirement.accepted_dispositions):
+        if (dispositions == {"NOT_APPLICABLE"} and requirement.allow_not_applicable
+                and "NOT_APPLICABLE" in accepted):
             satisfied.append(requirement.requirement_id)
             continue
         unresolved.append(requirement.requirement_id)
@@ -440,8 +441,8 @@ class WorkflowRegistry:
                 raise RegistryError("authorization policy version does not match instance policy")
             if issuer_ref == inst["requester_ref"]:
                 raise RegistryError("requester cannot issue their own authorization")
-            if issuer_ref == recipient_ref:
-                raise RegistryError("authorization issuer and recipient must be distinct")
+            if issuer_ref == recipient_ref or inst["requester_ref"] == recipient_ref:
+                raise RegistryError("authorization issuer and recipient must be distinct from requester")
             try:
                 db.execute("INSERT INTO authorizations VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                            (authorization_id, workflow_id, scope, to_state, issuer_ref,
@@ -500,7 +501,8 @@ class WorkflowRegistry:
                 if auth:
                     authorization = {
                         "scope": auth["scope"], "to_state": auth["to_state"],
-                        "status": auth["status"], "expires_at": auth["expires_at"],
+                        "status": auth["status"], "issued_at": auth["issued_at"],
+                        "expires_at": auth["expires_at"],
                         "recipient_ref": auth["recipient_ref"],
                     }
             elif rule.requires_authorization:
