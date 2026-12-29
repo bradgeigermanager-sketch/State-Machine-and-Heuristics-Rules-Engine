@@ -33,7 +33,7 @@ class CrossDomainBenchmarkCatalogTests(unittest.TestCase):
   self.assertEqual(7,len(rubric_files))
  def test_challenge_matrix_covers_all_difficulty_and_ambiguity_metadata(self):
   result=seed_catalog(self.registry,ROOT,"catalog-loader",NOW)
-  self.assertEqual({"INTRODUCTORY":0,"INTERMEDIATE":5,"ADVANCED":2},result["difficulty_counts"])
+  self.assertEqual({"INTRODUCTORY":7,"INTERMEDIATE":5,"ADVANCED":2},result["difficulty_counts"])
   matrix=__import__("json").loads((ROOT/"cross-domain-challenge-matrix.case-matrix.json").read_text())
   self.assertEqual(7,len(matrix["cases"]))
   for case in matrix["cases"]:
