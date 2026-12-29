@@ -189,3 +189,11 @@ The reference implementation uses Python's standard-library SQLite support. It d
 ## Cross-domain review benchmark collection
 
 The initial synthetic benchmark collection covers research evaluation, source verification, factual accuracy, logical reasoning, mathematical reasoning, workflow compliance, and uncertainty handling. Each domain has a separate versioned rubric and a paired synthetic case with criterion-level reference positions, rationale/evidence references, and limitations under `examples/review-benchmarks/`. Load the collection into a SQLite registry with `PYTHONPATH=modules/workflow-registry/python python -m review_benchmark_catalog --database /path/to/review-benchmarks.sqlite --examples-dir modules/workflow-registry/examples/review-benchmarks --actor-ref catalog-loader --created-at 2026-12-28T12:00:00Z`. The loader creates DRAFT records only; independent approval is a separate operation. See `REVIEW-BENCHMARK-CATALOG.md`.
+
+
+## Review benchmark catalog and coverage
+
+- `REVIEW-BENCHMARK-CATALOG.md` documents the synthetic seven-domain review benchmark seed set, its evaluator/candidate separation, and curation safeguards.
+- `examples/review-benchmarks/coverage-matrix.json` declares criterion and evidence-state coverage requirements.
+- `python/review_benchmark_coverage.py` produces a descriptive coverage report and explicit gap list; it does not validate benchmarks or measure competence.
+- `tests/test_review_benchmark_catalog.py` and `tests/test_review_benchmark_coverage.py` exercise loading, immutable registration, criterion mapping, difficulty counts, and evidence-state coverage semantics.
