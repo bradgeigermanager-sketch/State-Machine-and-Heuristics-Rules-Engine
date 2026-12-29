@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/wellbeing-reassessment-policy.schema.json",
+  "title": "Wellbeing Reassessment Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_ref",
+    "policy_version",
+    "max_age_seconds",
+    "mandatory_triggers",
+    "optional_triggers",
+    "invalidating_context_keys",
+    "unknown_age_action"
+  ],
+  "properties": {
+    "policy_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "const": "1.0.0"
+    },
+    "max_age_seconds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "mandatory_triggers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "optional_triggers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "invalidating_context_keys": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "unknown_age_action": {
+      "enum": [
+        "HUMAN_REVIEW",
+        "OPTIONAL_REVIEW",
+        "NO_AUTOMATIC_ACTION"
+      ]
+    },
+    "policy_scope": {
+      "type": "string"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_until": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
