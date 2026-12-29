@@ -104,3 +104,11 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - The examples cover acute safety, pain, stress/distress, sickness/systemic symptoms, and discomfort/environmental context.
 - These are illustrative, non-diagnostic decision aids for human assessment. They do not prescribe treatment or make automated clinical decisions; qualified clinical review is required before operational use.
 - `tests/test_wellbeing_decision_trees.py` validates each tree and checks uncertainty-preservation safeguards.
+
+
+### Cross-cutting wellbeing assessment trees
+
+- `domain-packs/WELLBEING-CROSS-CUTTING-TREES.md` catalogs six additional trees covering contributing context, severity versus visibility, cumulative symptom burden, delayed onset/change, evidence types, and intervention response.
+- These complement the initial five symptom/safety trees. They are not a mandatory sequence and must not delay emergency assistance.
+- They explicitly avoid causal inference, credibility judgments, and treating lack of visible signs as lack of symptoms.
+- `tests/test_wellbeing_crosscutting_trees.py` checks compiler validity, uncertainty routing, non-diagnostic governance, and key anti-inference safeguards.
