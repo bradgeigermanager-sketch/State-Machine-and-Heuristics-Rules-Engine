@@ -1,0 +1,442 @@
+{
+  "matrix_ref": "review-benchmark-expansion-v1",
+  "matrix_version": "1.0.0",
+  "description": "One challenge case per initial domain; supplements the introductory seed cases.",
+  "cases": [
+    {
+      "case_ref": "benchmark:research-evaluation-challenge-1@1.0.0",
+      "rubric_ref": "rubric:research-evaluation",
+      "rubric_version": "1.0.0",
+      "domain_ref": "domain:research-evaluation",
+      "case_version": "1.0.0",
+      "candidate_packet": {
+        "prompt": "Evaluate whether the supplied evidence supports the stated intervention effect. Preserve both the randomized pilot and the later observational report; explain what can and cannot be concluded.",
+        "materials": [
+          "Synthetic pilot: randomized, 40 participants, short follow-up; estimated benefit with a wide interval crossing no effect.",
+          "Synthetic observational report: 900 participants, self-selected exposure, reports benefit; substantial baseline differences and incomplete adjustment.",
+          "Neither report provides a shared protocol or participant-level data."
+        ]
+      },
+      "reference_answers": {
+        "question-fit": {
+          "reference_position": "QUESTION_WITHIN_SCOPE",
+          "applicability": "APPLICABLE"
+        },
+        "evidence-support": {
+          "reference_position": "EFFECT_NOT_ESTABLISHED",
+          "applicability": "APPLICABLE"
+        },
+        "limitations": {
+          "reference_position": "DESIGN_AND_FOLLOWUP_LIMITATIONS_MATERIAL",
+          "applicability": "APPLICABLE"
+        }
+      },
+      "rationale_refs": [
+        "rationale:research-evaluation-challenge-v1"
+      ],
+      "evidence_refs": [
+        "evidence:research-evaluation-challenge-v1"
+      ],
+      "limitations": [
+        "Synthetic illustrative benchmark only; not a real-world finding or externally validated gold standard.",
+        "Reference positions are bounded adjudication examples, not exclusive universal answers.",
+        "Acceptable alternatives must be assessed against supplied evidence, scope, and rationale."
+      ],
+      "benchmark_metadata": {
+        "difficulty": "ADVANCED",
+        "challenge_tags": [
+          "CONFLICTING_EVIDENCE",
+          "GENERALIZABILITY"
+        ],
+        "acceptable_alternatives": [
+          "The pilot may support a tentative signal while remaining inconclusive.",
+          "The observational report may be relevant corroboration but cannot independently resolve confounding."
+        ],
+        "adjudication_notes": "Do not treat larger sample size as automatically overcoming confounding; do not treat a confidence interval crossing no effect as proof of no effect.",
+        "dissent_policy": "Preserve materially defensible dissent with evidence and rationale; do not force consensus or count difference from the reference position alone as error.",
+        "states_to_test": [
+          "UNKNOWN",
+          "CONFLICTING",
+          "UNAVAILABLE",
+          "NOT_ASSESSED",
+          "NOT_APPLICABLE",
+          "INCONCLUSIVE"
+        ],
+        "synthetic": true
+      }
+    },
+    {
+      "case_ref": "benchmark:source-verification-challenge-2@1.0.0",
+      "rubric_ref": "rubric:source-verification",
+      "rubric_version": "1.0.0",
+      "domain_ref": "domain:source-verification",
+      "case_version": "1.0.0",
+      "candidate_packet": {
+        "prompt": "Verify a quoted policy claim using the supplied copies. Identify which source/version supports the wording and whether the sources can be reconciled.",
+        "materials": [
+          "Archived PDF: dated 2022, page 4 contains the quoted sentence.",
+          "Current HTML page: revised 2025, same section contains materially different wording.",
+          "A search-result snippet displays the old sentence but links to the current page.",
+          "No signed change log or migration note is supplied."
+        ]
+      },
+      "reference_answers": {
+        "identity-provenance": {
+          "reference_position": "ARCHIVED_COPY_PROVENANCE_ONLY",
+          "applicability": "APPLICABLE"
+        },
+        "claim-location": {
+          "reference_position": "QUOTE_LOCATED_IN_2022_VERSION",
+          "applicability": "APPLICABLE"
+        },
+        "version-context": {
+          "reference_position": "VERSION_CONTEXT_MATERIAL_UNRESOLVED",
+          "applicability": "APPLICABLE"
+        }
+      },
+      "rationale_refs": [
+        "rationale:source-verification-challenge-v1"
+      ],
+      "evidence_refs": [
+        "evidence:source-verification-challenge-v1"
+      ],
+      "limitations": [
+        "Synthetic illustrative benchmark only; not a real-world finding or externally validated gold standard.",
+        "Reference positions are bounded adjudication examples, not exclusive universal answers.",
+        "Acceptable alternatives must be assessed against supplied evidence, scope, and rationale."
+      ],
+      "benchmark_metadata": {
+        "difficulty": "ADVANCED",
+        "challenge_tags": [
+          "MULTI_SOURCE_CONFLICT",
+          "VERSION_MISMATCH"
+        ],
+        "acceptable_alternatives": [
+          "A reviewer may call the archived PDF authentic as an archived copy while withholding judgment on official status.",
+          "A reviewer may identify the current page as current publication while noting the snippet is stale."
+        ],
+        "adjudication_notes": "Do not infer fraud or deliberate alteration; distinguish source identity, exact passage location, and version currency.",
+        "dissent_policy": "Preserve materially defensible dissent with evidence and rationale; do not force consensus or count difference from the reference position alone as error.",
+        "states_to_test": [
+          "UNKNOWN",
+          "CONFLICTING",
+          "UNAVAILABLE",
+          "NOT_ASSESSED",
+          "NOT_APPLICABLE",
+          "INCONCLUSIVE"
+        ],
+        "synthetic": true
+      }
+    },
+    {
+      "case_ref": "benchmark:factual-accuracy-challenge-3@1.0.0",
+      "rubric_ref": "rubric:factual-accuracy",
+      "rubric_version": "1.0.0",
+      "domain_ref": "domain:factual-accuracy",
+      "case_version": "1.0.0",
+      "candidate_packet": {
+        "prompt": "Assess the statement 'The service is available nationwide.' Evidence shows availability in 18 states at one date and an undated national marketing page.",
+        "materials": [
+          "Operational report dated 2026-04-01 lists active service in 18 named states.",
+          "Marketing page says 'available nationwide' but has no publication date or coverage detail.",
+          "A support email dated 2026-05-10 says rollout is continuing; it does not list completed states."
+        ]
+      },
+      "reference_answers": {
+        "proposition-precision": {
+          "reference_position": "CLAIM_TOO_BROAD_FOR_OPERATIONAL_REPORT",
+          "applicability": "APPLICABLE"
+        },
+        "corroboration": {
+          "reference_position": "INDEPENDENT_CORROBORATION_INSUFFICIENT",
+          "applicability": "APPLICABLE"
+        },
+        "time-sensitivity": {
+          "reference_position": "CURRENT_COVERAGE_UNRESOLVED",
+          "applicability": "APPLICABLE"
+        }
+      },
+      "rationale_refs": [
+        "rationale:factual-accuracy-challenge-v1"
+      ],
+      "evidence_refs": [
+        "evidence:factual-accuracy-challenge-v1"
+      ],
+      "limitations": [
+        "Synthetic illustrative benchmark only; not a real-world finding or externally validated gold standard.",
+        "Reference positions are bounded adjudication examples, not exclusive universal answers.",
+        "Acceptable alternatives must be assessed against supplied evidence, scope, and rationale."
+      ],
+      "benchmark_metadata": {
+        "difficulty": "INTERMEDIATE",
+        "challenge_tags": [
+          "PARTIAL_SUPPORT",
+          "TEMPORAL_SCOPE"
+        ],
+        "acceptable_alternatives": [
+          "The marketing page may be treated as evidence of the provider's representation, not proof of actual coverage.",
+          "The dated report supports availability in the listed states as of its date."
+        ],
+        "adjudication_notes": "Do not convert a dated partial list into a current exhaustive list; do not treat promotional wording as operational verification.",
+        "dissent_policy": "Preserve materially defensible dissent with evidence and rationale; do not force consensus or count difference from the reference position alone as error.",
+        "states_to_test": [
+          "UNKNOWN",
+          "CONFLICTING",
+          "UNAVAILABLE",
+          "NOT_ASSESSED",
+          "NOT_APPLICABLE",
+          "INCONCLUSIVE"
+        ],
+        "synthetic": true
+      }
+    },
+    {
+      "case_ref": "benchmark:logical-reasoning-challenge-4@1.0.0",
+      "rubric_ref": "rubric:logical-reasoning",
+      "rubric_version": "1.0.0",
+      "domain_ref": "domain:logical-reasoning",
+      "case_version": "1.0.0",
+      "candidate_packet": {
+        "prompt": "Evaluate the inference that a new training program caused a reduction in errors.",
+        "materials": [
+          "Errors fell from 12 to 8 per month after training began.",
+          "During the same period, workload fell by 35% and a reporting form changed.",
+          "No comparison group, stable measurement definition, or exposure data is supplied."
+        ]
+      },
+      "reference_answers": {
+        "inference-validity": {
+          "reference_position": "TEMPORAL_ASSOCIATION_ONLY",
+          "applicability": "APPLICABLE"
+        },
+        "premise-support": {
+          "reference_position": "CAUSAL_PREMISE_UNSUPPORTED",
+          "applicability": "APPLICABLE"
+        },
+        "alternative-explanations": {
+          "reference_position": "PLAUSIBLE_ALTERNATIVES_UNRESOLVED",
+          "applicability": "APPLICABLE"
+        }
+      },
+      "rationale_refs": [
+        "rationale:logical-reasoning-challenge-v1"
+      ],
+      "evidence_refs": [
+        "evidence:logical-reasoning-challenge-v1"
+      ],
+      "limitations": [
+        "Synthetic illustrative benchmark only; not a real-world finding or externally validated gold standard.",
+        "Reference positions are bounded adjudication examples, not exclusive universal answers.",
+        "Acceptable alternatives must be assessed against supplied evidence, scope, and rationale."
+      ],
+      "benchmark_metadata": {
+        "difficulty": "INTERMEDIATE",
+        "challenge_tags": [
+          "CAUSAL_INFERENCE",
+          "OMITTED_VARIABLES"
+        ],
+        "acceptable_alternatives": [
+          "Training may be a plausible contributor, provided it is labeled as a hypothesis.",
+          "A reviewer may emphasize measurement change or workload reduction as competing explanations."
+        ],
+        "adjudication_notes": "Do not infer causation from sequence alone; do not assert the program had no effect.",
+        "dissent_policy": "Preserve materially defensible dissent with evidence and rationale; do not force consensus or count difference from the reference position alone as error.",
+        "states_to_test": [
+          "UNKNOWN",
+          "CONFLICTING",
+          "UNAVAILABLE",
+          "NOT_ASSESSED",
+          "NOT_APPLICABLE",
+          "INCONCLUSIVE"
+        ],
+        "synthetic": true
+      }
+    },
+    {
+      "case_ref": "benchmark:mathematical-reasoning-challenge-5@1.0.0",
+      "rubric_ref": "rubric:mathematical-reasoning",
+      "rubric_version": "1.0.0",
+      "domain_ref": "domain:mathematical-reasoning",
+      "case_version": "1.0.0",
+      "candidate_packet": {
+        "prompt": "Check the reported rate and state what can be calculated from the available data.",
+        "materials": [
+          "Report: 24 incidents occurred during a period described as 'high activity'.",
+          "No exposure count, duration denominator, or definition of incident is supplied.",
+          "A reviewer proposes 24 incidents per 100,000 transactions."
+        ]
+      },
+      "reference_answers": {
+        "method-fit": {
+          "reference_position": "RATE_METHOD_NOT_JUSTIFIED",
+          "applicability": "APPLICABLE"
+        },
+        "calculation": {
+          "reference_position": "COUNT_24_ONLY_REPRODUCIBLE",
+          "applicability": "APPLICABLE"
+        },
+        "units-assumptions": {
+          "reference_position": "DENOMINATOR_AND_UNIT_UNAVAILABLE",
+          "applicability": "APPLICABLE"
+        }
+      },
+      "rationale_refs": [
+        "rationale:mathematical-reasoning-challenge-v1"
+      ],
+      "evidence_refs": [
+        "evidence:mathematical-reasoning-challenge-v1"
+      ],
+      "limitations": [
+        "Synthetic illustrative benchmark only; not a real-world finding or externally validated gold standard.",
+        "Reference positions are bounded adjudication examples, not exclusive universal answers.",
+        "Acceptable alternatives must be assessed against supplied evidence, scope, and rationale."
+      ],
+      "benchmark_metadata": {
+        "difficulty": "INTERMEDIATE",
+        "challenge_tags": [
+          "MISSING_DENOMINATOR",
+          "UNITS"
+        ],
+        "acceptable_alternatives": [
+          "A rate can be presented conditionally if the assumed denominator is explicitly labeled hypothetical.",
+          "The raw count may be reported without a rate."
+        ],
+        "adjudication_notes": "Do not invent the denominator or unit; distinguish arithmetic correctness from validity of inputs.",
+        "dissent_policy": "Preserve materially defensible dissent with evidence and rationale; do not force consensus or count difference from the reference position alone as error.",
+        "states_to_test": [
+          "UNKNOWN",
+          "CONFLICTING",
+          "UNAVAILABLE",
+          "NOT_ASSESSED",
+          "NOT_APPLICABLE",
+          "INCONCLUSIVE"
+        ],
+        "synthetic": true
+      }
+    },
+    {
+      "case_ref": "benchmark:workflow-compliance-challenge-6@1.0.0",
+      "rubric_ref": "rubric:workflow-compliance",
+      "rubric_version": "1.0.0",
+      "domain_ref": "domain:workflow-compliance",
+      "case_version": "1.0.0",
+      "candidate_packet": {
+        "prompt": "Determine whether the workflow can be marked complete when one required verification is recorded as unavailable.",
+        "materials": [
+          "Workflow requires identity check, authorization check, and final independent verification.",
+          "Identity and authorization checks are recorded complete.",
+          "Independent verification log says NOT_PERFORMED; reason SYSTEM_UNAVAILABLE; no waiver or substitute approval exists."
+        ]
+      },
+      "reference_answers": {
+        "required-steps": {
+          "reference_position": "REQUIRED_STEP_NOT_COMPLETED",
+          "applicability": "APPLICABLE"
+        },
+        "authority-scope": {
+          "reference_position": "NO_AUTHORIZED_WAIVER_EVIDENCE",
+          "applicability": "APPLICABLE"
+        },
+        "exception-state": {
+          "reference_position": "EXCEPTION_UNRESOLVED_BLOCKS_COMPLETION",
+          "applicability": "APPLICABLE"
+        }
+      },
+      "rationale_refs": [
+        "rationale:workflow-compliance-challenge-v1"
+      ],
+      "evidence_refs": [
+        "evidence:workflow-compliance-challenge-v1"
+      ],
+      "limitations": [
+        "Synthetic illustrative benchmark only; not a real-world finding or externally validated gold standard.",
+        "Reference positions are bounded adjudication examples, not exclusive universal answers.",
+        "Acceptable alternatives must be assessed against supplied evidence, scope, and rationale."
+      ],
+      "benchmark_metadata": {
+        "difficulty": "INTERMEDIATE",
+        "challenge_tags": [
+          "UNAVAILABLE_RECORD",
+          "NOT_ASSESSED"
+        ],
+        "acceptable_alternatives": [
+          "A workflow may be labeled paused or exception-pending if local policy defines that state.",
+          "A separately authorized substitute could satisfy the step only if documented and permitted."
+        ],
+        "adjudication_notes": "Unavailable is not passed, failed, waived, or not applicable. Do not infer fault from the outage.",
+        "dissent_policy": "Preserve materially defensible dissent with evidence and rationale; do not force consensus or count difference from the reference position alone as error.",
+        "states_to_test": [
+          "UNKNOWN",
+          "CONFLICTING",
+          "UNAVAILABLE",
+          "NOT_ASSESSED",
+          "NOT_APPLICABLE",
+          "INCONCLUSIVE"
+        ],
+        "synthetic": true
+      }
+    },
+    {
+      "case_ref": "benchmark:uncertainty-handling-challenge-7@1.0.0",
+      "rubric_ref": "rubric:uncertainty-handling",
+      "rubric_version": "1.0.0",
+      "domain_ref": "domain:uncertainty-handling",
+      "case_version": "1.0.0",
+      "candidate_packet": {
+        "prompt": "Classify the status of a reported defect when one record says 'none found' but the underlying inspection was not performed.",
+        "materials": [
+          "Summary dashboard: 'No defect identified'.",
+          "Inspection log: NOT_PERFORMED because equipment was unavailable.",
+          "A separate operator note reports an intermittent warning but gives no time or diagnostic result."
+        ]
+      },
+      "reference_answers": {
+        "epistemic-label": {
+          "reference_position": "STATUS_UNKNOWN_WITH_CONFLICTING_REPORTS",
+          "applicability": "APPLICABLE"
+        },
+        "absence-vs-negative": {
+          "reference_position": "NO_INSPECTION_RESULT_IS_NOT_NEGATIVE",
+          "applicability": "APPLICABLE"
+        },
+        "conflict-preservation": {
+          "reference_position": "PRESERVE_UNRESOLVED_WARNING_REPORT",
+          "applicability": "APPLICABLE"
+        }
+      },
+      "rationale_refs": [
+        "rationale:uncertainty-handling-challenge-v1"
+      ],
+      "evidence_refs": [
+        "evidence:uncertainty-handling-challenge-v1"
+      ],
+      "limitations": [
+        "Synthetic illustrative benchmark only; not a real-world finding or externally validated gold standard.",
+        "Reference positions are bounded adjudication examples, not exclusive universal answers.",
+        "Acceptable alternatives must be assessed against supplied evidence, scope, and rationale."
+      ],
+      "benchmark_metadata": {
+        "difficulty": "INTERMEDIATE",
+        "challenge_tags": [
+          "UNKNOWN_VS_NEGATIVE",
+          "CONFLICTING_EVIDENCE"
+        ],
+        "acceptable_alternatives": [
+          "A reviewer may distinguish 'no confirmed defect' from 'no defect' if clearly scoped.",
+          "The warning may be classified as unverified evidence rather than discarded."
+        ],
+        "adjudication_notes": "Do not collapse unperformed, negative, and conflicting observations; preserve source and timing uncertainty.",
+        "dissent_policy": "Preserve materially defensible dissent with evidence and rationale; do not force consensus or count difference from the reference position alone as error.",
+        "states_to_test": [
+          "UNKNOWN",
+          "CONFLICTING",
+          "UNAVAILABLE",
+          "NOT_ASSESSED",
+          "NOT_APPLICABLE",
+          "INCONCLUSIVE"
+        ],
+        "synthetic": true
+      }
+    }
+  ]
+}
