@@ -131,3 +131,12 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - Missing from a later record is not interpreted as resolved; newly recorded is not interpreted as new onset. Severity is compared only on compatible scales.
 - The comparison does not infer causation, clinical significance, urgency, diagnosis, or treatment. It does not itself provide immutable storage or verify content hashes.
 - `tests/test_wellbeing_longitudinal.py` checks these constraints.
+
+
+### Wellbeing change detection and reassessment classification
+
+- `python/wellbeing_longitudinal.py` now distinguishes newly obtained information about an earlier event, explicit source-declared corrections/addenda/retractions, newly recorded episodes, non-repeated episodes, conflicting evidence dispositions, and measurement comparability changes.
+- Evidence records that correct or retract earlier evidence must use a new evidence ID and may declare `record_relation` plus `supersedes_evidence_refs`; this metadata records a source-declared relationship, not a truth determination.
+- Conflicting `SUPPORTS` and `CONTRADICTS` dispositions for the same episode and proposition require human review. The engine does not resolve the conflict.
+- Measurements are only treated as context-comparable when unit, method, instrument, and stated conditions match. Changed context is not treated as a trend.
+- Change classifications are review prompts only. They do not establish onset, resolution, causation, clinical significance, urgency, diagnosis, or treatment.
