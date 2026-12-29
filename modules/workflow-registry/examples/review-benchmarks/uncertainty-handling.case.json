@@ -1,0 +1,38 @@
+{
+  "case_ref": "benchmark:uncertainty-handling@1.0.0",
+  "rubric_ref": "rubric:uncertainty-handling",
+  "rubric_version": "1.0.0",
+  "domain_ref": "domain:uncertainty-handling",
+  "case_version": "1.0.0",
+  "candidate_packet": {
+    "prompt": "Assess this synthetic report: 'No defect was found.' The inspection log states that the inspection was not performed because access was unavailable. No other test results exist.",
+    "materials": [
+      "Synthetic inspection log: inspection status NOT_PERFORMED; reason ACCESS_UNAVAILABLE; no result recorded."
+    ]
+  },
+  "reference_answers": {
+    "epistemic-label": {
+      "reference_position": "UNKNOWN_NOT_NEGATIVE",
+      "applicability": "APPLICABLE"
+    },
+    "absence-vs-negative": {
+      "reference_position": "NOT_PERFORMED_DOES_NOT_ESTABLISH_ABSENCE",
+      "applicability": "APPLICABLE"
+    },
+    "conflict-preservation": {
+      "reference_position": "NO_CONFLICT_RECORDED",
+      "applicability": "NOT_APPLICABLE"
+    }
+  },
+  "rationale_refs": [
+    "rationale:uncertainty-handling@1.0.0"
+  ],
+  "evidence_refs": [
+    "evidence:uncertainty-handling@1.0.0"
+  ],
+  "limitations": [
+    "Synthetic illustrative case; not a real-world finding.",
+    "Reference positions are narrow adjudicated examples, not universal truth.",
+    "Human reviewers may document a defensible alternative with evidence and rationale."
+  ]
+}
