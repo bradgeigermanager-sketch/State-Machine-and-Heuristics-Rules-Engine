@@ -20,11 +20,13 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile registry and adapters
-        run: python -m py_compile modules/workflow-registry/python/workflow_registry.py modules/workflow-registry/python/wellbeing_reassessment.py modules/workflow-registry/python/wellbeing_reassessment_workflow.py modules/workflow-registry/python/review_accountability.py modules/workflow-registry/python/review_quality.py modules/workflow-registry/adapters/translation_workflow_adapter.py
+        run: python -m py_compile modules/workflow-registry/python/workflow_registry.py modules/workflow-registry/python/wellbeing_reassessment.py modules/workflow-registry/python/wellbeing_reassessment_workflow.py modules/workflow-registry/python/review_accountability.py modules/workflow-registry/python/review_quality.py modules/workflow-registry/python/review_rubric_registry.py modules/workflow-registry/adapters/translation_workflow_adapter.py
       - name: Validate declarative workflow examples
         run: |
           python -m json.tool modules/workflow-registry/workflow-definition.example.json > /dev/null
           python -m json.tool modules/workflow-registry/domain-packs/border-inspections/workflow-catalog.example.json > /dev/null
+          python -m json.tool modules/workflow-registry/schemas/review-rubric.schema.json > /dev/null
+          python -m json.tool modules/workflow-registry/examples/review-rubric.example.json > /dev/null
       - name: Run universal registry and adapter tests
         env:
           PYTHONPATH: modules/workflow-registry/python:modules/workflow-registry
