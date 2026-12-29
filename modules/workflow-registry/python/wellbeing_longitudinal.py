@@ -134,6 +134,39 @@ def classify_assessment_changes(previous: Mapping[str, Any],
             events.append({"kind": "CONTRIBUTOR_RECORD_CHANGED", "contributor_ref": ref,
                            "classification": "CONTEXT_RECORD_CHANGED", "review": "HUMAN_REVIEW",
                            "interpretation_limit": "does not establish contribution or causation"})
+    # Compare different immutable evidence IDs that concern the same declared
+    # episode and proposition. This is descriptive grouping, not source adjudication.
+    combined = list(old_ev.values()) + [v for k, v in new_ev.items() if k not in old_ev]
+    groups = {}
+    for item in combined:
+        key = (item.get("episode_ref"), item.get("proposition"))
+        if key[0] and key[1]:
+            groups.setdefault(key, []).append(item)
+    for (episode_ref, proposition), items in groups.items():
+        dispositions = {x.get("disposition") for x in items}
+        if "SUPPORTS" in dispositions and "CONTRADICTS" in dispositions:
+            events.append({"kind": "CONFLICTING_EVIDENCE_DISPOSITIONS",
+                           "episode_ref": episode_ref, "proposition": proposition,
+                           "evidence_refs": sorted(x.get("evidence_id", "") for x in items),
+                           "review": "HUMAN_REVIEW",
+                           "interpretation_limit": "conflict flag does not determine which source or proposition is correct"})
+    old_measurement_groups = {}
+    for item in old_ev.values():
+        if isinstance(item.get("measurement"), dict):
+            key = (item.get("episode_ref"), item.get("proposition"))
+            old_measurement_groups.setdefault(key, []).append(item)
+    for item in new_ev.values():
+        if not isinstance(item.get("measurement"), dict) or item.get("evidence_id") in old_ev:
+            continue
+        key = (item.get("episode_ref"), item.get("proposition"))
+        for earlier in old_measurement_groups.get(key, []):
+            relation = _measurement_relation(earlier["measurement"], item["measurement"])
+            events.append({"kind": "MEASUREMENT_COMPARABILITY_CHANGED",
+                           "episode_ref": item.get("episode_ref"),
+                           "prior_evidence_ref": earlier.get("evidence_id"),
+                           "current_evidence_ref": item.get("evidence_id"),
+                           "comparison": relation, "review": "HUMAN_REVIEW",
+                           "interpretation_limit": "different evidence records are not a numeric trend unless method and context are comparable"})
     for ref in sorted(set(old_ep) - set(new_ep)):
         events.append({"kind": "EPISODE_NOT_REPEATED", "episode_ref": ref,
                        "classification": "ABSENT_FROM_CURRENT_RECORD", "review": "HUMAN_REVIEW",
