@@ -1,0 +1,135 @@
+{
+  "tree_id": "wellbeing.intervention-response",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Response to an intervention or change in circumstances",
+  "purpose": "Evaluate whether a reported intervention or environmental change was followed by improvement, no change, worsening, or an uncertain response without making causal claims.",
+  "jurisdiction": "General educational framework; local clinical and emergency pathways require verification",
+  "entry_node": "Q_INTERVENTION_OCCURRED",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_INTERVENTION_OCCURRED",
+      "kind": "assessment",
+      "question": "Was an intervention, support, accommodation, rest period, environmental change, or other relevant action actually undertaken?",
+      "scope": "person,intervention,action_time",
+      "evidence_requirements": [
+        "what was done",
+        "who initiated or authorized it",
+        "start/end time and scope"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "Q_RESPONSE",
+        "NO": "T_NO_INTERVENTION",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_NO_INTERVENTION",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_RESPONSE",
+      "kind": "assessment",
+      "question": "Did the person report or did a relevant measure indicate a change after the intervention?",
+      "scope": "person,intervention,response_window",
+      "evidence_requirements": [
+        "person's account",
+        "before/after observations or measurements",
+        "timing and concurrent changes"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "Q_DIRECTION",
+        "NO": "T_RESPONSE_UNKNOWN",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_RESPONSE_UNKNOWN",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "Q_DIRECTION",
+      "kind": "assessment",
+      "question": "Was the reported change an improvement, no material change, or worsening, with the direction explicitly characterized?",
+      "scope": "person,intervention,response_window",
+      "evidence_requirements": [
+        "direction and magnitude in person's terms",
+        "functional change",
+        "measurement context"
+      ],
+      "prohibited_inferences": [
+        "Do not infer diagnosis, cause, intent, credibility, or absence of need from this answer.",
+        "Do not treat missing, unreported, or unmeasured information as a negative finding."
+      ],
+      "outcomes": {
+        "YES": "T_RESPONSE_REVIEW",
+        "NO": "T_RESPONSE_UNKNOWN",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_RESPONSE_UNKNOWN",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      }
+    },
+    {
+      "node_id": "T_NO_INTERVENTION",
+      "kind": "terminal",
+      "terminal_behavior": "NO_INTERVENTION_RECORDED",
+      "description": "Record that no intervention was undertaken within this scope. Do not infer refusal, noncompliance, lack of need, or lack of opportunity."
+    },
+    {
+      "node_id": "T_RESPONSE_UNKNOWN",
+      "kind": "terminal",
+      "terminal_behavior": "RESPONSE_UNCERTAIN",
+      "description": "Response was not established. Record timing, missing measures, concurrent factors, and uncertainty; do not label this as failure or success."
+    },
+    {
+      "node_id": "T_RESPONSE_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "HUMAN_REVIEW_OF_RESPONSE",
+      "description": "Record direction, duration, and possible adverse effects. Temporal sequence alone does not prove causation; qualified professionals determine clinical meaning and next steps."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "The information is unknown, conflicting, unavailable, inconclusive, or not assessed. Preserve the limitation and obtain qualified human assessment; do not infer safety or absence."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "accessibility_review_required": true,
+    "privacy_review_required": true,
+    "immutable_versions": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, treatment plan, or substitute for emergency services or qualified clinical assessment.",
+    "Do not delay emergency assistance to complete this tree.",
+    "Clinical interpretation, causal attribution, and treatment decisions remain with qualified professionals.",
+    "Adaptation requires qualified clinical, accessibility, privacy, and jurisdiction-specific review."
+  ]
+}
