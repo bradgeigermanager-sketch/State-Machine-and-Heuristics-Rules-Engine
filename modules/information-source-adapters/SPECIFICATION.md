@@ -146,3 +146,12 @@ See [STORAGE-ENCODING-ARCHITECTURE.md](STORAGE-ENCODING-ARCHITECTURE.md) for the
 ## Storage translation and equivalence
 
 See [STORAGE-EQUIVALENCE-MODEL.md](STORAGE-EQUIVALENCE-MODEL.md) for independent equivalence dimensions, bounded claim statuses, translation records, and cross-format/database examples. A successful byte comparison does not establish semantic or operational equivalence; a semantic mapping does not establish byte or physical identity. The reference validator is `python/equivalence_model.py` and is exercised by `tests/test_equivalence_model.py`. This is a claim-validation framework, not an automated certification engine.
+
+
+## 18. Governed storage translation workflow
+
+See [TRANSLATION-WORKFLOW.md](TRANSLATION-WORKFLOW.md) for the lifecycle that connects translation planning to review, authorization, execution recording, and independent verification. The reference state machine is [python/translation_workflow.py](python/translation_workflow.py), with deterministic tests in [tests/test_translation_workflow.py](tests/test_translation_workflow.py).
+
+A planner result maps to a workflow state; it does not authorize action. BLOCKED routes cannot be approved around, but a changed route or revised requirements may be submitted for a new assessment. NEEDS_EVIDENCE accepts additional evidence without changing the old assessment; reassessment is required. Conditional assumptions require explicit acceptance by an approver distinct from the requester. Execution is separately recorded and successful execution moves only to VERIFYING. VERIFIED requires an independent verifier, evidence references, and explicit passing results for every dimension in the approved test plan.
+
+The reference event log is immutable in memory only. Production integration must provide durable append-only storage, authenticated identities, signed/traceable approvals, policy-version snapshots, authorization expiry, connector-side enforcement, and rollback/recovery controls. No external operation is performed by this state-machine module.
