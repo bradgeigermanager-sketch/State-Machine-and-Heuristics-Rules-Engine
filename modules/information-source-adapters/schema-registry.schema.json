@@ -91,6 +91,14 @@
         },
         "additionalProperties": false
       }
+    },
+    "unknown_field_policy": {
+      "enum": [
+        "UNKNOWN",
+        "IGNORE",
+        "PRESERVE",
+        "REJECT"
+      ]
     }
   },
   "additionalProperties": false
