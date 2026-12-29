@@ -1,0 +1,222 @@
+{
+  "tree_id": "border.arrival-process-integrity",
+  "version": "0.1.0",
+  "status": "illustrative_not_authoritative",
+  "title": "Arrival process integrity decision tree",
+  "purpose": "Route an arrival workflow through scope, evidence, protection, authority, and accountable decision steps without automating legal eligibility decisions.",
+  "jurisdiction": "United States; jurisdiction and location must be verified per instance",
+  "entry_node": "Q_AUTHORITY",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_AUTHORITY",
+      "kind": "authority",
+      "question": "Is the responsible authority and jurisdiction established for this event and proposed action?",
+      "scope": [
+        "event",
+        "location",
+        "time",
+        "actor"
+      ],
+      "evidence_requirements": [
+        "current legal authority reference",
+        "actor role and authority record",
+        "event location and time"
+      ],
+      "outcomes": {
+        "YES": "Q_IDENTITY",
+        "NO": "T_AUTHORITY_REVIEW",
+        "UNKNOWN": "T_AUTHORITY_REVIEW",
+        "CONFLICTING": "T_AUTHORITY_REVIEW",
+        "NOT_ASSESSED": "T_AUTHORITY_REVIEW",
+        "UNAVAILABLE": "T_AUTHORITY_REVIEW",
+        "INCONCLUSIVE": "T_AUTHORITY_REVIEW",
+        "NOT_APPLICABLE": "T_AUTHORITY_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer authority from agency affiliation alone."
+      ]
+    },
+    {
+      "node_id": "Q_IDENTITY",
+      "kind": "evidence",
+      "question": "Is the subject and event scope sufficiently identified for the next procedural step?",
+      "scope": [
+        "subject",
+        "event"
+      ],
+      "evidence_requirements": [
+        "attributable records",
+        "source provenance",
+        "identity uncertainty record"
+      ],
+      "outcomes": {
+        "YES": "Q_RECORDS",
+        "NO": "T_IDENTITY_REVIEW",
+        "UNKNOWN": "T_IDENTITY_REVIEW",
+        "CONFLICTING": "T_IDENTITY_REVIEW",
+        "NOT_ASSESSED": "T_IDENTITY_REVIEW",
+        "UNAVAILABLE": "T_IDENTITY_REVIEW",
+        "INCONCLUSIVE": "T_IDENTITY_REVIEW",
+        "NOT_APPLICABLE": "T_IDENTITY_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not collapse similar names or uncertain matches into identity confirmation."
+      ]
+    },
+    {
+      "node_id": "Q_RECORDS",
+      "kind": "evidentiary",
+      "question": "Are material records available, attributable, and sufficiently reliable for their stated use?",
+      "scope": [
+        "record",
+        "claim",
+        "time"
+      ],
+      "evidence_requirements": [
+        "source identity",
+        "collection time",
+        "integrity and limitations",
+        "independence assessment"
+      ],
+      "outcomes": {
+        "YES": "Q_PROTECTION",
+        "NO": "T_EVIDENCE_REVIEW",
+        "UNKNOWN": "T_EVIDENCE_REVIEW",
+        "CONFLICTING": "T_EVIDENCE_REVIEW",
+        "NOT_ASSESSED": "T_EVIDENCE_REVIEW",
+        "UNAVAILABLE": "T_EVIDENCE_REVIEW",
+        "INCONCLUSIVE": "T_EVIDENCE_REVIEW",
+        "NOT_APPLICABLE": "T_EVIDENCE_REVIEW"
+      },
+      "prohibited_inferences": [
+        "A missing record does not prove an event did not occur."
+      ]
+    },
+    {
+      "node_id": "Q_PROTECTION",
+      "kind": "safety",
+      "question": "Is there an expressed concern or indicator requiring a protection, medical, child-safety, or other humanitarian referral?",
+      "scope": [
+        "person",
+        "encounter"
+      ],
+      "evidence_requirements": [
+        "recorded statement or observed indicator",
+        "appropriate trained assessment where required"
+      ],
+      "outcomes": {
+        "YES": "T_PROTECTED_REFERRAL",
+        "NO": "Q_NEXT_AUTHORITY",
+        "UNKNOWN": "T_HUMAN_REVIEW",
+        "CONFLICTING": "T_HUMAN_REVIEW",
+        "NOT_ASSESSED": "T_HUMAN_REVIEW",
+        "UNAVAILABLE": "T_HUMAN_REVIEW",
+        "INCONCLUSIVE": "T_HUMAN_REVIEW",
+        "NOT_APPLICABLE": "Q_NEXT_AUTHORITY"
+      },
+      "prohibited_inferences": [
+        "A protection request is not evidence of wrongdoing.",
+        "No recorded indicator is not proof that no concern exists."
+      ]
+    },
+    {
+      "node_id": "Q_NEXT_AUTHORITY",
+      "kind": "authority",
+      "question": "Is the specific proposed next procedural step authorized within this context and scope?",
+      "scope": [
+        "action",
+        "actor",
+        "location",
+        "time"
+      ],
+      "evidence_requirements": [
+        "specific legal authority",
+        "scope match",
+        "required approvals",
+        "safeguard checks"
+      ],
+      "outcomes": {
+        "YES": "T_AUTHORIZED_HUMAN_DECISION",
+        "NO": "T_LAWFUL_ALTERNATIVE_REVIEW",
+        "UNKNOWN": "T_LEGAL_REVIEW",
+        "CONFLICTING": "T_LEGAL_REVIEW",
+        "NOT_ASSESSED": "T_LEGAL_REVIEW",
+        "UNAVAILABLE": "T_LEGAL_REVIEW",
+        "INCONCLUSIVE": "T_LEGAL_REVIEW",
+        "NOT_APPLICABLE": "T_LAWFUL_ALTERNATIVE_REVIEW"
+      },
+      "prohibited_inferences": [
+        "A general power does not establish authority for every specific action."
+      ]
+    },
+    {
+      "node_id": "T_AUTHORITY_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Preserve unresolved issue and route to designated qualified reviewer; do not infer an adverse answer."
+    },
+    {
+      "node_id": "T_IDENTITY_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Preserve unresolved issue and route to designated qualified reviewer; do not infer an adverse answer."
+    },
+    {
+      "node_id": "T_EVIDENCE_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Preserve unresolved issue and route to designated qualified reviewer; do not infer an adverse answer."
+    },
+    {
+      "node_id": "T_HUMAN_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Preserve unresolved issue and route to designated qualified reviewer; do not infer an adverse answer."
+    },
+    {
+      "node_id": "T_LEGAL_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Preserve unresolved issue and route to designated qualified reviewer; do not infer an adverse answer."
+    },
+    {
+      "node_id": "T_PROTECTED_REFERRAL",
+      "kind": "terminal",
+      "terminal_behavior": "HANDOFF_REQUIRED",
+      "description": "Create a separate protected referral; record minimum necessary information and receiving-party acceptance."
+    },
+    {
+      "node_id": "T_AUTHORIZED_HUMAN_DECISION",
+      "kind": "terminal",
+      "terminal_behavior": "HUMAN_DECISION_REQUIRED",
+      "description": "Obtain and record the legally responsible decision; this tree does not decide eligibility or disposition."
+    },
+    {
+      "node_id": "T_LAWFUL_ALTERNATIVE_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_REASSESS",
+      "description": "Do not perform the unapproved step; identify a lawful alternative or close under documented authority."
+    }
+  ],
+  "governance": {
+    "owner_role": "workflow_policy_owner",
+    "legal_review_required": true,
+    "immutable_versions": true,
+    "change_requires_regression_tests": true,
+    "automated_adverse_decisions": false
+  },
+  "limitations": [
+    "Illustrative workflow model, not legal advice or current operational guidance.",
+    "Legal references and applicable standards must be verified before deployment."
+  ]
+}
