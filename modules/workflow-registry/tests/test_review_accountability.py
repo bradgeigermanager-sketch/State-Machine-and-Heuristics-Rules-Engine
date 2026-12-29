@@ -22,6 +22,8 @@ class ReviewAccountabilityTests(unittest.TestCase):
   self.review.reassign("wf","r1","reassign","coordinator",LATER,"reviewer:a","backup:c","absence:1")
   self.review.acknowledge("wf","r1","ack","backup:c",LATER)
   self.review.record_review("wf","r1","review","backup:c",LATER,"ACCEPT",("artifact",),("reviewer",))
+ def test_backup_cannot_acknowledge_before_reassignment(self):
+  with self.assertRaises(RegistryError): self.review.acknowledge("wf","r1","ack-backup","backup:c",NOW)
  def test_only_declared_backup_can_replace(self):
   with self.assertRaises(RegistryError): self.review.reassign("wf","r1","x","coord",LATER,"reviewer:a","outsider","reason")
  def test_role_separation(self):
