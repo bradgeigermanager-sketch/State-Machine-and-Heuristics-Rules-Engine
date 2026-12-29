@@ -5,7 +5,7 @@ judgment. It stores structured observations and reports denominators and limits.
 """
 from __future__ import annotations
 from collections import Counter
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict\nimport json\nfrom workflow_registry import RegistryError, WorkflowRegistry
 from typing import Iterable
 
 OBSERVATION_TYPES = {
@@ -155,3 +155,40 @@ def compare_review_findings(left: dict, right: dict) -> dict:
         "cause_determined": False,
         "next_step": "COMPARE_SCOPE_CRITERIA_EVIDENCE_METHODS_AND_CONTEXT",
     }
+
+
+class ReviewQualityLedger:
+    """Persist quality observations in the workflow registry's append-only event chain."""
+    def __init__(self, registry: WorkflowRegistry):
+        self.registry = registry
+
+    def record_observation(self, workflow_id: str, event_id: str,
+                           occurred_at: str, observation: QualityObservation) -> None:
+        observation.validate()
+        self.registry.get_instance(workflow_id)
+        existing = [e for e in self.registry.list_events(workflow_id)
+                    if e["event_type"] == "REVIEW_QUALITY_OBSERVED"
+                    and json.loads(e["payload_json"]).get("observation_ref") == observation.observation_ref]
+        if existing:
+            raise RegistryError("observation_ref already exists")
+        payload = asdict(observation)
+        payload["evidence_refs"] = list(observation.evidence_refs)
+        self.registry.record_workflow_event(
+            workflow_id, event_id, "REVIEW_QUALITY_OBSERVED",
+            observation.assessor_ref, occurred_at, payload,
+            correlation_id=observation.review_ref,
+        )
+
+    def summarize(self, workflow_id: str, reviewer_ref: str,
+                  domain_ref: str, rubric_version: str) -> dict:
+        self.registry.get_instance(workflow_id)
+        observations = []
+        for event in self.registry.list_events(workflow_id):
+            if event["event_type"] != "REVIEW_QUALITY_OBSERVED":
+                continue
+            data = json.loads(event["payload_json"])
+            data["evidence_refs"] = tuple(data["evidence_refs"])
+            observations.append(QualityObservation(**data))
+        return summarize_reviewer_observations(
+            observations, reviewer_ref, domain_ref, rubric_version
+        )
