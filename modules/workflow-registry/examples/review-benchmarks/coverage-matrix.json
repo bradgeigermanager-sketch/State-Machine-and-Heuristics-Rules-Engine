@@ -2,7 +2,6 @@
   "coverage_ref": "review-benchmark-coverage-v1",
   "version": "1.0.0",
   "description": "Declared coverage requirements for the synthetic review benchmark seed set. Coverage counts are descriptive, not a validation or competence metric.",
-  "minimum_cases_per_difficulty": 2,
   "domains": [
     {
       "domain_ref": "domain:research-evaluation",
@@ -99,5 +98,6 @@
       "INCONCLUSIVE"
     ]
   },
-  "interpretation": "A state is only counted when an individual case explicitly tags it. Generic metadata listing states_to_test does not count as evidence that a scenario tests those states. Any state represented by fewer than two independent cases is PARTIAL; zero cases is NOT_COVERED. Even two synthetic cases do not establish validity or domain adequacy."
+  "interpretation": "A state is only counted when an individual case explicitly tags it. Generic metadata listing states_to_test does not count as evidence that a scenario tests those states. Any state represented by fewer than two independent cases is PARTIAL; zero cases is NOT_COVERED. Even two synthetic cases do not establish validity or domain adequacy.",
+  "minimum_cases_per_coverage_dimension": 2
 }
