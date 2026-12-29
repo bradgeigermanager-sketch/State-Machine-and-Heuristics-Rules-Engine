@@ -10,13 +10,13 @@ A field's technical type is not its full meaning. A number may represent a count
 
 ## Compatibility
 
-Compatibility is directional:
+Compatibility is directional. Unknown-field behavior must be declared as UNKNOWN, IGNORE, PRESERVE, or REJECT; do not assume older readers ignore fields they do not recognize. When this behavior is UNKNOWN, the comparison is conservative.
 - **Backward:** new schema can read data written under the old schema.
 - **Forward:** old schema can read data written under the new schema.
 - **Full:** both directions.
 - **Incompatible or unknown:** migration or review is required.
 
-Adding an optional field is commonly backward-compatible. Adding a required field may break old writers. Removing a field may break new readers. Type, unit, nullability, and semantic-role changes require review. These are conservative rules; actual behavior depends on the serialization and consumer contract.
+Adding an optional field can be backward-compatible; forward compatibility additionally requires the old reader to ignore or preserve unknown fields. Removing a field is backward-compatible only when the new reader tolerates unknown fields, and forward-compatible only when old readers did not require it. Type, unit, nullability, and semantic-role changes require review. These are conservative rules; actual behavior depends on the serialization and consumer contract.
 
 ## Conversion classes
 
