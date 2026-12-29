@@ -28,8 +28,6 @@ def build_translation_workflow_definition() -> WorkflowDefinition:
                            (EvidenceRequirement("reassessment-recorded"),)),
             TransitionRule(source, "CONDITIONAL_REVIEW", ("assessor",),
                            (EvidenceRequirement("reassessment-recorded"),)),
-            TransitionRule(source, "NEEDS_EVIDENCE", ("assessor",)),
-            TransitionRule(source, "BLOCKED", ("assessor",)),
         ))
     rules.extend((
         TransitionRule("READY_FOR_REVIEW", "AUTHORIZED", ("approver",),
