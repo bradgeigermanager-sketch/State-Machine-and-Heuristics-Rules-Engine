@@ -70,3 +70,25 @@ The file `examples/review-benchmarks/cross-domain-challenge-matrix.case-matrix.j
 - `dissent_policy`: preserve reasoned disagreement rather than forcing a single answer.
 
 The loader accepts individual `*.case.json` files and `*.case-matrix.json` bundles. Evaluator metadata is removed from default candidate reads together with reference positions and rationales. This is still data shaping, not an access-control boundary. The current expansion is intentionally uneven (two advanced cases and five intermediate cases); it does not yet provide a balanced difficulty distribution or full state coverage across all domains.
+
+## Coverage matrix v1.0.0
+
+`examples/review-benchmarks/coverage-matrix.json` declares the seven domain rubrics, required criterion references, and six evidence states: UNKNOWN, CONFLICTING, UNAVAILABLE, NOT_ASSESSED, NOT_APPLICABLE, and INCONCLUSIVE.
+
+Generate a descriptive report from the repository root:
+
+```bash
+PYTHONPATH=modules/workflow-registry/python python -m review_benchmark_coverage \
+  --examples-dir modules/workflow-registry/examples/review-benchmarks
+```
+
+The report:
+- counts cases by difficulty;
+- checks each domain criterion against case reference-answer mappings;
+- counts evidence-state scenarios only when an individual case explicitly carries a mapped challenge tag;
+- reports `SEED_COVERED`, `PARTIAL`, and `NOT_COVERED` dimensions and lists gaps individually;
+- explicitly marks itself as neither validation nor a competence measure.
+
+Important: a generic `states_to_test` list in evaluator metadata does not count as scenario coverage. For example, merely saying a case could test NOT_APPLICABLE does not mean the candidate packet actually exercises that state. Two cases are only a minimum seed threshold for reporting; they do not establish representativeness, independent adjudication, or construct validity.
+
+Current state coverage is intentionally incomplete: UNKNOWN, UNAVAILABLE, and NOT_ASSESSED have one tagged case each; CONFLICTING has three; NOT_APPLICABLE and INCONCLUSIVE have none. These are concrete next-case priorities, not a quality score.
