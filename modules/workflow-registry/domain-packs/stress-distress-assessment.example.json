@@ -1,0 +1,142 @@
+{
+  "tree_id": "wellbeing.stress-distress-assessment",
+  "version": "0.1.0",
+  "status": "illustrative_not_diagnostic",
+  "title": "Stress, overwhelm, and emotional distress assessment",
+  "purpose": "Distinguish immediate safety needs, acute overload, sustained distress, and support needs without diagnosing a mental health condition.",
+  "jurisdiction": "General educational framework; local emergency and clinical pathways must be verified",
+  "entry_node": "Q_DISTRESS_SAFETY",
+  "answer_vocabulary": [
+    "YES",
+    "NO",
+    "UNKNOWN",
+    "CONFLICTING",
+    "NOT_APPLICABLE",
+    "NOT_ASSESSED",
+    "UNAVAILABLE",
+    "INCONCLUSIVE"
+  ],
+  "nodes": [
+    {
+      "node_id": "Q_DISTRESS_SAFETY",
+      "kind": "safety_assessment",
+      "question": "Is the person in immediate danger, at imminent risk of harming themselves or someone else, unable to keep themselves safe, or experiencing a crisis requiring emergency intervention?",
+      "scope": "person,current_distress,now",
+      "evidence_requirements": [
+        "direct conversation where possible",
+        "observable immediate safety concerns",
+        "trusted collateral only where appropriate"
+      ],
+      "outcomes": {
+        "YES": "T_EMERGENCY",
+        "NO": "Q_DISTRESS_IMPACT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer intent, diagnosis, or risk solely from a label, demeanor, silence, or a screening score.",
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "Q_DISTRESS_IMPACT",
+      "kind": "safety_assessment",
+      "question": "Is stress or distress substantially interfering with sleep, concentration, relationships, work/study, daily activities, or the ability to cope?",
+      "scope": "person,distress_episode,function",
+      "evidence_requirements": [
+        "person's own account",
+        "duration and context",
+        "functional impact"
+      ],
+      "outcomes": {
+        "YES": "T_PROMPT",
+        "NO": "Q_DISTRESS_DURATION",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "Q_DISTRESS_DURATION",
+      "kind": "safety_assessment",
+      "question": "Is the distress persistent, recurrent, escalating, or associated with loss of usual supports or coping capacity?",
+      "scope": "person,distress_episode,time_course,supports",
+      "evidence_requirements": [
+        "timeline",
+        "change from baseline",
+        "available supports and preferences"
+      ],
+      "outcomes": {
+        "YES": "T_ROUTINE",
+        "NO": "T_SUPPORT",
+        "UNKNOWN": "T_REVIEW",
+        "CONFLICTING": "T_REVIEW",
+        "NOT_APPLICABLE": "T_REVIEW",
+        "NOT_ASSESSED": "T_REVIEW",
+        "UNAVAILABLE": "T_REVIEW",
+        "INCONCLUSIVE": "T_REVIEW"
+      },
+      "prohibited_inferences": [
+        "Do not infer a diagnosis from this answer.",
+        "Do not treat an absent or unreported symptom as proof that it is absent."
+      ]
+    },
+    {
+      "node_id": "T_EMERGENCY",
+      "kind": "terminal",
+      "terminal_behavior": "IMMEDIATE_CRISIS_SUPPORT",
+      "description": "Seek emergency or crisis assistance appropriate to the person's location and immediate circumstances. If safe, remain present and connect them with a qualified responder."
+    },
+    {
+      "node_id": "T_PROMPT",
+      "kind": "terminal",
+      "terminal_behavior": "PROMPT_HUMAN_SUPPORT",
+      "description": "Arrange timely contact with a qualified mental-health or healthcare professional and identify practical support and immediate needs."
+    },
+    {
+      "node_id": "T_ROUTINE",
+      "kind": "terminal",
+      "terminal_behavior": "ROUTINE_HUMAN_SUPPORT",
+      "description": "Offer a timely, nonjudgmental opportunity to speak with an appropriate professional or support person; reassess if distress worsens."
+    },
+    {
+      "node_id": "T_SUPPORT",
+      "kind": "terminal",
+      "terminal_behavior": "SUPPORT_AND_REASSESS",
+      "description": "Ask what support the person wants, reduce avoidable stressors where possible, and agree on when/how to reassess. This is not a finding that no help is needed."
+    },
+    {
+      "node_id": "T_REVIEW",
+      "kind": "terminal",
+      "terminal_behavior": "PAUSE_AND_ESCALATE",
+      "description": "Safety or distress status is unclear, not assessed, or conflicting. Use a qualified human assessment; do not assume safety from silence or missing records."
+    }
+  ],
+  "governance": {
+    "owner_role": "health_safety_policy_owner",
+    "clinical_review_required": true,
+    "immutable_versions": true,
+    "change_requires_regression_tests": true,
+    "automated_diagnosis": false,
+    "automated_treatment_or_disposition": false
+  },
+  "limitations": [
+    "Not a diagnostic instrument, medical device, substitute for professional assessment, or treatment plan.",
+    "Use current local emergency guidance. If a person appears to be in immediate danger, seek emergency help rather than completing the tree.",
+    "Questions are prompts for human assessment; answers may be self-reported, observed, or unavailable and must retain provenance.",
+    "The trees do not establish cause, severity, prognosis, contagiousness, fitness for work, or treatment.",
+    "Clinical review, accessibility review, privacy review, and jurisdiction-specific adaptation are required before operational use."
+  ]
+}
