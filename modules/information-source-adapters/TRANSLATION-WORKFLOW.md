@@ -70,3 +70,17 @@ Physical, byte, structural, schema, semantic, and operational equivalence remain
 - `tests/test_translation_workflow.py`: tests assessment gates, approval, conditional acceptance, execution reference, role separation, verification completeness, failure, cancellation, and event identity.
 
 The workflow is a host-integratable reference model. It does not yet implement persistent storage, authentication, signed approvals, clocks/expiry, rollback execution, or connector orchestration.
+
+
+## 7. Contradictory and inconclusive findings
+
+Assessors may attach scoped findings to an assessment:
+- SUPPORTS: evidence supports the stated property within the exact assessed scope.
+- CONTRADICTS: evidence conflicts with the requested preservation claim; the workflow is forced to BLOCKED, even when the route planner says READY.
+- INCONCLUSIVE: evidence does not resolve the property; an otherwise reviewable plan is downgraded to NEEDS_EVIDENCE.
+
+Each finding must identify a property already included in the plan's required properties, match the plan's scope exactly, and cite an evidence reference. Findings outside scope or about unrequested properties are rejected rather than silently blended into the assessment. Additional evidence requires a new assessment; it does not erase the earlier contradiction or mutate the prior event.
+
+## 8. Requirements-driven test selection
+
+Use REQUIREMENTS-TO-TESTS.md and python/translation_requirements.py before constructing a TranslationRequest. Compile declared preservation properties and operational requirements into independent dimensions and named test operations. If any requirement remains unmapped, stop before assessment readiness and obtain an explicit reviewed mapping. Do not silently drop it or substitute a nearby property.
