@@ -4,7 +4,10 @@ from schema_interop import ConversionClass
 
 class ConverterPlanningTests(unittest.TestCase):
  def spec(self,cid,source,target,kind=ConversionClass.LOSSLESS,status=ConverterStatus.READY,preserves=("identity",)):
-  return ConverterSpec(cid,source,target,status,kind,frozenset(preserves))
+  return ConverterSpec(cid,source,target,status,kind,frozenset(preserves),implementation_ref=("test://"+cid if status==ConverterStatus.READY else None))
+ def test_ready_converter_requires_implementation_reference(self):
+  with self.assertRaises(ValueError):
+   ConverterSpec("unbound","json","jsonl",ConverterStatus.READY,ConversionClass.LOSSLESS,frozenset({"identity"}))
  def test_ready_route_found(self):
   r=ConverterRegistry([self.spec("a","json","jsonl")]).plan("json","jsonl",required_semantics={"identity"})
   self.assertEqual(r.converters,("a",))
