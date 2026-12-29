@@ -87,7 +87,8 @@ def record_assessment(record: TranslationWorkflow, plan: TranslationPlan,
                       assessment_ref: str, assessor_ref: str,
                       evidence_refs: Iterable[str] = ()) -> TranslationWorkflow:
     allowed = {WorkflowState.DRAFT, WorkflowState.NEEDS_EVIDENCE,
-               WorkflowState.CONDITIONAL_REVIEW, WorkflowState.READY_FOR_REVIEW}
+               WorkflowState.CONDITIONAL_REVIEW, WorkflowState.READY_FOR_REVIEW,
+               WorkflowState.BLOCKED}
     if record.state not in allowed:
         raise WorkflowError("assessment cannot be recorded from the current state")
     if plan.execution_performed:
