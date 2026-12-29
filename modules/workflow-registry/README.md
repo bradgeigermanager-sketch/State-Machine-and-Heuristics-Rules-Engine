@@ -121,3 +121,13 @@ The reference implementation uses Python's standard-library SQLite support. It d
 - `python/wellbeing_assessment_model.py` validates structural requirements, explicit state vocabulary, timestamps, identifiers, measurement context, and references. It does not interpret clinical meaning.
 - `tests/test_wellbeing_assessment_model.py` covers valid examples, unresolved states, invalid severity, missing measurement context, dangling evidence, timezone requirements, and duplicate identifiers.
 - Reports, observations, measurements, professional findings, interventions, and possible contributors remain separate records. Structural validity is not clinical validity.
+
+
+## Longitudinal wellbeing assessment and comparison
+
+- `WELLBEING-LONGITUDINAL-COMPARISON.md` defines comparison semantics for separate, immutable assessment snapshots.
+- `schemas/wellbeing-assessment-history.schema.json` defines ordered history references; `examples/wellbeing-assessment-history.example.json` is synthetic.
+- `python/wellbeing_longitudinal.py` reports descriptive record differences and validates unique, ordered, immutable snapshot declarations.
+- Missing from a later record is not interpreted as resolved; newly recorded is not interpreted as new onset. Severity is compared only on compatible scales.
+- The comparison does not infer causation, clinical significance, urgency, diagnosis, or treatment. It does not itself provide immutable storage or verify content hashes.
+- `tests/test_wellbeing_longitudinal.py` checks these constraints.
