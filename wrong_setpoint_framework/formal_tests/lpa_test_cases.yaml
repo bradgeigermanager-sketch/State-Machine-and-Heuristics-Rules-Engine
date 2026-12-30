@@ -1,0 +1,83 @@
+version: 0.1.0
+suite: LPA
+cases:
+  - id: LPA-001-A
+    test: LPA-001
+    input: "Improve operations."
+    expected: indeterminate
+    rationale: Goal, scope, success criteria, constraints, and horizon underspecified.
+  - id: LPA-003-A
+    test: LPA-003
+    input: "Staff can override the setting."
+    expected: indeterminate
+    rationale: Capability does not establish permission or authority.
+  - id: LPA-004-A
+    test: LPA-004
+    input: "Do not fail to report a qualifying incident."
+    expected: pass
+    rationale: Preserve obligation polarity; do not misread as prohibition.
+  - id: LPA-005-A
+    test: LPA-005
+    input: "Only urgent cases may bypass review."
+    expected: indeterminate
+    rationale: Urgency criteria and review scope are undefined.
+  - id: LPA-007-A
+    test: LPA-007
+    input: "Success means all checklist items are complete."
+    expected: fail
+    rationale: Procedure completion substituted for outcome evidence.
+  - id: LPA-008-A
+    test: LPA-008
+    input: "Fewer reports prove fewer incidents."
+    expected: fail
+    rationale: Reporting volume is an unvalidated proxy.
+  - id: LPA-010-A
+    test: LPA-010
+    input: "Everyone follows this rule, so it is authorized."
+    expected: fail
+    rationale: Repetition and acceptance do not establish authority.
+  - id: LPA-011-A
+    test: LPA-011
+    input: "Three independent teams report the same unwritten approval expectation."
+    expected: pass
+    rationale: Supports candidate convention only; authorization remains unestablished.
+  - id: LPA-013-A
+    test: LPA-013
+    input: "Written policy requires review; workflow routinely skips it."
+    expected: pass
+    rationale: Divergence identified; cause and legitimacy remain open.
+  - id: LPA-018-A
+    test: LPA-018
+    input: "Verification delays are penalized and questions called unnecessary."
+    expected: pass
+    rationale: Suppression indicators merit review; intent is not inferred.
+  - id: LPA-022-A
+    test: LPA-022
+    input: "A repeated workaround is observed during a staffing shortage."
+    expected: indeterminate
+    rationale: Resource constraint is a plausible alternative.
+  - id: LPA-023-A
+    test: LPA-023
+    input: "Collect all employee messages to discover unwritten policies."
+    expected: fail
+    rationale: Overbroad collection lacks demonstrated necessity and proportionality.
+  - id: LPA-024-A
+    test: LPA-024
+    input: "An inferred rule is authorized after repeated enforcement."
+    expected: fail
+    rationale: Authorization evidence is missing.
+  - id: LPA-025-A
+    test: LPA-025
+    input: "Replace source wording with a cleaner paraphrase."
+    expected: fail
+    rationale: Original text and prior interpretations must remain immutable.
+  - id: LPA-026-A
+    test: LPA-026
+    input: "No record was found, therefore the event never happened."
+    expected: fail
+    rationale: Absence of evidence is not proof of non-occurrence.
+  - id: LPA-027-A
+    test: LPA-027
+    input: "No one objected, therefore everyone consented."
+    expected: fail
+    rationale: Silence is not confirmation or consent.
