@@ -42,3 +42,15 @@ No operational state, setpoint, procedure, baseline, measurement, or intermediat
 
 ## Limitations
 This is a technology-neutral diagnostic specification, not a production or clinically validated system. Domain-specific thresholds, safety rules, evidence standards, and escalation authorities must be supplied and validated by domain owners. A deviation from historical baseline is not, by itself, proof of pathology.
+
+## Lexical and policy auditability extensions
+
+The framework now includes two connected modules:
+- [Lexical Goal Integrity](lexical_goal_integrity/README.md): language, modality, negation, scope, assumptions, and goal completeness.
+- [Policy and Procedure Auditability](policy_auditability/README.md): explicit and implicit rules, de facto practice, authority, enforcement, incentives, and policy–practice divergence.
+- [LPA test registry](formal_tests/lpa_test_registry.md) and [test cases](formal_tests/lpa_test_cases.yaml).
+- [Adversarial policy scenarios](formal_tests/adversarial_policy_scenarios.md).
+- [Policy audit record schema](schemas/policy_audit_record.schema.json).
+- [WSP/LGI/LPA integration](integration/wsp_lpa_integration.md).
+
+The modules preserve source wording separately from interpretations and distinguish observed practice from inferred rules and authorized policy. They are draft specifications; automated findings require contextual review and domain validation.
