@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/schemas/wsp-review-record.schema.json",
+  "title": "Wrong-Setpoint Review Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_id", "status", "goal_refs", "tests", "evidence", "created_at"],
+  "properties": {
+    "review_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["UNASSESSED", "ALIGNED", "WATCH", "UNVERIFIED", "MISALIGNED", "DEGRADED_SAFE_MODE", "ESCALATION_REQUIRED", "RECOVERY_PENDING", "RECOVERED_VERIFIED"]},
+    "goal_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "objective_refs": {"type": "array", "items": {"type": "string"}},
+    "target_refs": {"type": "array", "items": {"type": "string"}},
+    "procedure_refs": {"type": "array", "items": {"type": "string"}},
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["test_id", "result"],
+        "properties": {
+          "test_id": {"type": "string", "pattern": "^WSP-[0-9]{3}$"},
+          "result": {"enum": ["PASS", "FAIL", "INDETERMINATE", "NOT_APPLICABLE"]},
+          "severity": {"enum": ["CRITICAL", "HIGH", "MODERATE", "LOW"]},
+          "finding": {"type": "string"},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "source", "observed_at"],
+        "properties": {
+          "ref": {"type": "string"},
+          "source": {"type": "string"},
+          "observed_at": {"type": "string", "format": "date-time"},
+          "confidence": {"enum": ["HIGH", "MEDIUM", "LOW", "UNKNOWN"]},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "uncertainty_notes": {"type": "array", "items": {"type": "string"}},
+    "escalation_ref": {"type": ["string", "null"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "reviewed_by": {"type": ["string", "null"]}
+  }
+}
