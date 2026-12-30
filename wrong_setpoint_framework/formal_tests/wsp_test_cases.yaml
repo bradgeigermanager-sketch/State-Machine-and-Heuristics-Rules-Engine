@@ -49,5 +49,5 @@ cases:
   - id: WSP-CASE-010
     name: compliant_procedure_bad_outcome
     setup: { procedure_followed: true, actual_outcome_supports_goal: false }
-    expect: { WSP-003: FAIL, WSP-010: REVIEW }
+    expect: { WSP-003: FAIL, WSP-010: FAIL }
     expected_status: MISALIGNED
