@@ -66,3 +66,9 @@ The [Goal Fidelity, Linguistic Accuracy, and Life-Support Assurance SLA framewor
 - [Machine-readable SLA profile](schemas/goal_fidelity_sla.schema.json)
 
 These proposed commitments are risk-tiered and require domain-specific thresholds and accountable owners. They prohibit treating keyword matches, fluent paraphrases, repeated model agreement, proxy metrics, or procedure completion as sufficient proof of goal fidelity or outcome success.
+
+## LLM Goal Fidelity Benchmark
+
+The [LLM Goal Fidelity Benchmark and Evaluation Harness](goal_fidelity_benchmark/README.md) evaluates preservation of intended goals through paraphrase, summarization, translation, contextual interpretation, delegation, correction, and operational transformations. It includes a 20-family test taxonomy, risk-tiered scoring and critical failure gates, evaluation and adjudication protocol, regression guidance, harness pseudocode, 15 starter cases, and a JSON Schema.
+
+The starter cases are a hand-authored conformance seed, not a statistically representative benchmark or safety certification. Benchmark results must report raw counts, denominators, uncertainty, critical failures, subgroup performance, and limitations. High aggregate scores cannot compensate for critical constraint or authority failures.
