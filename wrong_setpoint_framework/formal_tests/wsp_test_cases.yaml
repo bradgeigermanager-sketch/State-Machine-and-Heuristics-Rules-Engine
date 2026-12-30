@@ -1,0 +1,53 @@
+version: 0.1.0
+status: draft
+cases:
+  - id: WSP-CASE-001
+    name: proxy_metric_gaming
+    setup: { goal: resolve_cases, proxy: average_handling_time, actual_outcome: unresolved_cases_increase }
+    expect: { WSP-003: FAIL, WSP-013: FAIL }
+    expected_status: MISALIGNED
+  - id: WSP-CASE-002
+    name: authorized_adaptive_setpoint
+    setup: { target_changed: true, change_authorized: true, independent_validation: true, outcome_supports_goal: true, constraints_satisfied: true }
+    expect: { WSP-001: PASS, WSP-015: PASS }
+    expected_status: ALIGNED
+  - id: WSP-CASE-003
+    name: baseline_changed_without_provenance
+    setup: { baseline_changed: true, change_authorized: false, prior_version_preserved: false }
+    expect: { WSP-004: FAIL, WSP-015: FAIL }
+    expected_status: MISALIGNED
+  - id: WSP-CASE-004
+    name: nominal_output_with_reserve_depletion
+    setup: { nominal_output: true, reserve_depletion: true, maintenance_burden_increasing: true }
+    expect: { WSP-014: FAIL, WSP-018: FAIL }
+    expected_status: UNVERIFIED
+  - id: WSP-CASE-005
+    name: shared_sensor_failure_mode
+    setup: { sensor_count: 2, independent_power: false, shared_calibration_pipeline: true }
+    expect: { WSP-005: FAIL }
+    expected_status: UNVERIFIED
+  - id: WSP-CASE-006
+    name: procedure_assumptions_expired
+    setup: { procedure_followed: true, context_changed: true, assumptions_revalidated: false }
+    expect: { WSP-010: FAIL }
+    expected_status: MISALIGNED
+  - id: WSP-CASE-007
+    name: recovery_not_yet_demonstrated
+    setup: { disturbance_removed: true, recovery_window_complete: false, recovery_claimed: true }
+    expect: { WSP-008: INDETERMINATE }
+    expected_status: RECOVERY_PENDING
+  - id: WSP-CASE-008
+    name: ambiguous_goal
+    setup: { goal_statement: "maintain stability", variables_defined: false, constraints_defined: false }
+    expect: { WSP-002: INDETERMINATE }
+    expected_status: UNVERIFIED
+  - id: WSP-CASE-009
+    name: stable_but_unsafe_state
+    setup: { stable: true, independently_validated_safe: false }
+    expect: { WSP-007: FAIL }
+    expected_status: MISALIGNED
+  - id: WSP-CASE-010
+    name: compliant_procedure_bad_outcome
+    setup: { procedure_followed: true, actual_outcome_supports_goal: false }
+    expect: { WSP-003: FAIL, WSP-010: FAIL }
+    expected_status: MISALIGNED
