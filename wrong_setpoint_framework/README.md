@@ -54,3 +54,15 @@ The framework now includes two connected modules:
 - [WSP/LGI/LPA integration](integration/wsp_lpa_integration.md).
 
 The modules preserve source wording separately from interpretations and distinguish observed practice from inferred rules and authorized policy. They are draft specifications; automated findings require contextual review and domain validation.
+
+## Goal fidelity and SLA assurance
+
+The [Goal Fidelity, Linguistic Accuracy, and Life-Support Assurance SLA framework](goal_fidelity_sla/README.md) defines service commitments for preserving intended goals across LLM interpretation, planning, delegation, execution, and reporting. It includes:
+- [SLA commitments and measurement](goal_fidelity_sla/sla_commitments.md)
+- [Goal fidelity and semantic cross-checking](goal_fidelity_sla/goal_fidelity_protocol.md)
+- [Life-support and wrong-setpoint assurance](goal_fidelity_sla/life_support_assurance.md)
+- [Incident response and remediation](goal_fidelity_sla/incident_and_remediation.md)
+- [GF-SLA conformance tests](goal_fidelity_sla/conformance_test_registry.md) and [fixtures](formal_tests/gf_sla_cases.yaml)
+- [Machine-readable SLA profile](schemas/goal_fidelity_sla.schema.json)
+
+These proposed commitments are risk-tiered and require domain-specific thresholds and accountable owners. They prohibit treating keyword matches, fluent paraphrases, repeated model agreement, proxy metrics, or procedure completion as sufficient proof of goal fidelity or outcome success.
