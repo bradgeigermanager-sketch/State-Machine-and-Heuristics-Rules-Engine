@@ -332,3 +332,78 @@ General-purpose, works for almost any vendor: competency, capacity, consistency,
 **19. Venue-Inspection Checklist**
 Compare Venue A / B / C side-by-side — building & grounds, public spaces, registration, etc. Great for events/hospitality.
 - https://www.ExhibitorOnline.com/exhibitormagazine/weblinks-files/VenueInspectionWorksheet.pdf
+
+They look similar on the surface, but the deal-breakers are totally different: Legal = conflicts, privilege, and fee structure. Security = licensing, vetting, and response.
+
+### Legal Services Providers
+
+**1. Value Checklist for Buyers and Sellers — Morae**
+Checklist for procurement + legal department + law firm questions. How to vet candidates in an RFP, what to ask about staffing, pricing, and delivery.
+- https://www.morae.com/wp-content/uploads/2021/07/Value-Checklist-April-2021.pdf
+
+**2. ALSP Checklist — Alternative Legal Service Providers**
+Use this to evaluate, compare, and integrate ALSP partners: strategic fit, work portfolio alignment, process & delivery maturity, technology enablement, governance & reporting, commercial model & ROI, RFP & panel integration.
+- https://45519527.fs1.hubspotusercontent-na1.net/hubfs/45519527/Fact%20Sheets/2026_ALSP_Checklist%20V2.pdf
+
+**3. ACC — Selecting and Evaluating Outside Counsel**
+From the Association of Corporate Counsel: request a plan and budget for the work, use RFPs for high-volume matters, and score legal knowledge/expertise, quality of advice, professionalism, matter/case management, staffing, cost consciousness, and cooperation.
+- https://www.acc.com/sites/default/files/resources/vl/public/ProgramMaterial/20527_1.pdf
+
+**4. ACC — LPO Provider Checklist Tool**
+For legal process outsourcing: choose a top-tier provider that will still be around in 5 years, delegate appropriate work, provide training. Key checks: **conflicts** — verify provider does not also work for adversaries on same/substantially related matters — plus hourly rates vs. fixed-fee pricing.
+- https://dev4.acc.com/sites/default/files/resources/advocacy/valuechallenge/toolkit/1112956_2.pdf
+
+**5. NLVA Industry Guidelines — Evaluating Legal Services Vendors**
+Questions attorneys can use to vet vendors / legal services providers — background, experience, and differences between legal advertising vs. general advertising.
+- https://nlva.law/wp-content/uploads/nlva-industry-guidelines.pdf
+
+**What to ask every law firm / legal provider that most PDFs miss:**
+- Who *actually* does the work — partner, associate, paralegal, or outsourced?
+- Conflicts check: how and when is it run?
+- Fee model: hourly, fixed-fee, capped, blended? What triggers extra charges?
+- How are communications, budgets, and matter updates reported?
+- What happens to your files / privilege if you switch firms?
+
+### Physical Security Services Providers
+
+**6. Checklist for Building an Effective Private Security Partnership**
+Vendor assessment checklist to review *before* work begins: is security the provider’s core business, expertise for *your* type of assignment, staffing, supervision, and standards.
+- https://cdn.prod.website-files.com/6631523d581889857fab799d/665f94e940f537fb9c9807b9_ProcurementChecklist.pdf
+
+**7. Security Provider Evaluation Checklist — Scaife**
+Very practical one-pager: company verification (valid Private Patrol Operator license), insurance & coverage (general liability $1M minimum), guard requirements (valid guard cards for all personnel).
+- https://www.scaifeprotection.com/Portals/0/Security%20Provider%20Evaluation%20Checklist%20-%20Scaife%20Protection%20Services.pdf?ver=WcmYv5xBob6r7JYkgstxyg==
+
+**8. Security Guard Service Evaluation Checklist**
+Use *after* hiring to audit performance: visibility & deterrence, responsiveness & incident handling, reporting & documentation, professionalism & training, communication skills.
+- https://irp.cdn-website.com/e880c5d9/files/uploaded/Checklist%20Security%20Guard%20Service%20Evaluation%20USF.pdf
+
+**9. Guidelines for Hiring a Security Contractor — RAC / ADL**
+Criteria for selection: concise statement of tasks, detailed general + special instructions, adequate/current insurance, track record/reputation, proposal characteristics, references, training, equipment, costs, and contract terms.
+- https://www.rac.org/sites/default/files/ADL-%20Guidelines%20for%20Hiring%20a%20Security%20Contractor%20(PDF).pdf
+
+**What to ask every guard / security provider:**
+- License: company license *and* individual guard cards — verified, not just claimed?
+- Screening: background check, drug test, right-to-work — how deep, how recent?
+- Training: initial + ongoing, site-specific, use-of-force / de-escalation, incident reporting?
+- Insurance: get the certificate *before* signing — general liability, workers’ comp, professional liability?
+- Supervision: who checks on guards, how often, and how are no-shows / call-offs covered?
+- Response: what’s the escalation path, response time, and incident report turnaround?
+
+### Cybersecurity Services Providers — bonus, since it overlaps both
+
+**10. Vendor Security Evaluation Checklist — CloudGuard**
+For evaluating / renewing / replacing a cybersecurity vendor. Deal-breakers if they can’t answer clearly: proof of concept & onboarding, exit & offboarding, incident response readiness, vendor stability, compliance & supply-chain liability, data ownership and export rights.
+- https://cloudguard.ai/wp-content/uploads/2026/07/Vendor-Security-Evalutation-Checklist-CloudGuard.pdf
+
+**11. Vendor Evaluation Checklist — Dragos (OT / Industrial Cybersecurity)**
+Must-have qualities, detection history, customization — good if you’re in manufacturing, energy, utilities, or critical infrastructure.
+- https://hub.dragos.com/hubfs/Reports/VendorEvaluationChecklist_R3.pdf?hsLang=en
+
+**12. Cybersecurity Checklist — Pulse Technology**
+Side-by-side Vendor A / B / C scoring: how long providing managed security, % of business focused on security vs. other IT, clients in your industry, examples of similar incidents, client retention rate.
+- https://www.pulsetechnology.com/wp-content/uploads/2026/11/Pulse-Technology-Checklist-Cybersecurity.pdf
+
+**13. Procure Secure — ENISA (EU)**
+A guide to monitoring security service levels in cloud contracts — includes a checklist guide for measuring SLAs, not just signing them.
+- https://www.enisa.europa.eu/sites/default/files/publications/ProcureSecure.pdf
