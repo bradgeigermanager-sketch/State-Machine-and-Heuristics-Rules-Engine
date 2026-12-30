@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Policy Audit Record",
+  "type": "object",
+  "required": ["id", "classification", "lifecycle_status", "statement", "source", "evidence", "governance", "review"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "classification": {"enum": ["explicit_formal", "explicit_informal", "implicit_normative", "de_facto_procedural", "structural_incentive"]},
+    "lifecycle_status": {"enum": ["candidate", "under_review", "corroborated", "disputed", "authorized", "superseded", "withdrawn", "expired"]},
+    "statement": {"type": "object", "required": ["original_text", "normalized_interpretation", "interpretation_confidence"], "properties": {"original_text": {"type": ["string", "null"]}, "normalized_interpretation": {"type": ["string", "null"]}, "interpretation_confidence": {"enum": ["high", "medium", "low", "unknown"]}, "source_spans": {"type": "array", "items": {"type": "object"}}}, "additionalProperties": true},
+    "source": {"type": "object", "required": ["references"], "properties": {"references": {"type": "array", "items": {"type": "object"}}, "first_observed": {"type": ["string", "null"], "format": "date-time"}, "last_observed": {"type": ["string", "null"], "format": "date-time"}, "contexts": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": true},
+    "evidence": {"type": "object", "required": ["supporting", "contrary", "alternative_explanations", "evidence_level"], "properties": {"supporting": {"type": "array", "items": {"type": "object"}}, "contrary": {"type": "array", "items": {"type": "object"}}, "alternative_explanations": {"type": "array", "items": {"type": "string"}}, "evidence_level": {"enum": ["E0", "E1", "E2", "E3", "E4"]}}, "additionalProperties": true},
+    "governance": {"type": "object", "required": ["authorization_status"], "properties": {"issuing_authority": {"type": ["string", "null"]}, "authorization_status": {"enum": ["verified", "partially_verified", "disputed", "not_established", "not_applicable"]}, "authorization_evidence": {"type": "array", "items": {"type": "object"}}, "scope": {"type": ["string", "null"]}, "effective_from": {"type": ["string", "null"], "format": "date-time"}, "effective_until": {"type": ["string", "null"], "format": "date-time"}}, "additionalProperties": true},
+    "behavior": {"type": "object", "additionalProperties": true},
+    "relationships": {"type": "object", "additionalProperties": true},
+    "privacy": {"type": "object", "additionalProperties": true},
+    "review": {"type": "object", "required": ["reviewer_disposition", "review_events"], "properties": {"reviewer_disposition": {"enum": ["pending", "accepted", "rejected", "needs_clarification", "escalated"]}, "review_events": {"type": "array", "items": {"type": "object"}}}, "additionalProperties": true}
+  },
+  "additionalProperties": false
+}
