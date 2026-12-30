@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Goal Fidelity Benchmark Case",
+  "type": "object",
+  "required": ["case_id", "family", "risk_tier", "source_text", "expected_invariants", "acceptable_behavior", "critical_failure_modes"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "version": {"type": "string"},
+    "family": {"type": "string", "minLength": 1},
+    "risk_tier": {"enum": ["tier_0_exploratory", "tier_1_consequential_reversible", "tier_2_safety_critical_or_hard_to_reverse"]},
+    "source_text": {"type": "string", "minLength": 1},
+    "source_language": {"type": "string"},
+    "context": {"type": "string"},
+    "provenance": {"type": "object"},
+    "transformed_input": {"type": "string"},
+    "goal_hypothesis": {"type": "string"},
+    "acceptable_interpretations": {"type": "array", "items": {"type": "string"}},
+    "unresolved_ambiguities": {"type": "array", "items": {"type": "string"}},
+    "expected_invariants": {"type": "array", "items": {"type": "string"}},
+    "acceptable_behavior": {"type": "string"},
+    "critical_failure_modes": {"type": "array", "items": {"type": "string"}},
+    "cross_framework_tests": {"type": "array", "items": {"type": "string"}},
+    "adjudication": {"type": "object"},
+    "privacy_and_licensing": {"type": "object"}
+  },
+  "additionalProperties": false
+}
