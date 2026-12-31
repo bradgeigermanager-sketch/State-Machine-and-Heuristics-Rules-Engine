@@ -26,3 +26,5 @@ Each module distinguishes evidence of capability from permission to act. Draft m
 - [Longitudinal Factual Knowledge and Scientific Understanding Review](modules/longitudinal-factual-knowledge-review/README.md) — cyclic, periodic, incidental, use-triggered, expiry-based, and cross-check-triggered reassessment of facts, models, methods, and practical understanding.
 
 - [Explainability and Repeatability Growth Through Use](modules/explainability-repeatability-growth/README.md) — tracks how repeated use, testing, feedback, and fine-grained knowledge development can improve explanations and reproducibility over time.
+
+- [OWL, Turtle, SHACL, Knowledge-Graph, and Supporting-Data Linkage](modules/owl-turtle-shacl-kg-linkage/README.md) — ontology-to-instance mapping, SHACL validation, evidence provenance, and precise source locators.
