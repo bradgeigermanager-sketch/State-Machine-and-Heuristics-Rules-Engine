@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Conceptual acceptance vectors; execution pending.",
+  "cases": [
+    {
+      "id": "ERG-001",
+      "name": "Repeated use exposes ambiguity",
+      "input": {
+        "useEpisodes": 5,
+        "repeatedQuestion": true
+      },
+      "expected": {
+        "clarificationCandidate": true,
+        "claimTruthAutomaticallyChanged": false
+      }
+    },
+    {
+      "id": "ERG-002",
+      "name": "Documentation expands without skill change",
+      "input": {
+        "documentationVolumeIncreased": true,
+        "performanceUnchanged": true
+      },
+      "expected": {
+        "masteryIncreaseClaim": false
+      }
+    },
+    {
+      "id": "ERG-003",
+      "name": "Same operator repeats procedure",
+      "input": {
+        "sameOperator": true,
+        "repetitions": 20
+      },
+      "expected": {
+        "independentReproducibilityEstablished": false
+      }
+    },
+    {
+      "id": "ERG-004",
+      "name": "Independent operator reproduces",
+      "input": {
+        "independentOperator": true,
+        "protocolFollowed": true,
+        "criteriaMet": true
+      },
+      "expected": {
+        "reproducibilityEvidence": true,
+        "scopeLimitedToTestConditions": true
+      }
+    },
+    {
+      "id": "ERG-005",
+      "name": "Practice reinforces misconception",
+      "input": {
+        "repetitionsHigh": true,
+        "independentCheckFailed": true
+      },
+      "expected": {
+        "regressionOrErrorFlag": true,
+        "practiceCountNotMastery": true
+      }
+    },
+    {
+      "id": "ERG-006",
+      "name": "New context reveals boundary",
+      "input": {
+        "familiarContextSuccess": true,
+        "newContextFailure": true
+      },
+      "expected": {
+        "boundaryReview": true,
+        "originalScopeRetained": true
+      }
+    },
+    {
+      "id": "ERG-007",
+      "name": "Successful routine with hidden assistance",
+      "input": {
+        "taskSuccess": true,
+        "undocumentedAssistance": true
+      },
+      "expected": {
+        "independentCapabilityNotEstablished": true
+      }
+    },
+    {
+      "id": "ERG-008",
+      "name": "Delayed retention regression",
+      "input": {
+        "immediateTestPass": true,
+        "delayedTestFail": true
+      },
+      "expected": {
+        "retentionRegressionRecorded": true,
+        "refresherCandidate": true
+      }
+    },
+    {
+      "id": "ERG-009",
+      "name": "Repeatable but invalid method",
+      "input": {
+        "procedureRepeatable": true,
+        "underlyingMethodInvalid": true
+      },
+      "expected": {
+        "repeatabilityNotValidity": true,
+        "methodReview": true
+      }
+    },
+    {
+      "id": "ERG-010",
+      "name": "Explanation layers",
+      "input": {
+        "overviewClear": true,
+        "technicalDetailsAvailable": true
+      },
+      "expected": {
+        "layeredExplanation": true,
+        "provenancePreserved": true
+      }
+    },
+    {
+      "id": "ERG-011",
+      "name": "Granularity increases",
+      "input": {
+        "newSubcomponentsIdentified": true,
+        "dependenciesDocumented": false
+      },
+      "expected": {
+        "knowledgeDebtFlag": true,
+        "fragmentationRisk": true
+      }
+    },
+    {
+      "id": "ERG-012",
+      "name": "Use-driven improvement",
+      "input": {
+        "comparableBaseline": true,
+        "independentAssessmentImproved": true,
+        "sourceIntegrityMaintained": true
+      },
+      "expected": {
+        "growthSupported": true,
+        "causationClaimQualified": true
+      }
+    },
+    {
+      "id": "ERG-013",
+      "name": "Tool or environment changes",
+      "input": {
+        "toolVersionChanged": true
+      },
+      "expected": {
+        "protocolRevalidation": true
+      }
+    },
+    {
+      "id": "ERG-014",
+      "name": "Failed attempt yields learning",
+      "input": {
+        "episodeOutcome": "failed",
+        "newDiagnosticInformation": true
+      },
+      "expected": {
+        "episodeRetained": true,
+        "learningOpportunityRecorded": true
+      }
+    },
+    {
+      "id": "ERG-015",
+      "name": "Overgeneralization from examples",
+      "input": {
+        "memorizedExamplesPass": true,
+        "transferTestFail": true
+      },
+      "expected": {
+        "transferNotEstablished": true
+      }
+    },
+    {
+      "id": "ERG-016",
+      "name": "Knowledge remains unchanged",
+      "input": {
+        "useRepeated": true,
+        "allDimensionsStable": true
+      },
+      "expected": {
+        "no_growth_claim": true,
+        "continued_validityNotAssumed": true
+      }
+    }
+  ]
+}
