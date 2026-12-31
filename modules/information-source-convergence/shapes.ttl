@@ -6,6 +6,7 @@
  sh:property [ sh:path :observedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
  sh:property [ sh:path :sourceVersion ; sh:minCount 1 ; sh:datatype xsd:string ] ;
  sh:property [ sh:path :itemCount ; sh:minCount 1 ; sh:datatype xsd:nonNegativeInteger ] ;
+ sh:property [ sh:path :uniqueItemCount ; sh:minCount 1 ; sh:datatype xsd:nonNegativeInteger ] ;
  sh:property [ sh:path :coverageScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
  sh:property [ sh:path :completenessMethod ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
@@ -26,7 +27,7 @@
  sh:property [ sh:path :parityDimension ; sh:minCount 1 ; sh:class :ParityDimension ] ;
  sh:property [ sh:path :observedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
  sh:property [ sh:path :coverageScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
- sh:property [ sh:path :metricMethod ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :assessmentMethod ; sh:minCount 1 ; sh:datatype xsd:string ] ;
  sh:property [ sh:path :uncertaintyNote ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 :MetricObservationShape a sh:NodeShape ; sh:targetClass :MetricObservation ;
