@@ -28,3 +28,4 @@ Each module distinguishes evidence of capability from permission to act. Draft m
 - [Explainability and Repeatability Growth Through Use](modules/explainability-repeatability-growth/README.md) — tracks how repeated use, testing, feedback, and fine-grained knowledge development can improve explanations and reproducibility over time.
 
 - [OWL, Turtle, SHACL, Knowledge-Graph, and Supporting-Data Linkage](modules/owl-turtle-shacl-kg-linkage/README.md) — ontology-to-instance mapping, SHACL validation, evidence provenance, and precise source locators.
+- [Automatic Knowledge-Graph Construction and Synchronization](modules/kg-auto-construction-sync/README.md) — deterministic repository scanning, source fingerprinting, candidate concept/reference extraction, curated evidence-backed claims, Turtle generation, SHACL validation, and CI artifacts.
