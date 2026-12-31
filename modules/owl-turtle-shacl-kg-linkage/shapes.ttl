@@ -273,3 +273,31 @@ kg:ConceptMappingAssertionShape a sh:NodeShape ;
         sh:path kg:assessmentEvidence ;
         sh:minCount 1 ; sh:class kg:EvidenceItem ;
     ] .
+
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# A global OWL identity assertion has stronger consequences than a candidate
+# match. Require an explicit, evidence-bearing confirmed identity assessment.
+kg:SameAsGovernanceShape a sh:NodeShape ;
+    sh:targetSubjectsOf owl:sameAs ;
+    sh:targetObjectsOf owl:sameAs ;
+    sh:sparql [
+        sh:message "owl:sameAs requires an explicit confirmed_same IdentityAssertion covering both resources and carrying evidence." ;
+        sh:select """
+            SELECT $this ?other
+            WHERE {
+                { $this owl:sameAs ?other }
+                UNION
+                { ?other owl:sameAs $this }
+                FILTER NOT EXISTS {
+                    ?assertion a kg:IdentityAssertion ;
+                        kg:identityStatus "confirmed_same" ;
+                        kg:comparedResource $this ;
+                        kg:comparedResource ?other ;
+                        kg:assessmentEvidence ?evidence .
+                    ?evidence a kg:EvidenceItem .
+                }
+            }
+        """ ;
+    ] .
