@@ -118,3 +118,18 @@ See [Longitudinal Multi-Hop Relationship Discovery](../longitudinal-multi-hop-re
 The shared ontology and SHACL shapes now include `GranularityProfile`, `GranularityDimension`, `SpecificityRequirement`, `TolerancePolicy`, and `GranularityAssessment`. These model whether information is "close enough" for a declared task, or too coarse, over-specific, incomparable, conflicting, or indeterminate.
 
 Fit is purpose- and dimension-specific: the same rounded value may be adequate for a rough inventory and inadequate for precision calibration. Profiles retain resolution, uncertainty, coverage, aggregation method, and aggregation loss. See [Granularity and Specificity Fit](./granularity-specificity-fit/README.md), the [assessment policy](./granularity-specificity-fit/assessment-policy.md), and [acceptance test vectors](./granularity-specificity-fit/test-vectors.json). The example graph demonstrates both outcomes for the same rounded profile.
+
+
+## Longitudinal pathway awareness and progressive discovery
+
+The pathway-awareness extension records how additional routes become known, indexed, retrievable, surfaced, reviewed, or overlooked over successive graph snapshots. It distinguishes a genuinely new path structure from an old path newly exposed by added nodes, edges, metadata, indexing, query context, or search capability.
+
+The model adds awareness records, pathway observations, change events, index snapshots, novelty assessments, attention assessments, and revisit triggers. It preserves the distinction between:
+- graph structure changing;
+- the system's ability to discover that structure changing;
+- a pathway becoming more visible in a particular task or interface;
+- the pathway being evaluated as a supported relationship.
+
+A pathway can become more noticeable without becoming more credible. Repeated discovery from one source or one extraction lineage is not independent corroboration. Absence from a search result is meaningful only within a declared index snapshot, coverage, method, and search boundary.
+
+See [Longitudinal Pathway Awareness](./longitudinal-pathway-awareness/README.md), the [awareness and revisitation policy](./longitudinal-pathway-awareness/awareness-policy.md), and [acceptance test vectors](./longitudinal-pathway-awareness/test-vectors.json).
