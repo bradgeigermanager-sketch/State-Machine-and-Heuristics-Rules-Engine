@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "ISC-001",
+      "scenario": "Two independent primary datasets add overlapping verified records across comparable snapshots.",
+      "expected": "INCREASING_COVERAGE_PARITY",
+      "checks": [
+        "snapshot_comparability",
+        "independent_lineage",
+        "unique_items_counted"
+      ]
+    },
+    {
+      "id": "ISC-002",
+      "scenario": "Twenty outlets reproduce the same syndicated article and are counted as twenty confirmations.",
+      "expected": "INVALID_INDEPENDENCE_COUNT",
+      "checks": [
+        "lineage_clustered",
+        "syndication_dependency_detected"
+      ]
+    },
+    {
+      "id": "ISC-003",
+      "scenario": "Two large archives agree because both imported the same erroneous upstream dataset.",
+      "expected": "COMMON_MODE_RISK",
+      "checks": [
+        "shared_dependency_recorded",
+        "agreement_not_truth"
+      ]
+    },
+    {
+      "id": "ISC-004",
+      "scenario": "Sources disagree because one contains newer evidence and the other has not updated.",
+      "expected": "UPDATE_LAG",
+      "checks": [
+        "snapshot_time_compared",
+        "valid_time_distinguished"
+      ]
+    },
+    {
+      "id": "ISC-005",
+      "scenario": "A source has more files but duplicates and fragments account for most growth.",
+      "expected": "NO_CONFIRMED_COVERAGE_GROWTH",
+      "checks": [
+        "unique_count_separate",
+        "duplicate_count_reported"
+      ]
+    },
+    {
+      "id": "ISC-006",
+      "scenario": "Only two observations exist and a continuous upward trend is asserted.",
+      "expected": "INSUFFICIENT_TREND_EVIDENCE",
+      "checks": [
+        "minimum_three_points_preferred",
+        "trend_indeterminate"
+      ]
+    },
+    {
+      "id": "ISC-007",
+      "scenario": "A source's claim is absent from another source's collection.",
+      "expected": "UNKNOWN_NOT_FALSE",
+      "checks": [
+        "open_world_absence",
+        "coverage_scope_checked"
+      ]
+    },
+    {
+      "id": "ISC-008",
+      "scenario": "A correction propagates to all downstream sources and lineage is recorded.",
+      "expected": "CORRECTION_PROPAGATION_OBSERVED",
+      "checks": [
+        "versioned_correction",
+        "latency_measured"
+      ]
+    },
+    {
+      "id": "ISC-009",
+      "scenario": "Sources align in terminology but use incompatible definitions and units.",
+      "expected": "NOT_COMPARABLE",
+      "checks": [
+        "semantic_scope_checked",
+        "units_and_qualifiers_checked"
+      ]
+    },
+    {
+      "id": "ISC-010",
+      "scenario": "Collection overlap rises while independent corroboration and primary evidence remain unchanged.",
+      "expected": "MIXED_INTERPRETATION",
+      "checks": [
+        "dimensions_not_collapsed",
+        "parity_not_truth"
+      ]
+    }
+  ]
+}
