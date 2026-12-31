@@ -495,3 +495,157 @@ kg:alternativeExplanation a owl:DatatypeProperty ;
 kg:searchTruncated a owl:DatatypeProperty ;
     rdfs:domain kg:PathDiscoveryRun ;
     rdfs:range xsd:boolean .
+
+
+# Grain-size, specificity, and fit-for-purpose assessment vocabulary.
+kg:GranularityProfile a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Granularity profile" ;
+    rdfs:comment "A versioned, multidimensional description of the resolution and specificity represented by a resource or evidence item." .
+
+kg:SpecificityRequirement a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Specificity requirement" ;
+    rdfs:comment "A task-scoped minimum, maximum, or target granularity requirement for one declared dimension." .
+
+kg:GranularityAssessment a owl:Class ;
+    rdfs:subClassOf kg:Assessment ;
+    rdfs:label "Granularity fit assessment" ;
+    rdfs:comment "An evidence-linked determination of whether represented specificity is adequate for a stated use and tolerance policy." .
+
+kg:GranularityDimension a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Granularity dimension" .
+
+kg:TolerancePolicy a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Tolerance policy" ;
+    rdfs:comment "A task- and dimension-specific rule defining acceptable approximation, uncertainty, aggregation, and boundary behavior." .
+
+kg:hasGranularityProfile a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range kg:GranularityProfile .
+
+kg:assessesGranularity a owl:ObjectProperty ;
+    rdfs:domain kg:GranularityAssessment ;
+    rdfs:range kg:GranularityProfile .
+
+kg:hasSpecificityRequirement a owl:ObjectProperty ;
+    rdfs:domain kg:GranularityAssessment ;
+    rdfs:range kg:SpecificityRequirement .
+
+kg:usesTolerancePolicy a owl:ObjectProperty ;
+    rdfs:domain kg:GranularityAssessment ;
+    rdfs:range kg:TolerancePolicy .
+
+kg:granularityDimension a owl:ObjectProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range kg:GranularityDimension .
+
+kg:requirementDimension a owl:ObjectProperty ;
+    rdfs:domain kg:SpecificityRequirement ;
+    rdfs:range kg:GranularityDimension .
+
+kg:requirementForProfile a owl:ObjectProperty ;
+    rdfs:domain kg:SpecificityRequirement ;
+    rdfs:range kg:GranularityProfile .
+
+kg:granularitySubject a owl:ObjectProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range owl:Thing .
+
+kg:granularityLevel a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A dimension-specific named resolution level; its ordering must be defined by the relevant vocabulary, not assumed globally." .
+
+kg:granularityValue a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The represented value or range at the declared dimension and unit." .
+
+kg:granularityUnit a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range xsd:string .
+
+kg:granularityUncertainty a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range xsd:string .
+
+kg:granularityCoverage a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range xsd:string .
+
+kg:aggregationMethod a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range xsd:string .
+
+kg:aggregationLoss a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range xsd:string .
+
+kg:profileVersion a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityProfile ;
+    rdfs:range xsd:string .
+
+kg:specificityDimension a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityDimension ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Examples: spatial, temporal, numeric, taxonomic, categorical, textual, identity, causal, provenance, functional, or organizational." .
+
+kg:requiredGranularityLevel a owl:DatatypeProperty ;
+    rdfs:domain kg:SpecificityRequirement ;
+    rdfs:range xsd:string .
+
+kg:minimumSpecificity a owl:DatatypeProperty ;
+    rdfs:domain kg:SpecificityRequirement ;
+    rdfs:range xsd:string .
+
+kg:maximumSpecificity a owl:DatatypeProperty ;
+    rdfs:domain kg:SpecificityRequirement ;
+    rdfs:range xsd:string .
+
+kg:requiredCoverage a owl:DatatypeProperty ;
+    rdfs:domain kg:SpecificityRequirement ;
+    rdfs:range xsd:string .
+
+kg:requiredUncertaintyBound a owl:DatatypeProperty ;
+    rdfs:domain kg:SpecificityRequirement ;
+    rdfs:range xsd:string .
+
+kg:requirementRationale a owl:DatatypeProperty ;
+    rdfs:domain kg:SpecificityRequirement ;
+    rdfs:range xsd:string .
+
+kg:fitOutcome a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityAssessment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Outcome is scoped to the declared task and dimension; it is not a universal similarity judgment." .
+
+kg:fitPurpose a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityAssessment ;
+    rdfs:range xsd:string .
+
+kg:fitBoundaryRule a owl:DatatypeProperty ;
+    rdfs:domain kg:TolerancePolicy ;
+    rdfs:range xsd:string .
+
+kg:fitTolerance a owl:DatatypeProperty ;
+    rdfs:domain kg:TolerancePolicy ;
+    rdfs:range xsd:string .
+
+kg:fitRationale a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityAssessment ;
+    rdfs:range xsd:string .
+
+kg:fitLimitation a owl:DatatypeProperty ;
+    rdfs:domain kg:GranularityAssessment ;
+    rdfs:range xsd:string .
+
+kg:tolerancePurpose a owl:DatatypeProperty ;
+    rdfs:domain kg:TolerancePolicy ;
+    rdfs:range xsd:string .
+
+kg:toleranceScope a owl:DatatypeProperty ;
+    rdfs:domain kg:TolerancePolicy ;
+    rdfs:range xsd:string .

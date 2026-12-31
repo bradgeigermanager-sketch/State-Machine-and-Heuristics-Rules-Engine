@@ -111,3 +111,10 @@ The SHACL shapes validate record structure and evidence linkage; they do not adj
 The shared ontology and shapes also define ordered relationship paths, path steps, discovery runs, candidate relationships, composition rules, and path evaluations. These allow increasingly distant or indirect connections to become discoverable and reviewable as graph coverage grows, without treating reachability as proof of an endpoint relationship.
 
 See [Longitudinal Multi-Hop Relationship Discovery](../longitudinal-multi-hop-relationship-discovery/README.md), its [discovery and sorting policy](../longitudinal-multi-hop-relationship-discovery/discovery-and-sorting-policy.md), and the [acceptance test vectors](../longitudinal-multi-hop-relationship-discovery/test-vectors.json). The Turtle example graph includes a three-hop, separately sourced path that remains explicitly "not a direct relationship."
+
+
+## Grain-size specificity and fit-for-purpose requirements
+
+The shared ontology and SHACL shapes now include `GranularityProfile`, `GranularityDimension`, `SpecificityRequirement`, `TolerancePolicy`, and `GranularityAssessment`. These model whether information is "close enough" for a declared task, or too coarse, over-specific, incomparable, conflicting, or indeterminate.
+
+Fit is purpose- and dimension-specific: the same rounded value may be adequate for a rough inventory and inadequate for precision calibration. Profiles retain resolution, uncertainty, coverage, aggregation method, and aggregation loss. See [Granularity and Specificity Fit](./granularity-specificity-fit/README.md), the [assessment policy](./granularity-specificity-fit/assessment-policy.md), and [acceptance test vectors](./granularity-specificity-fit/test-vectors.json). The example graph demonstrates both outcomes for the same rounded profile.

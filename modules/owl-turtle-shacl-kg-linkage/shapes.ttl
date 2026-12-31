@@ -477,3 +477,104 @@ kg:RelationshipCompositionRuleShape a sh:NodeShape ;
     sh:property [
         sh:path kg:hasEvidence ; sh:minCount 1 ; sh:class kg:EvidenceItem ;
     ] .
+
+
+# Granularity is assessed per dimension and per declared purpose.
+kg:GranularityProfileShape a sh:NodeShape ;
+    sh:targetClass kg:GranularityProfile ;
+    sh:property [
+        sh:path kg:granularityDimension ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class kg:GranularityDimension ;
+    ] ;
+    sh:property [
+        sh:path kg:granularityLevel ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:granularityValue ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:profileVersion ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:granularitySubject ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+kg:GranularityDimensionShape a sh:NodeShape ;
+    sh:targetClass kg:GranularityDimension ;
+    sh:property [
+        sh:path kg:specificityDimension ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "spatial" "temporal" "numeric" "taxonomic" "categorical" "textual" "identity" "causal" "provenance" "functional" "organizational" "other" ) ;
+    ] .
+
+kg:SpecificityRequirementShape a sh:NodeShape ;
+    sh:targetClass kg:SpecificityRequirement ;
+    sh:property [
+        sh:path kg:requirementDimension ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class kg:GranularityDimension ;
+    ] ;
+    sh:property [
+        sh:path kg:requirementForProfile ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class kg:GranularityProfile ;
+    ] ;
+    sh:property [
+        sh:path kg:requirementRationale ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:or (
+        [ sh:property [ sh:path kg:requiredGranularityLevel ; sh:minCount 1 ; sh:datatype xsd:string ] ]
+        [ sh:property [ sh:path kg:minimumSpecificity ; sh:minCount 1 ; sh:datatype xsd:string ] ]
+    ) .
+
+kg:TolerancePolicyShape a sh:NodeShape ;
+    sh:targetClass kg:TolerancePolicy ;
+    sh:property [
+        sh:path kg:tolerancePurpose ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:toleranceScope ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:fitBoundaryRule ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:fitTolerance ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+ .
+
+kg:GranularityAssessmentShape a sh:NodeShape ;
+    sh:targetClass kg:GranularityAssessment ;
+    sh:property [
+        sh:path kg:assessesGranularity ; sh:minCount 1 ; sh:class kg:GranularityProfile ;
+    ] ;
+    sh:property [
+        sh:path kg:hasSpecificityRequirement ; sh:minCount 1 ; sh:class kg:SpecificityRequirement ;
+    ] ;
+    sh:property [
+        sh:path kg:usesTolerancePolicy ; sh:minCount 1 ; sh:class kg:TolerancePolicy ;
+    ] ;
+    sh:property [
+        sh:path kg:fitOutcome ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "exact_match" "within_tolerance" "coarser_but_adequate" "too_coarse" "over_specific_or_false_precision" "incomparable" "conflicting" "indeterminate" "not_fit_for_purpose" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:fitPurpose ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:fitRationale ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:fitLimitation ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentEvidence ; sh:minCount 1 ; sh:class kg:EvidenceItem ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentScope ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentRationale ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ;
+    ] .

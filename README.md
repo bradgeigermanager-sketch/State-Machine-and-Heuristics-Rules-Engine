@@ -39,3 +39,8 @@ Each module distinguishes evidence of capability from permission to act. Draft m
 ## Longitudinal multi-hop relationship discovery
 
 - [Longitudinal Multi-Hop Relationship Discovery, Evaluation, and Sorting](modules/longitudinal-multi-hop-relationship-discovery/README.md): discovers and evaluates increasingly distant or indirect paths across multiple relationship layers and distance dimensions, with provenance, composition rules, task-specific prioritization, temporal rediscovery, and safeguards against treating reachability as evidence.
+
+
+## Grain-size specificity and fit-for-purpose requirements
+
+- [Grain-Size Specificity and Fit-for-Purpose Requirements](modules/owl-turtle-shacl-kg-linkage/granularity-specificity-fit/README.md): defines multidimensional granularity profiles, task-specific specificity requirements, tolerances, and evidence-backed "close enough / not close enough" assessments in OWL/Turtle/SHACL.
