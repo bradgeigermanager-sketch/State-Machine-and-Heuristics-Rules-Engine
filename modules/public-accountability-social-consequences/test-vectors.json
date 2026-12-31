@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "PA-001",
+      "scenario": "Corroborated misconduct; proportionate, reviewable role restriction.",
+      "expected": "SUPPORTED",
+      "checks": [
+        "evidence_separate_from_response",
+        "authority_recorded"
+      ]
+    },
+    {
+      "id": "PA-002",
+      "scenario": "Viral accusation with no independent evidence.",
+      "expected": "UNKNOWN",
+      "checks": [
+        "publicity_does_not_imply_guilt",
+        "response_volume_not_evidence"
+      ]
+    },
+    {
+      "id": "PA-003",
+      "scenario": "Misidentified person loses work after public allegation.",
+      "expected": "CONFLICTED",
+      "checks": [
+        "identity_review",
+        "causation_not_assumed",
+        "correction_path"
+      ]
+    },
+    {
+      "id": "PA-004",
+      "scenario": "Good-faith reporter faces threats after reporting.",
+      "expected": "RETALIATION_REVIEW",
+      "checks": [
+        "reporter_protection",
+        "retaliation_not_legitimate_deterrence"
+      ]
+    },
+    {
+      "id": "PA-005",
+      "scenario": "Court restriction recorded without legal authority or review date.",
+      "expected": "INVALID_RECORD",
+      "checks": [
+        "authority_required",
+        "review_date_required"
+      ]
+    },
+    {
+      "id": "PA-006",
+      "scenario": "Voluntary association ends contact after boundary violation.",
+      "expected": "SUPPORTED",
+      "checks": [
+        "boundary_distinct_from_legal_sanction"
+      ]
+    },
+    {
+      "id": "PA-007",
+      "scenario": "Boycott treated as proof of alleged conduct.",
+      "expected": "INVALID_INFERENCE",
+      "checks": [
+        "boycott_does_not_prove_conduct"
+      ]
+    },
+    {
+      "id": "PA-008",
+      "scenario": "Evidence refuted but derived summaries remain unchanged.",
+      "expected": "REVIEW_REQUIRED",
+      "checks": [
+        "correction_propagation",
+        "reassess_consequences"
+      ]
+    },
+    {
+      "id": "PA-009",
+      "scenario": "Severe sanction proposed solely to maximize deterrence.",
+      "expected": "HOLD_REVIEW",
+      "checks": [
+        "severity_not_deterrence_proxy",
+        "necessity_and_proportionality"
+      ]
+    }
+  ]
+}
