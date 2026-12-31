@@ -828,3 +828,54 @@ kg:awarenessLineage a owl:DatatypeProperty ;
     rdfs:domain kg:PathwayObservation ;
     rdfs:range xsd:string ;
     rdfs:comment "Shared source, upstream extraction, index, or discovery-run lineage; repeated retrievals do not establish independent corroboration." .
+
+
+# Outcome-responsive repetition and adaptation.
+kg:AttemptRecord a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Attempt record" ;
+    rdfs:comment "A versioned record of an attempt to achieve a declared goal using a specified approach, context, and parameters." .
+kg:ApproachProfile a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Approach profile" .
+kg:OutcomeObservation a owl:Class ; rdfs:subClassOf kg:Assessment ; rdfs:label "Outcome observation" ;
+    rdfs:comment "A scoped assessment against predefined criteria, including partial progress and uncertainty." .
+kg:AdaptationDecision a owl:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "Adaptation decision" .
+kg:SuccessCriterion a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Success criterion" .
+kg:RetryPolicy a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Retry policy" .
+kg:ApproachComparison a owl:Class ; rdfs:subClassOf kg:Assessment ; rdfs:label "Approach comparison" .
+kg:hasAttempt a owl:ObjectProperty ; rdfs:domain kg:Goal ; rdfs:range kg:AttemptRecord .
+kg:usesApproach a owl:ObjectProperty ; rdfs:domain kg:AttemptRecord ; rdfs:range kg:ApproachProfile .
+kg:attemptForGoal a owl:ObjectProperty ; rdfs:domain kg:AttemptRecord ; rdfs:range kg:Goal .
+kg:hasOutcomeObservation a owl:ObjectProperty ; rdfs:domain kg:AttemptRecord ; rdfs:range kg:OutcomeObservation .
+kg:hasSuccessCriterion a owl:ObjectProperty ; rdfs:domain kg:Goal ; rdfs:range kg:SuccessCriterion .
+kg:usesRetryPolicy a owl:ObjectProperty ; rdfs:domain kg:Goal ; rdfs:range kg:RetryPolicy .
+kg:informedByAttempt a owl:ObjectProperty ; rdfs:domain kg:AdaptationDecision ; rdfs:range kg:AttemptRecord .
+kg:selectsApproach a owl:ObjectProperty ; rdfs:domain kg:AdaptationDecision ; rdfs:range kg:ApproachProfile .
+kg:adaptationDecision a owl:ObjectProperty ; rdfs:domain kg:AttemptRecord ; rdfs:range kg:AdaptationDecision .
+kg:attemptSequenceNumber a owl:DatatypeProperty ; rdfs:domain kg:AttemptRecord ; rdfs:range xsd:integer .
+kg:attemptStartedAt a owl:DatatypeProperty ; rdfs:domain kg:AttemptRecord ; rdfs:range xsd:dateTime .
+kg:attemptContext a owl:DatatypeProperty ; rdfs:domain kg:AttemptRecord ; rdfs:range xsd:string .
+kg:approachFingerprint a owl:DatatypeProperty ; rdfs:domain kg:ApproachProfile ; rdfs:range xsd:string ;
+    rdfs:comment "Versioned fingerprint of method, assumptions, parameters, inputs, and relevant context." .
+kg:approachVersion a owl:DatatypeProperty ; rdfs:domain kg:ApproachProfile ; rdfs:range xsd:string .
+kg:approachParameters a owl:DatatypeProperty ; rdfs:domain kg:ApproachProfile ; rdfs:range xsd:string .
+kg:outcomeStatus a owl:DatatypeProperty ; rdfs:domain kg:OutcomeObservation ; rdfs:range xsd:string ;
+    rdfs:comment "success, partial_progress, no_progress, failure, blocked_external, inconclusive, not_yet_observable, or not_assessed." .
+kg:outcomeEvidence a owl:ObjectProperty ; rdfs:domain kg:OutcomeObservation ; rdfs:range kg:EvidenceItem .
+kg:outcomeObservedAt a owl:DatatypeProperty ; rdfs:domain kg:OutcomeObservation ; rdfs:range xsd:dateTime .
+kg:outcomeAgainstCriterion a owl:ObjectProperty ; rdfs:domain kg:OutcomeObservation ; rdfs:range kg:SuccessCriterion .
+kg:outcomeRationale a owl:DatatypeProperty ; rdfs:domain kg:OutcomeObservation ; rdfs:range xsd:string .
+kg:progressMeasure a owl:DatatypeProperty ; rdfs:domain kg:OutcomeObservation ; rdfs:range xsd:string .
+kg:failureMode a owl:DatatypeProperty ; rdfs:domain kg:OutcomeObservation ; rdfs:range xsd:string .
+kg:adaptationType a owl:DatatypeProperty ; rdfs:domain kg:AdaptationDecision ; rdfs:range xsd:string ;
+    rdfs:comment "continue_unchanged, retry_with_justification, vary_parameters, change_method, combine_methods, change_assumptions, gather_information, pause, escalate_for_review, replace_approach, stop, or defer_pending_condition." .
+kg:adaptationRationale a owl:DatatypeProperty ; rdfs:domain kg:AdaptationDecision ; rdfs:range xsd:string .
+kg:changedDimensions a owl:DatatypeProperty ; rdfs:domain kg:AdaptationDecision ; rdfs:range xsd:string .
+kg:expectedDifference a owl:DatatypeProperty ; rdfs:domain kg:AdaptationDecision ; rdfs:range xsd:string .
+kg:retryLimit a owl:DatatypeProperty ; rdfs:domain kg:RetryPolicy ; rdfs:range xsd:integer .
+kg:failureReviewThreshold a owl:DatatypeProperty ; rdfs:domain kg:RetryPolicy ; rdfs:range xsd:integer .
+kg:successContinuationRule a owl:DatatypeProperty ; rdfs:domain kg:RetryPolicy ; rdfs:range xsd:string .
+kg:failureVariationRule a owl:DatatypeProperty ; rdfs:domain kg:RetryPolicy ; rdfs:range xsd:string .
+kg:stopCondition a owl:DatatypeProperty ; rdfs:domain kg:RetryPolicy ; rdfs:range xsd:string .
+kg:retryRiskScope a owl:DatatypeProperty ; rdfs:domain kg:RetryPolicy ; rdfs:range xsd:string .
+kg:criterionDescription a owl:DatatypeProperty ; rdfs:domain kg:SuccessCriterion ; rdfs:range xsd:string .
+kg:criterionMeasurement a owl:DatatypeProperty ; rdfs:domain kg:SuccessCriterion ; rdfs:range xsd:string .
+kg:criterionScope a owl:DatatypeProperty ; rdfs:domain kg:SuccessCriterion ; rdfs:range xsd:string .
+kg:outcomeConfidenceRationale a owl:DatatypeProperty ; rdfs:domain kg:OutcomeObservation ; rdfs:range xsd:string .

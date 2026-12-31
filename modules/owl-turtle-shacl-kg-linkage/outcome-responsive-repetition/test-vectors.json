@@ -1,0 +1,186 @@
+{
+  "module": "owl-outcome-responsive-repetition",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "OR-001",
+      "name": "Successful stable approach",
+      "expected": "Criteria met and monitoring stable; retain/reuse within validated scope.",
+      "must_not": "Do not require arbitrary variation."
+    },
+    {
+      "id": "OR-002",
+      "name": "Success with context drift",
+      "expected": "Prior success but material context changes; reassess fit and monitor before reuse.",
+      "must_not": "Do not assume prior success guarantees current success."
+    },
+    {
+      "id": "OR-003",
+      "name": "Partial progress",
+      "expected": "Measured progress with criteria unmet; evaluate trajectory and remaining gap.",
+      "must_not": "Do not mislabel as full success."
+    },
+    {
+      "id": "OR-004",
+      "name": "Repeated no progress",
+      "expected": "Same approach fingerprint and comparable context repeatedly produce no progress; trigger review and require reasoned variation or justified retry.",
+      "must_not": "Do not auto-repeat unchanged."
+    },
+    {
+      "id": "OR-005",
+      "name": "Recurring failure mode",
+      "expected": "Same failure mode persists across retries; diagnose cause and alter relevant dimension or stop.",
+      "must_not": "Do not merely increment retry count."
+    },
+    {
+      "id": "OR-006",
+      "name": "Transient external blocker",
+      "expected": "Method unchanged but external outage is resolved; bounded unchanged retry may be justified.",
+      "must_not": "Do not treat prior block as method failure."
+    },
+    {
+      "id": "OR-007",
+      "name": "Stochastic replication",
+      "expected": "Predeclared independent trials needed; repeat unchanged within sample limit and account for dependence.",
+      "must_not": "Do not count attempts as independent without basis."
+    },
+    {
+      "id": "OR-008",
+      "name": "Interrupted attempt",
+      "expected": "Attempt stopped before meaningful exposure; classify incomplete and permit bounded restart.",
+      "must_not": "Do not label as failure."
+    },
+    {
+      "id": "OR-009",
+      "name": "Delayed outcome",
+      "expected": "Outcome cannot yet be observed; wait for defined window or improve measurement.",
+      "must_not": "Do not classify prematurely."
+    },
+    {
+      "id": "OR-010",
+      "name": "Inconclusive evidence",
+      "expected": "Evidence cannot distinguish success/failure; gather information or improve measurement.",
+      "must_not": "Do not force binary outcome."
+    },
+    {
+      "id": "OR-011",
+      "name": "Criteria drift temptation",
+      "expected": "Failure occurs and someone proposes weakening criterion; require versioned justification and preserve old criterion.",
+      "must_not": "Do not silently redefine success."
+    },
+    {
+      "id": "OR-012",
+      "name": "Proxy metric improves, real goal worsens",
+      "expected": "Proxy improves while actual outcome deteriorates; flag objective mismatch and revise evaluation.",
+      "must_not": "Do not call it success."
+    },
+    {
+      "id": "OR-013",
+      "name": "Parameter variation",
+      "expected": "One relevant parameter changes with expected discriminating result.",
+      "must_not": "Do not change unrelated dimensions without rationale."
+    },
+    {
+      "id": "OR-014",
+      "name": "Method variation",
+      "expected": "Repeated failures prompt alternative method while retaining comparable criteria.",
+      "must_not": "Do not change success criteria to favor new method."
+    },
+    {
+      "id": "OR-015",
+      "name": "Assumption invalidated",
+      "expected": "Evidence contradicts a core assumption; update model and choose revised approach.",
+      "must_not": "Do not repeat based on invalid premise."
+    },
+    {
+      "id": "OR-016",
+      "name": "Multiple dimensions changed",
+      "expected": "Several variables changed at once; record attribution limits and avoid causal certainty.",
+      "must_not": "Do not claim which change caused improvement."
+    },
+    {
+      "id": "OR-017",
+      "name": "Success then regression",
+      "expected": "Previously successful method degrades; reopen review and investigate drift.",
+      "must_not": "Do not blindly reuse historical success."
+    },
+    {
+      "id": "OR-018",
+      "name": "One-off lucky success",
+      "expected": "Single success with uncertain reproducibility; record provisional status and replicate if warranted.",
+      "must_not": "Do not overgeneralize."
+    },
+    {
+      "id": "OR-019",
+      "name": "Repeated comparable success",
+      "expected": "Multiple comparable successes support reuse within observed envelope.",
+      "must_not": "Do not infer universal applicability."
+    },
+    {
+      "id": "OR-020",
+      "name": "Side effect offsets success",
+      "expected": "Target criterion met but adverse side effect exceeds tolerance; assess overall outcome and stop/escalate if needed.",
+      "must_not": "Do not ignore side effects."
+    },
+    {
+      "id": "OR-021",
+      "name": "Retry limit reached",
+      "expected": "Policy limit reached without success; stop or require explicit reviewed policy revision.",
+      "must_not": "Do not continue automatically."
+    },
+    {
+      "id": "OR-022",
+      "name": "Risk threshold crossed",
+      "expected": "Further attempts exceed acceptable risk or cost before retry limit.",
+      "must_not": "Do not exhaust retry allowance."
+    },
+    {
+      "id": "OR-023",
+      "name": "Goal no longer valid",
+      "expected": "External requirements change; pause and reassess goal and criteria with version history.",
+      "must_not": "Do not continue obsolete work."
+    },
+    {
+      "id": "OR-024",
+      "name": "Successful method transfer",
+      "expected": "A successful method is proposed for a different domain/context; require transfer rationale and scope test.",
+      "must_not": "Do not assume transferability."
+    },
+    {
+      "id": "OR-025",
+      "name": "Attempt counter reset",
+      "expected": "A workflow resets counters after failures; preserve lineage and cumulative attempt history.",
+      "must_not": "Do not evade repetition-loop detection."
+    },
+    {
+      "id": "OR-026",
+      "name": "Failure with unknown cause",
+      "expected": "Cause unclear; prefer diagnostic/information-gathering step over arbitrary retry.",
+      "must_not": "Do not pretend cause is known."
+    },
+    {
+      "id": "OR-027",
+      "name": "Blocked dependency",
+      "expected": "External prerequisite remains unavailable; defer with trigger and condition.",
+      "must_not": "Do not spin repeated attempts against unchanged blocker."
+    },
+    {
+      "id": "OR-028",
+      "name": "High-risk repeated failure",
+      "expected": "Further experimentation could cause harm; stop and escalate for qualified review.",
+      "must_not": "Do not autonomously continue."
+    },
+    {
+      "id": "OR-029",
+      "name": "Criteria-specific mixed result",
+      "expected": "Some criteria improve while others worsen; preserve per-criterion outcomes.",
+      "must_not": "Do not flatten into a single undifferentiated score."
+    },
+    {
+      "id": "OR-030",
+      "name": "Justified unchanged retry",
+      "expected": "Specific rationale predicts a changed condition or stochastic sample; bound and test the retry.",
+      "must_not": "Do not accept generic 'try again' rationale."
+    }
+  ]
+}
