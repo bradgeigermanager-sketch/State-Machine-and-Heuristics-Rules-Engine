@@ -1,0 +1,43 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/ontology/entity-provenance-reviewability#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:EntityReferenceShape a sh:NodeShape ; sh:targetClass :EntityReference ;
+ sh:property [ sh:path :referencesEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Entity ] .
+
+:ClaimShape a sh:NodeShape ; sh:targetClass :Claim ;
+ sh:property [ sh:path :claimSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Entity ] ;
+ sh:property [ sh:path :claimPredicate ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :claimScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path :supportedBy ; sh:minCount 1 ; sh:class :EvidenceItem ] .
+
+:IdentityAssertionShape a sh:NodeShape ; sh:targetClass :IdentityAssertion ;
+ sh:property [ sh:path :identityCandidateA ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :EntityReference ] ;
+ sh:property [ sh:path :identityCandidateB ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :EntityReference ] ;
+ sh:property [ sh:path :identityConclusion ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:ReviewActivityShape a sh:NodeShape ; sh:targetClass :ReviewActivity ;
+ sh:property [ sh:path :reviewedClaim ; sh:minCount 1 ; sh:class :Claim ] ;
+ sh:property [ sh:path :reviewedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path :reviewMethod ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :reviewScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :reviewLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :usedEvidence ; sh:minCount 1 ; sh:class :EvidenceItem ] .
+
+:AssessmentShape a sh:NodeShape ; sh:targetClass :VerificationAssessment ;
+ sh:property [ sh:path :assessmentForClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Claim ] ;
+ sh:property [ sh:path :assessmentStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :AssessmentStatus ] ;
+ sh:property [ sh:path :assessmentRationale ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :confidenceNote ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+
+:RevisionEventShape a sh:NodeShape ; sh:targetClass :RevisionEvent ;
+ sh:property [ sh:path :revisionReason ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+
+:RelationshipClaimShape a sh:NodeShape ; sh:targetClass :RelationshipClaim ;
+ sh:property [ sh:path :claimSubject ; sh:minCount 1 ; sh:class :Entity ] ;
+ sh:property [ sh:path :claimPredicate ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :claimScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :supportedBy ; sh:minCount 1 ; sh:class :EvidenceItem ] .

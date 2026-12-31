@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "EPR-001",
+      "scenario": "Two people share the same full name.",
+      "expected": "KEEP_REFERENCES_DISTINCT",
+      "checks": [
+        "no_name_only_identity_merge",
+        "record_disambiguating_evidence"
+      ]
+    },
+    {
+      "id": "EPR-002",
+      "scenario": "A person's existence is established but an affiliation claim is not.",
+      "expected": "ENTITY_EXISTS_ATTRIBUTE_UNRESOLVED",
+      "checks": [
+        "claims_atomic",
+        "no_scope_expansion"
+      ]
+    },
+    {
+      "id": "EPR-003",
+      "scenario": "A group changes its name and membership over time.",
+      "expected": "VERSIONED_GROUP_HISTORY",
+      "checks": [
+        "valid_time",
+        "old_identifiers_preserved"
+      ]
+    },
+    {
+      "id": "EPR-004",
+      "scenario": "A place boundary is updated by an authoritative source.",
+      "expected": "NEW_TIME_BOUNDED_BOUNDARY_CLAIM",
+      "checks": [
+        "old_boundary_retained",
+        "crs_recorded"
+      ]
+    },
+    {
+      "id": "EPR-005",
+      "scenario": "An object's component is replaced during repair.",
+      "expected": "OBJECT_CONTINUITY_WITH_COMPONENT_HISTORY",
+      "checks": [
+        "custody_and_transformation_provenance"
+      ]
+    },
+    {
+      "id": "EPR-006",
+      "scenario": "A review uses only copies of one upstream report.",
+      "expected": "DEPENDENT_EVIDENCE_NOT_INDEPENDENT",
+      "checks": [
+        "lineage_clustered",
+        "independence_not_overcounted"
+      ]
+    },
+    {
+      "id": "EPR-007",
+      "scenario": "A verification passes its review due date without a new review.",
+      "expected": "ASSESSMENT_STALE_OR_REVIEW_DUE",
+      "checks": [
+        "no_silent_current_status",
+        "last_review_visible"
+      ]
+    },
+    {
+      "id": "EPR-008",
+      "scenario": "New evidence contradicts a prior verification.",
+      "expected": "NEW_ASSESSMENT_AND_LINKED_REVISION",
+      "checks": [
+        "append_only_history",
+        "prior_assessment_preserved"
+      ]
+    },
+    {
+      "id": "EPR-009",
+      "scenario": "An automated match uses proximity and shared social association alone.",
+      "expected": "IDENTITY_MATCH_REJECTED_AS_INSUFFICIENT",
+      "checks": [
+        "no_proximity_only_merge",
+        "privacy_guardrail"
+      ]
+    },
+    {
+      "id": "EPR-010",
+      "scenario": "A source record is corrected and dependent records are identified.",
+      "expected": "CORRECTION_PROPAGATION_TRACKED",
+      "checks": [
+        "lineage_edges",
+        "latency_recorded"
+      ]
+    },
+    {
+      "id": "EPR-011",
+      "scenario": "A public directory contains a private person's home address.",
+      "expected": "PRIVACY_RESTRICTED_OR_EXCLUDED",
+      "checks": [
+        "data_minimization",
+        "access_policy_review"
+      ]
+    },
+    {
+      "id": "EPR-012",
+      "scenario": "A reviewer repeats the same check without new evidence or method.",
+      "expected": "REPEAT_REVIEW_NOT_COUNTED_AS_INDEPENDENT",
+      "checks": [
+        "reviewer_and_method_recorded",
+        "independence_assessed"
+      ]
+    }
+  ]
+}\n

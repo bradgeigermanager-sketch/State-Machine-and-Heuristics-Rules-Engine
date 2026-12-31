@@ -1,0 +1,88 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/ontology/entity-provenance-reviewability#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://bradgeigermanager-sketch.github.io/ontology/entity-provenance-reviewability> a owl:Ontology ;
+ rdfs:label "Entity Provenance and Longitudinal Reviewability Ontology" ;
+ rdfs:comment "Models scoped, time-aware claims and reviews about people, groups, objects, places, and events. It does not infer truth or identity from record presence." ;
+ owl:imports <http://www.w3.org/ns/prov-o> .
+
+:Entity a owl:Class ; rdfs:subClassOf prov:Entity .
+:Person a owl:Class ; rdfs:subClassOf :Entity .
+:Group a owl:Class ; rdfs:subClassOf :Entity .
+:Organization a owl:Class ; rdfs:subClassOf :Group .
+:PhysicalObject a owl:Class ; rdfs:subClassOf :Entity .
+:DigitalObject a owl:Class ; rdfs:subClassOf :Entity .
+:Place a owl:Class ; rdfs:subClassOf :Entity .
+:PlaceFeature a owl:Class ; rdfs:subClassOf :Place .
+:Event a owl:Class ; rdfs:subClassOf :Entity .
+:EntityReference a owl:Class .
+:IdentityAssertion a owl:Class .
+:Claim a owl:Class .
+:RelationshipClaim a owl:Class ; rdfs:subClassOf :Claim .
+:EvidenceItem a owl:Class ; rdfs:subClassOf prov:Entity .
+:ReviewActivity a owl:Class ; rdfs:subClassOf prov:Activity .
+:Reviewer a owl:Class ; rdfs:subClassOf prov:Agent .
+:VerificationAssessment a owl:Class .
+:RevisionEvent a owl:Class ; rdfs:subClassOf prov:Activity .
+:ReviewPolicy a owl:Class .
+:ReviewSchedule a owl:Class .
+:SourceIndependenceAssessment a owl:Class .
+
+:AssessmentStatus a owl:Class .
+:Unassessed a :AssessmentStatus . :Triaged a :AssessmentStatus .
+:EvidenceGathering a :AssessmentStatus . :Reviewed a :AssessmentStatus .
+:VerifiedForScope a :AssessmentStatus . :PartiallySupported a :AssessmentStatus .
+:Disputed a :AssessmentStatus . :Unresolved a :AssessmentStatus .
+:Refuted a :AssessmentStatus . :Stale a :AssessmentStatus .
+:RequiresReview a :AssessmentStatus . :Superseded a :AssessmentStatus .
+:Retracted a :AssessmentStatus .
+
+:referencesEntity a owl:ObjectProperty ; rdfs:domain :EntityReference ; rdfs:range :Entity .
+:assertedEntity a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :Entity .
+:hasReference a owl:ObjectProperty ; rdfs:domain :Entity ; rdfs:range :EntityReference .
+:hasIdentityAssertion a owl:ObjectProperty ; rdfs:domain :Entity ; rdfs:range :IdentityAssertion .
+:identityCandidateA a owl:ObjectProperty ; rdfs:domain :IdentityAssertion ; rdfs:range :EntityReference .
+:identityCandidateB a owl:ObjectProperty ; rdfs:domain :IdentityAssertion ; rdfs:range :EntityReference .
+:identityConclusion a owl:DatatypeProperty ; rdfs:domain :IdentityAssertion ; rdfs:range xsd:string .
+:hasClaim a owl:ObjectProperty ; rdfs:domain :Entity ; rdfs:range :Claim .
+:claimSubject a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :Entity .
+:supportedBy a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :EvidenceItem .
+:challengedBy a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :EvidenceItem .
+:wasDerivedFrom a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasDerivedFrom ; rdfs:range prov:Entity .
+:wasAttributedTo a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasAttributedTo ; rdfs:range prov:Agent .
+:reviewedClaim a owl:ObjectProperty ; rdfs:domain :ReviewActivity ; rdfs:range :Claim .
+:reviewedBy a owl:ObjectProperty ; rdfs:domain :ReviewActivity ; rdfs:range :Reviewer .
+:usedEvidence a owl:ObjectProperty ; rdfs:domain :ReviewActivity ; rdfs:range :EvidenceItem .
+:producedAssessment a owl:ObjectProperty ; rdfs:domain :ReviewActivity ; rdfs:range :VerificationAssessment .
+:assessmentForClaim a owl:ObjectProperty ; rdfs:domain :VerificationAssessment ; rdfs:range :Claim .
+:assessmentStatus a owl:ObjectProperty ; rdfs:domain :VerificationAssessment ; rdfs:range :AssessmentStatus .
+:hasRevision a owl:ObjectProperty ; rdfs:domain :VerificationAssessment ; rdfs:range :RevisionEvent .
+:supersedes a owl:ObjectProperty ; rdfs:domain :RevisionEvent ; rdfs:range :VerificationAssessment .
+:hasReviewPolicy a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :ReviewPolicy .
+:hasSchedule a owl:ObjectProperty ; rdfs:domain :ReviewPolicy ; rdfs:range :ReviewSchedule .
+:independenceAssessment a owl:ObjectProperty ; rdfs:domain :ReviewActivity ; rdfs:range :SourceIndependenceAssessment .
+:hasRelationshipClaim a owl:ObjectProperty ; rdfs:domain :Entity ; rdfs:range :RelationshipClaim .
+
+:claimPredicate a owl:DatatypeProperty ; rdfs:domain :Claim ; rdfs:range xsd:string .
+:claimValue a owl:DatatypeProperty ; rdfs:domain :Claim ; rdfs:range xsd:string .
+:claimScope a owl:DatatypeProperty ; rdfs:domain :Claim ; rdfs:range xsd:string .
+:validFrom a owl:DatatypeProperty ; rdfs:domain :Claim ; rdfs:range xsd:dateTime .
+:validUntil a owl:DatatypeProperty ; rdfs:domain :Claim ; rdfs:range xsd:dateTime .
+:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:reviewedAt a owl:DatatypeProperty ; rdfs:domain :ReviewActivity ; rdfs:range xsd:dateTime .
+:reviewMethod a owl:DatatypeProperty ; rdfs:domain :ReviewActivity ; rdfs:range xsd:string .
+:reviewScope a owl:DatatypeProperty ; rdfs:domain :ReviewActivity ; rdfs:range xsd:string .
+:reviewLimitations a owl:DatatypeProperty ; rdfs:domain :ReviewActivity ; rdfs:range xsd:string .
+:nextReviewDue a owl:DatatypeProperty ; rdfs:domain :VerificationAssessment ; rdfs:range xsd:dateTime .
+:assessmentRationale a owl:DatatypeProperty ; rdfs:domain :VerificationAssessment ; rdfs:range xsd:string .
+:confidenceNote a owl:DatatypeProperty ; rdfs:domain :VerificationAssessment ; rdfs:range xsd:string .
+:revisionReason a owl:DatatypeProperty ; rdfs:domain :RevisionEvent ; rdfs:range xsd:string .
+:sourceFamily a owl:DatatypeProperty ; rdfs:domain :EvidenceItem ; rdfs:range xsd:string .
+:reviewIndependenceNote a owl:DatatypeProperty ; rdfs:domain :ReviewActivity ; rdfs:range xsd:string .
+
+# Deliberately no owl:sameAs inference from name, image, address, proximity, or shared affiliation.
+# A verified assessment is always scoped and time-bounded; it is not a global guarantee.
+# Missing claims do not entail falsehood; entity existence does not validate its attributes.
