@@ -192,3 +192,140 @@ kg:ImportedGraphSnapshot a owl:Class ;
     rdfs:subClassOf prov:Entity ;
     rdfs:label "Imported graph snapshot" ;
     rdfs:comment "A versioned RDF graph imported from an explicitly allowlisted source file." .
+
+
+# Longitudinal comparison, ambiguity, identity, and differentiation
+kg:ComparisonOpportunity a owl:Class ;
+    rdfs:subClassOf kg:Assessment ;
+    rdfs:label "Comparison opportunity assessment" ;
+    rdfs:comment "A scoped forecast that two or more resources may be compared within a stated workflow or horizon. It is not evidence that the resources match or differ." .
+
+kg:ComparisonEvent a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Comparison event" ;
+    rdfs:comment "A provenance-bearing activity that compares two or more resources under an explicit method and scope." .
+
+kg:CandidateAssociation a owl:Class ;
+    rdfs:subClassOf kg:RelationshipAssertion ;
+    rdfs:label "Candidate association" ;
+    rdfs:comment "A provisional association, match candidate, or possible relationship that has not been established as identity or equivalence." .
+
+kg:ConfusionRiskAssessment a owl:Class ;
+    rdfs:subClassOf kg:Assessment ;
+    rdfs:label "Confusion or misassociation risk assessment" .
+
+kg:DifferentiationAssessment a owl:Class ;
+    rdfs:subClassOf kg:Assessment ;
+    rdfs:label "Differentiation assessment" ;
+    rdfs:comment "A scoped, evidence-backed assessment of whether and how compared resources are distinct, overlapping, equivalent, related, or unresolved." .
+
+kg:IdentityAssertion a owl:Class ;
+    rdfs:subClassOf kg:RelationshipAssertion ;
+    rdfs:label "Identity assertion" ;
+    rdfs:comment "A provenance-bearing assertion about whether two records or resources refer to the same or distinct real-world identity." .
+
+kg:ConceptMappingAssertion a owl:Class ;
+    rdfs:subClassOf kg:RelationshipAssertion ;
+    rdfs:label "Concept mapping assertion" ;
+    rdfs:comment "A scoped mapping between concepts, including exact, close, broad, narrow, related, or explicitly non-equivalent mappings." .
+
+kg:ReviewTrigger a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Review trigger" .
+
+kg:comparedResource a owl:ObjectProperty ;
+    rdfs:domain kg:ComparisonOpportunity, kg:ComparisonEvent, kg:DifferentiationAssessment ;
+    rdfs:range owl:Thing ;
+    rdfs:label "compared resource" .
+
+kg:hasComparisonOpportunity a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range kg:ComparisonOpportunity .
+
+kg:hasDifferentiationAssessment a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range kg:DifferentiationAssessment .
+
+kg:hasConfusionRiskAssessment a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range kg:ConfusionRiskAssessment .
+
+kg:mayBeConfusedWith a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range owl:Thing ;
+    rdfs:comment "A provisional candidate association only; does not imply identity, equivalence, or actual confusion." .
+
+kg:distinguishesFrom a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range owl:Thing ;
+    rdfs:comment "A scoped distinction supported by a separate differentiation assertion; do not infer global owl:differentFrom automatically." .
+
+kg:hasReviewTrigger a owl:ObjectProperty ;
+    rdfs:range kg:ReviewTrigger .
+
+kg:comparisonLikelihood a owl:DatatypeProperty ;
+    rdfs:domain kg:ComparisonOpportunity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Ordinal comparison-opportunity estimate: very_low, low, moderate, high, very_high, unknown. Not a calibrated probability." .
+
+kg:mismatchLikelihood a owl:DatatypeProperty ;
+    rdfs:domain kg:ConfusionRiskAssessment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Ordinal triage estimate that a candidate association is mistaken or overbroad; not a factual finding." .
+
+kg:differentiationOutcome a owl:DatatypeProperty ;
+    rdfs:domain kg:DifferentiationAssessment ;
+    rdfs:range xsd:string .
+
+kg:identityStatus a owl:DatatypeProperty ;
+    rdfs:domain kg:IdentityAssertion ;
+    rdfs:range xsd:string .
+
+kg:conceptMappingRelation a owl:DatatypeProperty ;
+    rdfs:domain kg:ConceptMappingAssertion ;
+    rdfs:range xsd:string .
+
+kg:comparisonTrigger a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+kg:assessmentRationale a owl:DatatypeProperty ;
+    rdfs:domain kg:Assessment ;
+    rdfs:range xsd:string .
+
+kg:assessmentScope a owl:DatatypeProperty ;
+    rdfs:domain kg:Assessment ;
+    rdfs:range xsd:string .
+
+kg:assessedAt a owl:DatatypeProperty ;
+    rdfs:domain kg:Assessment ;
+    rdfs:range xsd:dateTime .
+
+kg:nextReviewAt a owl:DatatypeProperty ;
+    rdfs:domain kg:Assessment ;
+    rdfs:range xsd:dateTime .
+
+kg:comparisonMethod a owl:DatatypeProperty ;
+    rdfs:domain kg:ComparisonEvent ;
+    rdfs:range xsd:string .
+
+kg:evidenceSufficiency a owl:DatatypeProperty ;
+    rdfs:domain kg:DifferentiationAssessment ;
+    rdfs:range xsd:string .
+
+kg:reviewHorizon a owl:DatatypeProperty ;
+    rdfs:domain kg:ComparisonOpportunity ;
+    rdfs:range xsd:string .
+
+kg:assessmentSupersedes a owl:ObjectProperty ;
+    rdfs:domain kg:Assessment ;
+    rdfs:range kg:Assessment ;
+    rdfs:label "assessment supersedes" .
+
+kg:derivedComparisonFeature a owl:DatatypeProperty ;
+    rdfs:comment "A normalized comparison feature or discriminator; retain original values and transformation provenance separately." .
+
+kg:assessmentEvidence a owl:ObjectProperty ;
+    rdfs:domain kg:Assessment ;
+    rdfs:range kg:EvidenceItem ;
+    rdfs:label "assessment evidence" ;
+    rdfs:comment "Evidence considered by an assessment; its role and provenance remain explicit." .

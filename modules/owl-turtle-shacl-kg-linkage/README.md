@@ -86,3 +86,21 @@ SHACL validation is not fact verification. It tests conformance to declared shap
 - `test-vectors.json`: conceptual integration acceptance cases.
 
 All examples are illustrative and must be adapted to a project namespace, governance policy, and domain-specific vocabularies.
+
+
+## Longitudinal comparison and differentiation
+
+The shared ontology and SHACL shapes now include a longitudinal comparison/differentiation vocabulary, documented in [Longitudinal Concept Confusion, Comparison, and Differentiation](../longitudinal-concept-differentiation/README.md).
+
+Important distinctions:
+- Comparison opportunity likelihood is separate from mismatch likelihood.
+- Mismatch likelihood is a triage estimate, not proof of different identity.
+- Evidence sufficiency is separate from the final scoped differentiation outcome.
+- Comparison events and assessments retain exact supporting records, source versions, selectors, method, scope, assessor, and timestamps.
+- Identity assertions and concept mappings remain explicit resources. Similarity never silently becomes owl:sameAs or owl:differentFrom.
+- A distinction can be valid only within a specified source version, domain, time, or identifier system.
+- New distinctions trigger dependency review and correction propagation while preserving prior graph snapshots.
+
+The example graph demonstrates two domain concepts with a shared lexical label: comparison likelihood is high, mismatch risk is assessed separately, the concepts are differentiated within cited scope, and a broader related-concept mapping is retained without asserting equivalence.
+
+The SHACL shapes validate record structure and evidence linkage; they do not adjudicate real-world identity or concept meaning.

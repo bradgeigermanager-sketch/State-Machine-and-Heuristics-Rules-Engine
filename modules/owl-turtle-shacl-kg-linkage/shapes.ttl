@@ -93,3 +93,239 @@ kg:AssessmentShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:class kg:Agent ;
     ] .
+
+
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# Opportunity to compare and mismatch risk are distinct assessments.
+kg:ComparisonOpportunityShape a sh:NodeShape ;
+    sh:targetClass kg:ComparisonOpportunity ;
+    sh:property [
+        sh:path kg:comparedResource ;
+        sh:minCount 2 ;
+        sh:message "A comparison opportunity must identify at least two distinct resources." ;
+    ] ;
+    sh:property [
+        sh:path kg:comparisonLikelihood ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "very_low" "low" "moderate" "high" "very_high" "unknown" ) ;
+        sh:message "Comparison likelihood is an ordinal forecast, not a mismatch finding." ;
+    ] ;
+    sh:property [
+        sh:path kg:reviewHorizon ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:comparisonTrigger ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentScope ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentRationale ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessedAt ;
+        sh:minCount 1 ; sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentEvidence ;
+        sh:minCount 1 ; sh:class kg:EvidenceItem ;
+    ] .
+
+kg:ConfusionRiskAssessmentShape a sh:NodeShape ;
+    sh:targetClass kg:ConfusionRiskAssessment ;
+    sh:property [
+        sh:path kg:comparedResource ;
+        sh:minCount 2 ;
+    ] ;
+    sh:property [
+        sh:path kg:mismatchLikelihood ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "very_low" "low" "moderate" "high" "very_high" "unknown" ) ;
+        sh:message "Mismatch likelihood is a triage estimate, not proof of non-identity." ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentScope ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentRationale ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessedAt ;
+        sh:minCount 1 ; sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentEvidence ;
+        sh:minCount 1 ; sh:class kg:EvidenceItem ;
+    ] .
+
+kg:ComparisonEventShape a sh:NodeShape ;
+    sh:targetClass kg:ComparisonEvent ;
+    sh:property [
+        sh:path kg:comparedResource ;
+        sh:minCount 2 ;
+    ] ;
+    sh:property [
+        sh:path kg:comparisonMethod ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:comparisonTrigger ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path prov:startedAtTime ;
+        sh:minCount 1 ; sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path prov:used ;
+        sh:minCount 1 ;
+        sh:message "A comparison event must identify the source/evidence resources it used." ;
+    ] .
+
+kg:DifferentiationAssessmentShape a sh:NodeShape ;
+    sh:targetClass kg:DifferentiationAssessment ;
+    sh:property [
+        sh:path kg:comparedResource ;
+        sh:minCount 2 ;
+    ] ;
+    sh:property [
+        sh:path kg:differentiationOutcome ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "distinct_in_scope" "overlapping_non_equivalent" "equivalent_in_scope" "related_not_identical" "false_match" "unresolved" "insufficient_evidence" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:evidenceSufficiency ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "insufficient" "limited" "adequate" "strong" "unknown" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentScope ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentRationale ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessedAt ;
+        sh:minCount 1 ; sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentEvidence ;
+        sh:minCount 1 ; sh:class kg:EvidenceItem ;
+    ] .
+
+kg:IdentityAssertionShape a sh:NodeShape ;
+    sh:targetClass kg:IdentityAssertion ;
+    sh:property [
+        sh:path kg:comparedResource ;
+        sh:minCount 2 ;
+    ] ;
+    sh:property [
+        sh:path kg:identityStatus ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "possible_match" "probable_match" "confirmed_same" "confirmed_distinct" "rejected_match" "unresolved" "superseded" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentScope ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentRationale ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessedAt ;
+        sh:minCount 1 ; sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentEvidence ;
+        sh:minCount 1 ; sh:class kg:EvidenceItem ;
+    ] .
+
+kg:ConceptMappingAssertionShape a sh:NodeShape ;
+    sh:targetClass kg:ConceptMappingAssertion ;
+    sh:property [
+        sh:path kg:comparedResource ;
+        sh:minCount 2 ;
+    ] ;
+    sh:property [
+        sh:path kg:conceptMappingRelation ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "exactMatch" "closeMatch" "broadMatch" "narrowMatch" "relatedMatch" "nonEquivalent" "unresolved" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentScope ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentRationale ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentEvidence ;
+        sh:minCount 1 ; sh:class kg:EvidenceItem ;
+    ] .
+
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# A global OWL identity assertion has stronger consequences than a candidate
+# match. Require an explicit, evidence-bearing confirmed identity assessment.
+kg:SameAsGovernanceShape a sh:NodeShape ;
+    sh:targetSubjectsOf owl:sameAs ;
+    sh:targetObjectsOf owl:sameAs ;
+    sh:sparql [
+        sh:message "owl:sameAs requires an explicit confirmed_same IdentityAssertion covering both resources and carrying evidence." ;
+        sh:select """
+            PREFIX kg: <https://example.org/kg/>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            SELECT $this ?other
+            WHERE {
+                { $this owl:sameAs ?other }
+                UNION
+                { ?other owl:sameAs $this }
+                FILTER NOT EXISTS {
+                    ?assertion a kg:IdentityAssertion ;
+                        kg:identityStatus "confirmed_same" ;
+                        kg:comparedResource $this ;
+                        kg:comparedResource ?other ;
+                        kg:assessmentEvidence ?evidence .
+                    ?evidence a kg:EvidenceItem .
+                }
+            }
+        """ ;
+    ] .
+
+
+kg:CandidateAssociationShape a sh:NodeShape ;
+    sh:targetClass kg:CandidateAssociation ;
+    sh:property [
+        sh:path kg:comparedResource ;
+        sh:minCount 2 ;
+        sh:message "A candidate association must identify at least two candidate resources." ;
+    ] ;
+    sh:property [
+        sh:path kg:identityStatus ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "possible_match" "probable_match" "confirmed_same" "confirmed_distinct" "rejected_match" "unresolved" "superseded" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentScope ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentRationale ;
+        sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentEvidence ;
+        sh:minCount 1 ; sh:class kg:EvidenceItem ;
+    ] .
