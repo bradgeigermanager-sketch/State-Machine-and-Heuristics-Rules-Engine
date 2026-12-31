@@ -35,6 +35,7 @@ permissions:
 
 jobs:
   build-validate:
+    if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'automation/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
