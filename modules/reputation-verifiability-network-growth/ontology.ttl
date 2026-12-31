@@ -1,0 +1,58 @@
+@prefix rvn: <https://example.org/rvn#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://example.org/rvn> a owl:Ontology ;
+  rdfs:label "Reputation Verifiability and Network Growth Ontology" ;
+  rdfs:comment "Claim-scoped, provenance-aware modeling of network-mediated verification opportunities. Network structure alone does not establish reputation or truth." .
+
+rvn:Entity a owl:Class .
+rvn:Person a owl:Class ; rdfs:subClassOf rvn:Entity .
+rvn:Group a owl:Class ; rdfs:subClassOf rvn:Entity .
+rvn:Organization a owl:Class ; rdfs:subClassOf rvn:Entity .
+rvn:Device a owl:Class ; rdfs:subClassOf rvn:Entity .
+rvn:Service a owl:Class ; rdfs:subClassOf rvn:Entity .
+rvn:Claim a owl:Class .
+rvn:ReputationClaim a owl:Class ; rdfs:subClassOf rvn:Claim .
+rvn:EvidenceItem a owl:Class .
+rvn:EvidenceOrigin a owl:Class .
+rvn:Relationship a owl:Class .
+rvn:VerificationEvent a owl:Class .
+rvn:CorrectionEvent a owl:Class .
+rvn:NetworkSnapshot a owl:Class .
+rvn:SourceDependency a owl:Class .
+rvn:Assessment a owl:Class .
+rvn:Appeal a owl:Class .
+
+rvn:aboutEntity a owl:ObjectProperty ; rdfs:domain rvn:Claim ; rdfs:range rvn:Entity .
+rvn:hasEvidence a owl:ObjectProperty ; rdfs:domain rvn:Claim ; rdfs:range rvn:EvidenceItem .
+rvn:hasOrigin a owl:ObjectProperty ; rdfs:domain rvn:EvidenceItem ; rdfs:range rvn:EvidenceOrigin .
+rvn:hasDependency a owl:ObjectProperty ; rdfs:domain rvn:EvidenceItem ; rdfs:range rvn:SourceDependency .
+rvn:hasRelationship a owl:ObjectProperty ; rdfs:domain rvn:Entity ; rdfs:range rvn:Relationship .
+rvn:subject a owl:ObjectProperty ; rdfs:domain rvn:Relationship ; rdfs:range rvn:Entity .
+rvn:object a owl:ObjectProperty ; rdfs:domain rvn:Relationship ; rdfs:range rvn:Entity .
+rvn:verifiedBy a owl:ObjectProperty ; rdfs:domain rvn:Claim ; rdfs:range rvn:VerificationEvent .
+rvn:assesses a owl:ObjectProperty ; rdfs:domain rvn:Assessment ; rdfs:range rvn:Claim .
+rvn:corrects a owl:ObjectProperty ; rdfs:domain rvn:CorrectionEvent ; rdfs:range rvn:Claim .
+rvn:appeals a owl:ObjectProperty ; rdfs:domain rvn:Appeal ; rdfs:range rvn:Assessment .
+rvn:observedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+rvn:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+rvn:validFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+rvn:validUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+rvn:claimScope a owl:DatatypeProperty .
+rvn:claimStatus a owl:DatatypeProperty .
+rvn:confidenceRationale a owl:DatatypeProperty .
+rvn:methodDescription a owl:DatatypeProperty .
+rvn:independenceAssessment a owl:DatatypeProperty .
+rvn:visibilityConstraint a owl:DatatypeProperty .
+rvn:networkSnapshotId a owl:DatatypeProperty .
+rvn:relationshipType a owl:DatatypeProperty .
+rvn:relationshipProvenance a owl:DatatypeProperty .
+rvn:sourceDependencyType a owl:DatatypeProperty .
+rvn:correctionStatus a owl:DatatypeProperty .
+rvn:reviewExpiry a owl:DatatypeProperty .
+rvn:appealStatus a owl:DatatypeProperty .
+
+# Deliberately no property equates centrality, degree, popularity, or path length with trust.
