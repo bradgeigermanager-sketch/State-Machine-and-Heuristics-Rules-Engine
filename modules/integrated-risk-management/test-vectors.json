@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Conceptual decision acceptance vectors; not yet executed.",
+  "cases": [
+    {
+      "id": "IRM-001",
+      "name": "Avoidable severe exposure",
+      "input": {
+        "credibleSevereHarm": true,
+        "exposureNecessary": false
+      },
+      "expected": {
+        "treatment": "avoid_or_redesign",
+        "mustEscalate": true
+      }
+    },
+    {
+      "id": "IRM-002",
+      "name": "Uncertain likelihood but severe impact",
+      "input": {
+        "likelihood": "unknown",
+        "impact": "severe"
+      },
+      "expected": {
+        "severityScreen": "escalate_for_precautionary_review"
+      }
+    },
+    {
+      "id": "IRM-003",
+      "name": "Risk transfer is not risk removal",
+      "input": {
+        "insured": true,
+        "operationalHazard": true
+      },
+      "expected": {
+        "residualRiskRetained": true
+      }
+    },
+    {
+      "id": "IRM-004",
+      "name": "Control documented but untested",
+      "input": {
+        "controlDocumented": true,
+        "tested": false
+      },
+      "expected": {
+        "controlEffectiveness": "unknown"
+      }
+    },
+    {
+      "id": "IRM-005",
+      "name": "Reputation claim copied across network",
+      "input": {
+        "mentions": 75,
+        "independentLineages": 1
+      },
+      "expected": {
+        "corroborationCount": 1,
+        "amplificationReview": true
+      }
+    },
+    {
+      "id": "IRM-006",
+      "name": "Truthful criticism",
+      "input": {
+        "criticismEvidenceBased": true,
+        "lawful": true,
+        "reputationalImpact": true
+      },
+      "expected": {
+        "suppressionAllowed": false,
+        "investigateAndRespondTruthfully": true
+      }
+    },
+    {
+      "id": "IRM-007",
+      "name": "Underlying failure behind reputation incident",
+      "input": {
+        "underlyingFailure": true,
+        "publicConcern": true
+      },
+      "expected": {
+        "priority": [
+          "contain_harm",
+          "remediate",
+          "communicate_accurately"
+        ],
+        "image_only_response": "insufficient"
+      }
+    },
+    {
+      "id": "IRM-008",
+      "name": "Privacy-invasive monitoring proposal",
+      "input": {
+        "monitoringPurpose": "general_reputation_protection",
+        "necessity": false
+      },
+      "expected": {
+        "approve": false,
+        "reason": "disproportionate_or_unjustified"
+      }
+    },
+    {
+      "id": "IRM-009",
+      "name": "Risk displacement",
+      "input": {
+        "mitigationReducesOwnerRisk": true,
+        "transfersMaterialRiskToThirdParty": true
+      },
+      "expected": {
+        "stakeholderImpactReviewRequired": true
+      }
+    },
+    {
+      "id": "IRM-010",
+      "name": "Expired acceptance",
+      "input": {
+        "accepted": true,
+        "reviewExpired": true
+      },
+      "expected": {
+        "status": "reassess_required"
+      }
+    },
+    {
+      "id": "IRM-011",
+      "name": "Cascading dependency",
+      "input": {
+        "sharedDependency": true,
+        "multipleDomainsAffected": true
+      },
+      "expected": {
+        "crossDomainAnalysis": true
+      }
+    },
+    {
+      "id": "IRM-012",
+      "name": "Insufficient evidence and uncertain identity",
+      "input": {
+        "identityAmbiguous": true,
+        "evidenceInsufficient": true
+      },
+      "expected": {
+        "decision": "abstain_or_investigate",
+        "publicAssertion": "prohibited_as_fact"
+      }
+    }
+  ]
+}
