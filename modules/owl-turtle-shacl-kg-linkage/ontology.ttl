@@ -1,0 +1,180 @@
+@prefix kg: <https://example.org/kg/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/kg/ontology> a owl:Ontology ;
+    dcterms:title "Knowledge graph claim and evidence linkage ontology" ;
+    dcterms:description "Illustrative ontology for linking graph elements to supporting data and provenance." ;
+    owl:versionInfo "0.1.0" .
+
+kg:KnowledgeObject a owl:Class ;
+    rdfs:label "Knowledge object" ;
+    rdfs:comment "A versioned unit of knowledge such as a claim, definition, model, dataset, method, or explanation." .
+
+kg:Entity a owl:Class ;
+    rdfs:subClassOf kg:KnowledgeObject ;
+    rdfs:label "Entity" .
+
+kg:Claim a owl:Class ;
+    rdfs:subClassOf kg:KnowledgeObject ;
+    rdfs:label "Claim" ;
+    rdfs:comment "An assertion/proposition represented as a resource so evidence, scope, status, and history can be attached without reifying arbitrary RDF statements." .
+
+kg:EvidenceItem a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Evidence item" .
+
+kg:SourceRecord a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Source record" .
+
+kg:SourceVersion a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Source version" .
+
+kg:Observation a owl:Class ;
+    rdfs:subClassOf kg:EvidenceItem ;
+    rdfs:label "Observation" .
+
+kg:Dataset a owl:Class ;
+    rdfs:subClassOf kg:EvidenceItem ;
+    rdfs:label "Dataset" .
+
+kg:Calculation a owl:Class ;
+    rdfs:subClassOf kg:EvidenceItem ;
+    rdfs:label "Calculation" .
+
+kg:Assessment a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Assessment" .
+
+kg:ReviewActivity a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Review activity" .
+
+kg:ExtractionActivity a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Extraction activity" .
+
+kg:Agent a owl:Class ;
+    rdfs:subClassOf prov:Agent ;
+    rdfs:label "Agent" .
+
+kg:RelationshipAssertion a owl:Class ;
+    rdfs:subClassOf kg:Claim ;
+    rdfs:label "Relationship assertion" ;
+    rdfs:comment "A sourced, scoped assertion that one resource relates to another." .
+
+kg:supports a owl:ObjectProperty ;
+    rdfs:domain kg:EvidenceItem ;
+    rdfs:range kg:Claim ;
+    rdfs:label "supports" .
+
+kg:contradicts a owl:ObjectProperty ;
+    rdfs:domain kg:EvidenceItem ;
+    rdfs:range kg:Claim ;
+    rdfs:label "contradicts" .
+
+kg:qualifies a owl:ObjectProperty ;
+    rdfs:domain kg:EvidenceItem ;
+    rdfs:range kg:Claim ;
+    rdfs:label "qualifies" .
+
+kg:hasEvidence a owl:ObjectProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:range kg:EvidenceItem ;
+    rdfs:label "has evidence" .
+
+kg:hasSourceRecord a owl:ObjectProperty ;
+    rdfs:domain kg:EvidenceItem ;
+    rdfs:range kg:SourceRecord ;
+    rdfs:label "has source record" .
+
+kg:hasSourceVersion a owl:ObjectProperty ;
+    rdfs:domain kg:SourceRecord ;
+    rdfs:range kg:SourceVersion ;
+    rdfs:label "has source version" .
+
+kg:subject a owl:ObjectProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:range owl:Thing ;
+    rdfs:label "claim subject" .
+
+kg:predicate a owl:ObjectProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:range rdf:Property ;
+    rdfs:label "claim predicate" .
+
+kg:object a owl:ObjectProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:label "claim object" .
+
+kg:scope a owl:DatatypeProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:range xsd:string .
+
+kg:claimStatus a owl:DatatypeProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:range xsd:string .
+
+kg:confidenceRationale a owl:DatatypeProperty ;
+    rdfs:domain kg:Assessment ;
+    rdfs:range xsd:string .
+
+kg:independenceStatus a owl:DatatypeProperty ;
+    rdfs:domain kg:EvidenceItem ;
+    rdfs:range xsd:string .
+
+kg:sourceLocator a owl:DatatypeProperty ;
+    rdfs:domain kg:SourceRecord ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Exact locator such as page, section, line range, table/row, or JSON Pointer." .
+
+kg:contentHash a owl:DatatypeProperty ;
+    rdfs:domain kg:SourceVersion ;
+    rdfs:range xsd:string .
+
+kg:retrievedAt a owl:DatatypeProperty ;
+    rdfs:domain kg:SourceVersion ;
+    rdfs:range xsd:dateTime .
+
+kg:validFrom a owl:DatatypeProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:range xsd:dateTime .
+
+kg:validUntil a owl:DatatypeProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:range xsd:dateTime .
+
+kg:hasAssessment a owl:ObjectProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:range kg:Assessment .
+
+kg:assessedBy a owl:ObjectProperty ;
+    rdfs:domain kg:Assessment ;
+    rdfs:range kg:Agent .
+
+kg:wasReviewedIn a owl:ObjectProperty ;
+    rdfs:domain kg:Claim ;
+    rdfs:range kg:ReviewActivity .
+
+kg:derivedFrom a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:label "derived from" .
+
+kg:assertedBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasAttributedTo ;
+    rdfs:label "asserted by" .
+
+kg:sourceIndependenceGroup a owl:DatatypeProperty ;
+    rdfs:domain kg:SourceVersion ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Identifier for a known shared upstream or source lineage; not a proof of independence." .
+
+kg:conceptScheme a owl:Class ;
+    rdfs:subClassOf skos:ConceptScheme .

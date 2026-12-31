@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Conceptual integration acceptance tests; RDF parsing and SHACL execution pending.",
+  "cases": [
+    {
+      "id": "KGX-001",
+      "name": "Claim has source-linked evidence",
+      "expected": "Claim links to EvidenceItem; EvidenceItem links to SourceRecord and SourceVersion."
+    },
+    {
+      "id": "KGX-002",
+      "name": "Contradictory evidence retained",
+      "expected": "Supporting and contradicting evidence coexist without destructive overwrite."
+    },
+    {
+      "id": "KGX-003",
+      "name": "Precise source locator",
+      "expected": "Source locator identifies page, section, line, row, field, or JSON Pointer."
+    },
+    {
+      "id": "KGX-004",
+      "name": "Source version changes",
+      "expected": "New SourceVersion is created; previous version and hash remain accessible."
+    },
+    {
+      "id": "KGX-005",
+      "name": "Copied sources",
+      "expected": "Shared upstream lineage is recorded; URL count is not treated as independent evidence count."
+    },
+    {
+      "id": "KGX-006",
+      "name": "SHACL missing required scope",
+      "expected": "Validation violation is reported; claim is not automatically declared false."
+    },
+    {
+      "id": "KGX-007",
+      "name": "OWL open-world semantics",
+      "expected": "Missing triple is not inferred to be false merely because it is absent."
+    },
+    {
+      "id": "KGX-008",
+      "name": "Invalid owl:sameAs use",
+      "expected": "Approximate match is represented as a qualified mapping, not identity."
+    },
+    {
+      "id": "KGX-009",
+      "name": "Inferred vs asserted triple",
+      "expected": "Inference graph remains distinguishable from source-asserted graph."
+    },
+    {
+      "id": "KGX-010",
+      "name": "Source URL resolves but content changes",
+      "expected": "Distinct immutable source versions are retained."
+    },
+    {
+      "id": "KGX-011",
+      "name": "PDF source link",
+      "expected": "Source record contains document URL plus page/section locator."
+    },
+    {
+      "id": "KGX-012",
+      "name": "Structured dataset source",
+      "expected": "Source record identifies snapshot, table, row key, and column."
+    },
+    {
+      "id": "KGX-013",
+      "name": "Validation report traceability",
+      "expected": "Report identifies data graph, shapes version, validator, and run time."
+    },
+    {
+      "id": "KGX-014",
+      "name": "Unsupported claim",
+      "expected": "Claim is marked insufficiently evidenced or exception-authorized; no fabricated evidence link."
+    },
+    {
+      "id": "KGX-015",
+      "name": "SHACL conformance vs truth",
+      "expected": "Conformance is reported separately from evidence appraisal and factual status."
+    },
+    {
+      "id": "KGX-016",
+      "name": "Source excerpt transformation",
+      "expected": "Extraction activity and responsible agent are traceable from source version to evidence item."
+    }
+  ]
+}

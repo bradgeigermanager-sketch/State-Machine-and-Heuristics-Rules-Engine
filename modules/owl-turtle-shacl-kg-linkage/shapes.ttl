@@ -1,0 +1,95 @@
+@prefix kg: <https://example.org/kg/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kg:ClaimShape a sh:NodeShape ;
+    sh:targetClass kg:Claim ;
+    sh:property [
+        sh:path kg:subject ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A claim must identify exactly one subject." ;
+    ] ;
+    sh:property [
+        sh:path kg:predicate ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A claim must identify exactly one predicate." ;
+    ] ;
+    sh:property [
+        sh:path kg:scope ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A claim must state its scope." ;
+    ] ;
+    sh:property [
+        sh:path kg:claimStatus ;
+        sh:minCount 1 ;
+        sh:in ( "proposed" "supported" "contested" "refuted" "superseded" "unresolved" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:hasEvidence ;
+        sh:minCount 1 ;
+        sh:class kg:EvidenceItem ;
+        sh:message "A reviewed claim must link at least one evidence item; use an explicit exception workflow for claims not yet evidenced." ;
+    ] .
+
+kg:EvidenceShape a sh:NodeShape ;
+    sh:targetClass kg:EvidenceItem ;
+    sh:property [
+        sh:path kg:hasSourceRecord ;
+        sh:minCount 1 ;
+        sh:class kg:SourceRecord ;
+        sh:message "Evidence must identify its source record." ;
+    ] ;
+    sh:property [
+        sh:path kg:independenceStatus ;
+        sh:maxCount 1 ;
+        sh:in ( "independent" "partially_dependent" "shared_upstream" "unknown" ) ;
+    ] .
+
+kg:SourceRecordShape a sh:NodeShape ;
+    sh:targetClass kg:SourceRecord ;
+    sh:property [
+        sh:path <http://purl.org/dc/terms/source> ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A source record must link to its canonical source resource." ;
+    ] ;
+    sh:property [
+        sh:path kg:sourceLocator ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A source record must include a precise locator." ;
+    ] ;
+    sh:property [
+        sh:path <http://purl.org/dc/terms/format> ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+    ] .
+
+kg:SourceVersionShape a sh:NodeShape ;
+    sh:targetClass kg:SourceVersion ;
+    sh:property [
+        sh:path kg:contentHash ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:retrievedAt ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+    ] .
+
+kg:AssessmentShape a sh:NodeShape ;
+    sh:targetClass kg:Assessment ;
+    sh:property [
+        sh:path kg:confidenceRationale ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessedBy ;
+        sh:minCount 1 ;
+        sh:class kg:Agent ;
+    ] .
