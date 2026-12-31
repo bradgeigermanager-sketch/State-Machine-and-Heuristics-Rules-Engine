@@ -1,0 +1,150 @@
+{
+  "module": "owl-longitudinal-pathway-awareness",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "PA-001",
+      "name": "New intermediate node",
+      "expected": "A new intermediate node makes an additional route discoverable; record a structural change and new path snapshot.",
+      "must_not": "Do not infer a direct endpoint edge."
+    },
+    {
+      "id": "PA-002",
+      "name": "Previously present, newly indexed",
+      "expected": "An existing path becomes retrievable after index coverage expands; classify newly_indexed.",
+      "must_not": "Do not call it new graph structure."
+    },
+    {
+      "id": "PA-003",
+      "name": "Improved traversal algorithm",
+      "expected": "A better path search discovers a route already represented in the same graph; classify newly_observable or newly surfaced according to prior system availability.",
+      "must_not": "Do not claim the underlying relationship just came into existence."
+    },
+    {
+      "id": "PA-004",
+      "name": "Rediscovery",
+      "expected": "A path recorded in an earlier snapshot is found again; link the prior record and classify rediscovered.",
+      "must_not": "Do not count rediscovery as independent corroboration."
+    },
+    {
+      "id": "PA-005",
+      "name": "Same endpoints, distinct routes",
+      "expected": "Two routes share endpoints but have different ordered intermediate nodes or assertions; preserve both.",
+      "must_not": "Do not deduplicate solely by endpoint pair."
+    },
+    {
+      "id": "PA-006",
+      "name": "Path extension",
+      "expected": "A new assertion extends a known route; record changed structure and preserve prior version.",
+      "must_not": "Do not overwrite the historical path."
+    },
+    {
+      "id": "PA-007",
+      "name": "Path split or merge",
+      "expected": "A revised graph representation splits or merges path structures; preserve mapping to prior path versions and rationale.",
+      "must_not": "Do not silently rewrite history."
+    },
+    {
+      "id": "PA-008",
+      "name": "Context-specific surfacing",
+      "expected": "A route is surfaced for one task but not another; retain context-specific awareness states.",
+      "must_not": "Do not treat one context's awareness as universal."
+    },
+    {
+      "id": "PA-009",
+      "name": "Attention is not confidence",
+      "expected": "A high-impact path receives urgent review priority despite weak evidence.",
+      "must_not": "Do not interpret urgency as high truth probability."
+    },
+    {
+      "id": "PA-010",
+      "name": "Repeated same-source discovery",
+      "expected": "Many retrievals share one upstream source lineage; count observations but retain one shared lineage.",
+      "must_not": "Do not inflate independent evidence count."
+    },
+    {
+      "id": "PA-011",
+      "name": "Search truncation",
+      "expected": "A bounded traversal omits routes beyond the depth limit; record truncation and boundary.",
+      "must_not": "Do not interpret omitted routes as nonexistent."
+    },
+    {
+      "id": "PA-012",
+      "name": "Index coverage gap",
+      "expected": "A node or source is outside the index snapshot's coverage; classify absence as unobserved/inaccessible.",
+      "must_not": "Do not report a negative finding."
+    },
+    {
+      "id": "PA-013",
+      "name": "Previously missed path audit",
+      "expected": "A periodic audit finds a path missed by earlier search; record missed_in_audit and the audit method.",
+      "must_not": "Do not assume earlier search was exhaustive."
+    },
+    {
+      "id": "PA-014",
+      "name": "Contradicted path step",
+      "expected": "A source correction contradicts one step; trigger reassessment of dependent paths and preserve the old snapshot.",
+      "must_not": "Do not leave dependent routes marked unqualified."
+    },
+    {
+      "id": "PA-015",
+      "name": "Granularity changes",
+      "expected": "New finer-grained data changes whether a path step is sufficiently specific for a task; create a new fit assessment.",
+      "must_not": "Do not assume greater detail is more accurate."
+    },
+    {
+      "id": "PA-016",
+      "name": "Task purpose changes",
+      "expected": "A path irrelevant to a broad summary becomes important for a detailed workflow; surface it with a new context and rationale.",
+      "must_not": "Do not rewrite prior attention decisions."
+    },
+    {
+      "id": "PA-017",
+      "name": "New independent source",
+      "expected": "A source with demonstrably separate lineage supports one step; reassess evidential support separately from awareness.",
+      "must_not": "Do not let the awareness event itself count as evidence."
+    },
+    {
+      "id": "PA-018",
+      "name": "Dormant deferred path",
+      "expected": "A deferred path is revisited after its stated trigger fires; record trigger and outcome.",
+      "must_not": "Do not silently drop deferred candidates."
+    },
+    {
+      "id": "PA-019",
+      "name": "Cooldown bypass",
+      "expected": "An unchanged route is suppressed during cooldown, but a new contradiction causes immediate resurfacing.",
+      "must_not": "Do not let deduplication hide material changes."
+    },
+    {
+      "id": "PA-020",
+      "name": "Alternative explanation",
+      "expected": "A newly noticed route has a plausible navigational or co-occurrence explanation; retain it as a candidate pending composition review.",
+      "must_not": "Do not promote reachability to a causal or semantic claim."
+    },
+    {
+      "id": "PA-021",
+      "name": "Inaccessible source",
+      "expected": "A previously indexed source becomes unavailable; record accessibility change and last-known snapshot.",
+      "must_not": "Do not treat loss of access as refutation."
+    },
+    {
+      "id": "PA-022",
+      "name": "False novelty from identifier churn",
+      "expected": "A node identifier changes but stable identity and provenance indicate the same resource; classify as representation change or indeterminate pending review.",
+      "must_not": "Do not count identifier churn as a new real-world entity."
+    },
+    {
+      "id": "PA-023",
+      "name": "Overlapping paths",
+      "expected": "Several routes share steps and source lineage; retain their dependency structure and avoid double counting.",
+      "must_not": "Do not assume path count equals evidence count."
+    },
+    {
+      "id": "PA-024",
+      "name": "Unknown prior coverage",
+      "expected": "No comparable prior index snapshot exists; classify novelty as indeterminate.",
+      "must_not": "Do not assert first-ever discovery."
+    }
+  ]
+}
