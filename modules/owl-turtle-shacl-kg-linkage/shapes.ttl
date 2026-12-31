@@ -285,6 +285,8 @@ kg:SameAsGovernanceShape a sh:NodeShape ;
     sh:sparql [
         sh:message "owl:sameAs requires an explicit confirmed_same IdentityAssertion covering both resources and carrying evidence." ;
         sh:select """
+            PREFIX kg: <https://example.org/kg/>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
             SELECT $this ?other
             WHERE {
                 { $this owl:sameAs ?other }
