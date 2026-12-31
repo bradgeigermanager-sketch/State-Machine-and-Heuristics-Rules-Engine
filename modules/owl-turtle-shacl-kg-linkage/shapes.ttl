@@ -540,9 +540,7 @@ kg:TolerancePolicyShape a sh:NodeShape ;
     sh:property [
         sh:path kg:fitTolerance ; sh:minCount 1 ; sh:datatype xsd:string ;
     ] ;
-    sh:property [
-        sh:path kg:assessmentScope ; sh:minCount 1 ; sh:datatype xsd:string ;
-    ] .
+ .
 
 kg:GranularityAssessmentShape a sh:NodeShape ;
     sh:targetClass kg:GranularityAssessment ;
