@@ -63,3 +63,42 @@ jobs:
           path: build/
           if-no-files-found: warn
           retention-days: 30
+
+  sync-draft:
+    if: github.event_name == 'push' && needs.build-validate.result == 'success'
+    needs: build-validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Download validated graph artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: knowledge-graph-${{ github.sha }}
+          path: build/
+      - name: Stage generated graph
+        run: |
+          mkdir -p knowledge-graph/generated
+          cp build/knowledge-graph.ttl build/knowledge-graph-summary.json build/knowledge-graph-validation.json knowledge-graph/generated/
+      - name: Create or update generated graph draft PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/kg-sync-${{ github.ref_name }}
+          base: ${{ github.ref_name }}
+          delete-branch: false
+          draft: true
+          add-paths: |
+            knowledge-graph/generated/
+          commit-message: "Synchronize validated generated knowledge graph"
+          title: "Synchronize generated knowledge graph"
+          body: |
+            Automated draft containing the graph generated from the base branch revision.
+            - Includes Turtle graph, source summary, and SHACL validation report.
+            - Generated only after builder tests and SHACL validation succeed.
+            - Review source mappings, provenance, graph diff, and validation report before merging.
+            - This workflow never merges this pull request automatically.
