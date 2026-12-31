@@ -1,0 +1,88 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/ontology/information-source-convergence#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://bradgeigermanager-sketch.github.io/ontology/information-source-convergence> a owl:Ontology ;
+ rdfs:label "Information Source Convergence and Knowledge Parity Ontology" ;
+ rdfs:comment "Models collection growth, cross-observation, lineage, comparison, and longitudinal parity without equating agreement with truth." .
+
+:InformationSource a owl:Class .
+:InformationCollection a owl:Class .
+:InformationObject a owl:Class .
+:Claim a owl:Class .
+:CollectionSnapshot a owl:Class .
+:Observation a owl:Class .
+:CrossCheck a owl:Class .
+:LineageRelation a owl:Class .
+:ParityAssessment a owl:Class .
+:TrendAssessment a owl:Class .
+:MetricObservation a owl:Class .
+:EvidenceRecord a owl:Class .
+:DependencyCluster a owl:Class .
+
+:CrossCheckOutcome a owl:Class .
+:Match a :CrossCheckOutcome .
+:PartialMatch a :CrossCheckOutcome .
+:Conflict a :CrossCheckOutcome .
+:NotComparable a :CrossCheckOutcome .
+:InsufficientEvidence a :CrossCheckOutcome .
+:Superseded a :CrossCheckOutcome .
+
+:ParityDimension a owl:Class .
+:CollectionCoverageParity a owl:Class ; rdfs:subClassOf :ParityDimension .
+:MetadataParity a owl:Class ; rdfs:subClassOf :ParityDimension .
+:ClaimParity a owl:Class ; rdfs:subClassOf :ParityDimension .
+:EvidenceParity a owl:Class ; rdfs:subClassOf :ParityDimension .
+:ReferenceParity a owl:Class ; rdfs:subClassOf :ParityDimension .
+:AnalyticalParity a owl:Class ; rdfs:subClassOf :ParityDimension .
+:UpdateParity a owl:Class ; rdfs:subClassOf :ParityDimension .
+:ProvenanceParity a owl:Class ; rdfs:subClassOf :ParityDimension .
+
+:TrendDirection a owl:Class .
+:Increasing a :TrendDirection . :Decreasing a :TrendDirection .
+:Stable a :TrendDirection . :Mixed a :TrendDirection . :Indeterminate a :TrendDirection .
+
+:maintainsCollection a owl:ObjectProperty ; rdfs:domain :InformationSource ; rdfs:range :InformationCollection .
+:hasSnapshot a owl:ObjectProperty ; rdfs:domain :InformationCollection ; rdfs:range :CollectionSnapshot .
+:containsObject a owl:ObjectProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range :InformationObject .
+:assertsClaim a owl:ObjectProperty ; rdfs:domain :InformationSource ; rdfs:range :Claim .
+:aboutObject a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :InformationObject .
+:observedBy a owl:ObjectProperty ; rdfs:domain :Observation ; rdfs:range :InformationSource .
+:observesSource a owl:ObjectProperty ; rdfs:domain :Observation ; rdfs:range :InformationSource .
+:observesObject a owl:ObjectProperty ; rdfs:domain :Observation ; rdfs:range :InformationObject .
+:observesClaim a owl:ObjectProperty ; rdfs:domain :Observation ; rdfs:range :Claim .
+:crossChecks a owl:ObjectProperty ; rdfs:domain :CrossCheck ; rdfs:range :Claim .
+:hasOutcome a owl:ObjectProperty ; rdfs:domain :CrossCheck ; rdfs:range :CrossCheckOutcome .
+:usesEvidence a owl:ObjectProperty ; rdfs:domain :CrossCheck ; rdfs:range :EvidenceRecord .
+:hasLineage a owl:ObjectProperty ; rdfs:domain :InformationObject ; rdfs:range :LineageRelation .
+:derivedFrom a owl:ObjectProperty ; rdfs:domain :InformationObject ; rdfs:range :InformationObject .
+:sharesDependencyCluster a owl:ObjectProperty ; rdfs:domain :InformationSource ; rdfs:range :DependencyCluster .
+:comparesSource a owl:ObjectProperty ; rdfs:domain :ParityAssessment ; rdfs:range :InformationSource .
+:parityDimension a owl:ObjectProperty ; rdfs:domain :ParityAssessment ; rdfs:range :ParityDimension .
+:assessedTrend a owl:ObjectProperty ; rdfs:domain :TrendAssessment ; rdfs:range :ParityAssessment .
+:hasMetricObservation a owl:ObjectProperty ; rdfs:domain :TrendAssessment ; rdfs:range :MetricObservation .
+:trendDirection a owl:ObjectProperty ; rdfs:domain :TrendAssessment ; rdfs:range :TrendDirection .
+
+:observedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:validFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:validUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:sourceVersion a owl:DatatypeProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range xsd:string .
+:itemCount a owl:DatatypeProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range xsd:nonNegativeInteger .
+:uniqueItemCount a owl:DatatypeProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range xsd:nonNegativeInteger .
+:coverageScope a owl:DatatypeProperty ; rdfs:range xsd:string .
+:completenessMethod a owl:DatatypeProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range xsd:string .
+:observationType a owl:DatatypeProperty ; rdfs:domain :Observation ; rdfs:range xsd:string .
+:crossCheckMethod a owl:DatatypeProperty ; rdfs:domain :CrossCheck ; rdfs:range xsd:string .
+:crossCheckLimitations a owl:DatatypeProperty ; rdfs:domain :CrossCheck ; rdfs:range xsd:string .
+:lineageType a owl:DatatypeProperty ; rdfs:domain :LineageRelation ; rdfs:range xsd:string .
+:metricName a owl:DatatypeProperty ; rdfs:domain :MetricObservation ; rdfs:range xsd:string .
+:metricValue a owl:DatatypeProperty ; rdfs:domain :MetricObservation ; rdfs:range xsd:decimal .
+:metricDenominator a owl:DatatypeProperty ; rdfs:domain :MetricObservation ; rdfs:range xsd:decimal .
+:metricMethod a owl:DatatypeProperty ; rdfs:domain :MetricObservation ; rdfs:range xsd:string .
+:uncertaintyNote a owl:DatatypeProperty ; rdfs:range xsd:string .
+:independenceAssessment a owl:DatatypeProperty ; rdfs:domain :InformationSource ; rdfs:range xsd:string .
+
+# No entailment: matching claims do not entail truth, independence, or causation.
+# No entailment: collection size or institutional prestige does not entail quality.
+# Absence of a claim does not entail that the claim is false.
