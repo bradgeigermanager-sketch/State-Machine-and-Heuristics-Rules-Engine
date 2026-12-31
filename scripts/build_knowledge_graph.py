@@ -46,10 +46,9 @@ def main():
     graph.add((extraction, RDF.type, PROV.Activity))
     graph.add((extraction, RDF.type, KG.ExtractionActivity))
     graph.add((extraction, PROV.startedAtTime, Literal(now, datatype=XSD.dateTime)))
-    sources, warnings = {}, []
+    sources, warnings, ambiguous_links = {}, [], []
     heading_count = link_count = 0
 
-    candidates = []
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in EXTS:
             continue
@@ -97,6 +96,9 @@ def main():
                 target = target.split("#", 1)[0].strip()
                 if not target or re.match(r"^(https?:|mailto:|#)", target, re.I):
                     continue
+                if target.startswith("<") or any(char.isspace() for char in target) or target in {"link", "path", "URL", "url", "**kwargs"}:
+                    ambiguous_links.append(rel + ":" + str(line_no) + " -> " + target)
+                    continue
                 target_path = (path.parent / target).resolve()
                 try:
                     target_rel = target_path.relative_to(root).as_posix()
@@ -104,7 +106,10 @@ def main():
                     warnings.append("Link escapes repository root: " + rel + ":" + str(line_no))
                     continue
                 if not target_path.exists():
-                    warnings.append("Broken local link: " + rel + ":" + str(line_no) + " -> " + target)
+                    if "/" in target or "." in Path(target).name:
+                        warnings.append("Broken path-like local link: " + rel + ":" + str(line_no) + " -> " + target)
+                    else:
+                        ambiguous_links.append(rel + ":" + str(line_no) + " -> " + target)
                     continue
                 edge = EX["reference-" + hashlib.sha256((rel + ":" + str(line_no) + ":" + target).encode()).hexdigest()[:20]]
                 evidence = EX["reference-evidence-" + hashlib.sha256((rel + ":" + str(line_no)).encode()).hexdigest()[:20]]
@@ -162,7 +167,7 @@ def main():
     summary = {"revision": args.revision, "generated_at": now, "source_file_count": len(sources),
                "heading_candidate_count": heading_count, "local_reference_count": link_count,
                "curated_claim_count": len(mapping["mappings"]), "triple_count": len(graph),
-               "warnings": warnings, "graph_file": ttl.name,
+               "warnings": warnings, "broken_link_count": len(warnings),\n               "ambiguous_link_candidates": ambiguous_links, "ambiguous_link_count": len(ambiguous_links), "graph_file": ttl.name,
                "policy": "Headings and links are candidates/navigation only; factual claims require curated mappings and precise evidence."}
     (output / "knowledge-graph-summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     if args.validate:
