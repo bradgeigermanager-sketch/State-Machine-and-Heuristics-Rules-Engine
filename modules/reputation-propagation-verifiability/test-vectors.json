@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Conceptual acceptance vectors; not yet executed against a validator.",
+  "cases": [
+    {
+      "id": "RPV-001",
+      "name": "Independent cross-cluster corroboration",
+      "input": {
+        "reports": 3,
+        "distinctEvidenceLineages": 3,
+        "clusters": 2
+      },
+      "expected": {
+        "independentCorroborationCount": 3,
+        "verifiabilityOpportunity": "increased"
+      },
+      "reason": "Distinct provenance and observers can improve reviewability."
+    },
+    {
+      "id": "RPV-002",
+      "name": "Copied repetition",
+      "input": {
+        "reports": 100,
+        "distinctEvidenceLineages": 1,
+        "clusters": 8
+      },
+      "expected": {
+        "independentCorroborationCount": 1,
+        "verifiabilityOpportunity": "not_increased_by_repetition"
+      },
+      "reason": "Many copies remain one evidence origin."
+    },
+    {
+      "id": "RPV-003",
+      "name": "Friend-of-friend path",
+      "input": {
+        "pathLength": 2,
+        "edgeTypes": [
+          "friendship",
+          "friendship"
+        ]
+      },
+      "expected": {
+        "directFriendship": false,
+        "endorsement": false,
+        "contactPermission": false
+      },
+      "reason": "Two-hop reachability is not a direct relationship."
+    },
+    {
+      "id": "RPV-004",
+      "name": "Mixed edge path",
+      "input": {
+        "pathLength": 2,
+        "edgeTypes": [
+          "follow",
+          "professional_referral"
+        ]
+      },
+      "expected": {
+        "literalFriendOfFriend": false,
+        "trustInferred": false
+      },
+      "reason": "Relationship semantics must be preserved."
+    },
+    {
+      "id": "RPV-005",
+      "name": "Group-to-member attribution",
+      "input": {
+        "claimSubjectType": "group",
+        "targetAssessmentSubjectType": "individual"
+      },
+      "expected": {
+        "automaticTransfer": false
+      },
+      "reason": "Group conduct does not establish individual conduct."
+    },
+    {
+      "id": "RPV-006",
+      "name": "Individual-to-group attribution",
+      "input": {
+        "claimSubjectType": "individual",
+        "targetAssessmentSubjectType": "group"
+      },
+      "expected": {
+        "automaticTransfer": false
+      },
+      "reason": "An individual's conduct does not establish group conduct."
+    },
+    {
+      "id": "RPV-007",
+      "name": "Device reliability context",
+      "input": {
+        "deviceEvidence": true,
+        "operatingEnvelopeSpecified": false
+      },
+      "expected": {
+        "assessmentStatus": "underspecified"
+      },
+      "reason": "Reliability depends on configuration and operating conditions."
+    },
+    {
+      "id": "RPV-008",
+      "name": "Centrality is not evidence",
+      "input": {
+        "subjectCentrality": 0.99,
+        "evidenceCount": 0
+      },
+      "expected": {
+        "confidenceIncrease": 0
+      },
+      "reason": "Graph centrality cannot substitute for evidence."
+    },
+    {
+      "id": "RPV-009",
+      "name": "Material contradiction",
+      "input": {
+        "supportingEvidence": 2,
+        "contradictoryEvidence": 1
+      },
+      "expected": {
+        "assessmentStatus": "contested_or_review_required"
+      },
+      "reason": "Counterevidence must remain visible."
+    },
+    {
+      "id": "RPV-010",
+      "name": "Correction propagation",
+      "input": {
+        "acceptedCorrection": true,
+        "dependentSummaries": 12
+      },
+      "expected": {
+        "correctionEventsCreated": true,
+        "dependencyReviewRequired": true
+      },
+      "reason": "Downstream summaries need traceable correction handling."
+    },
+    {
+      "id": "RPV-011",
+      "name": "Stale assessment",
+      "input": {
+        "expiresAtPassed": true,
+        "newEvidence": false
+      },
+      "expected": {
+        "assessmentStatus": "stale-needs-review"
+      },
+      "reason": "An expired assessment is not current."
+    },
+    {
+      "id": "RPV-012",
+      "name": "Coordinated amplification",
+      "input": {
+        "reports": 50,
+        "distinctEvidenceLineages": 1,
+        "coordinationSignal": true
+      },
+      "expected": {
+        "confidenceIncrease": 0,
+        "amplificationFlag": true
+      },
+      "reason": "Coordination prompts scrutiny, not automatic truth or falsity."
+    },
+    {
+      "id": "RPV-013",
+      "name": "Privacy-limited network",
+      "input": {
+        "privateEdges": true,
+        "authorization": false
+      },
+      "expected": {
+        "graphDisclosure": false
+      },
+      "reason": "Reachability does not authorize disclosure or contact."
+    },
+    {
+      "id": "RPV-014",
+      "name": "Unresolved identity",
+      "input": {
+        "identityCandidates": 2,
+        "identityResolutionConfidence": 0.4
+      },
+      "expected": {
+        "assessmentStatus": "identity-ambiguous"
+      },
+      "reason": "Do not attach consequential claims to uncertain identity."
+    }
+  ]
+}
