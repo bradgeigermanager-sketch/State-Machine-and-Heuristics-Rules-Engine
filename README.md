@@ -22,3 +22,5 @@ Each module distinguishes evidence of capability from permission to act. Draft m
 - [Integrated Risk Management Framework](modules/integrated-risk-management/README.md) — enterprise-wide risk lifecycle, reputation management as a subdomain, proactive and avoidant controls, risk acceptance, escalation, and recovery.
 
 - [Longitudinal Reputation Review and Sentiment Monitoring](modules/longitudinal-reputation-review/README.md) — cyclic, periodic, incidental, coincidental, event-triggered, and expiry-based reviews of reputation factors, sentiment, evidence, and associated risks.
+
+- [Longitudinal Factual Knowledge and Scientific Understanding Review](modules/longitudinal-factual-knowledge-review/README.md) — cyclic, periodic, incidental, use-triggered, expiry-based, and cross-check-triggered reassessment of facts, models, methods, and practical understanding.
