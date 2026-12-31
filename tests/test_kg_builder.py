@@ -14,7 +14,7 @@ class BuilderTests(unittest.TestCase):
             '@prefix owl: <http://www.w3.org/2002/07/owl#> . <https://example.org/kg/ontology> a owl:Ontology .',
             encoding="utf-8")
         (root / "docs").mkdir()
-        (root / "docs/a.md").write_text("# Concept A\n\nSee [B](b.md).\n", encoding="utf-8")
+        (root / "docs/a.md").write_text("# Concept A\n\nSee [B](b.md) and [placeholder](link).\n", encoding="utf-8")
         (root / "docs/b.md").write_text("# Concept B\n", encoding="utf-8")
         (root / "knowledge-graph").mkdir()
         (root / "knowledge-graph/mappings.json").write_text(
@@ -34,7 +34,7 @@ class BuilderTests(unittest.TestCase):
             ttl = (root / "build/knowledge-graph.ttl").read_text(encoding="utf-8")
             self.assertIn("Concept A", ttl)
             self.assertIn("Concept B", ttl)
-            self.assertIn("Navigation reference only", ttl)
+            self.assertIn("Navigation reference only", ttl)\n            summary = json.loads((root / "build/knowledge-graph-summary.json").read_text(encoding="utf-8"))\n            self.assertEqual(summary["ambiguous_link_count"], 1)\n            self.assertEqual(summary["broken_link_count"], 0)
 
     def test_rejects_mapping_with_missing_source(self):
         with tempfile.TemporaryDirectory() as tmp:
