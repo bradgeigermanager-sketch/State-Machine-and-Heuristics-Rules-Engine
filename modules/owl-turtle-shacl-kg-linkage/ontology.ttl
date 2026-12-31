@@ -329,3 +329,169 @@ kg:assessmentEvidence a owl:ObjectProperty ;
     rdfs:range kg:EvidenceItem ;
     rdfs:label "assessment evidence" ;
     rdfs:comment "Evidence considered by an assessment; its role and provenance remain explicit." .
+
+
+# Longitudinal multi-hop relationship discovery vocabulary.
+kg:RelationshipPath a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Relationship path" ;
+    rdfs:comment "An ordered, versioned sequence of graph resources and typed assertions; reachability does not itself assert an endpoint relationship." .
+
+kg:RelationshipPathStep a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Relationship path step" .
+
+kg:PathDiscoveryRun a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Path discovery run" .
+
+kg:RelationshipCandidate a owl:Class ;
+    rdfs:subClassOf kg:Assessment ;
+    rdfs:label "Relationship candidate" ;
+    rdfs:comment "A proposed endpoint connection discovered through a path and awaiting scoped evaluation." .
+
+kg:PathEvaluation a owl:Class ;
+    rdfs:subClassOf kg:Assessment ;
+    rdfs:label "Path evaluation" .
+
+kg:RelationshipCompositionRule a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Relationship composition rule" .
+
+kg:RelationshipPathSnapshot a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Relationship path snapshot" .
+
+kg:hasPathStep a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range kg:RelationshipPathStep .
+
+kg:stepResource a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipPathStep ;
+    rdfs:range owl:Thing .
+
+kg:stepAssertion a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipPathStep ;
+    rdfs:range kg:RelationshipAssertion .
+
+kg:pathStart a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range owl:Thing .
+
+kg:pathEnd a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range owl:Thing .
+
+kg:discoveredInRun a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range kg:PathDiscoveryRun .
+
+kg:hasCompositionRule a owl:ObjectProperty ;
+    rdfs:domain kg:PathEvaluation ;
+    rdfs:range kg:RelationshipCompositionRule .
+
+kg:evaluatedPath a owl:ObjectProperty ;
+    rdfs:domain kg:PathEvaluation ;
+    rdfs:range kg:RelationshipPath .
+
+kg:candidatePath a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipCandidate ;
+    rdfs:range kg:RelationshipPath .
+
+kg:candidateSubject a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipCandidate ;
+    rdfs:range owl:Thing .
+
+kg:candidateObject a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipCandidate ;
+    rdfs:range owl:Thing .
+
+kg:pathSnapshot a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range kg:RelationshipPathSnapshot .
+
+kg:pathHopCount a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range xsd:nonNegativeInteger .
+
+kg:pathDistanceDimensions a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Structured, dimension-specific distance observations; do not collapse unknown dimensions to zero." .
+
+kg:pathSearchBoundary a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range xsd:string .
+
+kg:pathFirstObservedAt a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range xsd:dateTime .
+
+kg:pathLastObservedAt a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range xsd:dateTime .
+
+kg:stepIndex a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPathStep ;
+    rdfs:range xsd:positiveInteger .
+
+kg:stepRelationType a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPathStep ;
+    rdfs:range xsd:string .
+
+kg:stepAssertionMode a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPathStep ;
+    rdfs:range xsd:string ;
+    rdfs:comment "One of asserted, inferred, derived, navigational, or co-occurrence." .
+
+kg:stepValidTime a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPathStep ;
+    rdfs:range xsd:string .
+
+kg:stepSourceLineage a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipPathStep ;
+    rdfs:range xsd:string .
+
+kg:discoveryMethod a owl:DatatypeProperty ;
+    rdfs:domain kg:PathDiscoveryRun ;
+    rdfs:range xsd:string .
+
+kg:discoveryVersion a owl:DatatypeProperty ;
+    rdfs:domain kg:PathDiscoveryRun ;
+    rdfs:range xsd:string .
+
+kg:discoveryScope a owl:DatatypeProperty ;
+    rdfs:domain kg:PathDiscoveryRun ;
+    rdfs:range xsd:string .
+
+kg:discoveredAt a owl:DatatypeProperty ;
+    rdfs:domain kg:PathDiscoveryRun ;
+    rdfs:range xsd:dateTime .
+
+kg:comparisonPriority a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipCandidate ;
+    rdfs:range xsd:string .
+
+kg:relationshipSupport a owl:DatatypeProperty ;
+    rdfs:domain kg:PathEvaluation ;
+    rdfs:range xsd:string .
+
+kg:compositionOutcome a owl:DatatypeProperty ;
+    rdfs:domain kg:PathEvaluation ;
+    rdfs:range xsd:string .
+
+kg:reviewHorizon a owl:DatatypeProperty ;
+    rdfs:domain kg:RelationshipCandidate ;
+    rdfs:range xsd:string .
+
+kg:independentLineageCount a owl:DatatypeProperty ;
+    rdfs:domain kg:PathEvaluation ;
+    rdfs:range xsd:nonNegativeInteger .
+
+kg:alternativeExplanation a owl:DatatypeProperty ;
+    rdfs:domain kg:PathEvaluation ;
+    rdfs:range xsd:string .
+
+kg:searchTruncated a owl:DatatypeProperty ;
+    rdfs:domain kg:PathDiscoveryRun ;
+    rdfs:range xsd:boolean .
