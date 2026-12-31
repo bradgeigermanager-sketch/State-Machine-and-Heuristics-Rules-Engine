@@ -1,0 +1,59 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/ontology/interpersonal-network-reachability#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://bradgeigermanager-sketch.github.io/ontology/interpersonal-network-reachability> a owl:Ontology ;
+ rdfs:label "Interpersonal Network Reachability Ontology" ;
+ rdfs:comment "Models time-bounded interpersonal ties and indirect graph reachability without equating graph paths with friendship, trust, endorsement, or consent." ;
+ owl:imports <http://www.w3.org/ns/prov-o> .
+
+:Agent a owl:Class ; rdfs:subClassOf prov:Agent .
+:Person a owl:Class ; rdfs:subClassOf :Agent .
+:Community a owl:Class .
+:Relationship a owl:Class .
+:DirectRelationship a owl:Class ; rdfs:subClassOf :Relationship .
+:Friendship a owl:Class ; rdfs:subClassOf :DirectRelationship .
+:Acquaintance a owl:Class ; rdfs:subClassOf :DirectRelationship .
+:ProfessionalRelationship a owl:Class ; rdfs:subClassOf :DirectRelationship .
+:CommunicationEvent a owl:Class ; rdfs:subClassOf prov:Activity .
+:IntroductionEvent a owl:Class ; rdfs:subClassOf prov:Activity .
+:CollaborationEvent a owl:Class ; rdfs:subClassOf prov:Activity .
+:MembershipAssertion a owl:Class .
+:NetworkSnapshot a owl:Class .
+:ReachabilityAssessment a owl:Class .
+:PathAssertion a owl:Class .
+:VisibilityPolicy a owl:Class .
+
+:hasRelationship a owl:ObjectProperty ; rdfs:domain :Person ; rdfs:range :Relationship .
+:relationshipSubject a owl:ObjectProperty ; rdfs:domain :Relationship ; rdfs:range :Person .
+:relationshipObject a owl:ObjectProperty ; rdfs:domain :Relationship ; rdfs:range :Person .
+:relationshipType a owl:ObjectProperty ; rdfs:domain :Relationship .
+:relationshipEvidence a owl:ObjectProperty ; rdfs:domain :Relationship ; rdfs:range prov:Entity .
+:assertedBy a owl:ObjectProperty ; rdfs:domain :Relationship ; rdfs:range prov:Agent .
+:occurredThrough a owl:ObjectProperty ; rdfs:domain :Relationship ; rdfs:range prov:Activity .
+:memberOf a owl:ObjectProperty ; rdfs:domain :Person ; rdfs:range :Community .
+:hasSnapshot a owl:ObjectProperty ; rdfs:range :NetworkSnapshot .
+:assessesSnapshot a owl:ObjectProperty ; rdfs:domain :ReachabilityAssessment ; rdfs:range :NetworkSnapshot .
+:hasPath a owl:ObjectProperty ; rdfs:domain :ReachabilityAssessment ; rdfs:range :PathAssertion .
+:pathStart a owl:ObjectProperty ; rdfs:domain :PathAssertion ; rdfs:range :Person .
+:pathEnd a owl:ObjectProperty ; rdfs:domain :PathAssertion ; rdfs:range :Person .
+:visibilityPolicy a owl:ObjectProperty ; rdfs:domain :Relationship ; rdfs:range :VisibilityPolicy .
+
+:validFrom a owl:DatatypeProperty ; rdfs:domain :Relationship ; rdfs:range xsd:dateTime .
+:validUntil a owl:DatatypeProperty ; rdfs:domain :Relationship ; rdfs:range xsd:dateTime .
+:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:relationshipScope a owl:DatatypeProperty ; rdfs:domain :Relationship ; rdfs:range xsd:string .
+:relationshipStatus a owl:DatatypeProperty ; rdfs:domain :Relationship ; rdfs:range xsd:string .
+:pathLength a owl:DatatypeProperty ; rdfs:domain :PathAssertion ; rdfs:range xsd:nonNegativeInteger .
+:snapshotAt a owl:DatatypeProperty ; rdfs:domain :NetworkSnapshot ; rdfs:range xsd:dateTime .
+:graphBoundary a owl:DatatypeProperty ; rdfs:domain :NetworkSnapshot ; rdfs:range xsd:string .
+:edgeInclusionCriteria a owl:DatatypeProperty ; rdfs:domain :NetworkSnapshot ; rdfs:range xsd:string .
+:reachabilityCount a owl:DatatypeProperty ; rdfs:domain :ReachabilityAssessment ; rdfs:range xsd:nonNegativeInteger .
+:measurementMethod a owl:DatatypeProperty ; rdfs:domain :ReachabilityAssessment ; rdfs:range xsd:string .
+:observabilityNote a owl:DatatypeProperty ; rdfs:domain :ReachabilityAssessment ; rdfs:range xsd:string .
+
+# A path of length 2 can be described as friend-of-friend only when both edges are explicitly friendship.
+# It does not establish a direct friendship between path endpoints.
+# Graph-derived reachability never implies consent, trust, endorsement, or permission to contact.

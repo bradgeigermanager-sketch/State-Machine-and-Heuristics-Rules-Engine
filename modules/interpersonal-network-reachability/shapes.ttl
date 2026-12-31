@@ -1,0 +1,27 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/ontology/interpersonal-network-reachability#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:RelationshipShape a sh:NodeShape ; sh:targetClass :Relationship ;
+ sh:property [ sh:path :relationshipSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Person ] ;
+ sh:property [ sh:path :relationshipObject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Person ] ;
+ sh:property [ sh:path :relationshipScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path :relationshipEvidence ; sh:minCount 1 ] ;
+ sh:property [ sh:path :visibilityPolicy ; sh:minCount 1 ; sh:class :VisibilityPolicy ] .
+
+:SnapshotShape a sh:NodeShape ; sh:targetClass :NetworkSnapshot ;
+ sh:property [ sh:path :snapshotAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path :graphBoundary ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :edgeInclusionCriteria ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:ReachabilityAssessmentShape a sh:NodeShape ; sh:targetClass :ReachabilityAssessment ;
+ sh:property [ sh:path :assessesSnapshot ; sh:minCount 1 ; sh:class :NetworkSnapshot ] ;
+ sh:property [ sh:path :reachabilityCount ; sh:minCount 1 ; sh:datatype xsd:nonNegativeInteger ] ;
+ sh:property [ sh:path :measurementMethod ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :observabilityNote ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:PathAssertionShape a sh:NodeShape ; sh:targetClass :PathAssertion ;
+ sh:property [ sh:path :pathStart ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Person ] ;
+ sh:property [ sh:path :pathEnd ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Person ] ;
+ sh:property [ sh:path :pathLength ; sh:minCount 1 ; sh:datatype xsd:nonNegativeInteger ] .
