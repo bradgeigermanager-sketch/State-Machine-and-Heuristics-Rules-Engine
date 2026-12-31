@@ -1,0 +1,66 @@
+@prefix : <https://example.org/reputation-propagation#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/reputation-propagation> a owl:Ontology ;
+  rdfs:label "Reputation Propagation and Verifiability Ontology" ;
+  rdfs:comment "Scoped, temporal, provenance-aware model. Illustrative namespace; replace with canonical project namespace before production." .
+
+:Entity a owl:Class .
+:Person a owl:Class ; rdfs:subClassOf :Entity .
+:Group a owl:Class ; rdfs:subClassOf :Entity .
+:Organization a owl:Class ; rdfs:subClassOf :Group .
+:Device a owl:Class ; rdfs:subClassOf :Entity .
+:System a owl:Class ; rdfs:subClassOf :Entity .
+:Source a owl:Class .
+:Evidence a owl:Class .
+:ReputationClaim a owl:Class .
+:ReputationAssessment a owl:Class .
+:PropagationEvent a owl:Class .
+:Relationship a owl:Class .
+:EvidenceLineage a owl:Class .
+:ReviewActivity a owl:Class .
+:CorrectionEvent a owl:Class .
+:VerifiabilityProfile a owl:Class .
+:Domain a owl:Class .
+:AssessmentMethod a owl:Class .
+
+:hasSubject a owl:ObjectProperty ; rdfs:domain :ReputationClaim ; rdfs:range :Entity .
+:aboutDomain a owl:ObjectProperty ; rdfs:domain :ReputationClaim ; rdfs:range :Domain .
+:hasSource a owl:ObjectProperty ; rdfs:range :Source .
+:supportedBy a owl:ObjectProperty ; rdfs:domain :ReputationClaim ; rdfs:range :Evidence .
+:contradictedBy a owl:ObjectProperty ; rdfs:domain :ReputationClaim ; rdfs:range :Evidence .
+:hasAssessment a owl:ObjectProperty ; rdfs:domain :ReputationClaim ; rdfs:range :ReputationAssessment .
+:usesMethod a owl:ObjectProperty ; rdfs:range :AssessmentMethod .
+:hasLineage a owl:ObjectProperty ; rdfs:range :EvidenceLineage .
+:derivedFrom a owl:ObjectProperty ; rdfs:domain :EvidenceLineage ; rdfs:range :EvidenceLineage .
+:propagatesClaim a owl:ObjectProperty ; rdfs:domain :PropagationEvent ; rdfs:range :ReputationClaim .
+:propagatedBy a owl:ObjectProperty ; rdfs:domain :PropagationEvent ; rdfs:range :Source .
+:hasRelationship a owl:ObjectProperty ; rdfs:domain :Entity ; rdfs:range :Relationship .
+:connectsEntity a owl:ObjectProperty ; rdfs:domain :Relationship ; rdfs:range :Entity .
+:hasVerifiabilityProfile a owl:ObjectProperty ; rdfs:range :VerifiabilityProfile .
+:corrects a owl:ObjectProperty ; rdfs:domain :CorrectionEvent ; rdfs:range :ReputationClaim .
+:reviewedBy a owl:ObjectProperty ; rdfs:range :Source .
+
+:claimText a owl:DatatypeProperty ; rdfs:domain :ReputationClaim ; rdfs:range xsd:string .
+:claimType a owl:DatatypeProperty ; rdfs:domain :ReputationClaim ; rdfs:range xsd:string .
+:scopeDescription a owl:DatatypeProperty ; rdfs:range xsd:string .
+:validFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:validUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:confidence a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+:uncertaintyNote a owl:DatatypeProperty ; rdfs:range xsd:string .
+:independenceStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
+:upstreamIdentifier a owl:DatatypeProperty ; rdfs:range xsd:string .
+:propagationType a owl:DatatypeProperty ; rdfs:domain :PropagationEvent ; rdfs:range xsd:string .
+:assessmentStatus a owl:DatatypeProperty ; rdfs:domain :ReputationAssessment ; rdfs:range xsd:string .
+:methodVersion a owl:DatatypeProperty ; rdfs:domain :AssessmentMethod ; rdfs:range xsd:string .
+:reviewedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:expiresAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:correctionReason a owl:DatatypeProperty ; rdfs:domain :CorrectionEvent ; rdfs:range xsd:string .
+:privacyClass a owl:DatatypeProperty ; rdfs:range xsd:string .
+:visibilityScope a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# No property equates centrality, repetition, popularity, or association with truth or trust.
