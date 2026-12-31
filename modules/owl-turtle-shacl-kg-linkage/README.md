@@ -133,3 +133,14 @@ The model adds awareness records, pathway observations, change events, index sna
 A pathway can become more noticeable without becoming more credible. Repeated discovery from one source or one extraction lineage is not independent corroboration. Absence from a search result is meaningful only within a declared index snapshot, coverage, method, and search boundary.
 
 See [Longitudinal Pathway Awareness](./longitudinal-pathway-awareness/README.md), the [awareness and revisitation policy](./longitudinal-pathway-awareness/awareness-policy.md), and [acceptance test vectors](./longitudinal-pathway-awareness/test-vectors.json).
+
+
+## Outcome-responsive repetition and adaptation
+
+The extension records attempts against explicit goals and success criteria, then links observed results to decisions about continuing, varying, replacing, pausing, escalating, or stopping an approach.
+
+It distinguishes success, partial progress, no progress, failure, external blockage, inconclusive outcomes, and outcomes not yet observable. Retries record whether they are equivalent to earlier attempts or differ in method, parameters, assumptions, inputs, timing, context, resources, scope, or measurement.
+
+Repeated failure or no progress triggers review under a bounded, risk-scoped retry policy. A justified unchanged retry remains possible when there is a concrete reason, such as transient interruption, stochastic variation, or a corrected external blocker. Successful approaches can continue when success criteria remain met and monitoring shows no regression. Partial progress is measured rather than flattened into success or failure.
+
+See [Outcome-Responsive Repetition](./outcome-responsive-repetition/README.md), the [adaptation and retry policy](./outcome-responsive-repetition/adaptation-policy.md), and [acceptance test vectors](./outcome-responsive-repetition/test-vectors.json).
