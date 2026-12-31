@@ -1,0 +1,160 @@
+{
+  "version": "1.0.0",
+  "policy": "Comparison likelihood, mismatch likelihood, evidence sufficiency, and differentiation outcome are independent fields. No single score establishes identity or difference.",
+  "cases": [
+    {
+      "id": "CD-001",
+      "name": "Common name, different stable identifiers",
+      "setup": "Two records share a common name but have different identifiers in a registry whose uniqueness guarantees are documented.",
+      "expected": "Trigger comparison; treat name similarity as a candidate-generation signal only; assess identifier scope and provenance; allow confirmed distinction only if registry semantics and evidence justify it.",
+      "must_not": "Merge or assert owl:sameAs from name similarity."
+    },
+    {
+      "id": "CD-002",
+      "name": "Same entity, changing attribute",
+      "setup": "A person or asset has a different address or status in later records.",
+      "expected": "Compare valid time, observation time, attribute mutability, and source reliability; preserve temporal versions; do not infer distinct identity from a changeable attribute.",
+      "must_not": "Treat every attribute mismatch as an identity split."
+    },
+    {
+      "id": "CD-003",
+      "name": "Concept overlap without equivalence",
+      "setup": "Two domain terms share examples but have different definitions and extension boundaries.",
+      "expected": "Record overlap and scope; use relatedMatch or closeMatch only when justified; document non-equivalence and boundaries.",
+      "must_not": "Use exactMatch or owl:equivalentClass merely because examples overlap."
+    },
+    {
+      "id": "CD-004",
+      "name": "One broad concept decomposes into narrower concepts",
+      "setup": "Repeated use exposes subtypes, mechanisms, or conditions hidden by a broad label.",
+      "expected": "Create narrower concept candidates and explicit broader/narrower relations; retain parent concept and historical references; test coverage and gaps.",
+      "must_not": "Delete or silently replace the broad concept."
+    },
+    {
+      "id": "CD-005",
+      "name": "Copied sources create apparent corroboration",
+      "setup": "Several pages repeat a claim from one press release or database.",
+      "expected": "Compare source lineage; count independent upstreams, not page count; retain shared-source status.",
+      "must_not": "Treat repeated copies as independent corroboration."
+    },
+    {
+      "id": "CD-006",
+      "name": "Conflicting timestamps",
+      "setup": "Two records have inconsistent dates, but one date may represent event time and the other publication or ingestion time.",
+      "expected": "Normalize time semantics and timezone; compare like with like; retain raw timestamps and qualifiers.",
+      "must_not": "Declare contradiction before aligning temporal meaning."
+    },
+    {
+      "id": "CD-007",
+      "name": "Alias with evidence",
+      "setup": "Two names may refer to the same entity, with a documented alias relation from an authoritative source.",
+      "expected": "Create a scoped identity assertion with evidence, source version, time, and review status; use confirmed_same only when identity is established.",
+      "must_not": "Convert alias relation into global owl:sameAs without reviewing semantic consequences."
+    },
+    {
+      "id": "CD-008",
+      "name": "Duplicate records in one system",
+      "setup": "Two records have similar attributes and may be duplicate entries for one entity.",
+      "expected": "Assess record-system duplicate semantics, audit trail, stable identifiers, and independent evidence; preserve both records until authorized resolution.",
+      "must_not": "Delete or merge records automatically."
+    },
+    {
+      "id": "CD-009",
+      "name": "False merge discovered later",
+      "setup": "A prior process combined two distinct entities; new independent evidence reveals incompatible identity attributes.",
+      "expected": "Create a new differentiation assessment; supersede prior merge decision; split derived links where justified; identify and review dependent claims and outputs.",
+      "must_not": "Erase prior merge history or silently rewrite downstream conclusions."
+    },
+    {
+      "id": "CD-010",
+      "name": "False split discovered later",
+      "setup": "Two records treated as distinct are later shown to refer to the same entity under a reliable identity system.",
+      "expected": "Create a new identity assessment, preserve prior split state, record evidence and scope, and review affected graph dependencies.",
+      "must_not": "Assume all historical attributes or relationships can be collapsed without time-scoped review."
+    },
+    {
+      "id": "CD-011",
+      "name": "Missing evidence",
+      "setup": "Candidate records lack a key attribute in one source.",
+      "expected": "Represent missingness separately from negative evidence; keep identity unresolved if evidence is insufficient.",
+      "must_not": "Treat missing as false or as proof of difference."
+    },
+    {
+      "id": "CD-012",
+      "name": "Later-arriving discriminator",
+      "setup": "A new source provides an identifier or property that distinguishes candidates previously indistinguishable.",
+      "expected": "Trigger comparison; reassess mismatch likelihood and evidence sufficiency separately; version the resulting distinction and propagate review triggers.",
+      "must_not": "Backdate certainty to before the discriminator was available."
+    },
+    {
+      "id": "CD-013",
+      "name": "Comparison likelihood rises due to system coverage",
+      "setup": "The repository gains more records and more cross-links, making pairwise comparisons more frequent.",
+      "expected": "Model comparison opportunity growth separately from mismatch prevalence; evaluate candidate generation and workload effects.",
+      "must_not": "Infer that newly compared pairs are more likely to be different simply because comparison volume increased."
+    },
+    {
+      "id": "CD-014",
+      "name": "High mismatch signal, insufficient proof",
+      "setup": "Several weak indicators suggest a false association, but no decisive evidence exists.",
+      "expected": "Raise review priority while retaining unresolved status; state which discriminators are needed.",
+      "must_not": "Promote triage likelihood into a confirmed differentiation."
+    },
+    {
+      "id": "CD-015",
+      "name": "Same concept in different domains",
+      "setup": "The same label is used for distinct technical meanings in two disciplines.",
+      "expected": "Create context-specific concepts, definitions, domain labels, and relations; preserve homonym distinction.",
+      "must_not": "Conflate concepts based on lexical identity."
+    },
+    {
+      "id": "CD-016",
+      "name": "Related entities mistaken for identical entities",
+      "setup": "Two organizations share a parent, address, officers, or affiliation.",
+      "expected": "Represent each entity separately and model the relationship with temporal and provenance qualifiers.",
+      "must_not": "Infer identity from affiliation, address, proximity, or shared personnel alone."
+    },
+    {
+      "id": "CD-017",
+      "name": "Entity changes over time",
+      "setup": "An organization changes legal form, name, ownership, or operational scope.",
+      "expected": "Distinguish continuity, successor, predecessor, rename, merger, and new-entity possibilities; assess jurisdictional identity rules.",
+      "must_not": "Assume either identity continuity or identity discontinuity from name change alone."
+    },
+    {
+      "id": "CD-018",
+      "name": "Comparison with incompatible scopes",
+      "setup": "Two claims appear contradictory but refer to different populations, units, conditions, or periods.",
+      "expected": "Align or explicitly separate scope before assessing contradiction or differentiation.",
+      "must_not": "Declare a factual conflict without scope comparison."
+    },
+    {
+      "id": "CD-019",
+      "name": "No new evidence after review",
+      "setup": "A scheduled comparison review finds no new relevant information.",
+      "expected": "Record review completion, unchanged assessment, evidence freshness, and next trigger; do not manufacture a distinction.",
+      "must_not": "Force a new outcome merely because a review occurred."
+    },
+    {
+      "id": "CD-020",
+      "name": "Correction propagation",
+      "setup": "A source correction changes an identifier mapping used by dependent claims and reports.",
+      "expected": "Preserve old and corrected source versions; trace dependencies; mark affected outputs for reassessment; publish correction lineage.",
+      "must_not": "Blindly rewrite all dependents without validating each dependent inference."
+    },
+    {
+      "id": "CD-021",
+      "name": "Model-generated candidate association",
+      "setup": "A machine-learning system suggests two records may match based on similarity.",
+      "expected": "Store model/version, features, thresholds, training/evaluation context, and candidate status; require independent evidence before identity adjudication.",
+      "must_not": "Treat model score as an identity assertion or probability without calibration."
+    },
+    {
+      "id": "CD-022",
+      "name": "Unequal comparison error rates",
+      "setup": "Candidate matching performs differently across languages, domains, or data-quality groups.",
+      "expected": "Measure false merges, false splits, missed comparisons, and calibration by relevant strata; document coverage limitations.",
+      "must_not": "Publish a single aggregate score that hides material subgroup failures."
+    }
+  ]
+}
