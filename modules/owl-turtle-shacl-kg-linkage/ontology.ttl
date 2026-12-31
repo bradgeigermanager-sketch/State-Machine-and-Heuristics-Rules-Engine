@@ -178,3 +178,12 @@ kg:sourceIndependenceGroup a owl:DatatypeProperty ;
 
 kg:conceptScheme a owl:Class ;
     rdfs:subClassOf skos:ConceptScheme .
+
+kg:references a owl:ObjectProperty ;
+    rdfs:label "references" ;
+    rdfs:comment "A navigational or documentary reference; not by itself evidence of factual support." .
+
+kg:sourceSelector a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "source selector" ;
+    rdfs:comment "A precise locator for a passage, line range, page, table row, or structured-data field." .
