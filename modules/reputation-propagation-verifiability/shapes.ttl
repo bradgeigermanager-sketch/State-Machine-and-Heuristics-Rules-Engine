@@ -1,0 +1,39 @@
+@prefix : <https://example.org/reputation-propagation#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ReputationClaimShape a sh:NodeShape ;
+  sh:targetClass :ReputationClaim ;
+  sh:property [ sh:path :hasSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Entity ] ;
+  sh:property [ sh:path :aboutDomain ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Domain ] ;
+  sh:property [ sh:path :claimText ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path :claimType ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path :recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path :scopeDescription ; sh:minCount 1 ] ;
+  sh:property [ sh:path :hasSource ; sh:minCount 1 ; sh:class :Source ] .
+
+:ReputationAssessmentShape a sh:NodeShape ;
+  sh:targetClass :ReputationAssessment ;
+  sh:property [ sh:path :assessmentStatus ; sh:minCount 1 ; sh:in ( "unreviewed" "supported" "contested" "unsupported" "retracted" "inconclusive" ) ] ;
+  sh:property [ sh:path :usesMethod ; sh:minCount 1 ; sh:class :AssessmentMethod ] ;
+  sh:property [ sh:path :reviewedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path :uncertaintyNote ; sh:minCount 1 ] .
+
+:PropagationEventShape a sh:NodeShape ;
+  sh:targetClass :PropagationEvent ;
+  sh:property [ sh:path :propagatesClaim ; sh:minCount 1 ; sh:class :ReputationClaim ] ;
+  sh:property [ sh:path :propagatedBy ; sh:minCount 1 ; sh:class :Source ] ;
+  sh:property [ sh:path :propagationType ; sh:minCount 1 ; sh:in ( "quote" "summary" "copy" "syndication" "endorsement" "dispute" "correction" "retraction" "transformation" ) ] ;
+  sh:property [ sh:path :recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+
+:EvidenceLineageShape a sh:NodeShape ;
+  sh:targetClass :EvidenceLineage ;
+  sh:property [ sh:path :independenceStatus ; sh:minCount 1 ; sh:in ( "independent" "shared-upstream" "copied" "unknown" "coordinated" ) ] .
+
+:VerifiabilityProfileShape a sh:NodeShape ;
+  sh:targetClass :VerifiabilityProfile ;
+  sh:property [ sh:path :scopeDescription ; sh:minCount 1 ] ;
+  sh:property [ sh:path :reviewedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path :uncertaintyNote ; sh:minCount 1 ] .
+
+# SHACL checks data completeness, not truth, fairness, or legal sufficiency.
