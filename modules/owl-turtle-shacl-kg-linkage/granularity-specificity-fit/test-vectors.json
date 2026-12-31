@@ -1,0 +1,126 @@
+{
+  "module": "owl-granularity-specificity-fit",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "GR-001",
+      "name": "Same value, different task fit",
+      "expected": "A rounded whole-unit value can be within tolerance for rough inventory and too coarse for precision calibration.",
+      "must_not": "Assign a universal fit label independent of purpose."
+    },
+    {
+      "id": "GR-002",
+      "name": "Precision is not accuracy",
+      "expected": "A value with many decimal places but weak measurement evidence is flagged as unsupported precision.",
+      "must_not": "Treat digit count as evidence of accuracy."
+    },
+    {
+      "id": "GR-003",
+      "name": "Year is not exact date",
+      "expected": "A year-level temporal profile fails a day-specific requirement unless the task explicitly accepts the interval.",
+      "must_not": "Invent a month/day."
+    },
+    {
+      "id": "GR-004",
+      "name": "City is not street address",
+      "expected": "City-level spatial data is too coarse for street-level routing.",
+      "must_not": "Treat city centroid as the requested address."
+    },
+    {
+      "id": "GR-005",
+      "name": "Parent taxon is not child taxon",
+      "expected": "A family-level classification does not satisfy a species-specific requirement.",
+      "must_not": "Infer a species from family membership."
+    },
+    {
+      "id": "GR-006",
+      "name": "Categorical scheme mismatch",
+      "expected": "Different code systems are incomparable until a versioned mapping is justified.",
+      "must_not": "Match labels alone."
+    },
+    {
+      "id": "GR-007",
+      "name": "Tolerance boundary",
+      "expected": "Values exactly on, just inside, and just outside the declared boundary receive policy-consistent results.",
+      "must_not": "Widen tolerance after seeing the candidate."
+    },
+    {
+      "id": "GR-008",
+      "name": "Aggregation hides outlier",
+      "expected": "A mean is rejected where a maximum/outlier threshold determines safety or compliance.",
+      "must_not": "Assume average preserves distribution."
+    },
+    {
+      "id": "GR-009",
+      "name": "Unit mismatch",
+      "expected": "Values in different units are normalized with explicit conversion and uncertainty.",
+      "must_not": "Compare raw magnitudes."
+    },
+    {
+      "id": "GR-010",
+      "name": "Unknown versus not applicable",
+      "expected": "Unknown, not measured, and not applicable remain distinct statuses.",
+      "must_not": "Treat missing as zero."
+    },
+    {
+      "id": "GR-011",
+      "name": "Over-specific unsupported claim",
+      "expected": "A narrow claim unsupported by source resolution is marked over_specific_or_false_precision.",
+      "must_not": "Promote an inferred detail to fact."
+    },
+    {
+      "id": "GR-012",
+      "name": "Decision boundary crossed by uncertainty",
+      "expected": "A profile whose uncertainty interval crosses the task threshold is indeterminate or blocked.",
+      "must_not": "Use only the point estimate."
+    },
+    {
+      "id": "GR-013",
+      "name": "Coverage gap",
+      "expected": "A profile missing required regions, periods, or population segments fails coverage requirements.",
+      "must_not": "Claim complete coverage."
+    },
+    {
+      "id": "GR-014",
+      "name": "Text span specificity",
+      "expected": "Topic-level similarity does not satisfy an exact sentence quotation or claim-support requirement.",
+      "must_not": "Treat same-document co-occurrence as precise support."
+    },
+    {
+      "id": "GR-015",
+      "name": "Taxonomy version changes",
+      "expected": "A revised classification system triggers remapping and reassessment while retaining the old scheme version.",
+      "must_not": "Silently reinterpret historical labels."
+    },
+    {
+      "id": "GR-016",
+      "name": "Optional dimension declared in advance",
+      "expected": "A non-applicable optional dimension does not block fit when declared before assessment.",
+      "must_not": "Retroactively mark a failed mandatory dimension optional."
+    },
+    {
+      "id": "GR-017",
+      "name": "Temporal interval overlap",
+      "expected": "A month-level interval is compared as an interval and not converted into an arbitrary instant.",
+      "must_not": "Claim exact simultaneity from overlapping coarse intervals."
+    },
+    {
+      "id": "GR-018",
+      "name": "Aggregation method recorded",
+      "expected": "Aggregation operator, population, missingness, weighting, and information loss are retained.",
+      "must_not": "Store only the aggregate and discard material source context."
+    },
+    {
+      "id": "GR-019",
+      "name": "Incomparable coordinate systems",
+      "expected": "Spatial profiles remain incomparable until a valid transformation and uncertainty propagation are applied.",
+      "must_not": "Compare coordinate numbers directly."
+    },
+    {
+      "id": "GR-020",
+      "name": "Fit reassessment after purpose changes",
+      "expected": "A change from broad overview to fine-grained operational use creates a new requirement and assessment.",
+      "must_not": "Rewrite the previous assessment."
+    }
+  ]
+}
