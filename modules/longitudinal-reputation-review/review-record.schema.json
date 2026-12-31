@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/longitudinal-reputation-review/review-record.schema.json",
+  "title": "Longitudinal Reputation Review Record",
+  "type": "object",
+  "required": [
+    "review_id",
+    "trigger_mode",
+    "trigger_reason",
+    "scope",
+    "review_started_at",
+    "review_status"
+  ],
+  "properties": {
+    "review_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger_mode": {
+      "enum": [
+        "cyclic",
+        "periodic",
+        "incidental",
+        "coincidental_observation",
+        "event_triggered",
+        "scheduled_deep",
+        "expiry"
+      ]
+    },
+    "trigger_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorization_basis": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "subject_reference",
+        "factor_ids",
+        "time_window"
+      ],
+      "properties": {
+        "subject_reference": {
+          "type": "string"
+        },
+        "identity_confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "ambiguous",
+            "not_applicable"
+          ]
+        },
+        "factor_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "domain": {
+          "type": "string"
+        },
+        "stakeholder_cohorts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time_window": {
+          "type": "string"
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prior_assessment_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_lineage_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sentiment_observation_summary": {
+      "type": "object",
+      "properties": {
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sample_description": {
+          "type": "string"
+        },
+        "distribution": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "uncertainty_note": {
+          "type": "string"
+        },
+        "composition_change": {
+          "type": "string"
+        }
+      }
+    },
+    "factor_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "factor_id",
+          "outcome"
+        ],
+        "properties": {
+          "factor_id": {
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "no_material_change",
+              "evidence_strengthened",
+              "evidence_weakened",
+              "factor_assessment_revised",
+              "contested_or_divergent",
+              "insufficient_evidence",
+              "identity_or_scope_ambiguous",
+              "stale_or_expired",
+              "correction_required"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "risk_links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action_type",
+          "owner",
+          "status"
+        ],
+        "properties": {
+          "action_type": {
+            "enum": [
+              "avoid",
+              "prevent",
+              "detect",
+              "contain",
+              "investigate",
+              "correct",
+              "communicate",
+              "recover",
+              "escalate",
+              "no_action"
+            ]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "approved",
+              "in_progress",
+              "completed",
+              "verified",
+              "declined"
+            ]
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "review_status": {
+      "enum": [
+        "candidate",
+        "triage",
+        "in_review",
+        "awaiting_evidence",
+        "decision_ready",
+        "closed",
+        "abstained",
+        "escalated"
+      ]
+    },
+    "next_review_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiry_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
