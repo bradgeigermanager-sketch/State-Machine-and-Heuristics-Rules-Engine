@@ -39,6 +39,23 @@ class BuilderTests(unittest.TestCase):
             self.assertEqual(summary["ambiguous_link_count"], 1)
             self.assertEqual(summary["broken_link_count"], 0)
 
+
+    def test_imports_only_allowlisted_turtle_graphs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.setup_root(root)
+            sample = root / "docs/sample.ttl"
+            sample.write_text('@prefix ex: <https://example.org/test/> . ex:s ex:label "Imported Example" .', encoding="utf-8")
+            (root / "knowledge-graph/imports.json").write_text(
+                json.dumps({"version":"1","graphs":["docs/sample.ttl"]}), encoding="utf-8")
+            result = self.run_builder(root)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            ttl = (root / "build/knowledge-graph.ttl").read_text(encoding="utf-8")
+            self.assertIn("Imported Example", ttl)
+            summary = json.loads((root / "build/knowledge-graph-summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["imported_graph_count"], 1)
+            self.assertEqual(summary["imported_triple_count"], 1)
+
     def test_rejects_mapping_with_missing_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
