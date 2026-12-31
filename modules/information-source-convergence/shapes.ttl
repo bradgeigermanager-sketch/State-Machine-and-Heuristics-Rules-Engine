@@ -1,0 +1,43 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/ontology/information-source-convergence#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:SnapshotShape a sh:NodeShape ; sh:targetClass :CollectionSnapshot ;
+ sh:property [ sh:path :observedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path :sourceVersion ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :itemCount ; sh:minCount 1 ; sh:datatype xsd:nonNegativeInteger ] ;
+ sh:property [ sh:path :coverageScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :completenessMethod ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:ObservationShape a sh:NodeShape ; sh:targetClass :Observation ;
+ sh:property [ sh:path :observedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :InformationSource ] ;
+ sh:property [ sh:path :observationType ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :observedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+
+:CrossCheckShape a sh:NodeShape ; sh:targetClass :CrossCheck ;
+ sh:property [ sh:path :crossChecks ; sh:minCount 2 ; sh:class :Claim ] ;
+ sh:property [ sh:path :hasOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :CrossCheckOutcome ] ;
+ sh:property [ sh:path :crossCheckMethod ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :crossCheckLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :usesEvidence ; sh:minCount 1 ; sh:class :EvidenceRecord ] .
+
+:ParityAssessmentShape a sh:NodeShape ; sh:targetClass :ParityAssessment ;
+ sh:property [ sh:path :comparesSource ; sh:minCount 2 ; sh:class :InformationSource ] ;
+ sh:property [ sh:path :parityDimension ; sh:minCount 1 ; sh:class :ParityDimension ] ;
+ sh:property [ sh:path :observedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path :coverageScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :metricMethod ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :uncertaintyNote ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:MetricObservationShape a sh:NodeShape ; sh:targetClass :MetricObservation ;
+ sh:property [ sh:path :metricName ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :metricValue ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path :metricDenominator ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path :metricMethod ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :observedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+
+:TrendAssessmentShape a sh:NodeShape ; sh:targetClass :TrendAssessment ;
+ sh:property [ sh:path :assessedTrend ; sh:minCount 1 ; sh:class :ParityAssessment ] ;
+ sh:property [ sh:path :hasMetricObservation ; sh:minCount 2 ; sh:class :MetricObservation ] ;
+ sh:property [ sh:path :trendDirection ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :TrendDirection ] ;
+ sh:property [ sh:path :uncertaintyNote ; sh:minCount 1 ; sh:datatype xsd:string ] .
