@@ -70,6 +70,8 @@
 :sourceVersion a owl:DatatypeProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range xsd:string .
 :itemCount a owl:DatatypeProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range xsd:nonNegativeInteger .
 :uniqueItemCount a owl:DatatypeProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range xsd:nonNegativeInteger .
+:assessmentMethod a owl:DatatypeProperty ; rdfs:domain :ParityAssessment ; rdfs:range xsd:string .
+:uniqueItemCount a owl:DatatypeProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range xsd:nonNegativeInteger .
 :coverageScope a owl:DatatypeProperty ; rdfs:range xsd:string .
 :completenessMethod a owl:DatatypeProperty ; rdfs:domain :CollectionSnapshot ; rdfs:range xsd:string .
 :observationType a owl:DatatypeProperty ; rdfs:domain :Observation ; rdfs:range xsd:string .
