@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "graphs": [
+    "modules/owl-turtle-shacl-kg-linkage/example-graph.ttl"
+  ]
+}

@@ -1,0 +1,100 @@
+name: Knowledge graph build and validation
+
+on:
+  push:
+    branches:
+      - main
+      - 'draft/**'
+    paths:
+      - '**.md'
+      - '**.rst'
+      - '**.txt'
+      - '**.json'
+      - '**.yaml'
+      - '**.yml'
+      - '**.ttl'
+      - '**.py'
+      - 'requirements-kg.txt'
+      - '.github/workflows/knowledge-graph-build.yml'
+  pull_request:
+    paths:
+      - '**.md'
+      - '**.rst'
+      - '**.txt'
+      - '**.json'
+      - '**.yaml'
+      - '**.yml'
+      - '**.ttl'
+      - '**.py'
+      - 'requirements-kg.txt'
+      - '.github/workflows/knowledge-graph-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-validate:
+    if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'automation/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-kg.txt
+      - name: Install graph tooling
+        run: python -m pip install -r requirements-kg.txt
+      - name: Run builder unit tests
+        run: python -m unittest discover -s tests -p 'test_kg_builder.py' -v
+      - name: Build and validate graph
+        run: |
+          python scripts/build_knowledge_graph.py \
+            --repo-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            --revision "${GITHUB_SHA}" \
+            --validate
+      - name: Upload generated graph and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-graph-${{ github.sha }}
+          path: build/
+          if-no-files-found: warn
+          retention-days: 30
+
+  sync-draft:
+    if: github.event_name == 'push' && needs.build-validate.result == 'success'
+    needs: build-validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Download validated graph artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: knowledge-graph-${{ github.sha }}
+          path: build/
+      - name: Stage and push generated graph to the existing draft PR branch
+        env:
+          BASE_BRANCH: ${{ github.ref_name }}
+          SYNC_BRANCH: automation/kg-sync-${{ github.ref_name }}
+        run: |
+          mkdir -p knowledge-graph/generated
+          cp build/knowledge-graph.ttl build/knowledge-graph-summary.json build/knowledge-graph-validation.json knowledge-graph/generated/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$SYNC_BRANCH"
+          git add knowledge-graph/generated/
+          if git diff --cached --quiet; then
+            echo "Generated graph is unchanged; no synchronization commit required."
+          else
+            git commit -m "Synchronize validated generated knowledge graph"
+            git push --force origin "$SYNC_BRANCH"
+          fi
