@@ -695,7 +695,7 @@ kg:observedPathway a owl:ObjectProperty ;
     rdfs:domain kg:PathwayObservation ;
     rdfs:range kg:RelationshipPath .
 
-:hasPathwayObservation a owl:ObjectProperty ;
+kg:hasPathwayObservation a owl:ObjectProperty ;
     rdfs:domain kg:PathwayAwarenessRecord ;
     rdfs:range kg:PathwayObservation .
 
