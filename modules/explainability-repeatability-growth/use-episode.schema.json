@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge Use and Learning Episode",
+  "type": "object",
+  "required": [
+    "episode_id",
+    "knowledge_object_ids",
+    "episode_type",
+    "context",
+    "outcome"
+  ],
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "knowledge_object_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "episode_type": {
+      "enum": [
+        "retrieval",
+        "routine_application",
+        "novel_application",
+        "test_or_experiment",
+        "troubleshooting",
+        "explanation_or_teaching",
+        "handoff_or_reproduction",
+        "review_or_correction",
+        "decision_under_uncertainty"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "intended_task"
+      ],
+      "properties": {
+        "intended_task": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "string"
+        },
+        "inputs_and_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools_and_assistance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operator_reference": {
+          "type": "string"
+        },
+        "novelty": {
+          "enum": [
+            "familiar",
+            "variation",
+            "new_context",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "explanation_state": {
+      "type": "object",
+      "properties": {
+        "level_tested": {
+          "enum": [
+            "overview",
+            "practical",
+            "conceptual",
+            "technical",
+            "evidence_trail"
+          ]
+        },
+        "independent_explanation": {
+          "type": "boolean"
+        },
+        "accuracy_findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_distinctions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "repeatability_state": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "type": "string"
+        },
+        "independent_operator": {
+          "type": "boolean"
+        },
+        "reproduction_type": {
+          "enum": [
+            "exact",
+            "approximate",
+            "conceptual_transfer",
+            "operational_consistency",
+            "not_applicable"
+          ]
+        },
+        "variation_observed": {
+          "type": "string"
+        },
+        "acceptance_criteria_met": {
+          "type": "boolean"
+        }
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "properties": {
+        "expected_result": {
+          "type": "string"
+        },
+        "observed_result": {
+          "type": "string"
+        },
+        "errors_or_friction": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "new_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "outcome": {
+      "enum": [
+        "successful",
+        "partially_successful",
+        "failed",
+        "inconclusive",
+        "not_attempted"
+      ]
+    },
+    "learning_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dimension",
+          "change"
+        ],
+        "properties": {
+          "dimension": {
+            "enum": [
+              "retrieval",
+              "explanation",
+              "mechanistic_understanding",
+              "conceptual_discrimination",
+              "procedure",
+              "repeatability",
+              "boundary_recognition",
+              "uncertainty_calibration",
+              "transfer",
+              "error_recovery",
+              "provenance",
+              "teaching_handoff"
+            ]
+          },
+          "change": {
+            "enum": [
+              "improved",
+              "unchanged",
+              "regressed",
+              "uncertain",
+              "not_assessed"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "knowledge_debt_found": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "follow_up_review_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifact_versions_changed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
