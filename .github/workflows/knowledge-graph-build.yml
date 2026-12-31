@@ -70,35 +70,30 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+          fetch-depth: 0
       - name: Download validated graph artifact
         uses: actions/download-artifact@v4
         with:
           name: knowledge-graph-${{ github.sha }}
           path: build/
-      - name: Stage generated graph
+      - name: Stage and push generated graph to the existing draft PR branch
+        env:
+          BASE_BRANCH: ${{ github.ref_name }}
+          SYNC_BRANCH: automation/kg-sync-${{ github.ref_name }}
         run: |
           mkdir -p knowledge-graph/generated
           cp build/knowledge-graph.ttl build/knowledge-graph-summary.json build/knowledge-graph-validation.json knowledge-graph/generated/
-      - name: Create or update generated graph draft PR
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: automation/kg-sync-${{ github.ref_name }}
-          base: ${{ github.ref_name }}
-          delete-branch: false
-          draft: true
-          add-paths: |
-            knowledge-graph/generated/
-          commit-message: "Synchronize validated generated knowledge graph"
-          title: "Synchronize generated knowledge graph"
-          body: |
-            Automated draft containing the graph generated from the base branch revision.
-            - Includes Turtle graph, source summary, and SHACL validation report.
-            - Generated only after builder tests and SHACL validation succeed.
-            - Review source mappings, provenance, graph diff, and validation report before merging.
-            - This workflow never merges this pull request automatically.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$SYNC_BRANCH"
+          git add knowledge-graph/generated/
+          if git diff --cached --quiet; then
+            echo "Generated graph is unchanged; no synchronization commit required."
+          else
+            git commit -m "Synchronize validated generated knowledge graph"
+            git push --force origin "$SYNC_BRANCH"
+          fi
