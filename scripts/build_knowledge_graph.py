@@ -119,7 +119,7 @@ def main():
                 graph.add((evidence, RDF.type, KG.EvidenceItem))
                 graph.add((evidence, KG.hasSourceRecord, record))
                 graph.add((evidence, KG.independenceStatus, Literal("unknown")))
-                graph.add((evidence, KG.sourceLocator, Literal(rel + "#L" + str(line_no))))
+                graph.add((evidence, KG.sourceSelector, Literal(rel + "#L" + str(line_no))))
                 link_count += 1
 
     mapping_path = root / args.mapping_file
@@ -152,7 +152,7 @@ def main():
             graph.add((ev, RDF.type, KG.EvidenceItem))
             graph.add((ev, KG.hasSourceRecord, sources[rel]["record"]))
             graph.add((ev, KG.independenceStatus, Literal(evidence["independence"])))
-            graph.add((ev, KG.sourceLocator, Literal(rel + "#L" + str(start) + "-L" + str(end))))
+            graph.add((ev, KG.sourceSelector, Literal(rel + "#L" + str(start) + "-L" + str(end))))
             predicate = {"supports": KG.supports, "contradicts": KG.contradicts, "qualifies": KG.qualifies}[evidence["role"]]
             graph.add((ev, predicate, claim))
             graph.add((claim, KG.hasEvidence, ev))
