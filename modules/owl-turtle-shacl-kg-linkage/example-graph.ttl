@@ -97,7 +97,9 @@ ex:comparison-opportunity-001 a kg:ComparisonOpportunity ;
     kg:assessmentScope "Compare the meanings of the resilience concept label in the two cited vocabularies." ;
     kg:assessmentRationale "A shared label creates a strong reason to compare definitions; it does not establish equivalence or difference." ;
     kg:assessedAt "2026-12-31T17:00:00Z"^^xsd:dateTime ;
-    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
+    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 ;
+    kg:confidenceRationale "High opportunity to compare is based on shared terminology in two separately sourced vocabularies; it is not a conclusion about mismatch." ;
+    kg:assessedBy ex:reviewer-system-001 .
 
 ex:confusion-risk-001 a kg:ConfusionRiskAssessment ;
     kg:comparedResource ex:concept-alpha, ex:concept-beta ;
@@ -105,7 +107,9 @@ ex:confusion-risk-001 a kg:ConfusionRiskAssessment ;
     kg:assessmentScope "Risk that the two domain-specific concepts are mistakenly treated as interchangeable." ;
     kg:assessmentRationale "The definitions concern different domains and use different scope boundaries; this is a triage estimate pending domain review." ;
     kg:assessedAt "2026-12-31T17:00:00Z"^^xsd:dateTime ;
-    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
+    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 ;
+    kg:confidenceRationale "High is a triage category for possible interchangeability error, not a calibrated probability or finding." ;
+    kg:assessedBy ex:reviewer-system-001 .
 
 ex:comparison-event-001 a kg:ComparisonEvent ;
     kg:comparedResource ex:concept-alpha, ex:concept-beta ;
@@ -121,9 +125,17 @@ ex:differentiation-assessment-001 a kg:DifferentiationAssessment ;
     kg:assessmentScope "The two cited definitions in their named domain vocabularies and cited versions; not a claim that the terms can never overlap in other contexts." ;
     kg:assessmentRationale "The cited definitions specify different domains and referents. The distinction is scoped to these source versions and should be revisited if definitions change." ;
     kg:assessedAt "2026-12-31T17:10:00Z"^^xsd:dateTime ;
-    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
+    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 ;
+    kg:confidenceRationale "The cited definitions support a scoped distinction in their respective vocabularies." ;
+    kg:assessedBy ex:reviewer-system-001 .
 
 ex:concept-mapping-001 a kg:ConceptMappingAssertion ;
+    kg:subject ex:concept-alpha ;
+    kg:predicate <http://www.w3.org/2004/02/skos/core#relatedMatch> ;
+    kg:object ex:concept-beta ;
+    kg:scope "Broad conceptual relationship only; not interchangeable." ;
+    kg:claimStatus "supported" ;
+    kg:hasEvidence ex:evidence-003, ex:evidence-004 ;
     kg:comparedResource ex:concept-alpha, ex:concept-beta ;
     kg:conceptMappingRelation "relatedMatch" ;
     kg:assessmentScope "Broad conceptual relationship only; the concepts are not interchangeable." ;
