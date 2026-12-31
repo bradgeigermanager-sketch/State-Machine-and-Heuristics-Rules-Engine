@@ -1,0 +1,60 @@
+@prefix kg: <https://example.org/kg/> .
+@prefix ex: <https://example.org/kg/example/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:claim-001 a kg:Claim ;
+    kg:subject ex:bridge-A ;
+    kg:predicate <https://example.org/vocab/hasInspectionStatus> ;
+    kg:object "inspected" ;
+    kg:scope "Bridge A, inspection record dated 2026-05-12; status refers only to the recorded inspection." ;
+    kg:claimStatus "contested" ;
+    kg:hasEvidence ex:evidence-001, ex:evidence-002 ;
+    kg:hasAssessment ex:assessment-001 ;
+    kg:validFrom "2026-05-12T00:00:00Z"^^xsd:dateTime .
+
+ex:bridge-A a kg:Entity .
+
+ex:evidence-001 a kg:Observation, kg:EvidenceItem ;
+    kg:supports ex:claim-001 ;
+    kg:hasSourceRecord ex:source-record-001 ;
+    kg:independenceStatus "unknown" ;
+    prov:wasGeneratedBy ex:inspection-extraction-001 .
+
+ex:evidence-002 a kg:EvidenceItem ;
+    kg:contradicts ex:claim-001 ;
+    kg:hasSourceRecord ex:source-record-002 ;
+    kg:independenceStatus "independent" ;
+    prov:wasGeneratedBy ex:review-activity-001 .
+
+ex:source-record-001 a kg:SourceRecord ;
+    dcterms:source <https://data.example.org/inspection/record-123> ;
+    kg:sourceLocator "PDF page 4, table 2, row 7" ;
+    dcterms:format "application/pdf" ;
+    kg:hasSourceVersion ex:source-version-001 .
+
+ex:source-version-001 a kg:SourceVersion ;
+    kg:contentHash "sha256:example-placeholder" ;
+    kg:retrievedAt "2026-05-13T14:30:00Z"^^xsd:dateTime ;
+    prov:wasDerivedFrom <https://data.example.org/inspection/record-123> .
+
+ex:source-record-002 a kg:SourceRecord ;
+    dcterms:source <https://audit.example.org/reports/bridge-A-review> ;
+    kg:sourceLocator "Section 3.2, paragraph 2" ;
+    dcterms:format "text/html" .
+
+ex:assessment-001 a kg:Assessment ;
+    kg:confidenceRationale "Illustrative example only: supporting and contradicting evidence are both recorded; resolve scope and source details before a conclusion." ;
+    kg:assessedBy ex:reviewer-system-001 .
+
+ex:reviewer-system-001 a kg:Agent, prov:SoftwareAgent ;
+    prov:label "Example review system" .
+
+ex:inspection-extraction-001 a kg:ExtractionActivity, prov:Activity ;
+    prov:used ex:source-record-001 ;
+    prov:wasAssociatedWith ex:reviewer-system-001 .
+
+ex:review-activity-001 a kg:ReviewActivity, prov:Activity ;
+    prov:used ex:source-record-002 ;
+    prov:wasAssociatedWith ex:reviewer-system-001 .
