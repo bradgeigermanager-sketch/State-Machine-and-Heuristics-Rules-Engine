@@ -578,3 +578,74 @@ kg:GranularityAssessmentShape a sh:NodeShape ;
     sh:property [
         sh:path kg:assessedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ;
     ] .
+
+
+# Longitudinal pathway awareness and surfacing governance.
+kg:PathwayAwarenessRecordShape a sh:NodeShape ;
+    sh:targetClass kg:PathwayAwarenessRecord ;
+    sh:property [ sh:path kg:awarenessState ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "unknown" "not_indexed" "discoverable_not_surfaced" "surfaced" "reviewed" "deferred" "inaccessible" ) ] ;
+    sh:property [ sh:path kg:awarenessContext ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:awarenessMethod ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:awarenessRecordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path kg:awarenessSnapshot ; sh:minCount 1 ; sh:class kg:PathwayIndexSnapshot ] ;
+    sh:property [ sh:path kg:awarenessDiscoveryRun ; sh:minCount 1 ; sh:class kg:PathDiscoveryRun ] ;
+    sh:property [ sh:path kg:hasPathwayObservation ; sh:minCount 1 ; sh:class kg:PathwayObservation ] .
+
+kg:PathwayObservationShape a sh:NodeShape ;
+    sh:targetClass kg:PathwayObservation ;
+    sh:property [ sh:path kg:observedPathway ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kg:RelationshipPath ] ;
+    sh:property [ sh:path kg:observationOutcome ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "detected" "retrieved" "surfaced" "reviewed" "dismissed_with_reason" "missed_in_audit" "inaccessible" ) ] ;
+    sh:property [ sh:path kg:awarenessLineage ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:awarenessEvidence ; sh:minCount 1 ; sh:class kg:EvidenceItem ] .
+
+kg:PathwayIndexSnapshotShape a sh:NodeShape ;
+    sh:targetClass kg:PathwayIndexSnapshot ;
+    sh:property [ sh:path kg:awarenessIndexVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:awarenessCoverage ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:awarenessSearchBoundary ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:pathwayIndexSnapshot ; sh:minCount 1 ; sh:class kg:RelationshipPathSnapshot ] .
+
+kg:PathwayChangeEventShape a sh:NodeShape ;
+    sh:targetClass kg:PathwayChangeEvent ;
+    sh:property [ sh:path kg:pathwayChange ; sh:minCount 1 ; sh:class kg:RelationshipPath ] ;
+    sh:property [ sh:path kg:pathwayChangeType ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "newly_discoverable" "newly_indexed" "newly_surfaced" "extended" "shortened" "alternative_found" "rediscovered" "de_emphasized" "invalidated" "split_or_merged" ) ] ;
+    sh:property [ sh:path kg:pathwayChangeReason ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:priorAwarenessState ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:currentAwarenessState ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:priorPathwaySnapshot ; sh:minCount 1 ; sh:class kg:RelationshipPathSnapshot ] ;
+    sh:property [ sh:path kg:currentPathwaySnapshot ; sh:minCount 1 ; sh:class kg:RelationshipPathSnapshot ] ;
+    sh:property [ sh:path prov:startedAtTime ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path kg:awarenessEvidence ; sh:minCount 1 ; sh:class kg:EvidenceItem ] .
+
+kg:PathwayAttentionAssessmentShape a sh:NodeShape ;
+    sh:targetClass kg:PathwayAttentionAssessment ;
+    sh:property [ sh:path kg:confidenceRationale ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:assessedBy ; sh:minCount 1 ; sh:class kg:Agent ] ;
+    sh:property [ sh:path kg:assessesPathway ; sh:minCount 1 ; sh:class kg:RelationshipPath ] ;
+    sh:property [ sh:path kg:attentionPriority ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "very_low" "low" "moderate" "high" "urgent" "deferred" "unknown" ) ] ;
+    sh:property [ sh:path kg:attentionRationale ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:attentionFactors ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:assessmentScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:assessedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+
+kg:PathwayNoveltyAssessmentShape a sh:NodeShape ;
+    sh:targetClass kg:PathwayNoveltyAssessment ;
+    sh:property [ sh:path kg:confidenceRationale ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:assessedBy ; sh:minCount 1 ; sh:class kg:Agent ] ;
+    sh:property [ sh:path kg:assessesPathway ; sh:minCount 1 ; sh:class kg:RelationshipPath ] ;
+    sh:property [ sh:path kg:pathwayNoveltyOutcome ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "new_structure" "newly_observable" "newly_indexed" "rediscovered" "previously_known" "changed_structure" "indeterminate" ) ] ;
+    sh:property [ sh:path kg:assessmentScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:assessmentRationale ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:assessedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path kg:awarenessEvidence ; sh:minCount 1 ; sh:class kg:EvidenceItem ] .
+
+kg:PathwayRevisitTriggerShape a sh:NodeShape ;
+    sh:targetClass kg:PathwayRevisitTrigger ;
+    sh:property [ sh:path kg:revisitTriggerType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:revisitCondition ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:revisitDueAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
