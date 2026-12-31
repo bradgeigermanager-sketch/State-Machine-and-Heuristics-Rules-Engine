@@ -622,6 +622,8 @@ kg:PathwayChangeEventShape a sh:NodeShape ;
 
 kg:PathwayAttentionAssessmentShape a sh:NodeShape ;
     sh:targetClass kg:PathwayAttentionAssessment ;
+    sh:property [ sh:path kg:confidenceRationale ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:assessedBy ; sh:minCount 1 ; sh:class kg:Agent ] ;
     sh:property [ sh:path kg:assessesPathway ; sh:minCount 1 ; sh:class kg:RelationshipPath ] ;
     sh:property [ sh:path kg:attentionPriority ; sh:minCount 1 ; sh:maxCount 1 ;
         sh:in ( "very_low" "low" "moderate" "high" "urgent" "deferred" "unknown" ) ] ;
@@ -632,6 +634,8 @@ kg:PathwayAttentionAssessmentShape a sh:NodeShape ;
 
 kg:PathwayNoveltyAssessmentShape a sh:NodeShape ;
     sh:targetClass kg:PathwayNoveltyAssessment ;
+    sh:property [ sh:path kg:confidenceRationale ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kg:assessedBy ; sh:minCount 1 ; sh:class kg:Agent ] ;
     sh:property [ sh:path kg:assessesPathway ; sh:minCount 1 ; sh:class kg:RelationshipPath ] ;
     sh:property [ sh:path kg:pathwayNoveltyOutcome ; sh:minCount 1 ; sh:maxCount 1 ;
         sh:in ( "new_structure" "newly_observable" "newly_indexed" "rediscovered" "previously_known" "changed_structure" "indeterminate" ) ] ;
