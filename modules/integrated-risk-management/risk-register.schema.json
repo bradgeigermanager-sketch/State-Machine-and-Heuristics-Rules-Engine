@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/integrated-risk-management/risk-register.schema.json",
+  "title": "Integrated Risk Record",
+  "type": "object",
+  "required": [
+    "risk_id",
+    "objective",
+    "scenario",
+    "domains",
+    "owner",
+    "status",
+    "review"
+  ],
+  "properties": {
+    "risk_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "affected_entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_type",
+          "reference"
+        ],
+        "properties": {
+          "entity_type": {
+            "enum": [
+              "person",
+              "group",
+              "organization",
+              "device",
+              "system",
+              "process",
+              "information_asset",
+              "service",
+              "external_party",
+              "other"
+            ]
+          },
+          "reference": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "safety",
+          "physical_security",
+          "cybersecurity",
+          "privacy",
+          "information_integrity",
+          "operational",
+          "continuity",
+          "legal",
+          "regulatory",
+          "contractual",
+          "financial",
+          "environmental",
+          "community",
+          "human_factors",
+          "accessibility",
+          "strategic",
+          "governance",
+          "ethical",
+          "reputation"
+        ]
+      }
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "consequences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dimension",
+          "description"
+        ],
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "negligible",
+              "minor",
+              "moderate",
+              "major",
+              "severe",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "likelihood": {
+      "type": "object",
+      "properties": {
+        "range": {
+          "type": "string"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "description",
+          "status"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "observed",
+              "corroborated",
+              "estimated",
+              "assumed",
+              "disputed",
+              "unknown"
+            ]
+          },
+          "provenance": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "control",
+          "type",
+          "owner"
+        ],
+        "properties": {
+          "control": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "preventive",
+              "detective",
+              "corrective",
+              "recovery",
+              "compensating"
+            ]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "effectiveness": {
+            "enum": [
+              "untested",
+              "effective",
+              "partially_effective",
+              "ineffective",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "treatment": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "avoid",
+          "reduce",
+          "share",
+          "accept",
+          "prepare_recover",
+          "escalate",
+          "abstain"
+        ]
+      }
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_authority": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "identified",
+        "analyzing",
+        "treating",
+        "monitoring",
+        "accepted",
+        "escalated",
+        "closed",
+        "reopened"
+      ]
+    },
+    "residual_risk": {
+      "type": "string"
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reputation_context": {
+      "type": "object",
+      "properties": {
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "propagation_risk": {
+          "type": "string"
+        },
+        "correction_plan": {
+          "type": "string"
+        },
+        "stakeholder_impact": {
+          "type": "string"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "review_date"
+      ],
+      "properties": {
+        "review_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "triggered_review_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
