@@ -18,3 +18,5 @@ Each module distinguishes evidence of capability from permission to act. Draft m
 - [Interpersonal Network Reachability and Relationship Growth](modules/interpersonal-network-reachability/README.md) — time-bounded social ties, friend-of-friend reachability, and longitudinal connectivity metrics.
 
 - [Reputation Propagation and Verifiability in Expanding Networks](modules/reputation-propagation-verifiability/README.md) — provenance-aware reputation claims, evidence-lineage deduplication, cross-cluster verifiability, correction propagation, and safeguards for people, groups, and devices.
+
+- [Integrated Risk Management Framework](modules/integrated-risk-management/README.md) — enterprise-wide risk lifecycle, reputation management as a subdomain, proactive and avoidant controls, risk acceptance, escalation, and recovery.
