@@ -195,7 +195,8 @@ def main():
     graph.serialize(destination=str(ttl), format="turtle")
     summary = {"revision": args.revision, "generated_at": now, "source_file_count": len(sources),
                "heading_candidate_count": heading_count, "local_reference_count": link_count,
-               "curated_claim_count": len(mapping["mappings"]), "imported_graph_count": imported_graph_count,\n               "imported_triple_count": imported_triple_count, "triple_count": len(graph),
+               "curated_claim_count": len(mapping["mappings"]), "imported_graph_count": imported_graph_count,
+               "imported_triple_count": imported_triple_count, "triple_count": len(graph),
                "warnings": warnings, "broken_link_count": len(warnings),
                "ambiguous_link_candidates": ambiguous_links, "ambiguous_link_count": len(ambiguous_links), "graph_file": ttl.name,
                "policy": "Headings and links are candidates/navigation only; factual claims require curated mappings and precise evidence."}
