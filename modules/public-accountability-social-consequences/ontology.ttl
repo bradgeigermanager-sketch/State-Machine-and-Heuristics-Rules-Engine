@@ -61,3 +61,12 @@
 # Non-entailments: allegation, publicity, response volume, association, or unpopularity
 # do not entail guilt. A consequence alone does not prove the conduct caused it.
 # Formal restrictions require independently recorded authority and due process.
+
+:impactDirection a owl:DatatypeProperty ; rdfs:domain :Consequence ; rdfs:range xsd:string .
+:severityLevel a owl:DatatypeProperty ; rdfs:domain :Consequence ; rdfs:range xsd:string .
+:durationNote a owl:DatatypeProperty ; rdfs:domain :Consequence ; rdfs:range xsd:string .
+:reversibility a owl:DatatypeProperty ; rdfs:domain :Consequence ; rdfs:range xsd:string .
+:baselineNote a owl:DatatypeProperty ; rdfs:domain :Consequence ; rdfs:range xsd:string .
+:observedValueNote a owl:DatatypeProperty ; rdfs:domain :Consequence ; rdfs:range xsd:string .
+:causalConfidence a owl:DatatypeProperty ; rdfs:domain :AttributionAssessment ; rdfs:range xsd:string .
+:alternativeExplanation a owl:DatatypeProperty ; rdfs:domain :AttributionAssessment ; rdfs:range xsd:string .
