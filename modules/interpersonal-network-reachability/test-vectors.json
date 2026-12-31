@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "INR-001",
+      "scenario": "A is friends with B and B is friends with C.",
+      "expected": "C_IS_TWO_HOP_FRIEND_OF_FRIEND_OF_A_NOT_DIRECT_FRIEND",
+      "checks": [
+        "path_length_2",
+        "no_direct_edge_inference"
+      ]
+    },
+    {
+      "id": "INR-002",
+      "scenario": "A follows B and B follows C on a platform.",
+      "expected": "TWO_HOP_PLATFORM_PATH_NOT_FRIENDSHIP",
+      "checks": [
+        "edge_type_preserved"
+      ]
+    },
+    {
+      "id": "INR-003",
+      "scenario": "A and C share membership in a community.",
+      "expected": "SHARED_COMMUNITY_NOT_DIRECT_RELATIONSHIP",
+      "checks": [
+        "membership_edges_separate"
+      ]
+    },
+    {
+      "id": "INR-004",
+      "scenario": "A new communication channel makes two groups observable as connected.",
+      "expected": "OBSERVABILITY_CHANGE_DISTINGUISHED_FROM_NEW_TIES",
+      "checks": [
+        "snapshot_method_comparable"
+      ]
+    },
+    {
+      "id": "INR-005",
+      "scenario": "A relationship ends.",
+      "expected": "CLOSE_VALID_TIME_KEEP_HISTORY",
+      "checks": [
+        "valid_until",
+        "historical_snapshot_retained"
+      ]
+    },
+    {
+      "id": "INR-006",
+      "scenario": "Many apparent paths depend on one common intermediary.",
+      "expected": "PATH_DIVERSITY_LIMITATION_RECORDED",
+      "checks": [
+        "intermediary_dependence"
+      ]
+    },
+    {
+      "id": "INR-007",
+      "scenario": "A private graph contains sensitive affiliations.",
+      "expected": "RESTRICT_OR_AGGREGATE",
+      "checks": [
+        "visibility_policy",
+        "data_minimization"
+      ]
+    },
+    {
+      "id": "INR-008",
+      "scenario": "A two-hop path is used to infer trust or permission to contact.",
+      "expected": "REJECT_INFERENCE",
+      "checks": [
+        "no_consent_or_trust_inference"
+      ]
+    },
+    {
+      "id": "INR-009",
+      "scenario": "Measured reachability rises because an import added historical contacts.",
+      "expected": "COVERAGE_GROWTH_NOT_REAL_WORLD_TIE_GROWTH",
+      "checks": [
+        "data_ingestion_event_recorded"
+      ]
+    },
+    {
+      "id": "INR-010",
+      "scenario": "Comparable snapshots show increased two-hop reach over several periods.",
+      "expected": "REPORT_TREND_WITH_SCOPE_AND_UNCERTAINTY",
+      "checks": [
+        "denominator",
+        "sampling_bias",
+        "consistent_edge_criteria"
+      ]
+    }
+  ]
+}\n
