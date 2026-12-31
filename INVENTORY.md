@@ -59,10 +59,10 @@ This file records repository files and subject areas added or materially updated
 - `overview_network_origin_story_questions_2.md` — additional questions about social life after moving. Added 2026-12-29.
 - `border_inspections_for_immigration_emigration_and_travel_between_states.md` — existing border-inspection workflow document; received formatting/content commits on 2026-12-29. This is an update, not a newly created file.
 - `overview_network_factual_grounding_and_approval.md` — network factual-grounding and approval overview. Added 2026-12-27.
-- `instructions_for_every_word_linked_style.md` — instructions for an “Every Word Linked” style. Added 2026-12-26.
-- `setup_instructions_for_surprise_word_game.md` — surprise-word-game setup instructions. Added 2026-12-26.
-- `instructions_for_surprise_word_discovery_game.md` — surprise-word discovery-game instructions. Added 2026-12-26.
-- `simplify_instructions_for_building_site_list.md` — site-list-building instructions. Added 2026-12-26.
+- `overview_network_every_word_linked_instructions.md` — instructions for an “Every Word Linked” style. Added 2026-12-26.
+- `overview_network_surprise_word_game_setup_instructions.md` — surprise-word-game setup instructions. Added 2026-12-26.
+- `overview_network_surprise_word_discovery_game_plus_short_version.md` — surprise-word discovery-game instructions. Added 2026-12-26.
+- `overview_network_lists_builder_instructions.md` — site-list-building instructions. Added 2026-12-26.
 
 ## Existing repository entry-point observations
 
