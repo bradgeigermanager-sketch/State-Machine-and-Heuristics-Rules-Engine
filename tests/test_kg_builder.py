@@ -34,7 +34,10 @@ class BuilderTests(unittest.TestCase):
             ttl = (root / "build/knowledge-graph.ttl").read_text(encoding="utf-8")
             self.assertIn("Concept A", ttl)
             self.assertIn("Concept B", ttl)
-            self.assertIn("Navigation reference only", ttl)\n            summary = json.loads((root / "build/knowledge-graph-summary.json").read_text(encoding="utf-8"))\n            self.assertEqual(summary["ambiguous_link_count"], 1)\n            self.assertEqual(summary["broken_link_count"], 0)
+            self.assertIn("Navigation reference only", ttl)
+            summary = json.loads((root / "build/knowledge-graph-summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["ambiguous_link_count"], 1)
+            self.assertEqual(summary["broken_link_count"], 0)
 
     def test_rejects_mapping_with_missing_source(self):
         with tempfile.TemporaryDirectory() as tmp:
