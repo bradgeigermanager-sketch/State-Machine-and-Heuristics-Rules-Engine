@@ -641,3 +641,11 @@ kg:fitRationale a owl:DatatypeProperty ;
 kg:fitLimitation a owl:DatatypeProperty ;
     rdfs:domain kg:GranularityAssessment ;
     rdfs:range xsd:string .
+
+kg:tolerancePurpose a owl:DatatypeProperty ;
+    rdfs:domain kg:TolerancePolicy ;
+    rdfs:range xsd:string .
+
+kg:toleranceScope a owl:DatatypeProperty ;
+    rdfs:domain kg:TolerancePolicy ;
+    rdfs:range xsd:string .
