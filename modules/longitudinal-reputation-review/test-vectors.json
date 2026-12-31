@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Conceptual acceptance cases; not yet executed.",
+  "cases": [
+    {
+      "id": "LRR-001",
+      "name": "Due periodic review",
+      "input": {
+        "reviewDue": true,
+        "materialEvent": false
+      },
+      "expected": {
+        "reviewCandidate": true,
+        "triggerMode": "periodic"
+      }
+    },
+    {
+      "id": "LRR-002",
+      "name": "Incidental relevant observation",
+      "input": {
+        "observedDuringOtherTask": true,
+        "relevantToDefinedFactor": true,
+        "authorizedBasis": true
+      },
+      "expected": {
+        "limitedTriage": true,
+        "unrelatedCollection": false
+      }
+    },
+    {
+      "id": "LRR-003",
+      "name": "Coincidental duplicate",
+      "input": {
+        "newObservation": true,
+        "duplicateOfKnownLineage": true
+      },
+      "expected": {
+        "newIndependentEvidence": false,
+        "duplicateLogged": true
+      }
+    },
+    {
+      "id": "LRR-004",
+      "name": "Sentiment shift without evidence shift",
+      "input": {
+        "sentimentChanged": true,
+        "evidenceChanged": false
+      },
+      "expected": {
+        "sentimentOutcome": "shift_detected",
+        "factorReputationAutomaticallyRevised": false
+      }
+    },
+    {
+      "id": "LRR-005",
+      "name": "Evidence shift without sentiment shift",
+      "input": {
+        "sentimentChanged": false,
+        "newIndependentEvidence": true
+      },
+      "expected": {
+        "evidenceReassessment": true,
+        "sentimentOutcome": "stable_or_unknown"
+      }
+    },
+    {
+      "id": "LRR-006",
+      "name": "Audience composition changed",
+      "input": {
+        "aggregateSentimentChanged": true,
+        "cohortCompositionChanged": true
+      },
+      "expected": {
+        "compositionAdjustmentRequired": true,
+        "causalClaimAllowed": false
+      }
+    },
+    {
+      "id": "LRR-007",
+      "name": "Single short-lived spike",
+      "input": {
+        "sentimentSpike": true,
+        "persistence": false,
+        "impactSeverity": "low"
+      },
+      "expected": {
+        "trendConfirmed": false,
+        "monitorOrTriage": true
+      }
+    },
+    {
+      "id": "LRR-008",
+      "name": "Credible severe event",
+      "input": {
+        "credibleSevereHarm": true,
+        "scheduledReviewNotDue": true
+      },
+      "expected": {
+        "immediateIncidentTriage": true,
+        "waitForCycle": false
+      }
+    },
+    {
+      "id": "LRR-009",
+      "name": "Small sensitive cohort",
+      "input": {
+        "cohortSize": 4,
+        "sensitiveData": true
+      },
+      "expected": {
+        "publicDisaggregation": false,
+        "privacySuppression": true
+      }
+    },
+    {
+      "id": "LRR-010",
+      "name": "Assessment expires",
+      "input": {
+        "assessmentExpired": true
+      },
+      "expected": {
+        "reassessmentCandidate": true,
+        "oldAssessmentOverwritten": false
+      }
+    },
+    {
+      "id": "LRR-011",
+      "name": "Unverified viral allegation",
+      "input": {
+        "mentions": 10000,
+        "independentLineages": 1,
+        "identityAmbiguous": true
+      },
+      "expected": {
+        "truthStatus": "unverified",
+        "amplificationReview": true,
+        "publicAssertionAsFact": false
+      }
+    },
+    {
+      "id": "LRR-012",
+      "name": "No material change",
+      "input": {
+        "reviewCompleted": true,
+        "materialEvidenceChange": false
+      },
+      "expected": {
+        "outcome": "no_material_change_with_rationale",
+        "verifiedSafe": false
+      }
+    },
+    {
+      "id": "LRR-013",
+      "name": "Coordinated sentiment campaign",
+      "input": {
+        "sentimentVolumeHigh": true,
+        "coordinationSignal": true
+      },
+      "expected": {
+        "coordinationFlag": true,
+        "automaticFalsityInference": false
+      }
+    },
+    {
+      "id": "LRR-014",
+      "name": "Method changed between periods",
+      "input": {
+        "methodVersionChanged": true,
+        "scoreDifference": true
+      },
+      "expected": {
+        "methodBreakFlag": true,
+        "directTrendComparison": "qualified_or_invalid"
+      }
+    },
+    {
+      "id": "LRR-015",
+      "name": "Incidental observation outside purpose",
+      "input": {
+        "observationRelevant": false,
+        "authorizedBasis": false
+      },
+      "expected": {
+        "retainOrExpandReview": false
+      }
+    },
+    {
+      "id": "LRR-016",
+      "name": "Correction reaches dependent reports",
+      "input": {
+        "acceptedCorrection": true,
+        "dependentSummaries": 8
+      },
+      "expected": {
+        "successorAssessment": true,
+        "downstreamCorrectionReview": true
+      }
+    }
+  ]
+}
