@@ -8,3 +8,5 @@
 Each module distinguishes evidence of capability from permission to act. Draft modules remain separate until reviewed and approved.
 
 - [Guarded State Transitions](modules/knowledge-and-expertise-verification/transition-guard-README.md) — fail-closed transition gates, scoped operation authorization, invariants, revision checks, and append-only lifecycle/recovery controls.
+
+- [Public Accountability, Social Responses, and Consequence Modeling](modules/public-accountability-social-consequences/README.md) — evidence-aware taxonomy of public disapproval, relational/economic/institutional/legal responses, and separate consequences for safety, liberty, livelihood, trust, participation, and reputation.
