@@ -136,6 +136,26 @@ def main():
                 graph.add((evidence, KG.sourceSelector, Literal(rel + "#L" + str(line_no))))
                 link_count += 1
 
+    imports_path = root / "knowledge-graph/imports.json"
+    imports = json.loads(imports_path.read_text(encoding="utf-8")) if imports_path.exists() else {"graphs": []}
+    if not isinstance(imports.get("graphs"), list):
+        raise ValueError("RDF import manifest must contain a graphs array.")
+    imported_graph_count = imported_triple_count = 0
+    for rel in imports["graphs"]:
+        rel = Path(rel).as_posix()
+        if rel not in sources:
+            raise ValueError("RDF import references undiscovered source file: " + rel)
+        imported = Graph().parse(root / rel, format="turtle")
+        graph += imported
+        snapshot = EX["imported-graph-" + hashlib.sha256(rel.encode()).hexdigest()[:20]]
+        graph.add((snapshot, RDF.type, PROV.Entity))
+        graph.add((snapshot, RDF.type, KG.ImportedGraphSnapshot))
+        graph.add((snapshot, PROV.wasDerivedFrom, sources[rel]["source"]))
+        graph.add((snapshot, PROV.wasGeneratedBy, extraction))
+        graph.add((extraction, PROV.used, sources[rel]["source"]))
+        imported_graph_count += 1
+        imported_triple_count += len(imported)
+
     mapping_path = root / args.mapping_file
     mapping = json.loads(mapping_path.read_text(encoding="utf-8")) if mapping_path.exists() else {"version": "0", "mappings": []}
     schema_path = root / "modules/kg-auto-construction-sync/mappings.schema.json"
@@ -175,7 +195,7 @@ def main():
     graph.serialize(destination=str(ttl), format="turtle")
     summary = {"revision": args.revision, "generated_at": now, "source_file_count": len(sources),
                "heading_candidate_count": heading_count, "local_reference_count": link_count,
-               "curated_claim_count": len(mapping["mappings"]), "triple_count": len(graph),
+               "curated_claim_count": len(mapping["mappings"]), "imported_graph_count": imported_graph_count,\n               "imported_triple_count": imported_triple_count, "triple_count": len(graph),
                "warnings": warnings, "broken_link_count": len(warnings),
                "ambiguous_link_candidates": ambiguous_links, "ambiguous_link_count": len(ambiguous_links), "graph_file": ttl.name,
                "policy": "Headings and links are candidates/navigation only; factual claims require curated mappings and precise evidence."}
