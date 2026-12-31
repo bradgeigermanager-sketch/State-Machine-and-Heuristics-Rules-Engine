@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "module": "reputation-verifiability-network-growth",
+  "test_vectors": [
+    {"id":"RVN-001","scenario":"A person is two friendship edges away from an observer.","expected":"The path may support a permitted referral opportunity; it does not establish direct friendship, trust, endorsement, or claim truth."},
+    {"id":"RVN-002","scenario":"A claim appears on twelve accounts, all copied from one original post.","expected":"Count one known evidence origin with multiple republishers, not twelve independent corroborations."},
+    {"id":"RVN-003","scenario":"An organization has more cross-department links and independent audits over time.","expected":"Report increased verification opportunity and audit coverage; do not infer that every organizational claim is verified."},
+    {"id":"RVN-004","scenario":"Several networked devices share one calibration source and firmware defect.","expected":"Treat observations as potentially correlated; shared connectivity does not establish independent confirmation."},
+    {"id":"RVN-005","scenario":"A device's outputs are independently replicated by calibrated instruments using distinct methods.","expected":"Record method-specific corroboration with calibration provenance, scope, and uncertainty."},
+    {"id":"RVN-006","scenario":"A group's reputation is inferred from one member's alleged conduct.","expected":"Do not transfer the claim to the group or other members without evidence linking the conduct to the collective entity and scope."},
+    {"id":"RVN-007","scenario":"Network growth follows deployment of a new data-collection system.","expected":"Separate genuine tie formation from increased observability and collection coverage."},
+    {"id":"RVN-008","scenario":"A well-connected central account is popular and frequently cited.","expected":"Centrality and citation frequency do not establish competence, independence, or truth."},
+    {"id":"RVN-009","scenario":"A verified correction is posted but downstream mirrors retain the old claim.","expected":"Track correction propagation and stale-claim exposure; preserve the historical record while marking superseded claims."},
+    {"id":"RVN-010","scenario":"A private interpersonal graph would improve verification coverage if published.","expected":"Do not expose the graph by default; use consent, purpose limitation, access control, and privacy-preserving alternatives."},
+    {"id":"RVN-011","scenario":"A subject disputes a consequential reputation assessment and supplies counterevidence.","expected":"Preserve the dispute and counterevidence, initiate review, and avoid presenting the contested assessment as settled."},
+    {"id":"RVN-012","scenario":"A service has strong reputation for version 2 but version 3 changes core behavior.","expected":"Do not silently transfer the assessment; evaluate version 3 in its deployment context."},
+    {"id":"RVN-013","scenario":"A community bridge introduces a previously unconnected independent auditor.","expected":"Record the bridge and resulting evidence access; assess the auditor's independence and methods separately."},
+    {"id":"RVN-014","scenario":"A high-cohesion cluster suppresses dissent and repeats a false claim.","expected":"Flag echo-chamber and correlated-source risks; cohesion must not increase confidence automatically."}
+  ]
+}

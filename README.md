@@ -16,3 +16,5 @@ Each module distinguishes evidence of capability from permission to act. Draft m
 - [Entity Provenance, Identity Resolution, and Longitudinal Reviewability](modules/entity-provenance-reviewability/README.md) — scoped identity claims, evidence lineage, longitudinal review, reverification, and correction history for people, groups, objects, places, and events.
 
 - [Interpersonal Network Reachability and Relationship Growth](modules/interpersonal-network-reachability/README.md) — time-bounded social ties, friend-of-friend reachability, and longitudinal connectivity metrics.
+
+- [Reputation Verifiability and Network Growth](modules/reputation-verifiability-network-growth/README.md) — claim-scoped reputation evidence, source independence, network-mediated verification opportunities, and longitudinal metrics across people, groups, organizations, devices, and services.

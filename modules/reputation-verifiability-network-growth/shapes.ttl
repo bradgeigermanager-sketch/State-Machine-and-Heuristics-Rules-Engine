@@ -1,0 +1,26 @@
+@prefix rvn: <https://example.org/rvn#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rvn:ReputationClaimShape a sh:NodeShape ;
+  sh:targetClass rvn:ReputationClaim ;
+  sh:property [ sh:path rvn:aboutEntity ; sh:class rvn:Entity ; sh:minCount 1 ] ;
+  sh:property [ sh:path rvn:claimScope ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path rvn:claimStatus ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path rvn:hasEvidence ; sh:class rvn:EvidenceItem ] ;
+  sh:property [ sh:path rvn:validFrom ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path rvn:validUntil ; sh:datatype xsd:dateTime ] .
+
+rvn:EvidenceItemShape a sh:NodeShape ;
+  sh:targetClass rvn:EvidenceItem ;
+  sh:property [ sh:path rvn:hasOrigin ; sh:class rvn:EvidenceOrigin ; sh:minCount 1 ] ;
+  sh:property [ sh:path rvn:observedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] ;
+  sh:property [ sh:path rvn:methodDescription ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+rvn:RelationshipShape a sh:NodeShape ;
+  sh:targetClass rvn:Relationship ;
+  sh:property [ sh:path rvn:subject ; sh:class rvn:Entity ; sh:minCount 1 ] ;
+  sh:property [ sh:path rvn:object ; sh:class rvn:Entity ; sh:minCount 1 ] ;
+  sh:property [ sh:path rvn:relationshipType ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path rvn:relationshipProvenance ; sh:datatype xsd:string ; sh:minCount 1 ] ;
+  sh:property [ sh:path rvn:visibilityConstraint ; sh:datatype xsd:string ; sh:minCount 1 ] .
