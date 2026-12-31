@@ -529,7 +529,10 @@ kg:SpecificityRequirementShape a sh:NodeShape ;
 kg:TolerancePolicyShape a sh:NodeShape ;
     sh:targetClass kg:TolerancePolicy ;
     sh:property [
-        sh:path kg:fitPurpose ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:path kg:tolerancePurpose ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:toleranceScope ; sh:minCount 1 ; sh:datatype xsd:string ;
     ] ;
     sh:property [
         sh:path kg:fitBoundaryRule ; sh:minCount 1 ; sh:datatype xsd:string ;
