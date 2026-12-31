@@ -141,3 +141,17 @@ ex:concept-mapping-001 a kg:ConceptMappingAssertion ;
     kg:assessmentScope "Broad conceptual relationship only; the concepts are not interchangeable." ;
     kg:assessmentRationale "Both concepts concern resilience as a broad theme, but their domain meanings and scope differ." ;
     kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
+
+
+ex:candidate-association-001 a kg:CandidateAssociation ;
+    kg:subject ex:concept-alpha ;
+    kg:predicate kg:mayBeConfusedWith ;
+    kg:object ex:concept-beta ;
+    kg:scope "Potential interchangeability in a shared search or retrieval context only." ;
+    kg:claimStatus "proposed" ;
+    kg:hasEvidence ex:evidence-003, ex:evidence-004 ;
+    kg:comparedResource ex:concept-alpha, ex:concept-beta ;
+    kg:identityStatus "unresolved" ;
+    kg:assessmentScope "Candidate association based on lexical overlap; no identity or concept equivalence asserted." ;
+    kg:assessmentRationale "The shared label justifies candidate comparison, while the domain-specific definitions require separate review." ;
+    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
