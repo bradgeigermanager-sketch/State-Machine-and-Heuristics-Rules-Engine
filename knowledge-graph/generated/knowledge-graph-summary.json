@@ -1,0 +1,28 @@
+{
+  "revision": "a2defbd66264f956d441c404f993a766611b07c5",
+  "generated_at": "2026-12-31T18:16:56Z",
+  "source_file_count": 473,
+  "heading_candidate_count": 2682,
+  "local_reference_count": 37,
+  "curated_claim_count": 0,
+  "imported_graph_count": 1,
+  "imported_triple_count": 324,
+  "triple_count": 22325,
+  "warnings": [
+    "Broken path-like local link: README.md:6 -> modules/progressive-authority/README.md",
+    "Broken path-like local link: modules/owl-turtle-shacl-kg-linkage/granularity-specificity-fit/README.md:115 -> ../owl-turtle-shacl-kg-linkage/example-graph.ttl"
+  ],
+  "broken_link_count": 2,
+  "ambiguous_link_candidates": [
+    "overview_network_surprise_word_discovery_game.md:32 -> <top-hit URL>",
+    "overview_network_surprise_word_discovery_game_plus.md:18 -> <URL>",
+    "overview_network_surprise_word_discovery_game_plus.md:18 -> <etools URL above>",
+    "overview_network_surprise_word_discovery_game_plus.md:20 -> <etools URL above>",
+    "overview_network_surprise_word_discovery_game_plus_short_version.md:3 -> URL",
+    "overview_network_surprise_word_discovery_game_short_version.md:3 -> URL",
+    "overview_network_surprise_word_discovery_game_short_version.md:3 -> Google link for that site-scoped search"
+  ],
+  "ambiguous_link_count": 7,
+  "graph_file": "knowledge-graph.ttl",
+  "policy": "Headings and links are candidates/navigation only; factual claims require curated mappings and precise evidence."
+}
