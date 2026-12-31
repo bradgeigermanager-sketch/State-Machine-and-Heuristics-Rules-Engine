@@ -155,3 +155,126 @@ ex:candidate-association-001 a kg:CandidateAssociation ;
     kg:assessmentScope "Candidate association based on lexical overlap; no identity or concept equivalence asserted." ;
     kg:assessmentRationale "The shared label justifies candidate comparison, while the domain-specific definitions require separate review." ;
     kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
+
+
+# Multi-hop example: the path is discoverable and evaluable, but its endpoint
+# reachability is not asserted as a direct relationship.
+ex:hub-A a kg:Entity .
+ex:dataset-B a kg:KnowledgeObject .
+ex:concept-C a kg:KnowledgeObject .
+ex:workflow-D a kg:KnowledgeObject .
+
+ex:source-record-005 a kg:SourceRecord ;
+    dcterms:source <https://data.example.org/graph-demo/hub-dataset-link> ;
+    kg:sourceLocator "Dataset registry, record DS-11, owner field" ;
+    dcterms:format "application/json" .
+ex:source-record-006 a kg:SourceRecord ;
+    dcterms:source <https://data.example.org/graph-demo/dataset-concept-link> ;
+    kg:sourceLocator "Dataset documentation, version 2, concept index" ;
+    dcterms:format "text/markdown" .
+ex:source-record-007 a kg:SourceRecord ;
+    dcterms:source <https://data.example.org/graph-demo/concept-workflow-link> ;
+    kg:sourceLocator "Workflow catalogue, version 4, inputs section" ;
+    dcterms:format "application/json" .
+
+ex:evidence-005 a kg:EvidenceItem ;
+    kg:hasSourceRecord ex:source-record-005 ;
+    kg:independenceStatus "independent" .
+ex:evidence-006 a kg:EvidenceItem ;
+    kg:hasSourceRecord ex:source-record-006 ;
+    kg:independenceStatus "independent" .
+ex:evidence-007 a kg:EvidenceItem ;
+    kg:hasSourceRecord ex:source-record-007 ;
+    kg:independenceStatus "independent" .
+
+ex:relationship-005 a kg:RelationshipAssertion, kg:Claim ;
+    kg:subject ex:hub-A ;
+    kg:predicate <https://example.org/vocab/maintainsDataset> ;
+    kg:object ex:dataset-B ;
+    kg:scope "Illustrative registry relationship in the cited dataset registry version." ;
+    kg:claimStatus "supported" ;
+    kg:hasEvidence ex:evidence-005 .
+
+ex:relationship-006 a kg:RelationshipAssertion, kg:Claim ;
+    kg:subject ex:dataset-B ;
+    kg:predicate <https://example.org/vocab/indexesConcept> ;
+    kg:object ex:concept-C ;
+    kg:scope "Illustrative documentation relationship in the cited dataset documentation version." ;
+    kg:claimStatus "supported" ;
+    kg:hasEvidence ex:evidence-006 .
+
+ex:relationship-007 a kg:RelationshipAssertion, kg:Claim ;
+    kg:subject ex:concept-C ;
+    kg:predicate <https://example.org/vocab/isInputTo> ;
+    kg:object ex:workflow-D ;
+    kg:scope "Illustrative workflow input relationship in the cited catalogue version." ;
+    kg:claimStatus "supported" ;
+    kg:hasEvidence ex:evidence-007 .
+
+ex:discovery-run-002 a kg:PathDiscoveryRun ;
+    kg:discoveryMethod "Typed, directed, bounded traversal of versioned relationship assertions" ;
+    kg:discoveryVersion "1.0.0" ;
+    kg:discoveryScope "Example knowledge graph; three-hop paths through approved relationship assertion types." ;
+    kg:discoveredAt "2026-12-31T18:00:00Z"^^xsd:dateTime ;
+    kg:searchTruncated false .
+
+ex:path-snapshot-002 a kg:RelationshipPathSnapshot ;
+    dcterms:description "Illustrative immutable path snapshot for the three-hop route from hub-A to workflow-D." .
+
+ex:path-step-002-1 a kg:RelationshipPathStep ;
+    kg:stepIndex "1"^^xsd:positiveInteger ;
+    kg:stepResource ex:dataset-B ;
+    kg:stepAssertion ex:relationship-005 ;
+    kg:stepRelationType "maintainsDataset" ;
+    kg:stepAssertionMode "asserted" ;
+    kg:stepSourceLineage "source-record-005 / registry record DS-11" .
+
+ex:path-step-002-2 a kg:RelationshipPathStep ;
+    kg:stepIndex "2"^^xsd:positiveInteger ;
+    kg:stepResource ex:concept-C ;
+    kg:stepAssertion ex:relationship-006 ;
+    kg:stepRelationType "indexesConcept" ;
+    kg:stepAssertionMode "asserted" ;
+    kg:stepSourceLineage "source-record-006 / documentation version 2" .
+
+ex:path-step-002-3 a kg:RelationshipPathStep ;
+    kg:stepIndex "3"^^xsd:positiveInteger ;
+    kg:stepResource ex:workflow-D ;
+    kg:stepAssertion ex:relationship-007 ;
+    kg:stepRelationType "isInputTo" ;
+    kg:stepAssertionMode "asserted" ;
+    kg:stepSourceLineage "source-record-007 / workflow catalogue version 4" .
+
+ex:path-002 a kg:RelationshipPath ;
+    kg:pathStart ex:hub-A ;
+    kg:pathEnd ex:workflow-D ;
+    kg:hasPathStep ex:path-step-002-1, ex:path-step-002-2, ex:path-step-002-3 ;
+    kg:pathHopCount "3"^^xsd:nonNegativeInteger ;
+    kg:pathDistanceDimensions "{\"topological_hops\":3,\"semantic\":\"different but typed domains\",\"temporal\":\"version-scoped; no common validity interval asserted\",\"geographic\":\"not_applicable\",\"provenance\":\"three separately identified source records\"}" ;
+    kg:pathSearchBoundary "Three hops, directed allowlisted predicates, source-version scoped; no claim of exhaustive graph search." ;
+    kg:pathFirstObservedAt "2026-12-31T18:00:00Z"^^xsd:dateTime ;
+    kg:pathLastObservedAt "2026-12-31T18:00:00Z"^^xsd:dateTime ;
+    kg:discoveredInRun ex:discovery-run-002 ;
+    kg:pathSnapshot ex:path-snapshot-002 .
+
+ex:relationship-candidate-002 a kg:RelationshipCandidate ;
+    kg:candidatePath ex:path-002 ;
+    kg:candidateSubject ex:hub-A ;
+    kg:candidateObject ex:workflow-D ;
+    kg:comparisonPriority "moderate" ;
+    kg:reviewHorizon "When the workflow dependency graph is next reviewed" ;
+    kg:confidenceRationale "The three-hop route is supported by separately sourced intermediate assertions, but endpoint relationship semantics require a composition rule and task-specific evaluation." ;
+    kg:assessedBy ex:reviewer-system-001 .
+
+ex:path-evaluation-002 a kg:PathEvaluation, kg:Assessment ;
+    kg:evaluatedPath ex:path-002 ;
+    kg:compositionOutcome "composable_weaker_relation" ;
+    kg:relationshipSupport "not_a_direct_relationship" ;
+    kg:independentLineageCount "3"^^xsd:nonNegativeInteger ;
+    kg:alternativeExplanation "The graph path may only indicate a sequence of registry, documentation, and workflow references; it does not establish that the hub directly operates or controls the workflow." ;
+    kg:assessmentScope "Reachability from hub-A to workflow-D through the three cited, versioned assertions only." ;
+    kg:assessmentRationale "Each intermediate assertion has its own source. No domain rule establishes a direct endpoint predicate, so only the path itself is supported." ;
+    kg:assessedAt "2026-12-31T18:05:00Z"^^xsd:dateTime ;
+    kg:assessmentEvidence ex:evidence-005, ex:evidence-006, ex:evidence-007 ;
+    kg:confidenceRationale "The path steps are individually documented; endpoint relationship composition remains intentionally unasserted." ;
+    kg:assessedBy ex:reviewer-system-001 .

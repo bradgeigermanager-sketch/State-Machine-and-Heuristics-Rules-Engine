@@ -34,3 +34,8 @@ Each module distinguishes evidence of capability from permission to act. Draft m
 ## Longitudinal concept differentiation
 
 - [Longitudinal Concept Confusion, Comparison, and Differentiation](modules/longitudinal-concept-differentiation/README.md): models how ambiguous or potentially misassociated concepts, facts, entities, identities, and relationships become comparison candidates over time, then receive evidence-backed, scoped differentiation assessments. The shared [OWL ontology](modules/owl-turtle-shacl-kg-linkage/ontology.ttl), [SHACL shapes](modules/owl-turtle-shacl-kg-linkage/shapes.ttl), and [Turtle example graph](modules/owl-turtle-shacl-kg-linkage/example-graph.ttl) define and demonstrate the linked records.
+
+
+## Longitudinal multi-hop relationship discovery
+
+- [Longitudinal Multi-Hop Relationship Discovery, Evaluation, and Sorting](modules/longitudinal-multi-hop-relationship-discovery/README.md): discovers and evaluates increasingly distant or indirect paths across multiple relationship layers and distance dimensions, with provenance, composition rules, task-specific prioritization, temporal rediscovery, and safeguards against treating reachability as evidence.

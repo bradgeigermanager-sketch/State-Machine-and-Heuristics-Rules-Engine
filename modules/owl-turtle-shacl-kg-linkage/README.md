@@ -104,3 +104,10 @@ Important distinctions:
 The example graph demonstrates two domain concepts with a shared lexical label: comparison likelihood is high, mismatch risk is assessed separately, the concepts are differentiated within cited scope, and a broader related-concept mapping is retained without asserting equivalence.
 
 The SHACL shapes validate record structure and evidence linkage; they do not adjudicate real-world identity or concept meaning.
+
+
+## Longitudinal multi-hop relationship discovery
+
+The shared ontology and shapes also define ordered relationship paths, path steps, discovery runs, candidate relationships, composition rules, and path evaluations. These allow increasingly distant or indirect connections to become discoverable and reviewable as graph coverage grows, without treating reachability as proof of an endpoint relationship.
+
+See [Longitudinal Multi-Hop Relationship Discovery](../longitudinal-multi-hop-relationship-discovery/README.md), its [discovery and sorting policy](../longitudinal-multi-hop-relationship-discovery/discovery-and-sorting-policy.md), and the [acceptance test vectors](../longitudinal-multi-hop-relationship-discovery/test-vectors.json). The Turtle example graph includes a three-hop, separately sourced path that remains explicitly "not a direct relationship."
