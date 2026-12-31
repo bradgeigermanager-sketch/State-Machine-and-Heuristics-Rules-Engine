@@ -19,12 +19,18 @@
 
 :ConsequenceShape a sh:NodeShape ; sh:targetClass :Consequence ;
  sh:property [ sh:path :affectsDimension ; sh:minCount 1 ; sh:class :ConsequenceDimension ] ;
- sh:property [ sh:path :scopeNote ; sh:minCount 1 ; sh:datatype xsd:string ] .
+ sh:property [ sh:path :scopeNote ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :impactDirection ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :severityLevel ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :durationNote ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :reversibility ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 :AttributionAssessmentShape a sh:NodeShape ; sh:targetClass :AttributionAssessment ;
  sh:property [ sh:path :attributionFor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Consequence ] ;
  sh:property [ sh:path :attributesToConduct ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Conduct ] ;
- sh:property [ sh:path :confidenceNote ; sh:minCount 1 ; sh:datatype xsd:string ] .
+ sh:property [ sh:path :confidenceNote ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :causalConfidence ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :alternativeExplanation ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 :NormativeReviewShape a sh:NodeShape ; sh:targetClass :NormativeReview ;
  sh:property [ sh:path :reviewOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Response ] ;
