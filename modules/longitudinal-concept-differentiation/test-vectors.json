@@ -155,6 +155,13 @@
       "setup": "Candidate matching performs differently across languages, domains, or data-quality groups.",
       "expected": "Measure false merges, false splits, missed comparisons, and calibration by relevant strata; document coverage limitations.",
       "must_not": "Publish a single aggregate score that hides material subgroup failures."
+    },
+    {
+      "id": "CD-023",
+      "name": "Global sameAs requires reviewed identity evidence",
+      "setup": "An RDF graph asserts owl:sameAs between two resources.",
+      "expected": "SHACL requires an explicit IdentityAssertion with status confirmed_same, both resources, scope, rationale, assessment time, and linked evidence.",
+      "must_not": "Allow a candidate match, lexical similarity, or unreviewed assertion to create global OWL identity equivalence."
     }
   ]
 }
