@@ -323,3 +323,9 @@ kg:assessmentSupersedes a owl:ObjectProperty ;
 
 kg:derivedComparisonFeature a owl:DatatypeProperty ;
     rdfs:comment "A normalized comparison feature or discriminator; retain original values and transformation provenance separately." .
+
+kg:assessmentEvidence a owl:ObjectProperty ;
+    rdfs:domain kg:Assessment ;
+    rdfs:range kg:EvidenceItem ;
+    rdfs:label "assessment evidence" ;
+    rdfs:comment "Evidence considered by an assessment; its role and provenance remain explicit." .
