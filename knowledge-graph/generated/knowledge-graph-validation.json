@@ -1,0 +1,10 @@
+{
+  "conforms": true,
+  "revision": "fe555115e0c7dd087a475b2e46b2051f044777f1",
+  "generated_at": "2026-12-31T18:12:07Z",
+  "validator": "pySHACL",
+  "shapes_file": "modules/owl-turtle-shacl-kg-linkage/shapes.ttl",
+  "data_graph": "knowledge-graph.ttl",
+  "report_turtle": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+  "report_text": "Validation Report\nConforms: True\n"
+}
