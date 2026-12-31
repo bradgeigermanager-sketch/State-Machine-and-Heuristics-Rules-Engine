@@ -1,0 +1,25 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/ontology/information-source-convergence#> .
+@prefix ex: <https://example.org/info-source-demo/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:archiveA a :InformationSource ; :maintainsCollection ex:collectionA .
+ex:archiveB a :InformationSource ; :maintainsCollection ex:collectionB .
+ex:researchInstitute a :InformationSource ; :maintainsCollection ex:collectionC .
+
+ex:collectionA a :InformationCollection ; :hasSnapshot ex:snapshotA1, ex:snapshotA2 .
+ex:collectionB a :InformationCollection ; :hasSnapshot ex:snapshotB1 .
+ex:collectionC a :InformationCollection ; :hasSnapshot ex:snapshotC1 .
+
+ex:snapshotA1 a :CollectionSnapshot ; :observedAt "2024-01-01T00:00:00Z"^^xsd:dateTime ; :sourceVersion "a-v1" ; :itemCount 1000 ; :uniqueItemCount 900 ; :coverageScope "Sample domain X, 2000-2023" ; :completenessMethod "Illustrative inventory" .
+ex:snapshotA2 a :CollectionSnapshot ; :observedAt "2025-01-01T00:00:00Z"^^xsd:dateTime ; :sourceVersion "a-v2" ; :itemCount 1300 ; :uniqueItemCount 1200 ; :coverageScope "Sample domain X, 2000-2024" ; :completenessMethod "Illustrative inventory" .
+ex:snapshotB1 a :CollectionSnapshot ; :observedAt "2025-01-01T00:00:00Z"^^xsd:dateTime ; :sourceVersion "b-v1" ; :itemCount 800 ; :uniqueItemCount 760 ; :coverageScope "Sample domain X, 2000-2024" ; :completenessMethod "Illustrative inventory" .
+ex:snapshotC1 a :CollectionSnapshot ; :observedAt "2025-01-01T00:00:00Z"^^xsd:dateTime ; :sourceVersion "c-v1" ; :itemCount 300 ; :uniqueItemCount 300 ; :coverageScope "Sample domain X, 2010-2024" ; :completenessMethod "Illustrative inventory" .
+
+ex:syndicatedItem a :InformationObject .
+ex:copiedItem a :InformationObject ; :derivedFrom ex:syndicatedItem .
+ex:independentObservation a :InformationObject .
+ex:lineage1 a :LineageRelation ; :lineageType "syndicated-copy" .
+ex:copiedItem :hasLineage ex:lineage1 .
+ex:archiveA :sharesDependencyCluster ex:clusterWire .
+ex:archiveB :sharesDependencyCluster ex:clusterWire .
+ex:researchInstitute :sharesDependencyCluster ex:clusterIndependent .
