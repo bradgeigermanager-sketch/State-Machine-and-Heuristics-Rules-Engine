@@ -649,3 +649,182 @@ kg:tolerancePurpose a owl:DatatypeProperty ;
 kg:toleranceScope a owl:DatatypeProperty ;
     rdfs:domain kg:TolerancePolicy ;
     rdfs:range xsd:string .
+
+
+# Longitudinal pathway awareness: discovery, visibility, and attention over time.
+kg:PathwayAwarenessRecord a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Pathway awareness record" ;
+    rdfs:comment "A time-stamped record of when, where, and under what discovery conditions a pathway was known, indexed, surfaced, or overlooked. Awareness is not truth or evidential support." .
+
+kg:PathwayObservation a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Pathway observation" ;
+    rdfs:comment "An observation that a pathway or candidate route was detected, retrieved, surfaced, evaluated, or missed in a particular run or context." .
+
+kg:PathwayChangeEvent a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Pathway change event" ;
+    rdfs:comment "A provenance-bearing event recording a pathway becoming newly discoverable, more visible, less visible, extended, split, merged, invalidated, or rediscovered." .
+
+kg:PathwayIndexSnapshot a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Pathway index snapshot" ;
+    rdfs:comment "A versioned snapshot of the search/index coverage used to discover or retrieve pathways." .
+
+kg:PathwayAttentionAssessment a owl:Class ;
+    rdfs:subClassOf kg:Assessment ;
+    rdfs:label "Pathway attention assessment" ;
+    rdfs:comment "A scoped prioritization of a pathway for review based on relevance, novelty, impact, uncertainty, and review cost; not a truth score." .
+
+kg:PathwayRevisitTrigger a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Pathway revisit trigger" ;
+    rdfs:comment "A condition that schedules reconsideration of a known, dormant, previously missed, or newly extended pathway." .
+
+kg:PathwayNoveltyAssessment a owl:Class ;
+    rdfs:subClassOf kg:Assessment ;
+    rdfs:label "Pathway novelty assessment" ;
+    rdfs:comment "A comparison of a candidate pathway with prior snapshots and records, distinguishing genuinely new structure from newly indexed or rediscovered structure." .
+
+kg:hasAwarenessRecord a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range kg:PathwayAwarenessRecord .
+
+kg:observedPathway a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayObservation ;
+    rdfs:range kg:RelationshipPath .
+
+:hasPathwayObservation a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayAwarenessRecord ;
+    rdfs:range kg:PathwayObservation .
+
+kg:awarenessSnapshot a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayAwarenessRecord ;
+    rdfs:range kg:PathwayIndexSnapshot .
+
+kg:awarenessDiscoveryRun a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayAwarenessRecord ;
+    rdfs:range kg:PathDiscoveryRun .
+
+kg:pathwayChange a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayChangeEvent ;
+    rdfs:range kg:RelationshipPath .
+
+kg:priorPathwaySnapshot a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayChangeEvent ;
+    rdfs:range kg:RelationshipPathSnapshot .
+
+kg:currentPathwaySnapshot a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayChangeEvent ;
+    rdfs:range kg:RelationshipPathSnapshot .
+
+kg:assessesPathway a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayAttentionAssessment, kg:PathwayNoveltyAssessment ;
+    rdfs:range kg:RelationshipPath .
+
+kg:hasRevisitTrigger a owl:ObjectProperty ;
+    rdfs:domain kg:RelationshipPath ;
+    rdfs:range kg:PathwayRevisitTrigger .
+
+kg:pathwayIndexSnapshot a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayIndexSnapshot ;
+    rdfs:range kg:RelationshipPathSnapshot .
+
+kg:awarenessState a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayAwarenessRecord ;
+    rdfs:range xsd:string ;
+    rdfs:comment "One of unknown, not_indexed, discoverable_not_surfaced, surfaced, reviewed, deferred, or inaccessible." .
+
+kg:observationOutcome a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayObservation ;
+    rdfs:range xsd:string ;
+    rdfs:comment "One of detected, retrieved, surfaced, reviewed, dismissed_with_reason, missed_in_audit, or inaccessible." .
+
+kg:awarenessContext a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayAwarenessRecord ;
+    rdfs:range xsd:string .
+
+kg:awarenessMethod a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayAwarenessRecord ;
+    rdfs:range xsd:string .
+
+kg:awarenessRecordedAt a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayAwarenessRecord ;
+    rdfs:range xsd:dateTime .
+
+kg:awarenessCoverage a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayIndexSnapshot ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Declared graph, corpus, node, edge, predicate, time, and search coverage; absence outside coverage is not a negative finding." .
+
+kg:awarenessIndexVersion a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayIndexSnapshot ;
+    rdfs:range xsd:string .
+
+kg:awarenessSearchBoundary a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayIndexSnapshot ;
+    rdfs:range xsd:string .
+
+kg:pathwayChangeType a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayChangeEvent ;
+    rdfs:range xsd:string ;
+    rdfs:comment "One of newly_discoverable, newly_indexed, newly_surfaced, extended, shortened, alternative_found, rediscovered, de_emphasized, invalidated, or split_or_merged." .
+
+kg:pathwayChangeReason a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayChangeEvent ;
+    rdfs:range xsd:string .
+
+kg:priorAwarenessState a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayChangeEvent ;
+    rdfs:range xsd:string .
+
+kg:currentAwarenessState a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayChangeEvent ;
+    rdfs:range xsd:string .
+
+kg:pathwayNoveltyOutcome a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayNoveltyAssessment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "One of new_structure, newly_observable, newly_indexed, rediscovered, previously_known, changed_structure, or indeterminate." .
+
+kg:attentionPriority a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayAttentionAssessment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "One of very_low, low, moderate, high, urgent, deferred, or unknown; prioritization is not confidence." .
+
+kg:attentionRationale a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayAttentionAssessment ;
+    rdfs:range xsd:string .
+
+kg:attentionFactors a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayAttentionAssessment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Structured factors such as task relevance, impact, novelty, uncertainty, time sensitivity, user interest, and review cost." .
+
+kg:revisitTriggerType a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayRevisitTrigger ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Examples: new_node, new_edge, source_update, changed_granularity, changed_scope, new_query, contradiction, index_refresh, periodic_review, or downstream_dependency." .
+
+kg:revisitCondition a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayRevisitTrigger ;
+    rdfs:range xsd:string .
+
+kg:revisitDueAt a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayRevisitTrigger ;
+    rdfs:range xsd:dateTime .
+
+kg:revisitOutcome a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayRevisitTrigger ;
+    rdfs:range xsd:string .
+
+kg:awarenessEvidence a owl:ObjectProperty ;
+    rdfs:domain kg:PathwayAwarenessRecord, kg:PathwayObservation, kg:PathwayChangeEvent, kg:PathwayNoveltyAssessment ;
+    rdfs:range kg:EvidenceItem ;
+    rdfs:comment "Evidence for the observed pathway state or change, distinct from evidence supporting the real-world relationship." .
+
+kg:awarenessLineage a owl:DatatypeProperty ;
+    rdfs:domain kg:PathwayObservation ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Shared source, upstream extraction, index, or discovery-run lineage; repeated retrievals do not establish independent corroboration." .
