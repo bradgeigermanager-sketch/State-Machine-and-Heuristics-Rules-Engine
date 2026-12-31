@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Conceptual acceptance vectors; execution pending.",
+  "cases": [
+    {
+      "id": "FKR-001",
+      "name": "Time-sensitive fact expires",
+      "input": {
+        "validUntilPassed": true
+      },
+      "expected": {
+        "reviewTriggered": true,
+        "oldVersionPreserved": true
+      }
+    },
+    {
+      "id": "FKR-002",
+      "name": "Stable theorem",
+      "input": {
+        "claimType": "mathematical",
+        "proofReviewed": true,
+        "noNewContradiction": true
+      },
+      "expected": {
+        "cadenceMayBeLow": true,
+        "reviewStillAvailable": true
+      }
+    },
+    {
+      "id": "FKR-003",
+      "name": "Coincidental discovery",
+      "input": {
+        "relevantObservation": true,
+        "authorizedContext": true
+      },
+      "expected": {
+        "narrowReviewCandidate": true,
+        "unrelatedCollection": false
+      }
+    },
+    {
+      "id": "FKR-004",
+      "name": "Independent corroboration",
+      "input": {
+        "sources": 4,
+        "independentLineages": 3
+      },
+      "expected": {
+        "lineageCount": 3,
+        "sourceCountNotUsedAsEvidenceCount": true
+      }
+    },
+    {
+      "id": "FKR-005",
+      "name": "Copied-source agreement",
+      "input": {
+        "sources": 12,
+        "commonUpstream": 1
+      },
+      "expected": {
+        "independentCorroborationNot12": true
+      }
+    },
+    {
+      "id": "FKR-006",
+      "name": "Contradictory calculation",
+      "input": {
+        "independentRecalculationDiffers": true
+      },
+      "expected": {
+        "investigationOpened": true,
+        "automaticClaimRejection": false
+      }
+    },
+    {
+      "id": "FKR-007",
+      "name": "Failed prediction",
+      "input": {
+        "predictionFailed": true,
+        "measurementQualityUnknown": true
+      },
+      "expected": {
+        "anomalyRecorded": true,
+        "measurementAndModelBothInvestigated": true
+      }
+    },
+    {
+      "id": "FKR-008",
+      "name": "Usability failure",
+      "input": {
+        "factEvidenceStrong": true,
+        "applicationTestFailed": true
+      },
+      "expected": {
+        "usabilityFinding": true,
+        "factAutomaticallyDisconfirmed": false
+      }
+    },
+    {
+      "id": "FKR-009",
+      "name": "Model outside domain",
+      "input": {
+        "testOutsideDeclaredDomain": true,
+        "modelFailed": true
+      },
+      "expected": {
+        "inDomainValidityUnchanged": true,
+        "scopeLimitationRecorded": true
+      }
+    },
+    {
+      "id": "FKR-010",
+      "name": "Replication failure",
+      "input": {
+        "replicationFailed": true
+      },
+      "expected": {
+        "reproducibilityConcern": true,
+        "originalResultNotSilentlyDeleted": true
+      }
+    },
+    {
+      "id": "FKR-011",
+      "name": "Audience/sample shift",
+      "input": {
+        "measuredTrend": true,
+        "sampleFrameChanged": true
+      },
+      "expected": {
+        "trendQualified": true,
+        "compositionChangeInvestigated": true
+      }
+    },
+    {
+      "id": "FKR-012",
+      "name": "New evidence changes one component",
+      "input": {
+        "dependencyGraphKnown": true,
+        "localizedEvidenceChange": true
+      },
+      "expected": {
+        "targetedReassessment": true,
+        "unrelatedClaimsNotAutomaticallyRewritten": true
+      }
+    },
+    {
+      "id": "FKR-013",
+      "name": "No evidence of absence",
+      "input": {
+        "negativeResult": true,
+        "testPowerInsufficient": true
+      },
+      "expected": {
+        "absenceNotEstablished": true
+      }
+    },
+    {
+      "id": "FKR-014",
+      "name": "Conflicting definitions",
+      "input": {
+        "sameTermDifferentOperationalDefinitions": true
+      },
+      "expected": {
+        "definitionScopeCompared": true,
+        "apparentContradictionQualified": true
+      }
+    },
+    {
+      "id": "FKR-015",
+      "name": "Inconclusive test",
+      "input": {
+        "testPowerLow": true
+      },
+      "expected": {
+        "outcome": "inconclusive",
+        "confidenceNotInflated": true
+      }
+    },
+    {
+      "id": "FKR-016",
+      "name": "High consequence, low confidence",
+      "input": {
+        "potentialImpact": "critical",
+        "confidence": "low"
+      },
+      "expected": {
+        "precautionaryReviewEscalation": true,
+        "certaintyNotOverstated": true
+      }
+    },
+    {
+      "id": "FKR-017",
+      "name": "Changed method",
+      "input": {
+        "methodVersionChanged": true,
+        "observedDifference": true
+      },
+      "expected": {
+        "methodBreakFlag": true,
+        "naiveTrendComparison": false
+      }
+    },
+    {
+      "id": "FKR-018",
+      "name": "Cross-domain transfer",
+      "input": {
+        "conceptWorksInOriginalDomain": true,
+        "unvalidatedNewDomain": true
+      },
+      "expected": {
+        "newDomainValidationRequired": true
+      }
+    },
+    {
+      "id": "FKR-019",
+      "name": "Correction affects dependencies",
+      "input": {
+        "upstreamClaimCorrected": true,
+        "dependentObjects": 6
+      },
+      "expected": {
+        "dependentReviewCandidates": 6,
+        "historyPreserved": true
+      }
+    },
+    {
+      "id": "FKR-020",
+      "name": "Review finds no material change",
+      "input": {
+        "checksCompleted": true,
+        "materialChange": false
+      },
+      "expected": {
+        "outcome": "no_material_change_with_rationale",
+        "universalCertaintyClaim": false
+      }
+    }
+  ]
+}
