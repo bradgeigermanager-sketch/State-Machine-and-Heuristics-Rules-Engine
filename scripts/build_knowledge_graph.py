@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import quote
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS, XSD, PROV
+from jsonschema import Draft202012Validator, FormatChecker
 
 KG = Namespace("https://example.org/kg/")
 EX = Namespace("https://example.org/kg/generated/")
@@ -89,7 +90,7 @@ def main():
                 graph.add((concept, RDF.type, SKOS.Concept))
                 graph.add((concept, SKOS.prefLabel, Literal(match.group(1).strip())))
                 graph.add((concept, DCTERMS.source, source))
-                graph.add((concept, KG.sourceLocator, Literal(rel + "#L" + str(line_no))))
+                graph.add((concept, KG.sourceSelector, Literal(rel + "#L" + str(line_no))))
                 graph.add((concept, PROV.wasGeneratedBy, extraction))
                 heading_count += 1
             for label, target in LINK.findall(line):
@@ -108,6 +109,7 @@ def main():
                 edge = EX["reference-" + hashlib.sha256((rel + ":" + str(line_no) + ":" + target).encode()).hexdigest()[:20]]
                 evidence = EX["reference-evidence-" + hashlib.sha256((rel + ":" + str(line_no)).encode()).hexdigest()[:20]]
                 graph.add((edge, RDF.type, KG.RelationshipAssertion))
+                graph.add((edge, RDF.type, KG.Claim))
                 graph.add((edge, KG.subject, source))
                 graph.add((edge, KG.predicate, KG.references))
                 graph.add((edge, KG.object, Literal(target_rel)))
@@ -122,6 +124,12 @@ def main():
 
     mapping_path = root / args.mapping_file
     mapping = json.loads(mapping_path.read_text(encoding="utf-8")) if mapping_path.exists() else {"version": "0", "mappings": []}
+    schema_path = root / "modules/kg-auto-construction-sync/mappings.schema.json"
+    if schema_path.exists():
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        errors = sorted(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(mapping), key=lambda error: list(error.path))
+        if errors:
+            raise ValueError("Mapping schema validation failed: " + "; ".join(error.message for error in errors))
     if not isinstance(mapping.get("mappings"), list):
         raise ValueError("Mapping file must contain a mappings array.")
     for item in mapping["mappings"]:
