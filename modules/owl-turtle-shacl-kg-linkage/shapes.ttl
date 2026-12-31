@@ -329,3 +329,151 @@ kg:CandidateAssociationShape a sh:NodeShape ;
         sh:path kg:assessmentEvidence ;
         sh:minCount 1 ; sh:class kg:EvidenceItem ;
     ] .
+
+
+# Multi-hop path structure and evaluation are separate from endpoint truth.
+kg:RelationshipPathShape a sh:NodeShape ;
+    sh:targetClass kg:RelationshipPath ;
+    sh:property [
+        sh:path kg:hasPathStep ; sh:minCount 2 ;
+        sh:class kg:RelationshipPathStep ;
+        sh:message "A multi-hop path must contain at least two explicit path steps." ;
+    ] ;
+    sh:property [
+        sh:path kg:pathStart ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kg:pathEnd ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kg:pathHopCount ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:nonNegativeInteger ;
+    ] ;
+    sh:property [
+        sh:path kg:pathDistanceDimensions ; sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Record dimension-specific distance observations, including unknown/not-applicable dimensions." ;
+    ] ;
+    sh:property [
+        sh:path kg:pathSearchBoundary ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:discoveredInRun ; sh:minCount 1 ; sh:class kg:PathDiscoveryRun ;
+    ] ;
+    sh:property [
+        sh:path kg:pathSnapshot ; sh:minCount 1 ; sh:class kg:RelationshipPathSnapshot ;
+    ] ;
+    sh:property [
+        sh:path kg:pathFirstObservedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ;
+    ] .
+
+kg:RelationshipPathStepShape a sh:NodeShape ;
+    sh:targetClass kg:RelationshipPathStep ;
+    sh:property [
+        sh:path kg:stepIndex ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger ;
+    ] ;
+    sh:property [
+        sh:path kg:stepResource ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kg:stepAssertion ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class kg:RelationshipAssertion ;
+    ] ;
+    sh:property [
+        sh:path kg:stepRelationType ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:stepAssertionMode ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "asserted" "inferred" "derived" "navigational" "co_occurrence" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:stepSourceLineage ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] .
+
+kg:PathDiscoveryRunShape a sh:NodeShape ;
+    sh:targetClass kg:PathDiscoveryRun ;
+    sh:property [
+        sh:path kg:discoveryMethod ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:discoveryVersion ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:discoveryScope ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:discoveredAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ;
+    ] ;
+    sh:property [
+        sh:path kg:searchTruncated ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+    ] .
+
+kg:RelationshipCandidateShape a sh:NodeShape ;
+    sh:targetClass kg:RelationshipCandidate ;
+    sh:property [
+        sh:path kg:candidatePath ; sh:minCount 1 ; sh:class kg:RelationshipPath ;
+    ] ;
+    sh:property [
+        sh:path kg:candidateSubject ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kg:candidateObject ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kg:comparisonPriority ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "very_low" "low" "moderate" "high" "very_high" "deferred" "unknown" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:reviewHorizon ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:confidenceRationale ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] .
+
+kg:PathEvaluationShape a sh:NodeShape ;
+    sh:targetClass kg:PathEvaluation ;
+    sh:property [
+        sh:path kg:evaluatedPath ; sh:minCount 1 ; sh:class kg:RelationshipPath ;
+    ] ;
+    sh:property [
+        sh:path kg:compositionOutcome ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "composable_scoped" "composable_weaker_relation" "non_composable" "directionally_invalid" "temporally_incompatible" "semantically_ambiguous" "blocked_pending_review" "not_assessed" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:relationshipSupport ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "supported_scoped" "partially_supported" "unsupported" "contradicted" "unresolved" "not_a_direct_relationship" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:independentLineageCount ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:nonNegativeInteger ;
+    ] ;
+    sh:property [
+        sh:path kg:alternativeExplanation ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentEvidence ; sh:minCount 1 ; sh:class kg:EvidenceItem ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentScope ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessmentRationale ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:assessedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ;
+    ] .
+
+kg:RelationshipCompositionRuleShape a sh:NodeShape ;
+    sh:targetClass kg:RelationshipCompositionRule ;
+    sh:property [
+        sh:path kg:scope ; sh:minCount 1 ; sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path kg:claimStatus ; sh:minCount 1 ;
+        sh:in ( "proposed" "supported" "contested" "refuted" "superseded" "unresolved" ) ;
+    ] ;
+    sh:property [
+        sh:path kg:hasEvidence ; sh:minCount 1 ; sh:class kg:EvidenceItem ;
+    ] .
