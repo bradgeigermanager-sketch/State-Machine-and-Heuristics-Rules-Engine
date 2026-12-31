@@ -29,3 +29,8 @@ Each module distinguishes evidence of capability from permission to act. Draft m
 
 - [OWL, Turtle, SHACL, Knowledge-Graph, and Supporting-Data Linkage](modules/owl-turtle-shacl-kg-linkage/README.md) — ontology-to-instance mapping, SHACL validation, evidence provenance, and precise source locators.
 - [Automatic Knowledge-Graph Construction and Synchronization](modules/kg-auto-construction-sync/README.md) — deterministic repository scanning, source fingerprinting, candidate concept/reference extraction, curated evidence-backed claims, Turtle generation, SHACL validation, and CI artifacts.
+
+
+## Longitudinal concept differentiation
+
+- [Longitudinal Concept Confusion, Comparison, and Differentiation](modules/longitudinal-concept-differentiation/README.md): models how ambiguous or potentially misassociated concepts, facts, entities, identities, and relationships become comparison candidates over time, then receive evidence-backed, scoped differentiation assessments. The shared [OWL ontology](modules/owl-turtle-shacl-kg-linkage/ontology.ttl), [SHACL shapes](modules/owl-turtle-shacl-kg-linkage/shapes.ttl), and [Turtle example graph](modules/owl-turtle-shacl-kg-linkage/example-graph.ttl) define and demonstrate the linked records.
