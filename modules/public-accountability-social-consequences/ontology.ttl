@@ -1,0 +1,63 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/ontology/public-accountability#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://bradgeigermanager-sketch.github.io/ontology/public-accountability> a owl:Ontology ;
+ rdfs:label "Public Accountability and Social Consequences Ontology" ;
+ rdfs:comment "Evidence-aware descriptive model; it does not authorize shaming, coercion, or punishment." .
+
+:Conduct a owl:Class . :HarmfulConduct a owl:Class ; rdfs:subClassOf :Conduct .
+:AllegedConduct a owl:Class ; rdfs:subClassOf :Conduct .
+:Subject a owl:Class . :EvidenceRecord a owl:Class . :DiscoveryEvent a owl:Class .
+:Response a owl:Class . :Consequence a owl:Class .
+:AttributionAssessment a owl:Class . :NormativeReview a owl:Class . :Remediation a owl:Class .
+:EvidenceState a owl:Class . :Supported a :EvidenceState . :Refuted a :EvidenceState .
+:Unknown a :EvidenceState . :Conflicted a :EvidenceState .
+:ResponseType a owl:Class .
+:PublicDisapproval a owl:Class ; rdfs:subClassOf :ResponseType .
+:Criticism a owl:Class ; rdfs:subClassOf :PublicDisapproval .
+:Protest a owl:Class ; rdfs:subClassOf :PublicDisapproval .
+:TrustWithdrawal a owl:Class ; rdfs:subClassOf :ResponseType .
+:AssociationBoundary a owl:Class ; rdfs:subClassOf :ResponseType .
+:CooperationWithdrawal a owl:Class ; rdfs:subClassOf :ResponseType .
+:VoluntaryBoycott a owl:Class ; rdfs:subClassOf :ResponseType .
+:AccessRestriction a owl:Class ; rdfs:subClassOf :ResponseType .
+:ProtectiveSeparation a owl:Class ; rdfs:subClassOf :ResponseType .
+:InstitutionalDiscipline a owl:Class ; rdfs:subClassOf :ResponseType .
+:LegalSanction a owl:Class ; rdfs:subClassOf :ResponseType .
+:RepairOrReintegration a owl:Class ; rdfs:subClassOf :ResponseType .
+:ConsequenceDimension a owl:Class .
+:SafetySurvival a owl:Class ; rdfs:subClassOf :ConsequenceDimension .
+:LibertyAutonomy a owl:Class ; rdfs:subClassOf :ConsequenceDimension .
+:LivelihoodSecurity a owl:Class ; rdfs:subClassOf :ConsequenceDimension .
+:RelationshipTrust a owl:Class ; rdfs:subClassOf :ConsequenceDimension .
+:AccessParticipation a owl:Class ; rdfs:subClassOf :ConsequenceDimension .
+:ReputationSocialStanding a owl:Class ; rdfs:subClassOf :ConsequenceDimension .
+
+:hasSubject a owl:ObjectProperty ; rdfs:domain :Conduct ; rdfs:range :Subject .
+:hasEvidence a owl:ObjectProperty ; rdfs:domain :Conduct ; rdfs:range :EvidenceRecord .
+:hasEvidenceState a owl:ObjectProperty ; rdfs:domain :Conduct ; rdfs:range :EvidenceState .
+:discoveredThrough a owl:ObjectProperty ; rdfs:domain :Conduct ; rdfs:range :DiscoveryEvent .
+:responseTo a owl:ObjectProperty ; rdfs:domain :Response ; rdfs:range :Conduct .
+:responseType a owl:ObjectProperty ; rdfs:domain :Response ; rdfs:range :ResponseType .
+:affectsDimension a owl:ObjectProperty ; rdfs:domain :Consequence ; rdfs:range :ConsequenceDimension .
+:resultedIn a owl:ObjectProperty ; rdfs:domain :Response ; rdfs:range :Consequence .
+:attributionFor a owl:ObjectProperty ; rdfs:domain :AttributionAssessment ; rdfs:range :Consequence .
+:attributesToConduct a owl:ObjectProperty ; rdfs:domain :AttributionAssessment ; rdfs:range :Conduct .
+:hasAttributionAssessment a owl:ObjectProperty ; rdfs:domain :Consequence ; rdfs:range :AttributionAssessment .
+:reviewOf a owl:ObjectProperty ; rdfs:domain :NormativeReview ; rdfs:range :Response .
+:hasRemediation a owl:ObjectProperty ; rdfs:domain :Conduct ; rdfs:range :Remediation .
+:observedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+:sourceUri a owl:DatatypeProperty ; rdfs:domain :EvidenceRecord ; rdfs:range xsd:anyURI .
+:sourceIndependence a owl:DatatypeProperty ; rdfs:domain :EvidenceRecord ; rdfs:range xsd:string .
+:confidenceNote a owl:DatatypeProperty ; rdfs:range xsd:string .
+:scopeNote a owl:DatatypeProperty ; rdfs:range xsd:string .
+:reviewStatus a owl:DatatypeProperty ; rdfs:domain :NormativeReview ; rdfs:range xsd:string .
+:proportionalityRationale a owl:DatatypeProperty ; rdfs:domain :NormativeReview ; rdfs:range xsd:string .
+:legalAuthority a owl:DatatypeProperty ; rdfs:domain :Response ; rdfs:range xsd:string .
+:reviewDate a owl:DatatypeProperty ; rdfs:domain :Response ; rdfs:range xsd:date .
+
+# Non-entailments: allegation, publicity, response volume, association, or unpopularity
+# do not entail guilt. A consequence alone does not prove the conduct caused it.
+# Formal restrictions require independently recorded authority and due process.
