@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "response_types": [
+    "public_disapproval",
+    "criticism",
+    "protest",
+    "trust_withdrawal",
+    "association_boundary",
+    "cooperation_withdrawal",
+    "voluntary_boycott",
+    "access_restriction",
+    "protective_separation",
+    "institutional_discipline",
+    "legal_sanction",
+    "repair_or_reintegration"
+  ],
+  "dimensions": [
+    "safety_survival",
+    "liberty_autonomy",
+    "livelihood_security",
+    "relationship_trust",
+    "access_participation",
+    "reputation_social_standing"
+  ],
+  "evidence_states": [
+    "SUPPORTED",
+    "REFUTED",
+    "UNKNOWN",
+    "CONFLICTED"
+  ],
+  "prohibited_inferences": [
+    "publicity_implies_guilt",
+    "unpopularity_implies_guilt",
+    "response_volume_implies_truth",
+    "consequence_proves_cause",
+    "association_implies_participation",
+    "allegation_implies_finding"
+  ],
+  "safeguards": [
+    "identity_verification",
+    "provenance_and_counterevidence",
+    "proportionality_review",
+    "lawful_authority_for_formal_sanction",
+    "anti_retaliation",
+    "privacy_minimization",
+    "appeal_and_correction",
+    "periodic_review"
+  ]
+}

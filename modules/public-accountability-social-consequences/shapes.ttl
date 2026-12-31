@@ -1,0 +1,42 @@
+@prefix : <https://bradgeigermanager-sketch.github.io/ontology/public-accountability#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ConductShape a sh:NodeShape ; sh:targetClass :Conduct ;
+ sh:property [ sh:path :hasEvidenceState ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :EvidenceState ] ;
+ sh:property [ sh:path :hasSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Subject ] ;
+ sh:property [ sh:path :scopeNote ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:EvidenceRecordShape a sh:NodeShape ; sh:targetClass :EvidenceRecord ;
+ sh:property [ sh:path :sourceUri ; sh:minCount 1 ; sh:datatype xsd:anyURI ] ;
+ sh:property [ sh:path :observedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path :sourceIndependence ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:ResponseShape a sh:NodeShape ; sh:targetClass :Response ;
+ sh:property [ sh:path :responseTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Conduct ] ;
+ sh:property [ sh:path :responseType ; sh:minCount 1 ; sh:class :ResponseType ] ;
+ sh:property [ sh:path :scopeNote ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:ConsequenceShape a sh:NodeShape ; sh:targetClass :Consequence ;
+ sh:property [ sh:path :affectsDimension ; sh:minCount 1 ; sh:class :ConsequenceDimension ] ;
+ sh:property [ sh:path :scopeNote ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :impactDirection ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :severityLevel ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :durationNote ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :reversibility ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:AttributionAssessmentShape a sh:NodeShape ; sh:targetClass :AttributionAssessment ;
+ sh:property [ sh:path :attributionFor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Consequence ] ;
+ sh:property [ sh:path :attributesToConduct ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Conduct ] ;
+ sh:property [ sh:path :confidenceNote ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :causalConfidence ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :alternativeExplanation ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:NormativeReviewShape a sh:NodeShape ; sh:targetClass :NormativeReview ;
+ sh:property [ sh:path :reviewOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Response ] ;
+ sh:property [ sh:path :reviewStatus ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :proportionalityRationale ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+:FormalResponseShape a sh:NodeShape ; sh:targetClass :LegalSanction ;
+ sh:property [ sh:path :legalAuthority ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path :reviewDate ; sh:minCount 1 ; sh:datatype xsd:date ] .
