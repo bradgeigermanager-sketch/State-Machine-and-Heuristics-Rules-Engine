@@ -82,7 +82,16 @@ def main():
         graph.add((record, PROV.wasDerivedFrom, source))
         graph.add((extraction, PROV.used, source))
 
+        in_fence = False
         for line_no, line in enumerate(text.splitlines(), 1):
+            if path.suffix.lower() not in {".md", ".rst"}:
+                continue
+            stripped = line.lstrip()
+            if stripped.startswith("```") or stripped.startswith("~~~"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
             match = HEADING.match(line)
             if match and match.group(1).strip():
                 concept = EX["heading-" + hashlib.sha256((rel + ":" + str(line_no)).encode()).hexdigest()[:20]]
