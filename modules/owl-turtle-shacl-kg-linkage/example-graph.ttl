@@ -278,3 +278,84 @@ ex:path-evaluation-002 a kg:PathEvaluation, kg:Assessment ;
     kg:assessmentEvidence ex:evidence-005, ex:evidence-006, ex:evidence-007 ;
     kg:confidenceRationale "The path steps are individually documented; endpoint relationship composition remains intentionally unasserted." ;
     kg:assessedBy ex:reviewer-system-001 .
+
+
+# Grain-size example: the same rounded observation can be adequate for one
+# purpose and inadequate for another. Fit is never a context-free property.
+ex:dimension-numeric a kg:GranularityDimension ;
+    kg:specificityDimension "numeric" .
+
+ex:dimension-temporal a kg:GranularityDimension ;
+    kg:specificityDimension "temporal" .
+
+ex:measurement-subject-001 a kg:Entity ;
+    rdfs:label "Illustrative measured quantity" .
+
+ex:profile-rounded-whole a kg:GranularityProfile ;
+    kg:granularitySubject ex:measurement-subject-001 ;
+    kg:granularityDimension ex:dimension-numeric ;
+    kg:granularityLevel "rounded_to_nearest_whole_unit" ;
+    kg:granularityValue "12 units, rounding interval approximately [11.5, 12.5)" ;
+    kg:granularityUnit "unit" ;
+    kg:granularityUncertainty "Rounding uncertainty up to 0.5 unit, excluding measurement error." ;
+    kg:aggregationMethod "Rounded to nearest whole unit" ;
+    kg:aggregationLoss "Sub-unit variation is not recoverable from this representation." ;
+    kg:profileVersion "1.0" .
+
+ex:requirement-rough-inventory a kg:SpecificityRequirement ;
+    kg:requirementDimension ex:dimension-numeric ;
+    kg:requirementForProfile ex:profile-rounded-whole ;
+    kg:requiredGranularityLevel "nearest_whole_unit_or_finer" ;
+    kg:requiredCoverage "All inventory items in the declared batch" ;
+    kg:requirementRationale "A rough inventory estimate is sufficient; sub-unit precision does not change the decision." .
+
+ex:policy-rough-inventory a kg:TolerancePolicy ;
+    kg:tolerancePurpose "Rough inventory categorization" ;
+    kg:toleranceScope "This inventory task and its declared units only." ;
+    kg:fitBoundaryRule "A rounding interval no wider than one unit is acceptable for category assignment; boundary-crossing cases require review." ;
+    kg:fitTolerance "At most 0.5 unit rounding uncertainty, provided the decision category is unchanged across the interval." .
+
+ex:assessment-rough-inventory a kg:GranularityAssessment ;
+    kg:assessesGranularity ex:profile-rounded-whole ;
+    kg:hasSpecificityRequirement ex:requirement-rough-inventory ;
+    kg:usesTolerancePolicy ex:policy-rough-inventory ;
+    kg:fitOutcome "within_tolerance" ;
+    kg:fitPurpose "Rough inventory categorization" ;
+    kg:fitRationale "The represented resolution is adequate for this task because all values within the stated rounding interval produce the same inventory category." ;
+    kg:fitLimitation "This does not establish suitability for calibration, engineering tolerances, or any finer-grained decision." ;
+    kg:assessmentEvidence ex:evidence-005 ;
+    kg:assessmentScope "Illustrative quantity and rough-inventory categorization only." ;
+    kg:assessmentRationale "The task's decision boundary is not crossed by the represented rounding interval." ;
+    kg:assessedAt "2026-12-31T18:20:00Z"^^xsd:dateTime ;
+    kg:assessedBy ex:reviewer-system-001 .
+
+ex:requirement-calibration a kg:SpecificityRequirement ;
+    kg:requirementDimension ex:dimension-numeric ;
+    kg:requirementForProfile ex:profile-rounded-whole ;
+    kg:requiredGranularityLevel "nearest_tenth_unit_or_finer" ;
+    kg:requiredCoverage "Full measurement range relevant to calibration" ;
+    kg:requiredUncertaintyBound "No more than 0.05 unit total rounding uncertainty" ;
+    kg:requirementRationale "Calibration decisions require finer resolution and a bounded uncertainty." .
+
+ex:policy-calibration a kg:TolerancePolicy ;
+    kg:tolerancePurpose "Precision calibration" ;
+    kg:toleranceScope "This calibration procedure and its declared units only." ;
+    kg:fitBoundaryRule "Any rounding uncertainty above 0.05 unit is rejected; measurement uncertainty is evaluated separately." ;
+    kg:fitTolerance "Maximum rounding uncertainty 0.05 unit." .
+
+ex:assessment-calibration a kg:GranularityAssessment ;
+    kg:assessesGranularity ex:profile-rounded-whole ;
+    kg:hasSpecificityRequirement ex:requirement-calibration ;
+    kg:usesTolerancePolicy ex:policy-calibration ;
+    kg:fitOutcome "too_coarse" ;
+    kg:fitPurpose "Precision calibration" ;
+    kg:fitRationale "The nearest-whole-unit representation can hide deviations larger than the allowed calibration tolerance." ;
+    kg:fitLimitation "The raw unrounded measurement may exist elsewhere; this assessment concerns only the represented profile." ;
+    kg:assessmentEvidence ex:evidence-006 ;
+    kg:assessmentScope "Illustrative quantity and precision calibration only." ;
+    kg:assessmentRationale "The represented resolution cannot meet the task's minimum specificity requirement." ;
+    kg:assessedAt "2026-12-31T18:21:00Z"^^xsd:dateTime ;
+    kg:assessedBy ex:reviewer-system-001 .
+
+ex:dimension-temporal a kg:GranularityDimension ;
+    kg:specificityDimension "temporal" .
