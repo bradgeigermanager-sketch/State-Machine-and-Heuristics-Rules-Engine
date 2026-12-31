@@ -12,3 +12,5 @@ Each module distinguishes evidence of capability from permission to act. Draft m
 - [Public Accountability, Social Responses, and Consequence Modeling](modules/public-accountability-social-consequences/README.md) — evidence-aware taxonomy of public disapproval, relational/economic/institutional/legal responses, and separate consequences for safety, liberty, livelihood, trust, participation, and reputation.
 
 - [Information-Source Convergence, Cross-Observation, and Knowledge Parity](modules/information-source-convergence/README.md) — longitudinal collection growth, cross-source observation, provenance-aware corroboration, and multidimensional parity metrics.
+
+- [Entity Provenance, Identity Resolution, and Longitudinal Reviewability](modules/entity-provenance-reviewability/README.md) — scoped identity claims, evidence lineage, longitudinal review, reverification, and correction history for people, groups, objects, places, and events.
