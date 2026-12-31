@@ -28,3 +28,7 @@ The first implementation is artifact-only. It does not overwrite curated ontolog
 
 ## Limits
 This is deterministic structural extraction, not unrestricted natural-language understanding. It discovers headings and local references, then applies explicit mappings. A later NLP/LLM extraction adapter must produce reviewable candidates with exact source spans, uncertainty, model/version, and human acceptance before assertions enter the authoritative graph.
+
+## Controlled draft synchronization
+
+On successful push-triggered builds to main or a draft branch, a separate synchronization job downloads the validated graph artifact and creates or updates a draft PR containing the generated Turtle graph, summary, and SHACL report. The synchronization job has write permissions; the build/test job remains read-only. Pull-request validation runs do not write or create synchronization PRs. The generated-data PR is never merged automatically. The base branch remains unchanged until a reviewer approves the generated diff.
