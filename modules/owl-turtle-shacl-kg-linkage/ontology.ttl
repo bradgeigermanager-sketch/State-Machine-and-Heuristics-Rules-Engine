@@ -187,3 +187,8 @@ kg:sourceSelector a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "source selector" ;
     rdfs:comment "A precise locator for a passage, line range, page, table row, or structured-data field." .
+
+kg:ImportedGraphSnapshot a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Imported graph snapshot" ;
+    rdfs:comment "A versioned RDF graph imported from an explicitly allowlisted source file." .
