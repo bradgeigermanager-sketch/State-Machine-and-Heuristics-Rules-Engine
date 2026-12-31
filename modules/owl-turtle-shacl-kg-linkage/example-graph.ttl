@@ -58,3 +58,74 @@ ex:inspection-extraction-001 a kg:ExtractionActivity, prov:Activity ;
 ex:review-activity-001 a kg:ReviewActivity, prov:Activity ;
     prov:used ex:source-record-002 ;
     prov:wasAssociatedWith ex:reviewer-system-001 .
+
+
+# Longitudinal comparison example: two concepts share a label but have
+# different scope definitions. The example keeps comparison likelihood,
+# mismatch triage, evidence sufficiency, and reviewed outcome separate.
+ex:concept-alpha a kg:KnowledgeObject ;
+    dcterms:title "Alpha: operational resilience" .
+
+ex:concept-beta a kg:KnowledgeObject ;
+    dcterms:title "Beta: ecological resilience" .
+
+ex:source-record-003 a kg:SourceRecord ;
+    dcterms:source <https://data.example.org/concepts/alpha-definition> ;
+    kg:sourceLocator "Definition record, version 3, section 1" ;
+    dcterms:format "application/json" .
+
+ex:source-record-004 a kg:SourceRecord ;
+    dcterms:source <https://data.example.org/concepts/beta-definition> ;
+    kg:sourceLocator "Definition record, version 2, section 1" ;
+    dcterms:format "application/json" .
+
+ex:evidence-003 a kg:EvidenceItem ;
+    kg:hasSourceRecord ex:source-record-003 ;
+    kg:independenceStatus "independent" ;
+    kg:sourceSelector "definition record alpha, version 3, scope field" .
+
+ex:evidence-004 a kg:EvidenceItem ;
+    kg:hasSourceRecord ex:source-record-004 ;
+    kg:independenceStatus "independent" ;
+    kg:sourceSelector "definition record beta, version 2, scope field" .
+
+ex:comparison-opportunity-001 a kg:ComparisonOpportunity ;
+    kg:comparedResource ex:concept-alpha, ex:concept-beta ;
+    kg:comparisonLikelihood "high" ;
+    kg:reviewHorizon "Next scheduled terminology review" ;
+    kg:comparisonTrigger "Shared lexical label discovered across two domain vocabularies" ;
+    kg:assessmentScope "Compare the meanings of the resilience concept label in the two cited vocabularies." ;
+    kg:assessmentRationale "A shared label creates a strong reason to compare definitions; it does not establish equivalence or difference." ;
+    kg:assessedAt "2026-12-31T17:00:00Z"^^xsd:dateTime ;
+    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
+
+ex:confusion-risk-001 a kg:ConfusionRiskAssessment ;
+    kg:comparedResource ex:concept-alpha, ex:concept-beta ;
+    kg:mismatchLikelihood "high" ;
+    kg:assessmentScope "Risk that the two domain-specific concepts are mistakenly treated as interchangeable." ;
+    kg:assessmentRationale "The definitions concern different domains and use different scope boundaries; this is a triage estimate pending domain review." ;
+    kg:assessedAt "2026-12-31T17:00:00Z"^^xsd:dateTime ;
+    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
+
+ex:comparison-event-001 a kg:ComparisonEvent ;
+    kg:comparedResource ex:concept-alpha, ex:concept-beta ;
+    kg:comparisonMethod "Compare definition text, domain, intended referents, and scope boundaries." ;
+    kg:comparisonTrigger "Shared lexical label discovered across two domain vocabularies" ;
+    prov:startedAtTime "2026-12-31T17:05:00Z"^^xsd:dateTime ;
+    prov:used ex:evidence-003, ex:evidence-004 .
+
+ex:differentiation-assessment-001 a kg:DifferentiationAssessment ;
+    kg:comparedResource ex:concept-alpha, ex:concept-beta ;
+    kg:differentiationOutcome "distinct_in_scope" ;
+    kg:evidenceSufficiency "adequate" ;
+    kg:assessmentScope "The two cited definitions in their named domain vocabularies and cited versions; not a claim that the terms can never overlap in other contexts." ;
+    kg:assessmentRationale "The cited definitions specify different domains and referents. The distinction is scoped to these source versions and should be revisited if definitions change." ;
+    kg:assessedAt "2026-12-31T17:10:00Z"^^xsd:dateTime ;
+    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
+
+ex:concept-mapping-001 a kg:ConceptMappingAssertion ;
+    kg:comparedResource ex:concept-alpha, ex:concept-beta ;
+    kg:conceptMappingRelation "relatedMatch" ;
+    kg:assessmentScope "Broad conceptual relationship only; the concepts are not interchangeable." ;
+    kg:assessmentRationale "Both concepts concern resilience as a broad theme, but their domain meanings and scope differ." ;
+    kg:assessmentEvidence ex:evidence-003, ex:evidence-004 .
