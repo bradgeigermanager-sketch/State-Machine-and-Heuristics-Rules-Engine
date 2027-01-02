@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/State-Machine-and-Heuristics-Rules-Engine/schemas/case.schema.json",
+  "title": "Decision Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "state", "decision_outcome", "version", "created_at"],
+  "properties": {
+    "case_id": {"type": "string", "format": "uuid"},
+    "state": {"enum": ["CREATED", "INTAKE", "ANALYSIS", "REVIEW", "COMPLETED", "BLOCKED", "ARCHIVED"]},
+    "decision_outcome": {"enum": ["PENDING", "APPROVED", "REJECTED", "WITHDRAWN", "NO_DECISION"]},
+    "version": {"type": "integer", "minimum": 0},
+    "created_at": {"type": "string", "format": "date-time"},
+    "blocked_from_state": {"enum": ["CREATED", "INTAKE", "ANALYSIS", "REVIEW", "COMPLETED", "ARCHIVED"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"state": {"const": "BLOCKED"}}, "required": ["state"]}, "then": {"required": ["blocked_from_state"]}},
+    {"if": {"properties": {"state": {"const": "COMPLETED"}}, "required": ["state"]}, "then": {"properties": {"decision_outcome": {"not": {"const": "PENDING"}}}}},
+    {"if": {"properties": {"state": {"const": "ARCHIVED"}}, "required": ["state"]}, "then": {"properties": {"decision_outcome": {"not": {"const": "PENDING"}}}}}
+  ]
+}
